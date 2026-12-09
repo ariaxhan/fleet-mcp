@@ -1,5 +1,7 @@
 # G1 spike verdict, review 2 (reopening rule)
 
+**Current G1 verdict.** This is the gate decision for Phase 2 issues #17 through #27, recorded in commit `384814b`. The [original verdict](g1-verdict.md) is historical, not a second current decision.
+
 **Date:** 2026-11-23 PT (observations dated 2026-11-23 UTC).
 **Verdict:** GO for the full v1 build at the narrowed scope stated below. Explicit Codex remote MCP cancellation (client-emitted `notifications/cancelled`) is UNPROVEN and explicitly deferred; no build work may depend on it.
 **Task:** [ariaxhan/fleet-mcp#43](https://github.com/ariaxhan/fleet-mcp/issues/43). Supersedes the NO-GO in [g1-verdict.md](g1-verdict.md) (#16, reviewed `a36932075`), which stays in the repo as history.

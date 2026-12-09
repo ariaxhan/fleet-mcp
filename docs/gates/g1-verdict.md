@@ -1,3 +1,5 @@
+> **Historical verdict, superseded.** The current G1 decision is [review 2: GO at narrowed scope](g1-verdict-r2.md), recorded for [#43](https://github.com/ariaxhan/fleet-mcp/issues/43) in commit `384814b` on 2026-11-23. For #17 through #27, read that decision and its scope restrictions. The original NO-GO record below is preserved unchanged and is not the current gate decision.
+
 # G1 spike verdict
 
 **Date:** 2026-11-22 PT (observations dated 2026-11-23 UTC).
