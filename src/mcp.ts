@@ -9,7 +9,7 @@ type Props = Record<string, { type: string; description?: string; properties?: u
 const string = { type: 'string' }, number = { type: 'number' }, boolean = { type: 'boolean' };
 const tool = (name: string, path: string, capability: string, properties: Props, required: string[] = [], post = false) =>
   ({ name, path, capability, post, description: `Personal-project ${name}. Uses the protected HTTP route and its authorization, freshness and audit rules.`,
-    annotations: {readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},
+    annotations: {readOnlyHint:!post||name==='fleet_wait_for',destructiveHint:false,idempotentHint:!post,openWorldHint:false},
     inputSchema: { type: 'object', properties, required, additionalProperties: false } });
 const freshness = { max_age_s: number, allow_stale: boolean, consistency: string };
 export const MCP_TOOLS = [
@@ -17,7 +17,9 @@ export const MCP_TOOLS = [
   tool('doc_what_changed','/v1/changes','context:read',{cursor:string}),
   tool('issue_get','/v1/issues/get','issue:read',{repo:string,number:number,include_comments:boolean,since_version:number,...freshness},['repo','number']),
   tool('issue_list','/v1/issues/list','issue:read',{repo:string,state:string,...freshness},['repo']),
-  tool('recall_query','/v1/recall/query','recall:read',{query:string,kinds:string,limit:number,...freshness},['query']),
+  tool('recall_query','/v1/recall/query','recall:read',{query:string,kinds:string,limit:number,include_quarantined:boolean,...freshness},['query']),
+  tool('recall_learn','/v1/recall/learn','recall:write',{kind:string,what:string,why:string,source:string,supersedes:string,idempotency_key:string,machine_id:string},['kind','what','why'],true),
+  tool('recall_quarantine','/v1/recall/quarantine','recall:flag',{lesson_id:string,action:{type:'string',enum:['flag','quarantine','release']},reason:string,idempotency_key:string},['lesson_id','action','reason'],true),
   tool('recall_store_health','/v1/recall/health','recall:health',{...freshness}),
   tool('fleet_get_flight','/v1/fleet/get','fleet:read',{id:string},['id']),
   tool('fleet_list_flights','/v1/fleet/list','fleet:read',{state:string,limit:number}),

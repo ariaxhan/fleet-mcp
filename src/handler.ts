@@ -22,7 +22,7 @@ import { authenticateMachine, ingest, fleetStatus, fileCompare, type Machine } f
 import { enqueueJob, recallLearn, readJob, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
 
 import { issueGet, issueList, githubWebhook, reconcile } from './issues';
-import { recallQuery, recallHealth, syncRecall } from './recall';
+import { recallQuery, recallHealth, syncRecall, recallQuarantine } from './recall';
 
 import { fleetGet, fleetList, fleetChanges } from './fleet';
 import { fleetWait } from './wait';
@@ -78,6 +78,10 @@ const ROUTES: Record<string, { method: string; operation: string;
   '/v1/recall/learn': { method: 'POST', operation: 'recall_learn', run: async (e, c, r, _u, n) => {
     let input; try { input = await r.json(); } catch { throw new CoreError(400, 'invalid_input'); }
     return recallLearn(e, c, input, n);
+  } },
+  '/v1/recall/quarantine': { method: 'POST', operation: 'recall_quarantine', run: async (e, c, r, _u, n) => {
+    let input; try { input = await r.json(); } catch { throw new CoreError(400, 'invalid_input'); }
+    return recallQuarantine(e, c, input, n);
   } },
   '/v1/fleet/status': { method: 'GET', operation: 'fleet_status', run: (env, c, _r, _u, now) => fleetStatus(env, c, now) },
   '/v1/fleet/file-compare': { method: 'GET', operation: 'fleet_file_compare', run: (env, c, _r, u, now) =>

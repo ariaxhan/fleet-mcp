@@ -2,7 +2,7 @@ import type { Env } from './handler';
 import { type Caller, sha256Hex } from './auth';
 import { CoreError, PERSONAL_SOURCE_REPOS, type Outcome } from './core';
 import { connectors, PROBES, REASONS, type Machine } from './connector';
-import { SOURCE_DB } from './recall';
+import { SOURCE_DB, bumpGeneration, evictRecallCache, scope } from './recall-store';
 
 // Pull-only typed work queue (PRD 2.6.5). It doubles as the lesson write-back outbox:
 // a recall_learn row is a lesson_writeback job, and D1 stays authoritative until it is done.
@@ -69,13 +69,79 @@ export async function enqueueJob(env: Env, c: Caller, input: any, now: Date): Pr
   return { body: { job_id: jobId, status: 'queued', machine_id: machineId }, status: 202, targetId: jobId };
 }
 
-/** recall_learn: the lesson is durable in D1 now and written to the owning agent.db by the sidecar later. */
+/** Moves lesson acknowledgements to match their write-back job: done is ok, any terminal failure is failed. Idempotent. */
+export function settleStatements(env: Env, now: Date) {
+  const at = now.toISOString();
+  return [
+    env.DB.prepare(`UPDATE recall_lessons SET sync_status = 'ok', updated_at = ? WHERE sync_status = 'pending_sync' AND writeback_job_id IN
+      (SELECT job_id FROM connector_jobs WHERE kind = 'lesson_writeback' AND status = 'done')`).bind(at),
+    env.DB.prepare(`UPDATE recall_lessons SET sync_status = 'failed', updated_at = ? WHERE sync_status = 'pending_sync' AND writeback_job_id IN
+      (SELECT job_id FROM connector_jobs WHERE kind = 'lesson_writeback' AND status IN ('failed', 'unsupported', 'refused', 'unavailable'))`).bind(at),
+  ];
+}
+
+/** Applies expiry to every write-back job of the caller's namespace, then settles acknowledgements. */
+export async function sweepNamespace(env: Env, c: Caller, now: Date) {
+  await sweep(env, `tenant_id = ? AND namespace_id = ? AND kind = 'lesson_writeback'`, [c.tenantId, c.namespaceId], now);
+}
+
+/**
+ * recall_learn: D1 first. The lesson row and its write-back job commit in one batch and the lesson is served at once
+ * with sync_status pending_sync. The sidecar later writes the owning agent.db; only then is the acknowledgement ok.
+ * No registered connector still stores the lesson durably, acknowledged failed (reason no_connector) rather than lost.
+ */
 export async function recallLearn(env: Env, c: Caller, input: any, now: Date): Promise<Outcome> {
-  if (!c.capabilities.includes('recall:write')) throw new CoreError(403, 'forbidden');
+  if (!c.capabilities.includes('recall:write') || !c.sourceRepos.includes('ariaxhan/fleet-mcp')) throw new CoreError(403, 'forbidden');
   const params = jobParams(c, 'lesson_writeback', input);
-  const machineId = await targetMachine(env, c, input?.machine_id, now);
-  const jobId = await insertJob(env, c, machineId, 'lesson_writeback', params, WRITEBACK_EXPIRY_S, now);
-  return { body: { writeback_id: jobId, writeback_status: 'pending', source_db: SOURCE_DB }, status: 202, targetId: jobId };
+  const idem = input.idempotency_key, supersedes = input.supersedes, source = input.source;
+  if ((idem !== undefined && !(typeof idem === 'string' && /^[\w.:-]{1,128}$/.test(idem)))
+    || (supersedes !== undefined && !(typeof supersedes === 'string' && /^[\w.-]{1,128}$/.test(supersedes)))
+    || (source !== undefined && !plain(source, 200))) throw new CoreError(400, 'invalid_input');
+  const ack = (r: Record<string, any>, jobId: string | null, status: number, replay = false) => ({ body: {
+    lesson_id: r.id, version: r.version, content_hash: r.content_hash, sync_status: r.sync_status,
+    writeback_id: jobId, writeback_status: jobId ? (r.sync_status === 'ok' ? 'done' : r.sync_status === 'failed' ? 'failed' : 'pending') : 'none',
+    source_db: SOURCE_DB, idempotent_replay: replay }, status, targetId: r.id as string });
+  if (idem) {
+    const prior = await env.DB.prepare('SELECT * FROM recall_lessons WHERE tenant_id = ? AND namespace_id = ? AND source_db = ? AND idempotency_key = ?')
+      .bind(...scope(c), SOURCE_DB, idem).first<Record<string, any>>();
+    if (prior) return ack(prior, prior.writeback_job_id, 200, true);
+  }
+  let version = 1, id = `learn-${crypto.randomUUID()}`;
+  if (supersedes) {
+    const old = await env.DB.prepare(`SELECT id, version, moderation FROM recall_lessons WHERE tenant_id = ? AND namespace_id = ? AND source_db = ?
+      AND id = ? AND status = 'active'`).bind(...scope(c), SOURCE_DB, supersedes).first<Record<string, any>>();
+    if (!old) throw new CoreError(404, 'not_found');
+    if (old.moderation === 'quarantined') throw new CoreError(409, 'lesson_quarantined');
+    id = old.id; version = old.version + 1;
+  }
+  const hash = await sha256Hex(JSON.stringify([params.kind, params.what, params.why]));
+  let machineId: string | null = null;
+  try { machineId = await targetMachine(env, c, input.machine_id, now); }
+  catch (e) { if (!(e instanceof CoreError) || e.code !== 'no_connector') throw e; }
+  const at = now.toISOString(), jobId = machineId ? crypto.randomUUID() : null;
+  const status = machineId ? 'pending_sync' : 'failed';
+  const stmts = [];
+  if (jobId) stmts.push(env.DB.prepare(`INSERT INTO connector_jobs (job_id, tenant_id, namespace_id, machine_id, kind, params_json, status, attempts,
+    max_attempts, expires_at, created_at, updated_at) VALUES (?, ?, ?, ?, 'lesson_writeback', ?, 'queued', 0, ?, ?, ?, ?)`)
+    .bind(jobId, c.tenantId, c.namespaceId, machineId, JSON.stringify(params), MAX_ATTEMPTS, new Date(now.getTime() + WRITEBACK_EXPIRY_S * 1000).toISOString(), at, at));
+  stmts.push(supersedes
+    ? env.DB.prepare(`UPDATE recall_lessons SET kind = ?, what = ?, why = ?, content_hash = ?, version = ?, sync_status = ?, writeback_job_id = ?,
+        source = ?, author = ?, origin = CASE WHEN origin = 'sync' THEN 'learn' ELSE origin END, updated_at = ?
+        WHERE tenant_id = ? AND namespace_id = ? AND source_db = ? AND id = ?`)
+      .bind(params.kind, params.what, params.why, hash, version, status, jobId, source ?? null, c.principalId, at, ...scope(c), SOURCE_DB, id)
+    : env.DB.prepare(`INSERT INTO recall_lessons (tenant_id, namespace_id, source_db, id, content_hash, kind, what, why, hit_count, last_recalled, status,
+        version, origin, sync_status, writeback_job_id, source, author, idempotency_key, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, NULL, 'active', 1, 'learn', ?, ?, ?, ?, ?, ?)`)
+      .bind(...scope(c), SOURCE_DB, id, hash, params.kind, params.what, params.why, status, jobId, source ?? null, c.principalId, idem ?? null, at));
+  if (supersedes && idem) stmts.push(env.DB.prepare('UPDATE recall_lessons SET idempotency_key = ? WHERE tenant_id = ? AND namespace_id = ? AND source_db = ? AND id = ?')
+    .bind(idem, ...scope(c), SOURCE_DB, id));
+  stmts.push(bumpGeneration(env, c));
+  try { await env.DB.batch(stmts); } catch (e) {
+    if (idem && /UNIQUE/i.test(String((e as Error)?.message))) throw new CoreError(409, 'idempotency_conflict');
+    throw e;
+  }
+  await evictRecallCache(env, c);
+  return ack({ id, version, content_hash: hash, sync_status: status }, jobId, 202);
 }
 
 /** Lease expiry and job expiry, applied before any read so no job waits indefinitely. */
@@ -88,6 +154,7 @@ async function sweep(env: Env, where: string, args: unknown[], now: Date) {
       WHERE ${where} AND status = 'leased' AND lease_until <= ? AND attempts >= max_attempts`).bind(at, ...args, at),
     env.DB.prepare(`UPDATE connector_jobs SET status = 'queued', lease_until = NULL, updated_at = ?
       WHERE ${where} AND status = 'leased' AND lease_until <= ? AND attempts < max_attempts`).bind(at, ...args, at),
+    ...settleStatements(env, now),
   ]);
 }
 
@@ -179,6 +246,7 @@ export async function jobResult(env: Env, m: Machine, raw: Uint8Array<ArrayBuffe
   }
   await env.DB.prepare(`UPDATE connector_jobs SET status = ?, reason_code = ?, result_json = ?, source_observed_at = ?, lease_until = NULL, updated_at = ?
     WHERE job_id = ? AND status = 'leased'`).bind(status, input.reason_code, result && JSON.stringify(result), observed, now.toISOString(), r.job_id).run();
+  if (r.kind === 'lesson_writeback') await env.DB.batch(settleStatements(env, now));
   return { body: { job_id: r.job_id, status, duplicate: false }, targetId: r.job_id };
 }
 
