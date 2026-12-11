@@ -18,3 +18,8 @@ Describe the requested outcome, evidence, and affected surface.
 
 - [ ] The requested outcome is verified on its real surface.
 - [ ] The change is on main and the scope boundary is preserved.
+
+### Deadline
+
+<!-- REQUIRED (Aria 2026-12-11). Markdown templates cannot enforce it: an issue without this section is flagged by the runner (derived deadline) and by the hygiene watch. ISO 8601 date/time, set a bit earlier than the real due date; urgent = minutes (e.g. now + 10 min). -->
+YYYY-MM-DDTHH:MM:SS-08:00
