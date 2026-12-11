@@ -16,8 +16,8 @@ export interface Env {
   GITHUB_TOKEN?: string;
   GITHUB_WEBHOOK_SECRET?: string;
 }
-import { authenticate, writeAudit, PolicyUnavailable, type Caller } from './auth';
-import { publishDoc, getDoc, changes, CoreError, type Outcome } from './core';
+import { authenticate, writeAudit, writeCompletionAudit, PolicyUnavailable, type Caller } from './auth';
+import { publishDoc, deleteDoc, docHistory, getDoc, changes, CoreError, type Outcome } from './core';
 import { authenticateMachine, ingest, fleetStatus, fileCompare, type Machine } from './connector';
 import { enqueueJob, recallLearn, readJob, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
 
@@ -31,7 +31,7 @@ import { ingestVerification, verificationCheck } from './verification';
 import { renderCall, getRender } from './render';
 import { LIMITS, admit, withDeadline, correlationOf, record, metrics } from './ops';
 
-const STAGE = 'spike-core';
+const STAGE = 'shared-core-v1';
 const ROUTES: Record<string, { method: string; operation: string;
   run: (env: Env, c: Caller, r: Request, u: URL, now: Date) => Promise<Outcome> }> = {
   '/v1/verify/check': { method:'POST', operation:'verify_check', run:async(e,c,r,_u,n)=>verificationCheck(e,c,await r.json(),n) },
@@ -56,6 +56,11 @@ const ROUTES: Record<string, { method: string; operation: string;
     let input; try { input = await r.json(); } catch { throw new CoreError(400, 'invalid_input'); }
     return publishDoc(env, c, input as never, now);
   } },
+  '/v1/docs/delete': { method: 'POST', operation: 'ref_delete', run: async (env, c, r, _u, now) => {
+    let input; try { input = await r.json(); } catch { throw new CoreError(400, 'invalid_input'); }
+    return deleteDoc(env, c, input as never, now);
+  } },
+  '/v1/docs/history': { method: 'GET', operation: 'exemplar_history', run: (env, c, _r, u, now) => docHistory(env, c, u.searchParams.get('name'), now) },
   '/v1/changes': { method: 'GET', operation: 'doc_what_changed_since', run: (env, c, _r, u, now) =>
     changes(env, c, u.searchParams.get('cursor'), now) },
   '/v1/fleet/get': { method:'GET', operation:'fleet_get_flight', run:(e,c,_r,u,n)=>fleetGet(e,c,u.searchParams,n) },
@@ -136,8 +141,8 @@ async function protectedRoute(request: Request, env: Env, url: URL, route: typeo
   const meta = (payload.meta ?? payload) as Record<string, unknown>;
   if (meta.cache_status === 'stale' && typeof meta.source_observed_at === 'string')
     await record(env, 'stale_served', route.operation, (Date.now() - Date.parse(meta.source_observed_at)) / 1000, correlationId);
-  await writeAudit(env, { ...base, result: status < 400 ? 'ok' : String(payload.error), targetId: out?.targetId,
-    latencyMs: Date.now() - start, size: out?.size, contentDigest: out?.digest }, new Date()).catch(() => {});
+  await writeCompletionAudit(env, { ...base, result: status < 400 ? 'ok' : String(payload.error), targetId: out?.targetId,
+    latencyMs: Date.now() - start, size: out?.size, contentDigest: out?.digest }, new Date());
   return json({ ...payload, correlation_id: correlationId }, status);
 }
 

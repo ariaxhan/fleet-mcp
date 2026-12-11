@@ -5,8 +5,9 @@ import { createHash, createPrivateKey, randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, lstatSync, readlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { homedir, platform, arch, release } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { signRequest } from './sign.mjs';
-const ROOT = realpathSync(join(dirname(new URL(import.meta.url).pathname), '..'));
+const ROOT = realpathSync(join(dirname(fileURLToPath(import.meta.url)), '..'));
 const hash = value => createHash('sha256').update(value).digest('hex');
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args]);
 export function computationIdentity() {
@@ -57,7 +58,7 @@ export async function pushPending(dir, origin, machineId, key, send = fetch) {
     pending.shift(); writeFileSync(path, JSON.stringify(pending));
   }
 }
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const [cmd, env] = process.argv.slice(2);
   if (cmd !== 'run' || !['staging', 'production'].includes(env)) throw new Error('usage: verification.mjs run staging|production');
   const dir = join(homedir(), 'Library/Application Support/fleet-sidecar', env);
