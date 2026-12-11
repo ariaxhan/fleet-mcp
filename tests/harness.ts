@@ -25,11 +25,13 @@ function d1(db: DatabaseSync) {
 const store = () => {
   const m = new Map<string, ArrayBuffer>();
   return { m,
-    put: async (k: string, v: ArrayBuffer | Uint8Array) => { m.set(k, v instanceof Uint8Array ? v.slice().buffer : v); },
+    put: async (k: string, v: ArrayBuffer | Uint8Array | string) => { m.set(k, typeof v === 'string' ? new TextEncoder().encode(v).buffer as ArrayBuffer : v instanceof Uint8Array ? v.slice().buffer : v); },
     get: async (k: string, type?: string) => {
       const v = m.get(k); if (!v) return null;
+      if (type === 'text') return v instanceof ArrayBuffer ? new TextDecoder().decode(v) : String(v);
       return type === 'arrayBuffer' ? v : { arrayBuffer: async () => v };
     },
+    list: async ({ prefix }: { prefix: string }) => ({ keys: [...m.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })) }),
     delete: async (k: string) => { m.delete(k); },
   };
 };

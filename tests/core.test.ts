@@ -4,7 +4,7 @@ import { handle } from '../src/handler';
 import { setup } from './harness';
 
 const SHA = 'b'.repeat(40), OBSERVED = new Date().toISOString();
-const doc = (body: string, key: string, base?: number) => ({ body, change_note: 'seed', idempotency_key: key, base_version: base,
+const doc = (body: string, key: string, base?: number) => ({ body, change_note: 'seed', idempotency_key: key, expected_version: base,
   source: { repo: 'ariaxhan/fleet-mcp', commit: SHA, path: 'AGENTS.md' }, source_observed_at: OBSERVED });
 const NAME = encodeURIComponent('ariaxhan/fleet-mcp/AGENTS.md');
 

@@ -105,7 +105,7 @@ records pass/fail and latency in artifacts/sweep-ENV.json. Failures still produc
 a receipt and a failing exit status. Expected SHA and environment are mandatory;
 HTTPS and redirect rejection prevent accidental credential forwarding.
 
-## Core slice (spike S1, issue #11)
+## Shared core (issue #17)
 
 Migration 0002 adds tokens, blobs, resources, versions, change_events, outbox,
 idempotency and audit. Routes (all require a caller token, default deny):
@@ -115,8 +115,20 @@ idempotency and audit. Routes (all require a caller token, default deny):
   served_at, source_observed_at, last_validated_at, computed_at, source).
 - `POST /v1/docs/publish` (`context:publish`): content-addressed body to R2, then
   one D1 batch for version, pointer, change event, outbox and idempotency record.
+- `POST /v1/docs/delete` (`context:publish`): tombstone version (status deleted), same
+  `expected_version` and idempotency rules as publish. Reads of a deleted current version return 410.
+- `GET /v1/docs/history?name=REPO/PATH` (`context:read`): every version including tombstones.
+- Writes carry `expected_version` (absent for a first version); a mismatch returns
+  `version_conflict` with `current_version`. With `since_version=N` a read returns a unified
+  diff when it is smaller than the body, else the full body with `delta_skipped`.
 - `GET /v1/changes[?cursor=C]` (`context:read`): bootstrap summary or events after
   an opaque cursor bound to tenant, namespace, principal, policy revision and filter.
+
+Migration 0012 adds outbox retry columns (attempts, next_attempt_at, last_error), computed_results,
+fences, cache_leases and audit_recovery. The scheduled handler drains the outbox (`recoverOutbox`),
+replays recovered completion audit rows (`reconcileAudit`) and prunes idempotency keys after
+30 days (design decision). Deployed acceptance probe:
+`FLEET_CORE_TOKEN=... node scripts/core-acceptance.mjs ORIGIN REPO/PATH docs/core/evidence/probe.json`.
 
 Worker secret TOKEN_HMAC_KEY (keychain item fleet-mcp-token-hmac-ENV) verifies
 caller tokens; without it protected routes fail closed with 503. Issue a token:

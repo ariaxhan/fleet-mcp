@@ -13,7 +13,7 @@ for (const path of paths) {
   const cur = await fetch(`${origin}/v1/docs/get?name=${name}&consistency=strong`, { headers, redirect: 'error' });
   const base = cur.ok ? (await cur.json()).current_version : undefined;
   const r = await fetch(`${origin}/v1/docs/publish`, { method: 'POST', headers, redirect: 'error', body: JSON.stringify({
-    body, change_note: `Publish ${path} at ${commit.slice(0, 12)}`, base_version: base,
+    body, change_note: `Publish ${path} at ${commit.slice(0, 12)}`, expected_version: base,
     idempotency_key: `pub-${commit.slice(0, 12)}-${Buffer.from(path).toString('hex').slice(0, 64)}`,
     source: { repo, commit, path }, source_observed_at: new Date().toISOString() }) });
   console.log(r.status, path, JSON.stringify(await r.json()));

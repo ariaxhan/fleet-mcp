@@ -13,11 +13,12 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, realpathSync, statS
 import { homedir } from 'node:os';
 import { join, sep, dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
 import { signRequest } from './sign.mjs';
 export { signRequest };
 
 export const VERSION = '0.2.0';
-const HERE = dirname(new URL(import.meta.url).pathname);
+const HERE = dirname(fileURLToPath(import.meta.url));
 const ORIGINS = { staging: 'https://staging-mcp.ariaxhan.com', production: 'https://mcp.ariaxhan.com' };
 const RUNNER_DB = join(process.env.RUNNER_HOME ?? join(homedir(), 'Library/Application Support/runner'), 'runner.sqlite');
 const LOOKBACK_S = 24 * 3600; // Design decision: event window per collection.
@@ -312,7 +313,7 @@ function enroll(env) {
   console.log(`enrolled ${machineId} for ${env}`);
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const [cmd, env, interval = '60'] = process.argv.slice(2);
   if (!ORIGINS[env]) throw new Error('usage: fleet-sidecar.mjs enroll|once|loop staging|production [interval_s]');
   if (cmd === 'enroll') enroll(env);

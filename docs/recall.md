@@ -1,0 +1,9 @@
+# Recall (issue #20)
+
+One implementation: `src/recall.ts` (query, health, quarantine, sync), `src/jobs.ts` (`recallLearn`, write-back settlement), `src/recall-store.ts` (shared constants, generation bump). The spike read path was replaced in place.
+
+- **Ranking**: BM25 (k1 1.2, b 0.75, design decisions) over a weighted document (`what` x2, `why` x1); a term of 4+ characters also matches a longer token it prefixes at half weight. Ties break on lesson id.
+- **Corpus generation**: `recall_collections.generation` rises on every learn, moderation change and changed sync. The ranking cache key embeds the generation, so an old ranking cannot be served; the cache holds ids and scores only, text is always read from D1 under the current moderation.
+- **Learn**: lesson row, write-back job and generation bump commit in one D1 batch. Acknowledgement `sync_status`: `pending_sync` until the sidecar writes the owning agent.db (`ok`), `failed` on a refused or failed job, on expiry, or when no connector is registered. `idempotency_key` replays the stored acknowledgement; `supersedes` keeps the id and raises `version`. A sync never removes a D1-first lesson until its Studio twin (same content hash) arrives.
+- **Moderation** (`POST /v1/recall/quarantine`, MCP `recall_quarantine`): `flag` needs `recall:flag`; `quarantine` and `release` need `recall:moderate` plus `admin`. Reason required, append-only `recall_moderation_log`. Assumption: a flagged lesson is withheld from `recall_query` at once (PRD 6.5), not served marked (PRD 3.1 table); moderators read withheld text with `include_quarantined=true`. Sync preserves moderation.
+- **Store health**: `stores[].schema_report` is historical (`report_kind: historical`, with its sync `observed_at`, freshness rule applies); `connector_health` is live from sidecar heartbeats (`report_kind: live`).

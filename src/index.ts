@@ -4,9 +4,12 @@ import { connector, reconcile } from './issues';
 import { WaitHub } from './wait';
 import { RenderHub } from './render';
 import { OpsGuardState, alertSweep } from './ops';
+import { recoverOutbox, pruneIdempotency } from './core';
+import { reconcileAudit } from './auth';
 export default { fetch: handle, scheduled: (_event: ScheduledController, env: Env, ctx: ExecutionContext) => {
   ctx.waitUntil(reconcile(env,connector,'ariaxhan/fleet-mcp',true));
   ctx.waitUntil(alertSweep(env));
+  ctx.waitUntil(Promise.all([recoverOutbox(env, new Date()), reconcileAudit(env, new Date()), pruneIdempotency(env, new Date())]));
 } };
 export class FleetWait extends DurableObject<Env> {
   private hub = new WaitHub(this.ctx.storage, this.env);

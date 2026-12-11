@@ -63,3 +63,32 @@ export async function writeAudit(env: Env, e: AuditEntry, now: Date): Promise<vo
     e.correlationId, e.result, e.latencyMs ?? null, e.size ?? null, e.contentDigest ?? null, now.toISOString(),
   ).run();
 }
+
+/**
+ * Completion audit for an effect that already happened: a failed write goes to the durable reconciliation outbox
+ * (audit_recovery) instead of being dropped, and an operator alert event is recorded (PRD 6 audit).
+ */
+export async function writeCompletionAudit(env: Env, e: AuditEntry, now: Date): Promise<void> {
+  try { await writeAudit(env, e, now); return; } catch { /* fall through to the reconciliation outbox */ }
+  await env.DB.prepare(`INSERT INTO audit_recovery (tenant_id, namespace_id, principal_id, token_id, operation, target_id,
+    policy_revision, correlation_id, result, latency_ms, size, content_digest, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    e.caller?.tenantId ?? null, e.caller?.namespaceId ?? null, e.caller?.principalId ?? null, e.caller?.tokenId ?? null,
+    e.operation, e.targetId ?? null, e.caller?.policyRevision ?? null, e.correlationId, e.result, e.latencyMs ?? null,
+    e.size ?? null, e.contentDigest ?? null, now.toISOString()).run()
+    .catch(() => console.error(JSON.stringify({ alert: 'audit_completion_lost', operation: e.operation, correlation_id: e.correlationId })));
+}
+
+/** Replays recovered completion rows into the audit table, original timestamps kept, then marks them resolved. */
+export async function reconcileAudit(env: Env, now: Date): Promise<number> {
+  const { results } = await env.DB.prepare('SELECT * FROM audit_recovery WHERE resolved_at IS NULL ORDER BY id LIMIT 100').all<any>();
+  for (const r of results) {
+    await env.DB.batch([
+      env.DB.prepare(`INSERT INTO audit (tenant_id, namespace_id, principal_id, token_id, operation, target_id, policy_revision,
+        correlation_id, result, latency_ms, size, content_digest, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(r.tenant_id, r.namespace_id, r.principal_id, r.token_id, r.operation, r.target_id, r.policy_revision, r.correlation_id,
+          r.result, r.latency_ms, r.size, r.content_digest, r.created_at),
+      env.DB.prepare('UPDATE audit_recovery SET resolved_at = ? WHERE id = ?').bind(now.toISOString(), r.id),
+    ]);
+  }
+  return results.length;
+}
