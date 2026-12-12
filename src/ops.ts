@@ -8,7 +8,7 @@ export const LIMITS = {
   defaultConcurrency: 8,
   payloadBytes: { ref_publish: 1_500_000, recall_sync: 4_000_000 } as Record<string, number>,
   defaultPayloadBytes: 65_536,
-  deadlineMs: { fleet_wait_for: 25_000, github_reconcile: 25_000, recall_sync: 25_000 } as Record<string, number>,
+  deadlineMs: { fleet_wait_for: 25_000, github_reconcile: 25_000, recall_sync: 25_000, issue_list: 28_000 } as Record<string, number>,
   defaultDeadlineMs: 15_000,
   upstreamRetries: 2, retryBudgetRatio: 0.2, retryBudgetFloor: 5,
   breakerFailures: 5, breakerOpenMs: 60_000,

@@ -6,6 +6,7 @@ import { upstream, record } from './ops';
 
 // Spike design decisions: freshness 60 seconds, bounded reconciliation 20 pages.
 const REPO = 'ariaxhan/fleet-mcp';
+const RECONCILE_PARALLEL = 8;
 export const connector: Caller = { tokenId: 'github-connector', principalId: 'github-connector',
   tenantId: 'personal', namespaceId: 'personal-docs', capabilities: ['issue:read'],
   sourceRepos: [REPO], policyRevision: 1 };
@@ -32,7 +33,7 @@ async function current(env: Env, c: Caller, repo: string, number: number): Promi
     AND s.number=h.number AND s.version=h.version WHERE h.tenant_id=? AND h.namespace_id=? AND h.repo=? AND h.number=?`)
     .bind(...scope(c), repo, number).first();
 }
-async function observe(env: Env, c: Caller, number: number): Promise<any> {
+async function observe(env: Env, c: Caller, number: number, prefetched?: any): Promise<any> {
   // Read the commit identity before contacting the upstream. The transaction below
   // refuses publication if any observation or invalidation changed this identity.
   const old = await current(env,c,REPO,number);
@@ -45,7 +46,8 @@ async function observe(env: Env, c: Caller, number: number): Promise<any> {
   const clear=()=>env.DB.prepare('DELETE FROM observation_guards WHERE tenant_id=? AND namespace_id=? AND id=?')
     .bind(...scope(c),guardId);
   const observed = new Date().toISOString();
-  const issue = await github(env, `issues/${number}`);
+  // A reconcile page already carries the issue object, so reuse it instead of refetching.
+  const issue = prefetched ?? await github(env, `issues/${number}`);
   if (issue.number !== number || issue.repository_url !== `https://api.github.com/repos/${REPO}`)
     throw new CoreError(503, 'source_identity_mismatch');
   const count = Number(issue.comments), lastPage = Math.max(1, Math.ceil(count / 100));
@@ -133,7 +135,10 @@ export async function reconcile(env: Env, c: Caller, repo: string, full = false)
   const since = !full && prior ? `&since=${encodeURIComponent(new Date(Date.parse(prior.covered_through) - 1000).toISOString())}` : '';
   for (let page = 1; page <= 20; page++) {
     const rows = await github(env, `issues?state=all&sort=updated&direction=asc&per_page=100&page=${page}${since}`);
-    for (const issue of rows) await observe(env, c, issue.number);
+    // Bounded parallelism (design decision): sequential observation of the whole repo exceeded the
+    // 15 s tool deadline once the repo passed ~50 issues (issue_list deadline_exceeded, 2026-12-12).
+    for (let i = 0; i < rows.length; i += RECONCILE_PARALLEL)
+      await Promise.all(rows.slice(i, i + RECONCILE_PARALLEL).map((issue: any) => observe(env, c, issue.number, issue)));
     if (rows.length < 100) {
       await env.DB.prepare(`INSERT INTO issue_coverage VALUES (?, ?, ?, ?, ?)
         ON CONFLICT DO UPDATE SET covered_through=excluded.covered_through, reconciled_at=excluded.reconciled_at`)
@@ -150,7 +155,7 @@ export async function issueList(env: Env, c: Caller, p: URLSearchParams, now: Da
     .bind(...scope(c), repo).first<any>();
   let status = 'hit';
   if (!coverage || f.force || now.getTime() - Date.parse(coverage.reconciled_at) > f.maxAge * 1000) {
-    try { coverage = { ...await reconcile(env,c,repo,true), reconciled_at: new Date().toISOString() }; status = 'bypass'; }
+    try { coverage = { ...await reconcile(env,c,repo,!coverage || f.force), reconciled_at: new Date().toISOString() }; status = 'bypass'; }
     catch (e) { if (!coverage || !f.stale) throw e; status = 'stale'; }
   }
   const { results } = await env.DB.prepare(`SELECT s.*, h.invalidated, h.invalidation_epoch, h.source_observed_at AS validated_at FROM issue_heads h

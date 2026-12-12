@@ -130,3 +130,18 @@ test('repeated invalidation during an observation has a distinct commit fence',a
   assert.equal(db.prepare('SELECT count(*) n FROM issue_snapshots').get()!.n,1);
  } finally {globalThis.fetch=original;db.close();}
 });
+
+test('issue_list reconciles a 60-issue repo with one list call per page and no per-issue refetch',async()=>{
+ const {env,db}=await setup(); const original=globalThis.fetch; let single=0,lists=0;
+ const rows=Array.from({length:60},(_,i)=>({...fixture('t'+i),number:i+1}));
+ globalThis.fetch=async(input:any)=>{
+  const u=String(input);
+  if(u.includes('issues?')){lists++;return Response.json(rows);}
+  single++;return Response.json(rows[Number(u.split('/issues/')[1])-1]);
+ };
+ try {
+  const out=await issueList(env,caller,p('repo=ariaxhan/fleet-mcp'),now());
+  assert.equal((out.body.issues as any[]).length,60);
+  assert.equal(single,0); assert.equal(lists,1);
+ } finally {globalThis.fetch=original;db.close();}
+});

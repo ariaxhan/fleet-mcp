@@ -7,13 +7,14 @@ import sys
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
-root = Path(__file__).resolve().parents[1]
+# FLEET_RECALL_ROOT lets an installed copy of this script read the canonical checkout's project DB.
+root = Path(os.environ.get('FLEET_RECALL_ROOT') or Path(__file__).resolve().parents[1]).resolve()
 # Never discover DBs, follow workspace links, or read a global lesson store.
 path = root / '_meta/agentdb/agent.db'
 if path.is_symlink() or path.resolve() != path:
     raise RuntimeError('Source DB must be the canonical project file')
 origin = sys.argv[1]
-if origin not in ('https://fleet-mcp-staging.ariaxhan.workers.dev', 'https://fleet-mcp.ariaxhan.workers.dev'):
+if origin not in ('https://fleet-mcp-staging.ariaxhan.workers.dev', 'https://fleet-mcp.ariaxhan.workers.dev', 'https://mcp.ariaxhan.com'):
     raise RuntimeError('Origin not allowlisted')
 db = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
 db.row_factory = sqlite3.Row
