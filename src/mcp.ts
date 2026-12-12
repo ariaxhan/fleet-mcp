@@ -25,6 +25,13 @@ export const MCP_TOOLS = [
   tool('fleet_list_flights','/v1/fleet/list','fleet:read',{state:string,limit:number}),
   tool('fleet_what_changed_since','/v1/fleet/changes','fleet:read',{cursor:string}),
   tool('fleet_wait_for','/v1/fleet/wait','fleet:read',{wait_id:string,timeout_s:number,condition:{type:'object',properties:{repo:string,flight_id:string,state:{type:'string',enum:['started','done','failed','blocker','stalled','preempted','retired','ended']}}}},[],true),
+  tool('handoff_start_attempt','/v1/handoff/attempt','handoff:write',{session:string,task:string,worker:string,idempotency_key:string},['session','task','worker','idempotency_key'],true),
+  tool('handoff_save_checkpoint','/v1/handoff/checkpoint','handoff:write',{session:string,attempt_id:string,fence:number,state:{type:'object'},pins:{type:'object'},note:string,idempotency_key:string},['session','attempt_id','fence','state','idempotency_key'],true),
+  tool('handoff_cancel_attempt','/v1/handoff/cancel','handoff:write',{attempt_id:string,reason:string,idempotency_key:string},['attempt_id','idempotency_key'],true),
+  tool('handoff_finish_attempt','/v1/handoff/finish','handoff:write',{attempt_id:string,fence:number,outcome:string,summary:string,idempotency_key:string},['attempt_id','fence','outcome','idempotency_key'],true),
+  tool('handoff_resume','/v1/handoff/resume','handoff:read',{session:string},['session']),
+  tool('handoff_get_run_history','/v1/handoff/history','handoff:read',{task:string},['task']),
+  tool('handoff_list_sessions','/v1/handoff/sessions','handoff:read',{state:string,limit:number}),
 ];
 const object = (x: unknown): x is Record<string, any> => !!x && typeof x === 'object' && !Array.isArray(x);
 const reply = (value: unknown, status = 200) => Response.json(value,{status,headers:{'cache-control':'no-store'}});

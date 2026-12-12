@@ -47,6 +47,8 @@ export async function setup() {
     ['publisher', ['context:publish', 'context:read'], ['ariaxhan/fleet-mcp'], '2099-01-01T00:00:00Z'],
     ['reader', ['context:read'], ['ariaxhan/fleet-mcp'], '2099-01-01T00:00:00Z'],
     ['norepo', ['context:read'], [], '2099-01-01T00:00:00Z'],
+    ['agent', ['handoff:read', 'handoff:write', 'context:read', 'context:publish', 'issue:read', 'recall:read'], ['ariaxhan/fleet-mcp'], '2099-01-01T00:00:00Z'],
+    ['handoffonly', ['handoff:read', 'handoff:write'], ['ariaxhan/fleet-mcp'], '2099-01-01T00:00:00Z'],
     ['expired', ['context:read'], ['ariaxhan/fleet-mcp'], '2000-01-01T00:00:00Z'],
     ['fleet', ['fleet:read', 'context:read'], PERSONAL_SOURCE_REPOS, '2099-01-01T00:00:00Z'],
   ] as [string, string[], string[], string][]) {

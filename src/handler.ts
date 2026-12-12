@@ -28,12 +28,32 @@ import { fleetGet, fleetList, fleetChanges } from './fleet';
 import { fleetWait } from './wait';
 import { handleMcp, MCP_PROTOCOL } from './mcp';
 import { ingestVerification, verificationCheck } from './verification';
+import { startAttempt, saveCheckpoint, resume, cancelAttempt, finishAttempt, runHistory, listSessions } from './handoff';
 import { renderCall, getRender } from './render';
 import { LIMITS, admit, withDeadline, correlationOf, record, metrics } from './ops';
 
 const STAGE = 'shared-core-v1';
 const ROUTES: Record<string, { method: string; operation: string;
   run: (env: Env, c: Caller, r: Request, u: URL, now: Date) => Promise<Outcome> }> = {
+  '/v1/handoff/attempt': { method:'POST', operation:'handoff_start_attempt', run:async(e,c,r,_u,n)=> {
+    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+    return startAttempt(e,c,input,n);
+  } },
+  '/v1/handoff/checkpoint': { method:'POST', operation:'handoff_save_checkpoint', run:async(e,c,r,_u,n)=> {
+    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+    return saveCheckpoint(e,c,input,n);
+  } },
+  '/v1/handoff/cancel': { method:'POST', operation:'handoff_cancel_attempt', run:async(e,c,r,_u,n)=> {
+    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+    return cancelAttempt(e,c,input,n);
+  } },
+  '/v1/handoff/finish': { method:'POST', operation:'handoff_finish_attempt', run:async(e,c,r,_u,n)=> {
+    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+    return finishAttempt(e,c,input,n);
+  } },
+  '/v1/handoff/resume': { method:'GET', operation:'handoff_resume', run:(e,c,_r,u)=>resume(e,c,u.searchParams) },
+  '/v1/handoff/history': { method:'GET', operation:'handoff_get_run_history', run:(e,c,_r,u)=>runHistory(e,c,u.searchParams) },
+  '/v1/handoff/sessions': { method:'GET', operation:'handoff_list_sessions', run:(e,c,_r,u)=>listSessions(e,c,u.searchParams) },
   '/v1/verify/check': { method:'POST', operation:'verify_check', run:async(e,c,r,_u,n)=>verificationCheck(e,c,await r.json(),n) },
   '/v1/render/jobs': { method:'POST', operation:'verify_render', run:async(e,c,r)=>renderCall(e,c,await r.json()) },
   '/v1/issues/get': { method:'GET', operation:'issue_get', run:(e,c,_r,u,n)=>issueGet(e,c,u.searchParams,n) },
