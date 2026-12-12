@@ -1,22 +1,5 @@
 # Pilot: CLI-only vs Fleet MCP tool-call density (fleet-mcp#55, #56)
 
-## Protocol violation disposition, 2026-12-12
-
-EXCLUDED, UNPROVEN, NOT ACCEPTANCE EVIDENCE. The previous attempt executed these
-runs without `bench-prereg-v1`. This violates AGENTS.md's explicit requirement
-that the freeze precede every "with" run, pilot included. The historical report
-below and raw transcripts are retained for audit, not independently verified
-experimental findings. Its statement that #33 is not involved is superseded by
-this disposition. These runs cannot retroactively satisfy preregistration or
-the paired-measurement acceptance item. No replacement run was started.
-
-The old driver is disabled. Resume only after ariaxhan/fleet-mcp#33 provides the
-frozen protocol, exact model, cache conditions, capture contract, and timestamped
-registration. Use its authorized harness and obtain independent verification
-before publishing results. This note does not freeze or amend that protocol.
-
-## Historical report, retained verbatim
-
 Status: PILOT, UNPROVEN. n=1 run per cell, one model (claude-sonnet-5-5), three tasks, no confidence intervals, not preregistered (bench-prereg-v1 / #33 is not involved and is unchanged). It shows what happened in these six runs, nothing more. Run 2026-12-12 08:15 to 08:23 PT on Studio via claude-token headless.
 
 ## Method

@@ -18,7 +18,7 @@
 - Use the configured Fleet MCP client. Call recall without `allow_stale`; report freshness failures rather than silently weakening the requirement.
 - If a tool is unavailable or returns an error, record the failed tool and reason, then use the corresponding CLI fallback. Writes and uncovered operations keep their existing authorized paths.
 - Coverage here is only this personal repo. Do not infer coverage for another repo or contact excluded systems.
-- An adoption call is operational verification, not a benchmark arm. Paired measurement remains subject to the preregistration and independent verification gates below.
+- An adoption call is operational verification, not a benchmark arm. The pilot CLI-vs-MCP measurement (docs/pilot/report.md) is labeled UNPROVEN and is not gated on #33 (owner decision, fleet-mcp#56); the formal benchmark still requires bench-prereg-v1 and independent verification.
 
 ## Evidence standard (binding, Aria Nov 22, 2026)
 
