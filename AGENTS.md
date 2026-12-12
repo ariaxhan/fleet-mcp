@@ -12,6 +12,14 @@
 - Boundary tests use synthetic excluded identifiers and never contact excluded systems.
 - The TBS Teaching MCP server is a pattern reference only (hosted, typed tools, live data). Its content is never copied into this repo.
 
+## Fleet tool preference for this repo
+
+- For `ariaxhan/fleet-mcp`, prefer `mcp__fleet__issue_get`, `mcp__fleet__issue_list`, and `mcp__fleet__recall_query` over `gh` issue reads and `agentdb recall`. Prefer available `fleet_*` tools for covered fleet state.
+- Use the configured Fleet MCP client. Call recall without `allow_stale`; report freshness failures rather than silently weakening the requirement.
+- If a tool is unavailable or returns an error, record the failed tool and reason, then use the corresponding CLI fallback. Writes and uncovered operations keep their existing authorized paths.
+- Coverage here is only this personal repo. Do not infer coverage for another repo or contact excluded systems.
+- An adoption call is operational verification, not a benchmark arm. Paired measurement remains subject to the preregistration and independent verification gates below.
+
 ## Evidence standard (binding, Aria Nov 22, 2026)
 
 1. Preregister hypotheses, methods, and success criteria before the "with" side runs.

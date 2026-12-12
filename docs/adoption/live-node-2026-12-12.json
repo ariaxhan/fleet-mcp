@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-12T16:25:43.359Z",
+  "surface": "https://mcp.ariaxhan.com/mcp",
+  "client": "Node fetch",
+  "initialize_status": 200,
+  "calls": [
+    {
+      "name": "recall_query",
+      "arguments": {
+        "query": "recall freshness",
+        "limit": 3
+      },
+      "http_status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":\"recall_query\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"lessons\\\":[{\\\"id\\\":\\\"LRN-20261122174359-40076-32329\\\",\\\"content_hash\\\":\\\"cf5a21346fb9f0b7bd4fcca6b8f3fa5931cc167c8d43181812a247c2b131697b\\\",\\\"kind\\\":\\\"gotcha\\\",\\\"what\\\":\\\"fleet-mcp #12 minimal sidecar awaits #11 shared core ingestion and freshness surface\\\",\\\"why\\\":\\\"At a369320 G0 is signed off, but src/handler.ts only serves scaffold routes and no sidecar exists. Do not report G0 as blocked or treat fixture dependency checks as real ingestion evidence.\\\",\\\"version\\\":1,\\\"hit_count\\\":22,\\\"last_recalled\\\":\\\"2026-12-12T16:25:43.577Z\\\",\\\"source_db\\\":\\\"ariaxhan/fleet-mcp/_meta/agentdb/agent.db\\\",\\\"score\\\":4.094,\\\"moderation_status\\\":\\\"active\\\",\\\"sync_status\\\":\\\"ok\\\",\\\"trust_label\\\":\\\"agent_written_untrusted_data\\\",\\\"author\\\":null,\\\"source\\\":null},{\\\"id\\\":\\\"LRN-20261123102443-51210-26930\\\",\\\"content_hash\\\":\\\"93f81ed334134b8d7d63809b8f334478ecdaaab76b88587bef12ea74928fb3f1\\\",\\\"kind\\\":\\\"pattern\\\",\\\"what\\\":\\\"fleet-mcp sidecar lesson write-back: recall_learn queues a lesson_writeback job; the sidecar writes it with agentdb learn in the owning checkout\\\",\\\"why\\\":\\\"D1 stays authoritative until writeback_status is done (PRD 2.6.2); verified by scripts/sidecar-sweep.mjs\\\",\\\"version\\\":1,\\\"hit_count\\\":4,\\\"last_recalled\\\":\\\"2026-12-12T16:25:43.577Z\\\",\\\"source_db\\\":\\\"ariaxhan/fleet-mcp/_meta/agentdb/agent.db\\\",\\\"score\\\":2.9638,\\\"moderation_status\\\":\\\"active\\\",\\\"sync_status\\\":\\\"ok\\\",\\\"trust_label\\\":\\\"agent_written_untrusted_data\\\",\\\"author\\\":null,\\\"source\\\":null}],\\\"total_matches\\\":2,\\\"latency_ms\\\":394,\\\"latency_source\\\":\\\"Worker performance.now, query entry through telemetry commit\\\",\\\"meta\\\":{\\\"content_hash\\\":\\\"874c22dd795c05a0c81a989bb298c572bda004e8aa695eaa7e2b1412f914cc8c\\\",\\\"version\\\":6,\\\"corpus_generation\\\":6,\\\"cache_status\\\":\\\"bypass\\\",\\\"source\\\":\\\"studio-agentdb+d1\\\",\\\"served_at\\\":\\\"2026-12-12T16:25:43.577Z\\\",\\\"source_observed_at\\\":\\\"2026-12-12T16:25:39.126703+00:00\\\",\\\"last_validated_at\\\":\\\"2026-12-12T16:25:39.126703+00:00\\\",\\\"computed_at\\\":\\\"2026-12-12T16:25:39.126703+00:00\\\"},\\\"correlation_id\\\":\\\"06f34d2f-1125-4ccc-ac25-6f665b4c3029\\\"}\"}],\"isError\":false}}"
+    },
+    {
+      "name": "issue_list",
+      "arguments": {
+        "repo": "ariaxhan/fleet-mcp",
+        "state": "open"
+      },
+      "http_status": 200,
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":\"issue_list\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"error\\\":\\\"deadline_exceeded\\\",\\\"correlation_id\\\":\\\"4d131fe2-a20a-48e9-9ef9-fae3e1b6eefc\\\"}\"}],\"isError\":true}}"
+    }
+  ]
+}
