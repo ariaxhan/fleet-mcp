@@ -30,3 +30,7 @@ Inbox ask `20261212T233101Z_797e88` requests one current, redacted Muse-runtime 
 Local shadow comparison is ineligible: this is an SSH/runtime evidence check, with no existing failing isolated credential-free acceptance test. A copied-tree comparison cannot verify Muse adoption.
 
 Scope note: an initial remote filename-only search was broader than intended and displayed excluded goal filenames. No excluded file contents were opened, copied, ingested, or used. Subsequent remote reads were limited to the Fleet goal cron directory. Future checks must start at that exact path.
+
+## Owner decision applied (2026-12-12)
+
+Per owner decision, #55 does not wait on #33 or the Muse inbox ask. Verified this attempt through Fleet MCP: mcp__fleet__issue_get(#55) returned the issue (version 10); mcp__fleet__recall_query("fleet mcp adoption") returned 8 lessons. #53 is CLOSED (2026-12-12T23:29:18Z). Runner non-TBS lanes carry Fleet MCP (nexus-office fc21c1ae, 994dd9ba). Pilot report with numbers posted (issuecomment-7662006509): UNPROVEN, n=1 per cell; Fleet MCP used more input tokens (411387 vs 308118), so no saving was shown. Muse adoption is a separate follow-up, not a wait.
