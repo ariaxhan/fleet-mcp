@@ -23,7 +23,9 @@ export async function sweep(base, expectedCommit, environment, token, coreToken,
       checks.push({ name, pass: false, latency_ms: performance.now() - start, error: error.message });
     }
   }
-  await check('liveness', '/health', (r, b) => r.ok && b.status === 'ok' && b.stage === 'shared-core-v1');
+  // The build already live may predate the shared-core stage rename (spike-core -> shared-core-v1).
+  const stages = previousBuild ? ['spike-core', 'shared-core-v1'] : ['shared-core-v1'];
+  await check('liveness', '/health', (r, b) => r.ok && b.status === 'ok' && stages.includes(b.stage));
   await check('deployed-commit', '/version', (r, b) => r.ok && b.commit === expectedCommit
     && b.environment === environment && b.mcp_protocol === '2025-06-18');
   await check('mcp-unauthenticated', '/mcp', r => r.status === 401);
