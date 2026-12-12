@@ -166,7 +166,9 @@ export async function issueList(env: Env, c: Caller, p: URLSearchParams, now: Da
     if (!f.stale) throw new CoreError(409,'freshness_unmet');
     status = 'stale';
   }
-  const issues = results.map(r => ({ ...JSON.parse(r.body), version:r.version, content_hash:r.content_hash, meta:meta(r,status) }))
+  // Compact summary: bodies and comments stay in issue_get so the list fits one agent tool result.
+  const issues = results.map(r => { const j = JSON.parse(r.body);
+    return { number:j.number, title:j.title, state:j.state, labels:j.labels, updated_at:j.github_updated_at, version:r.version }; })
     .filter(r => state === 'all' || r.state === state);
   const hash = await sha256Hex(JSON.stringify(issues.map(r => [r.number,r.version])));
   return { body: { issues, covered_through: coverage.covered_through, coverage: status === 'stale' ? 'partial' : 'complete',

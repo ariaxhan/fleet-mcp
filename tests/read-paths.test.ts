@@ -142,6 +142,7 @@ test('issue_list reconciles a 60-issue repo with one list call per page and no p
  try {
   const out=await issueList(env,caller,p('repo=ariaxhan/fleet-mcp'),now());
   assert.equal((out.body.issues as any[]).length,60);
+  assert.deepEqual(Object.keys((out.body.issues as any[])[0]).sort(),['labels','number','state','title','updated_at','version']);
   assert.equal(single,0); assert.equal(lists,1);
  } finally {globalThis.fetch=original;db.close();}
 });
