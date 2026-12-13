@@ -55,4 +55,27 @@ class T(unittest.TestCase):
         self.assertEqual(fa.sweep(self.a, self.t / 'c.pem')['ingested'], 0)
         self.assertTrue((self.a.root / 'inbox/.ingested/R5__measurement__a.json').exists())
 
+    def test_idle_sweep_adds_no_snapshot(self):
+        fa.sweep(self.a, self.t / 'c.pem')
+        n = len(self.a.rows('index.jsonl'))
+        fa.sweep(self.a, self.t / 'c.pem')
+        self.assertEqual(len(self.a.rows('index.jsonl')), n)
+
+    def test_ssh_batch_verify(self):
+        good, bad = 'a' * 64, 'b' * 64
+        real = fa.subprocess.run
+        calls = []
+        def fake(cmd, **kw):
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, f'{good}  {good}\n{"c" * 64}  {bad}\n', '')
+        fa.subprocess.run = fake
+        try:
+            self.assertEqual(fa.remote_shas('ssh:h:/p', [good, bad]), {good: True, bad: False})
+            self.assertEqual(len(calls), 1)
+            fa.subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 255, '', 'refused')
+            with self.assertRaises(OSError):
+                fa.remote_shas('ssh:h:/p', [good])
+        finally:
+            fa.subprocess.run = real
+
 if __name__ == '__main__': unittest.main()
