@@ -1,0 +1,58 @@
+"""Archive tests: python3 tests/archive.py. Uses a throwaway openssl key; no network."""
+import json, subprocess, sys, tempfile, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts' / 'archive'))
+import fleet_archive as fa
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.t = Path(tempfile.mkdtemp())
+        self.a = fa.Archive(self.t / 'a')
+        self.a.add_destination('mirror', f'dir:{self.t / "m1"}')
+        self.a.add_destination('second', f'dir:{self.t / "m2"}')
+        subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', str(self.t / 'k.pem'),
+                        '-out', str(self.t / 'c.pem'), '-subj', '/CN=drill', '-days', '2'], check=True, capture_output=True)
+
+    def test_flow_and_drill(self):
+        self.a.expect('R1', 'with', 'infrastructure-drill', ['raw-transcript', 'redacted-transcript', 'redaction-manifest', 'measurement'])
+        self.assertEqual(len(self.a.reconcile()['incomplete_runs']), 1)  # missing run visible
+        tr = self.t / 'tr.txt'; tr.write_text('hello token=abcdefgh12345678 ghp_' + 'a' * 30)
+        self.a.capture_transcript(tr, 'R1', self.t / 'c.pem')
+        m = self.t / 'm.json'; m.write_text('{"x":1}')
+        self.a.capture(m, 'measurement', 'R1')
+        self.assertEqual(self.a.reconcile(), {'expected': 1, 'incomplete_runs': [], 'orphan_runs': []})
+        self.a.snapshot()
+        self.a.upload(); self.assertEqual(self.a.upload(), [])  # idempotent resume
+        self.assertEqual(self.a.verify(), [])
+        self.assertTrue(self.a.prune_spool())
+        red = [r for r in self.a.rows('index.jsonl') if r['kind'] == 'redacted-transcript'][0]
+        body = (self.a.root / red['object']).read_text()
+        self.assertNotIn('ghp_', body); self.assertIn('REDACTED', body)
+        rc = fa.restore_drill(f'dir:{self.t / "m2"}', self.t / 'r', self.t / 'k.pem')
+        self.assertEqual((rc['result'], rc['raw_transcripts_decrypted']), ('PASS', 1))
+
+    def test_tamper_detected(self):
+        f = self.t / 'f'; f.write_text('data'); self.a.capture(f, 'measurement', 'R9')
+        self.a.upload()
+        (self.t / 'm1/objects' / self.a.rows('index.jsonl')[0]['sha256']).write_text('bad!')
+        self.assertTrue(self.a.verify())
+        line = (self.a.root / 'index.jsonl').read_text().replace('R9', 'R8')
+        (self.a.root / 'index.jsonl').write_text(line)
+        with self.assertRaises(ValueError): self.a.rows('index.jsonl')
+
+    def test_orphan_and_dup(self):
+        f = self.t / 'f'; f.write_text('d'); self.a.capture(f, 'failure', 'GHOST')
+        self.assertEqual(self.a.reconcile()['orphan_runs'], ['GHOST'])
+        self.a.expect('R2', 'without', 'pilot', ['failure'])
+        with self.assertRaises(ValueError): self.a.expect('R2', 'without', 'pilot', [])
+
+    def test_sweep_resumes(self):
+        d = self.a.root / 'inbox/R5/measurement'; d.mkdir(parents=True); (d / 'a.json').write_text('{}')
+        t = self.a.root / 'inbox/R5/raw-transcript'; t.mkdir(parents=True); (t / 'x.txt').write_text('hi')
+        r = fa.sweep(self.a, self.t / 'c.pem')
+        self.assertEqual((r['ingested'], r['verify_errors']), (2, []))
+        self.assertEqual(fa.sweep(self.a, self.t / 'c.pem')['ingested'], 0)
+        self.assertTrue((self.a.root / 'inbox/.ingested/R5__measurement__a.json').exists())
+
+if __name__ == '__main__': unittest.main()
