@@ -28,3 +28,7 @@ Assigned from ledger metadata and title only, first match wins: continuity (2+ n
 ## Revision note
 
 First draw (commit 0d3418c) used a TBS pattern that only caught `tradition-harness`; the independent verifier flagged three briefs mentioning "Tradition". The pattern was widened to `tradition` and the whole pipeline rerun from scratch (documented re-run, not a hand swap). The first audit is kept at `benchmark/verification/pool-audit-v1.md`.
+
+## Verifier audit
+
+Final pool audited independently: PASS WITH DISCLOSURES (`benchmark/verification/pool-audit.md`). Disclosures to carry into the preregistration: the pool is a completed-task sample dominated by nexus-office runner operations (57%); strata come from title patterns, so the reference stratum is oversampled (10% of pool vs 4% of candidates) and reexecution undersampled (35% vs 44%), requiring stratum weights for population claims; traced baseline metrics cover 7 of 60 tasks (1 of 10 pilot) and one task supplies 136 of 282 re-reads; all traced tasks already use recall, so recall adoption is at ceiling; the non-done attempt rate includes runner machine interruptions; outcome notes are runner self-reports.
