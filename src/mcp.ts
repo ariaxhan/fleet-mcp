@@ -5,7 +5,7 @@ import { authenticate, type Caller } from './auth';
 // Reconnect resumes application wait_id; SSE event replay remains unsupported.
 export const MCP_PROTOCOL = '2025-06-18';
 type Dispatch = (request: Request, env: Env) => Promise<Response>;
-type Props = Record<string, { type: string; description?: string; properties?: unknown; enum?: string[] }>;
+type Props = Record<string, { type: string; description?: string; properties?: unknown; items?: unknown; enum?: string[] }>;
 const string = { type: 'string' }, number = { type: 'number' }, boolean = { type: 'boolean' };
 const tool = (name: string, path: string, capability: string, properties: Props, required: string[] = [], post = false) =>
   ({ name, path, capability, post, description: `Personal-project ${name}. Uses the protected HTTP route and its authorization, freshness and audit rules.`,
@@ -28,7 +28,10 @@ export const MCP_TOOLS = [
   tool('fleet_get_flight','/v1/fleet/get','fleet:read',{id:string},['id']),
   tool('fleet_list_flights','/v1/fleet/list','fleet:read',{state:string,limit:number}),
   tool('fleet_what_changed_since','/v1/fleet/changes','fleet:read',{cursor:string}),
-  tool('fleet_wait_for','/v1/fleet/wait','fleet:read',{wait_id:string,timeout_s:number,condition:{type:'object',properties:{repo:string,flight_id:string,state:{type:'string',enum:['started','done','failed','blocker','stalled','preempted','retired','ended']}}}},[],true),
+  tool('fleet_get_job','/v1/fleet/job','fleet:read',{id:string},['id']),
+  tool('fleet_list_jobs','/v1/fleet/jobs','fleet:read',{state:string,limit:number,cursor:string}),
+  tool('fleet_preflight','/v1/fleet/preflight','preflight:probe',{account:string,needs:{type:'array',items:string},job_ids:{type:'object'}},['account','needs'],true),
+  tool('fleet_wait_for','/v1/fleet/wait','fleet:read',{wait_id:string,timeout_s:number,condition:{type:'object',properties:{repo:string,flight_id:string,job_id:string,state:{type:'string',enum:['started','done','failed','blocker','stalled','preempted','retired','ended','queued','leased','unsupported','refused','unavailable']}}}},[],true),
   tool('handoff_start_attempt','/v1/handoff/attempt','handoff:write',{session:string,task:string,worker:string,idempotency_key:string},['session','task','worker','idempotency_key'],true),
   tool('handoff_save_checkpoint','/v1/handoff/checkpoint','handoff:write',{session:string,attempt_id:string,fence:number,state:{type:'object'},pins:{type:'object'},note:string,idempotency_key:string},['session','attempt_id','fence','state','idempotency_key'],true),
   tool('handoff_cancel_attempt','/v1/handoff/cancel','handoff:write',{attempt_id:string,reason:string,idempotency_key:string},['attempt_id','idempotency_key'],true),
@@ -49,7 +52,7 @@ function validArgs(t: typeof MCP_TOOLS[number], args: unknown): args is Record<s
   if(!object(args) || t.inputSchema.required.some(k=>!(k in args))) return false;
   return Object.entries(args).every(([k,v])=> {
     const schema=t.inputSchema.properties[k];
-    return schema && (schema.type==='object' ? object(v) : typeof v===schema.type)
+    return schema && (schema.type==='object' ? object(v) : schema.type==='array' ? Array.isArray(v) && v.every(x=>typeof x==='string') : typeof v===schema.type)
       && (typeof v!=='number' || Number.isFinite(v));
   });
 }
@@ -109,8 +112,8 @@ export async function handleMcp(request: Request, env: Env, dispatch: Dispatch):
     } catch { return reply({error:'session_unavailable'},503); }
     const response=reply(result(msg.id,{protocolVersion:MCP_PROTOCOL,
       capabilities:{tools:{listChanged:false},resources:{subscribe:false,listChanged:false}},
-      serverInfo:{name:'fleet-mcp-spike',version:'0.1.0'},
-      instructions:'Bounded personal-project spike. Session-bound request IDs; reconnect fleet_wait_for using durable wait_id. Disconnect releases the current observation, not its durable wait registration.'}));
+      serverInfo:{name:'fleet-mcp',version:'0.1.0'},
+      instructions:'Personal-project Fleet MCP. Session-bound request IDs; reconnect fleet_wait_for using durable wait_id. Disconnect releases the current observation, not its durable wait registration.'}));
     response.headers.set('mcp-session-id',session);
     return response;
   }
@@ -127,13 +130,18 @@ export async function handleMcp(request: Request, env: Env, dispatch: Dispatch):
   if(msg.method==='tools/list') return reply(result(id,{tools:allowed.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))}));
   if(msg.method==='resources/list') return reply(result(id,{resources:[]}));
   if(msg.method==='resources/templates/list') return reply(result(id,{resourceTemplates:(caller.capabilities.includes('context:read')?
-    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[])}));
+    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('fleet:read')?[{uriTemplate:'flight://{id}',name:'Personal-project flight',mimeType:'application/json'},{uriTemplate:'job://{id}',name:'Personal-project job',mimeType:'application/json'}]:[])}));
   if(msg.method==='resources/read') {
     if(typeof params.uri!=='string') return reply(error(id,-32602,'Unsupported resource'));
     let selected:typeof MCP_TOOLS[number]|undefined,args:Record<string,unknown>;
     if(params.uri.startsWith('doc://')&&caller.capabilities.includes('context:read')) {
       try { args={name:decodeURIComponent(params.uri.slice(6))}; } catch { return reply(error(id,-32602,'Invalid resource URI')); }
       selected=MCP_TOOLS[0];
+    } else if (/^(flight|job):\/\//.test(params.uri)&&caller.capabilities.includes('fleet:read')) {
+      const match=/^(flight|job):\/\/(.+)$/.exec(params.uri);
+      if(!match) return reply(error(id,-32602,'Unsupported resource'));
+      selected=MCP_TOOLS.find(t=>t.name===(match[1]==='flight'?'fleet_get_flight':'fleet_get_job'));
+      try { args={id:decodeURIComponent(match[2])}; } catch { return reply(error(id,-32602,'Invalid resource URI')); }
     } else {
       const match=/^(issue|pr):\/\/([^/]+\/[^/]+)\/([1-9]\d{0,8})$/.exec(params.uri);
       if(!match||!caller.capabilities.includes('issue:read')) return reply(error(id,-32602,'Unsupported resource'));

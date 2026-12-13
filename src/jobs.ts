@@ -1,6 +1,7 @@
 import type { Env } from './handler';
-import { type Caller, sha256Hex } from './auth';
-import { CoreError, PERSONAL_SOURCE_REPOS, type Outcome } from './core';
+import { type Caller, sha256Hex, hmacHex, constantTimeEqual } from './auth';
+import { CoreError, PERSONAL_SOURCE_REPOS, applyOutbox, type Outcome } from './core';
+import { fleetScope, repos } from './fleet';
 import { connectors, PROBES, REASONS, type Machine } from './connector';
 import { SOURCE_DB, bumpGeneration, evictRecallCache, scope } from './recall-store';
 
@@ -47,6 +48,7 @@ async function insertJob(env: Env, c: Caller, machineId: string, kind: string, p
     max_attempts, expires_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'queued', 0, ?, ?, ?, ?)`)
     .bind(jobId, c.tenantId, c.namespaceId, machineId, kind, JSON.stringify(params), MAX_ATTEMPTS,
       new Date(now.getTime() + expiryS * 1000).toISOString(), at, at).run();
+  await applyOutbox(env, c, now);
   return jobId;
 }
 
@@ -140,6 +142,7 @@ export async function recallLearn(env: Env, c: Caller, input: any, now: Date): P
     if (idem && /UNIQUE/i.test(String((e as Error)?.message))) throw new CoreError(409, 'idempotency_conflict');
     throw e;
   }
+  await applyOutbox(env, c, now);
   await evictRecallCache(env, c);
   return ack({ id, version, content_hash: hash, sync_status: status }, jobId, 202);
 }
@@ -165,15 +168,18 @@ const publicJob = (r: Record<string, any>) => ({
   source_observed_at: r.source_observed_at ?? null, created_at: r.created_at, updated_at: r.updated_at, expires_at: r.expires_at,
 });
 
-export async function readJob(env: Env, c: Caller, p: URLSearchParams, now: Date): Promise<Outcome> {
+export async function readJob(env: Env, c: Caller, p: URLSearchParams, now: Date, repoOnly = false): Promise<Outcome> {
   if (!c.capabilities.includes('fleet:read')) throw new CoreError(403, 'forbidden');
   const id = p.get('id');
   if (!id || !/^[a-f0-9-]{36}$/.test(id)) throw new CoreError(400, 'invalid_input');
-  await sweep(env, 'job_id = ?', [id], now);
-  const r = await env.DB.prepare('SELECT * FROM connector_jobs WHERE job_id = ? AND tenant_id = ? AND namespace_id = ?')
+  await sweep(env, 'job_id = ? AND tenant_id = ? AND namespace_id = ?', [id, c.tenantId, c.namespaceId], now);
+  const r = await env.DB.prepare(`SELECT j.* FROM connector_jobs j JOIN machines m ON m.machine_id = j.machine_id
+    AND m.tenant_id = j.tenant_id AND m.namespace_id = j.namespace_id
+    WHERE j.job_id = ? AND j.tenant_id = ? AND j.namespace_id = ? AND m.revoked_at IS NULL`)
     .bind(id, c.tenantId, c.namespaceId).first<Record<string, any>>();
+  await applyOutbox(env, c, now);
   const params = r && JSON.parse(r.params_json);
-  if (!r || (params.repo && !visibleRepo(c, params.repo))) throw new CoreError(404, 'not_found');
+  if (!r || (repoOnly && !visibleRepo(c, params.repo)) || (params.repo && !visibleRepo(c, params.repo))) throw new CoreError(404, 'not_found');
   const body: Record<string, unknown> = { job: publicJob(r), meta: { served_at: now.toISOString(), source: 'd1' } };
   if (p.get('include') === 'bytes' && r.kind === 'file_upload' && r.status === 'done') {
     if (!c.capabilities.includes('context:read')) throw new CoreError(403, 'forbidden');
@@ -191,13 +197,14 @@ export async function readJob(env: Env, c: Caller, p: URLSearchParams, now: Date
 
 /** Sidecar lease: the GET is the ack, recorded before the sidecar runs anything. */
 export async function leaseWork(env: Env, m: Machine, now: Date): Promise<Outcome> {
-  await sweep(env, 'machine_id = ?', [m.machineId], now);
+  await sweep(env, 'machine_id = ? AND tenant_id = ? AND namespace_id = ?', [m.machineId, m.tenantId, m.namespaceId], now);
   const r = await env.DB.prepare(`SELECT * FROM connector_jobs WHERE machine_id = ? AND tenant_id = ? AND namespace_id = ? AND status = 'queued'
     ORDER BY created_at, job_id LIMIT 1`).bind(m.machineId, m.tenantId, m.namespaceId).first<Record<string, any>>();
-  if (!r) return { body: { job: null } };
+  if (!r) { await applyOutbox(env, m as unknown as Caller, now); return { body: { job: null } }; }
   const lease = new Date(Math.min(now.getTime() + LEASE_S * 1000, Date.parse(r.expires_at))).toISOString();
   const res: any = await env.DB.prepare(`UPDATE connector_jobs SET status = 'leased', attempts = attempts + 1, lease_until = ?, updated_at = ?
     WHERE job_id = ? AND status = 'queued'`).bind(lease, now.toISOString(), r.job_id).run();
+  await applyOutbox(env, m as unknown as Caller, now);
   if (res?.meta?.changes === 0 || res?.changes === 0) return { body: { job: null } };
   return { body: { job: { job_id: r.job_id, kind: r.kind, params: JSON.parse(r.params_json), lease_until: lease, expires_at: r.expires_at } }, targetId: r.job_id };
 }
@@ -210,9 +217,15 @@ export async function jobResult(env: Env, m: Machine, raw: Uint8Array<ArrayBuffe
   let input: any;
   try { input = JSON.parse(new TextDecoder().decode(raw)); } catch { throw new CoreError(400, 'invalid_input'); }
   if (typeof input?.job_id !== 'string' || !/^[a-f0-9-]{36}$/.test(input.job_id)) throw new CoreError(400, 'invalid_input');
-  const r = await env.DB.prepare('SELECT * FROM connector_jobs WHERE job_id = ? AND machine_id = ?').bind(input.job_id, m.machineId).first<Record<string, any>>();
+  await sweep(env, 'job_id = ? AND machine_id = ? AND tenant_id = ? AND namespace_id = ?',
+    [input.job_id, m.machineId, m.tenantId, m.namespaceId], now);
+  const r = await env.DB.prepare('SELECT * FROM connector_jobs WHERE job_id = ? AND machine_id = ? AND tenant_id = ? AND namespace_id = ?')
+    .bind(input.job_id, m.machineId, m.tenantId, m.namespaceId).first<Record<string, any>>();
   if (!r) throw new CoreError(404, 'not_found');
-  if (r.status !== 'leased') return { body: { job_id: r.job_id, status: r.status, duplicate: true }, targetId: r.job_id };
+  if (r.status !== 'leased') {
+    await applyOutbox(env, m as unknown as Caller, now);
+    return { body: { job_id: r.job_id, status: r.status, duplicate: true }, targetId: r.job_id };
+  }
   const status = input.status;
   if (!['done', 'failed', 'unsupported', 'refused'].includes(status) || !TERMINAL_REASONS.includes(input.reason_code)) throw new CoreError(400, 'invalid_input');
   const observed = typeof input.observed_at === 'string' && !Number.isNaN(Date.parse(input.observed_at))
@@ -247,6 +260,7 @@ export async function jobResult(env: Env, m: Machine, raw: Uint8Array<ArrayBuffe
   await env.DB.prepare(`UPDATE connector_jobs SET status = ?, reason_code = ?, result_json = ?, source_observed_at = ?, lease_until = NULL, updated_at = ?
     WHERE job_id = ? AND status = 'leased'`).bind(status, input.reason_code, result && JSON.stringify(result), observed, now.toISOString(), r.job_id).run();
   if (r.kind === 'lesson_writeback') await env.DB.batch(settleStatements(env, now));
+  await applyOutbox(env, m as unknown as Caller, now);
   return { body: { job_id: r.job_id, status, duplicate: false }, targetId: r.job_id };
 }
 
@@ -268,4 +282,48 @@ export async function reconcile(env: Env, m: Machine, raw: Uint8Array<ArrayBuffe
   const at = now.toISOString();
   await env.DB.prepare('UPDATE connector_status SET last_reconciled_at = ?, reconcile_missing = ? WHERE machine_id = ?').bind(at, missing.length, m.machineId).run();
   return { body: { checked: keys.length, missing, reconciled_at: at } };
+}
+
+/** Repo-bearing jobs only. Probe and lesson contents never enter Fleet Status. */
+export async function fleetListJobs(env: Env, c: Caller, now: Date, p = new URLSearchParams()): Promise<Outcome> {
+  if (!c.capabilities.includes('fleet:read')) throw new CoreError(403, 'forbidden');
+  const state=p.get('state'), limit=Number(p.get('limit')??50), cursor=p.get('cursor');
+  if ((state && !['queued','leased','done','failed','unsupported','refused','unavailable'].includes(state))
+    || !Number.isInteger(limit) || limit<1 || limit>100) throw new CoreError(400,'invalid_input');
+  const scope=JSON.stringify([fleetScope(c),state]);
+  let after: string[] | null=null;
+  if (cursor) {
+    try {
+      const [payload,mac,...extra]=cursor.split('.');
+      if (extra.length || !constantTimeEqual(await hmacHex(env.TOKEN_HMAC_KEY!,'jobs:'+payload),mac??'')) throw Error();
+      const value=JSON.parse(atob(payload));
+      if (value[2]!==scope || typeof value[0]!=='string' || typeof value[1]!=='string') throw Error();
+      after=value;
+    } catch { throw new CoreError(400,'invalid_cursor'); }
+  }
+  await sweepFleetJobs(env, c, now);
+  const allowed=repos(c);
+  const results=allowed.length ? (await env.DB.prepare(`SELECT j.* FROM connector_jobs j JOIN machines m ON m.machine_id = j.machine_id
+    AND m.tenant_id = j.tenant_id AND m.namespace_id = j.namespace_id
+    WHERE j.tenant_id = ? AND j.namespace_id = ? AND m.revoked_at IS NULL
+      AND json_extract(j.params_json,'$.repo') IN (${allowed.map(()=>'?').join(',')})
+      AND (? IS NULL OR j.status=?)
+      AND (? IS NULL OR j.created_at<? OR (j.created_at=? AND j.job_id<?))
+    ORDER BY j.created_at DESC, j.job_id DESC LIMIT ?`)
+    .bind(c.tenantId,c.namespaceId,...allowed,state,state,after?.[0]??null,after?.[0]??null,after?.[0]??null,after?.[1]??null,limit+1)
+    .all<Record<string,any>>()).results : [];
+  const page=results.slice(0,limit), last=page.at(-1);
+  let next: string | null=null;
+  if (results.length>limit && last) {
+    const payload=btoa(JSON.stringify([last.created_at,last.job_id,scope]));
+    next=payload+'.'+await hmacHex(env.TOKEN_HMAC_KEY!,'jobs:'+payload);
+  }
+  return { body: { jobs:page.map(publicJob),next_cursor:next,
+    meta: { served_at: now.toISOString(), source: 'd1',cache_status:'bypass' } } };
+}
+
+/** Apply lease and delivery deadlines before evaluating durable wait conditions. */
+export async function sweepFleetJobs(env: Env, c: Caller, now: Date, notify = true): Promise<void> {
+  await sweep(env, 'tenant_id = ? AND namespace_id = ?', [c.tenantId, c.namespaceId], now);
+  if (notify) await applyOutbox(env, c, now);
 }

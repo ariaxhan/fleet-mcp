@@ -1,10 +1,12 @@
 ---
 type: plan
-status: active
+status: superseded
 created: 2026-11-22
 ---
 
 # Fleet Status bounded spike, issue #14
+
+Superseded by [full Fleet Status](fleet-status.md), issue #22. The runtime extends this implementation; there is no parallel spike route.
 
 Goal: read real sidecar flight state and await its changes with resumable identity.
 Constraints: G0 GO, prerequisites closed, personal corpus only, no benchmark runs.

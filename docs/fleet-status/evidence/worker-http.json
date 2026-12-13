@@ -1,0 +1,109 @@
+{
+  "purpose": "functional HTTP acceptance, not a benchmark",
+  "at": "2026-12-13T00:09:35.562Z",
+  "checks": [
+    {
+      "name": "real_sidecar_flights",
+      "pass": true,
+      "events": 18,
+      "flight": {
+        "id": "m_2fa28eed0d57cc0e03a07a50b4b3a761:6222",
+        "task_ref": "ariaxhan/fleet-mcp#22",
+        "status": "started",
+        "worker": "m_2fa28eed0d57cc0e03a07a50b4b3a761",
+        "started": "2026-12-12T23:57:44.434Z",
+        "updated": "2026-12-12T23:57:44.434Z",
+        "source_observed_at": "2026-12-12T23:57:44.434Z",
+        "last_event": "started",
+        "progress": null,
+        "connector_status": "fresh",
+        "freshness": "fresh"
+      }
+    },
+    {
+      "name": "durable_job_fanout_and_resume",
+      "pass": true,
+      "result": {
+        "connector_status": [
+          {
+            "machine_id": "m_2fa28eed0d57cc0e03a07a50b4b3a761",
+            "status": "fresh"
+          }
+        ],
+        "met": true,
+        "final_state": {
+          "job_id": "827cb86e-da1b-44bb-9754-a529908d8793",
+          "status": "done",
+          "kind": "checkout_state",
+          "machine_id": "m_2fa28eed0d57cc0e03a07a50b4b3a761",
+          "source_observed_at": "2026-12-13T00:10:49.964Z",
+          "change_seq": 21
+        },
+        "waited_s": 0.47,
+        "wait_id": "c1a1af87-6bd6-44a1-a9ca-d24faade4ce5",
+        "next_cursor": "WzIxLCJbXCI2ZGI5MjdmMGJjOGY2M2Q0NTFmYTM3ZTc4MzhiYzNjYVwiLFwiZmxlZXQtbG9jYWxcIixcInBlcnNvbmFsXCIsXCJwZXJzb25hbC1kb2NzXCIsMSxbXCJhcmlheGhhbi9mbGVldC1tY3BcIl1dIl0.b481fac03f54c12afb5f835109702b9c210d41558442d3cda9cf854fc48b72fe",
+        "correlation_id": "c7d09bef-e6ed-4c2f-b4a3-61756f648880"
+      }
+    },
+    {
+      "name": "preflight_server_local_split",
+      "pass": true,
+      "preflight": {
+        "account": "local",
+        "go": true,
+        "checks": [
+          {
+            "need": "server",
+            "source": "server",
+            "checked_at": "2026-12-13T00:10:51.040Z",
+            "status": "live",
+            "reason_code": "ok"
+          },
+          {
+            "need": "checkout:fleet-mcp",
+            "source": "sidecar",
+            "checked_at": "2026-12-13T00:10:51.040Z",
+            "job_id": "4bb1b602-5fb7-4eb4-b28c-5501a0704295",
+            "status": "live",
+            "reason_code": "ok",
+            "source_observed_at": "2026-12-13T00:10:50.969Z",
+            "connector_status": "fresh"
+          }
+        ],
+        "blocked_needs": [],
+        "meta": {
+          "served_at": "2026-12-13T00:10:51.040Z"
+        },
+        "correlation_id": "55145cc5-0929-4f59-8888-6b58876a26ae"
+      },
+      "unknown": {
+        "account": "local",
+        "go": false,
+        "checks": [
+          {
+            "need": "server",
+            "source": "server",
+            "checked_at": "2026-12-13T00:10:51.089Z",
+            "status": "live",
+            "reason_code": "ok"
+          },
+          {
+            "need": "unsupported-local",
+            "source": "sidecar",
+            "checked_at": "2026-12-13T00:10:51.089Z",
+            "status": "unknown",
+            "reason_code": "unsupported"
+          }
+        ],
+        "blocked_needs": [
+          "unsupported-local"
+        ],
+        "meta": {
+          "served_at": "2026-12-13T00:10:51.089Z"
+        },
+        "correlation_id": "d710e50d-9781-487f-97d3-fa07ffb9343c"
+      }
+    }
+  ],
+  "pass": true
+}

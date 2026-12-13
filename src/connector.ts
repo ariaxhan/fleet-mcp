@@ -1,6 +1,7 @@
+import { fleetListJobs } from './jobs';
 import type { Env } from './handler';
 import { type Caller, sha256Hex } from './auth';
-import { CoreError, PERSONAL_SOURCE_REPOS, type Outcome } from './core';
+import { CoreError, PERSONAL_SOURCE_REPOS, applyOutbox, type Outcome } from './core';
 
 // Design decisions for the spike (PRD 2.6.8 leaves both to deploy config, measured in S6).
 export const STALE_AFTER_S = 180;
@@ -123,12 +124,8 @@ export async function ingest(env: Env, m: Machine, raw: Uint8Array<ArrayBuffer>,
     sidecar_version = excluded.sidecar_version, last_seq = excluded.last_seq, outbox_depth = excluded.outbox_depth,
     dropped_for_boundary = excluded.dropped_for_boundary, last_heartbeat_at = excluded.last_heartbeat_at, observations_json = excluded.observations_json`)
     .bind(m.machineId, input.sidecar_version, hb.last_seq, hb.outbox_depth, hb.dropped_for_boundary, at, JSON.stringify(obs)).run();
-  // Durable state commits before wakeup. Duplicate retries also recover a failed notification.
-  if (env.FLEET_WAIT) {
-    const name=JSON.stringify([m.tenantId,m.namespaceId]);
-    const response=await env.FLEET_WAIT.get(env.FLEET_WAIT.idFromName(name)).fetch('https://wait/notify',{method:'POST'});
-    if(!response.ok) throw new CoreError(503,'wait_notification_failed');
-  }
+  // A failed delivery stays in the durable outbox for retry after the ingestion commit.
+  await applyOutbox(env, m as unknown as Caller, now).catch(() => {});
   return { body: { ...result, received_at: at }, targetId: m.machineId, size: raw.byteLength };
 }
 
@@ -167,6 +164,7 @@ export async function fleetStatus(env: Env, c: Caller, now: Date): Promise<Outco
   const events = ids.length ? (await env.DB.prepare(`SELECT * FROM fleet_events WHERE machine_id IN (${ids.map(() => '?').join(',')})
     ORDER BY change_seq DESC LIMIT 50`).bind(...ids).all<Record<string, any>>()).results : [];
   return { body: {
+    jobs: (await fleetListJobs(env,c,now)).body.jobs,
     connectors: [...conns.values()].map(r => ({ machine_id: r.machine_id, sidecar_version: r.sidecar_version, last_seq: r.last_seq,
       outbox_depth: r.outbox_depth, dropped_for_boundary: r.dropped_for_boundary, last_heartbeat_at: r.last_heartbeat_at,
       connector_status: r.connector_status, last_successful_observation_at: JSON.parse(r.observations_json ?? '{}'),
@@ -221,4 +219,79 @@ export async function fileCompare(env: Env, c: Caller, repo: string | null, path
     published: pub && { version: pub.version, content_hash: pub.content_hash, source_commit: pub.source_commit, source_observed_at: pub.source_observed_at },
     meta: { served_at: now.toISOString(), source: 'd1' },
   }, targetId: `${repo}/${path}` };
+}
+
+/** Preflight checks only requested needs. Unknown prevents only the operation requiring that need. */
+export async function fleetPreflight(env: Env, c: Caller, input: any, now: Date): Promise<Outcome> {
+  if (!c.capabilities.includes('preflight:probe')) throw new CoreError(403, 'forbidden');
+  if (!input || typeof input.account !== 'string' || !/^[\w.-]{1,128}$/.test(input.account)
+    || !Array.isArray(input.needs) || input.needs.length > 32
+    || !input.needs.every((n: unknown) => typeof n === 'string' && /^[\w:./-]{1,128}$/.test(n))
+    || (input.job_ids !== undefined && (!input.job_ids || typeof input.job_ids !== 'object' || Array.isArray(input.job_ids))))
+    throw new CoreError(400, 'invalid_input');
+  const account = await env.DB.prepare(`SELECT a.* FROM preflight_accounts a JOIN machines m ON m.machine_id = a.machine_id
+    WHERE a.account_id = ? AND a.principal_id = ? AND a.tenant_id = ? AND a.namespace_id = ?
+    AND m.tenant_id = a.tenant_id AND m.namespace_id = a.namespace_id AND m.revoked_at IS NULL`)
+    .bind(input.account, c.principalId, c.tenantId, c.namespaceId).first<Record<string, any>>();
+  if (!account) throw new CoreError(404, 'account_not_found');
+  const conns = await connectors(env, c, now), conn = conns.get(account.machine_id);
+  const checks: Record<string, any>[] = [];
+  for (const need of [...new Set<string>(input.needs)]) {
+    const server = need === 'server:github' || need === 'server';
+    const base = { need, source: server ? 'server' : 'sidecar', checked_at: now.toISOString() };
+    if (need === 'server') {
+      try { await env.DB.prepare('SELECT 1 AS ok').first(); checks.push({ ...base, status: 'live', reason_code: 'ok' }); }
+      catch { checks.push({ ...base, status: 'unknown', reason_code: 'error' }); }
+      continue;
+    }
+    if (server) {
+      if (!env.GITHUB_TOKEN) { checks.push({ ...base, status: 'missing', reason_code: 'credential_missing' }); continue; }
+      try {
+        const response = await fetch('https://api.github.com/user', { method: 'GET', redirect: 'error',
+          headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'fleet-mcp-preflight', Accept: 'application/vnd.github+json' },
+          signal: AbortSignal.timeout(5000) });
+        await response.body?.cancel();
+        checks.push({ ...base, status: response.ok ? 'live' : response.status === 401 ? 'expired' : 'unknown',
+          reason_code: response.ok ? 'ok' : response.status === 401 ? 'credential_expired' : 'error' });
+      } catch { checks.push({ ...base, status: 'unknown', reason_code: 'error' }); }
+      continue;
+    }
+    const checkoutId = need.startsWith('checkout:') ? need.slice('checkout:'.length) : null;
+    const checkout = checkoutId ? await env.DB.prepare('SELECT * FROM checkout_states WHERE machine_id = ? AND checkout_id = ?')
+      .bind(account.machine_id, checkoutId).first<Record<string, any>>() : null;
+    if ((!checkoutId && !PROBES.includes(need)) || (checkoutId && (!checkout || !visibleRepo(c, checkout.repo)))
+      || account.credential_profile_id !== 'default') {
+      checks.push({ ...base, status: 'unknown', reason_code: 'unsupported' }); continue;
+    }
+    if (!conn || conn.connector_status !== 'fresh') {
+      checks.push({ ...base, status: 'unknown', reason_code: 'connector_offline', connector_status: conn?.connector_status ?? 'offline' }); continue;
+    }
+    const kind = checkoutId ? 'checkout_state' : 'probe';
+    const params = checkoutId ? { repo: checkout!.repo } : { probe: need };
+    const requestedJob = input.job_ids?.[need];
+    if (requestedJob !== undefined) {
+      if (typeof requestedJob !== 'string' || !/^[a-f0-9-]{36}$/.test(requestedJob)) throw new CoreError(400, 'invalid_input');
+      const job = await env.DB.prepare(`SELECT * FROM connector_jobs WHERE job_id = ? AND tenant_id = ? AND namespace_id = ? AND machine_id = ? AND kind = ?`)
+        .bind(requestedJob, c.tenantId, c.namespaceId, account.machine_id, kind).first<Record<string, any>>();
+      if (!job || job.params_json !== JSON.stringify(params)) throw new CoreError(404, 'job_not_found');
+      const observed = checkoutId ? checkout : await env.DB.prepare('SELECT * FROM probe_results WHERE machine_id = ? AND probe = ?')
+        .bind(account.machine_id, need).first<Record<string, any>>();
+      const fresh = job.status === 'done' && observed && observed.source_observed_at >= job.created_at
+        && Date.parse(observed.source_observed_at) <= now.getTime()
+        && now.getTime() - Date.parse(observed.source_observed_at) <= STALE_AFTER_S * 1000;
+      checks.push({ ...base, job_id: requestedJob, status: fresh ? (checkoutId ? 'live' : observed.status) : 'unknown',
+        reason_code: fresh ? (checkoutId ? 'ok' : observed.reason_code) : Date.parse(job.expires_at) <= now.getTime() ? 'timeout'
+          : ['failed', 'refused', 'unavailable'].includes(job.status) ? 'error' : job.status === 'unsupported' ? 'unsupported' : 'probe_pending',
+        source_observed_at: observed?.source_observed_at ?? null, connector_status: conn.connector_status });
+      continue;
+    }
+    const jobId = crypto.randomUUID(), at = now.toISOString();
+    await env.DB.prepare(`INSERT INTO connector_jobs (job_id,tenant_id,namespace_id,machine_id,kind,params_json,status,attempts,max_attempts,expires_at,created_at,updated_at)
+      VALUES (?,?,?,?,?,?,'queued',0,3,?,?,?)`).bind(jobId, c.tenantId, c.namespaceId, account.machine_id, kind, JSON.stringify(params),
+        new Date(now.getTime() + 60000).toISOString(), at, at).run();
+    await applyOutbox(env, c, now).catch(() => {});
+    checks.push({ ...base, job_id: jobId, status: 'unknown', reason_code: 'probe_pending', connector_status: conn.connector_status });
+  }
+  return { body: { account: input.account, go: checks.every(x => x.status === 'live'), checks,
+    blocked_needs: checks.filter(x => x.status !== 'live').map(x => x.need), meta: { served_at: now.toISOString() } }, targetId: input.account };
 }

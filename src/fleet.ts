@@ -62,11 +62,13 @@ export async function fleetGet(env: Env,c: Caller,p: URLSearchParams,now: Date):
 }
 export async function fleetEvents(env: Env,c: Caller,from: number) {
   const allowed=repos(c); if(!allowed.length) return [];
-  return (await env.DB.prepare(`SELECT e.seq,e.kind,e.name,e.version,e.change_kind,e.created_at,e.source_observed_at,e.source_repo
+  return (await env.DB.prepare(`SELECT e.seq,e.kind,e.name,e.version,e.change_kind,e.created_at,e.source_observed_at,e.source_repo,e.job_status
     FROM change_events e WHERE e.tenant_id=? AND e.namespace_id=? AND e.seq>?
-    AND e.source_repo IN (${allowed.map(()=>'?').join(',')}) AND (e.kind='fleet_event' OR (e.kind='issue' AND ?=1))
+    AND e.source_repo IN (${allowed.map(()=>'?').join(',')}) AND (e.kind IN ('fleet_event','connector_job') OR (e.kind='issue' AND ?=1))
     AND (e.kind!='fleet_event' OR EXISTS (SELECT 1 FROM fleet_events f JOIN machines m ON m.machine_id=f.machine_id
       WHERE f.change_seq=e.seq AND m.revoked_at IS NULL AND m.tenant_id=e.tenant_id AND m.namespace_id=e.namespace_id))
+    AND (e.kind!='connector_job' OR EXISTS (SELECT 1 FROM connector_jobs j JOIN machines m ON m.machine_id=j.machine_id
+      WHERE j.job_id=e.name AND j.tenant_id=e.tenant_id AND j.namespace_id=e.namespace_id AND m.revoked_at IS NULL))
     ORDER BY e.seq LIMIT 100`).bind(c.tenantId,c.namespaceId,from,...allowed,c.capabilities.includes('issue:read')?1:0).all<any>()).results;
 }
 export async function fleetChanges(env: Env,c: Caller,p: URLSearchParams,now: Date): Promise<Outcome> {

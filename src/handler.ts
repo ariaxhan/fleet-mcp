@@ -18,8 +18,8 @@ export interface Env {
 }
 import { authenticate, writeAudit, writeCompletionAudit, PolicyUnavailable, type Caller } from './auth';
 import { publishDoc, deleteDoc, docHistory, getDoc, changes, CoreError, type Outcome } from './core';
-import { authenticateMachine, ingest, fleetStatus, fileCompare, type Machine } from './connector';
-import { enqueueJob, recallLearn, readJob, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
+import { authenticateMachine, ingest, fleetStatus, fleetPreflight, fileCompare, type Machine } from './connector';
+import { enqueueJob, recallLearn, readJob, fleetListJobs, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
 
 import { issueGet, issueList, issueChanges, githubWebhook, reconcile } from './issues';
 import { issueComment } from './issue-writes';
@@ -95,6 +95,12 @@ const ROUTES: Record<string, { method: string; operation: string;
   '/v1/docs/history': { method: 'GET', operation: 'exemplar_history', run: (env, c, _r, u, now) => docHistory(env, c, u.searchParams.get('name'), now) },
   '/v1/changes': { method: 'GET', operation: 'doc_what_changed_since', run: (env, c, _r, u, now) =>
     changes(env, c, u.searchParams.get('cursor'), now) },
+  '/v1/fleet/preflight': { method:'POST', operation:'fleet_preflight', run:async(e,c,r,_u,n)=>{
+    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+    return fleetPreflight(e,c,input,n);
+  } },
+  '/v1/fleet/jobs': { method:'GET', operation:'fleet_list_jobs', run:(e,c,_r,u,n)=>fleetListJobs(e,c,n,u.searchParams) },
+  '/v1/fleet/job': { method:'GET', operation:'fleet_get_job', run:(e,c,_r,u,n)=>readJob(e,c,u.searchParams,n,true) },
   '/v1/fleet/get': { method:'GET', operation:'fleet_get_flight', run:(e,c,_r,u,n)=>fleetGet(e,c,u.searchParams,n) },
   '/v1/fleet/list': { method:'GET', operation:'fleet_list_flights', run:(e,c,_r,u,n)=>fleetList(e,c,u.searchParams,n) },
   '/v1/fleet/changes': { method:'GET', operation:'fleet_what_changed_since', run:(e,c,_r,u,n)=>fleetChanges(e,c,u.searchParams,n) },

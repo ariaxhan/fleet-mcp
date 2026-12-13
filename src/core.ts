@@ -126,7 +126,7 @@ export const OUTBOX_BACKOFF_BASE_S = 2, OUTBOX_BACKOFF_CAP_S = 300; // Design de
 export async function applyOutbox(env: Env, c: Caller, now: Date): Promise<{ applied: number; failed: number }> {
   const { results } = await env.DB.prepare(`SELECT o.seq, o.attempts, e.kind, e.name, e.change_kind, v.content_hash, v.status FROM outbox o
     JOIN change_events e ON e.seq = o.seq
-    JOIN versions v ON v.tenant_id = e.tenant_id AND v.namespace_id = e.namespace_id AND v.kind = e.kind
+    LEFT JOIN versions v ON v.tenant_id = e.tenant_id AND v.namespace_id = e.namespace_id AND v.kind = e.kind
       AND v.name = e.name AND v.version = e.version
     WHERE o.applied_at IS NULL AND (o.next_attempt_at IS NULL OR o.next_attempt_at <= ?)
       AND e.tenant_id = ? AND e.namespace_id = ? ORDER BY o.seq LIMIT ?`)
@@ -134,12 +134,21 @@ export async function applyOutbox(env: Env, c: Caller, now: Date): Promise<{ app
   let applied = 0, failed = 0;
   for (const row of results) {
     try {
-      // Pointer-derived copies are evicted on every change (write-through); bodies are immutable by hash.
-      await copyInvalidate(env, c, 'doc_body', `${row.name}/delta/`);
-      if (row.change_kind !== 'deleted') {
-        const obj = await env.BLOBS.get(blobKey(c, row.content_hash));
-        if (!obj) throw new Error('blob_missing');
-        await env.CACHE.put(blobKey(c, row.content_hash), await obj.arrayBuffer());
+      if (row.kind === 'fleet_event' || row.kind === 'connector_job') {
+        if (!env.FLEET_WAIT) throw new Error('wait_unavailable');
+        const name = JSON.stringify([c.tenantId, c.namespaceId]);
+        const response = await env.FLEET_WAIT.get(env.FLEET_WAIT.idFromName(name)).fetch('https://wait/notify', {
+          method: 'POST', body: JSON.stringify({ seq: row.seq }),
+        });
+        if (!response.ok) throw new Error('wait_notification_failed');
+      } else {
+        // Pointer-derived copies are evicted on every change (write-through); bodies are immutable by hash.
+        await copyInvalidate(env, c, 'doc_body', `${row.name}/delta/`);
+        if (row.change_kind !== 'deleted') {
+          const obj = await env.BLOBS.get(blobKey(c, row.content_hash));
+          if (!obj) throw new Error('blob_missing');
+          await env.CACHE.put(blobKey(c, row.content_hash), await obj.arrayBuffer());
+        }
       }
       await env.DB.prepare('UPDATE outbox SET applied_at = ?, last_error = NULL WHERE seq = ?').bind(now.toISOString(), row.seq).run();
       applied++;
