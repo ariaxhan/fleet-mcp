@@ -35,7 +35,7 @@ import { handleMcp, MCP_PROTOCOL } from './mcp';
 import { startAttempt, saveCheckpoint, resume, cancelAttempt, finishAttempt, runHistory, listSessions } from './handoff';
 import { ingestVerification, verificationCheck, verificationGet, verificationList } from './verification';
 import { verifyDeployStatus, verifyLiveCheck } from './verification-deploy';
-import { renderCall, getRender } from './render';
+import { renderCall, getRender, renderCancel, renderUsage } from './render';
 import { LIMITS, admit, withDeadline, correlationOf, record, metrics } from './ops';
 
 import { tokenAdminRoutes } from './token-admin';
@@ -95,6 +95,7 @@ const ROUTES: Record<string, { method: string; operation: string;
   '/v1/verify/deploy-status': { method:'POST', operation:'verify_deploy_status', run:async(e,c,r,_u,n)=>verifyDeployStatus(e,c,await r.json(),n) },
   '/v1/verify/live-check': { method:'POST', operation:'verify_live_check', run:async(e,c,r,_u,n)=>verifyLiveCheck(e,c,await r.json(),n) },
   '/v1/verify/check': { method:'POST', operation:'verify_check', run:async(e,c,r,_u,n)=>verificationCheck(e,c,await r.json(),n) },
+  '/v1/render/usage': { method:'GET', operation:'verify_render_usage', run:async(e,c)=>renderUsage(e,c) },
   '/v1/render/jobs': { method:'POST', operation:'verify_render', run:async(e,c,r)=>renderCall(e,c,await r.json()) },
   '/v1/issues/comment': { method:'POST', operation:'issue_comment', run:async(e,c,r,_u,n)=> {
     let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
@@ -268,6 +269,17 @@ async function route(request: Request, env: Env, correlationId: string): Promise
   if(path === '/mcp') return handleMcp(request,env,handle);
   const signed = CONNECTOR_ROUTES[path];
   if (signed) return request.method === signed[0] ? connectorIngest(request, env, signed[1], signed[2], correlationId) : json({ error: 'method_not_allowed' }, 405);
+  const cancelMatch=/^\/v1\/render\/jobs\/([a-f0-9-]{36})\/cancel$/.exec(path);
+  if(cancelMatch) {
+    if(request.method!=='POST') return json({error:'method_not_allowed'},405);
+    try {
+      const c=await authenticate(request,env,new Date());
+      if(!c) return json({error:'unauthorized'},401);
+      await writeAudit(env,{caller:c,operation:'verify_render_cancel',correlationId,result:'started'},new Date());
+      const o=await renderCancel(env,c,cancelMatch[1]);
+      return json(o.body,o.status??200);
+    } catch(e) { return json({error:e instanceof CoreError?e.code:'policy_unavailable'},e instanceof CoreError?e.status:503); }
+  }
   const renderMatch=/^\/v1\/render\/jobs\/([a-f0-9-]{36})(\/screenshot)?$/.exec(path);
   if(renderMatch) {
     if(request.method!=='GET') return json({error:'method_not_allowed'},405);

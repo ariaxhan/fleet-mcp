@@ -110,3 +110,32 @@ The recovery attempt queued a separate pre-edit compiler-input comparison,
 `cfa46f890fa0c9e67968`, under `/tmp/fleet-23-local-shadow/local-shadows/queue/`.
 Its isolated dependency test failed before the compiler-input implementation.
 The shadow is optional and carries no completion credit without independent review.
+
+## Render
+
+Render lives inside Verify: one `RenderHub` Durable Object per tenant and
+namespace, no standalone service. Routes: `POST /v1/render/jobs` (enqueue),
+`GET /v1/render/jobs/<id>` and `/screenshot`, `POST /v1/render/jobs/<id>/cancel`
+(`cancelled`, `already_complete`, or `not_found`), `GET /v1/render/usage`.
+The capability is `verify:render`. Only the synthetic fixture page renders.
+
+- **States:** queued, running, complete, failed, cancelled. An alarm owns
+  execution after the enqueue response. A running job found after an object
+  restart is failed as `interrupted_data_loss`. A cancelled render is never
+  indexed or cached as a result.
+- **Render identity (PRD 7.5.7, always-observe):** requested and final URL,
+  viewport, state profile id and version (locale, theme), renderer version,
+  browser version as reported by the browser, readiness rule and timeout,
+  normalization version, `full_page`. Every call renders. The hash is over the
+  normalized PNG (animations, transitions, carets frozen); the raw PNG is kept
+  as evidence. A match with the latest render for the same principal and identity
+  returns `cache_status: hit`, `stored_render_id`, and a fresh
+  `last_validated_at`; a changed page stores a new render. A readiness timeout
+  is `ready: false` and fails the job.
+- **Warm pool:** one browser per principal (max 2 warm), least recently used
+  evicted, fresh isolated context per job, all closed when idle.
+- **Quotas (design decisions):** 4 active jobs per principal, 8 per namespace,
+  200 enqueued renders and 1,800,000 browser ms per principal per UTC day.
+- **Cost:** measured browser ms per job and per principal per day, with an
+  estimate at an assumed USD 0.09 per browser hour (an assumption to reconcile
+  against billing, not a billed amount). Reported by `/v1/render/usage` and per job.
