@@ -21,7 +21,9 @@ import { publishDoc, deleteDoc, docHistory, getDoc, changes, CoreError, type Out
 import { authenticateMachine, ingest, fleetStatus, fileCompare, type Machine } from './connector';
 import { enqueueJob, recallLearn, readJob, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
 
-import { issueGet, issueList, githubWebhook, reconcile } from './issues';
+import { issueGet, issueList, issueChanges, githubWebhook, reconcile } from './issues';
+import { issueComment } from './issue-writes';
+import { pullGet, pullList, reconcilePulls } from './pulls';
 import { recallQuery, recallHealth, syncRecall, recallQuarantine } from './recall';
 
 import { fleetGet, fleetList, fleetChanges } from './fleet';
@@ -56,6 +58,13 @@ const ROUTES: Record<string, { method: string; operation: string;
   '/v1/handoff/sessions': { method:'GET', operation:'handoff_list_sessions', run:(e,c,_r,u)=>listSessions(e,c,u.searchParams) },
   '/v1/verify/check': { method:'POST', operation:'verify_check', run:async(e,c,r,_u,n)=>verificationCheck(e,c,await r.json(),n) },
   '/v1/render/jobs': { method:'POST', operation:'verify_render', run:async(e,c,r)=>renderCall(e,c,await r.json()) },
+  '/v1/issues/comment': { method:'POST', operation:'issue_comment', run:async(e,c,r,_u,n)=> {
+    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+    return issueComment(e,c,input,n);
+  } },
+  '/v1/issues/changes': { method:'GET', operation:'issue_what_changed', run:(e,c,_r,u,n)=>issueChanges(e,c,u.searchParams,n) },
+  '/v1/pulls/get': { method:'GET', operation:'pr_get', run:(e,c,_r,u,n)=>pullGet(e,c,u.searchParams,n) },
+  '/v1/pulls/list': { method:'GET', operation:'pr_list', run:(e,c,_r,u,n)=>pullList(e,c,u.searchParams,n) },
   '/v1/issues/get': { method:'GET', operation:'issue_get', run:(e,c,_r,u,n)=>issueGet(e,c,u.searchParams,n) },
   '/v1/issues/list': { method:'GET', operation:'issue_list', run:(e,c,_r,u,n)=>issueList(e,c,u.searchParams,n) },
   '/v1/recall/query': { method:'GET', operation:'recall_query', run:(e,c,_r,u,n)=>recallQuery(e,c,u.searchParams,n) },
@@ -66,7 +75,10 @@ const ROUTES: Record<string, { method: string; operation: string;
   } },
   '/admin/sync/github': { method:'POST', operation:'github_reconcile', run:async(e,c,_r,u)=> {
     if(!c.capabilities.includes('admin')) throw new CoreError(403,'forbidden');
-    return {body:await reconcile(e,c,u.searchParams.get('repo')??'')};
+    const repo=u.searchParams.get('repo')??'';
+    const issues=await reconcile(e,c,repo);
+    const pulls=await reconcilePulls(e,c,repo);
+    return {body:{...issues,pulls}};
   } },
   '/v1/docs/get': { method: 'GET', operation: 'exemplar_get_doc', run: (env, c, _r, u, now) => getDoc(env, c, {
     name: u.searchParams.get('name'), version: u.searchParams.get('version'), since_version: u.searchParams.get('since_version'),

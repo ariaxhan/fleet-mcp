@@ -1,0 +1,51 @@
+{
+  "purpose": "functional acceptance, not benchmark",
+  "observed_at": "2026-12-13T00:32:38.340Z",
+  "checks": [
+    {
+      "name": "real_issue_durable_read_and_cache",
+      "number": 21,
+      "version": 1,
+      "meta": {
+        "content_hash": "a3d035ed45241ab0d41e9ad4d78016ea115938c73e8cc261f0431b8e6deb02e0",
+        "version": 1,
+        "cache_status": "bypass",
+        "served_at": "2026-12-13T00:32:38.938Z",
+        "source_observed_at": "2026-12-13T00:32:38.355Z",
+        "last_validated_at": "2026-12-13T00:32:38.355Z",
+        "computed_at": "2026-12-13T00:32:38.937Z",
+        "source": "github+d1"
+      }
+    },
+    {
+      "name": "signed_webhook_revalidation_real_issue",
+      "status": 200
+    },
+    {
+      "name": "real_repo_PR_sweep",
+      "repo": "ariaxhan/fleet-mcp",
+      "total_count": 0,
+      "coverage": "complete"
+    },
+    {
+      "name": "real_PR_snapshot",
+      "repo": "ariaxhan/nexus-office",
+      "number": 1567,
+      "head_sha": "229ff382642ccdffd9a01db4c3e068829e10397b",
+      "files": 1,
+      "reviews": 0,
+      "checks": 2,
+      "meta": {
+        "content_hash": "49147c948fda0a993aedb460122e7eb1931cfd9c2e9e0055fedb158ec65f223a",
+        "version": 1,
+        "cache_status": "bypass",
+        "source": "github+d1",
+        "served_at": "2026-12-13T00:32:40.284Z",
+        "source_observed_at": "2026-12-13T00:32:39.579Z",
+        "last_validated_at": "2026-12-13T00:32:39.579Z",
+        "computed_at": "2026-12-13T00:32:40.284Z"
+      }
+    }
+  ],
+  "pass": true
+}

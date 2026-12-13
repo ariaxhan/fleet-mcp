@@ -9,14 +9,18 @@ type Props = Record<string, { type: string; description?: string; properties?: u
 const string = { type: 'string' }, number = { type: 'number' }, boolean = { type: 'boolean' };
 const tool = (name: string, path: string, capability: string, properties: Props, required: string[] = [], post = false) =>
   ({ name, path, capability, post, description: `Personal-project ${name}. Uses the protected HTTP route and its authorization, freshness and audit rules.`,
-    annotations: {readOnlyHint:!post||name==='fleet_wait_for',destructiveHint:false,idempotentHint:!post,openWorldHint:false},
+    annotations: {readOnlyHint:!post||name==='fleet_wait_for',destructiveHint:false,idempotentHint:!post||name==='issue_comment',openWorldHint:false},
     inputSchema: { type: 'object', properties, required, additionalProperties: false } });
 const freshness = { max_age_s: number, allow_stale: boolean, consistency: string };
 export const MCP_TOOLS = [
   tool('exemplar_get_doc','/v1/docs/get','context:read',{name:string,version:number,since_version:number,...freshness},['name']),
   tool('doc_what_changed','/v1/changes','context:read',{cursor:string}),
   tool('issue_get','/v1/issues/get','issue:read',{repo:string,number:number,include_comments:boolean,since_version:number,...freshness},['repo','number']),
-  tool('issue_list','/v1/issues/list','issue:read',{repo:string,state:string,...freshness},['repo']),
+  tool('issue_list','/v1/issues/list','issue:read',{repo:string,state:string,labels:string,assignee:string,updated_since:string,limit:number,...freshness},['repo']),
+  tool('issue_what_changed','/v1/issues/changes','issue:read',{repo:string,cursor:string},['repo']),
+  tool('issue_comment','/v1/issues/comment','issue:comment',{repo:string,number:number,body:string,idempotency_key:string},['repo','number','body','idempotency_key'],true),
+  tool('pr_get','/v1/pulls/get','issue:read',{repo:string,number:number,since_version:number,...freshness},['repo','number']),
+  tool('pr_list','/v1/pulls/list','issue:read',{repo:string,state:string,head:string,base:string,limit:number,...freshness},['repo']),
   tool('recall_query','/v1/recall/query','recall:read',{query:string,kinds:string,limit:number,include_quarantined:boolean,...freshness},['query']),
   tool('recall_learn','/v1/recall/learn','recall:write',{kind:string,what:string,why:string,source:string,supersedes:string,idempotency_key:string,machine_id:string},['kind','what','why'],true),
   tool('recall_quarantine','/v1/recall/quarantine','recall:flag',{lesson_id:string,action:{type:'string',enum:['flag','quarantine','release']},reason:string,idempotency_key:string},['lesson_id','action','reason'],true),
@@ -122,14 +126,21 @@ export async function handleMcp(request: Request, env: Env, dispatch: Dispatch):
   if(msg.method==='ping') return reply(result(id,{}));
   if(msg.method==='tools/list') return reply(result(id,{tools:allowed.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))}));
   if(msg.method==='resources/list') return reply(result(id,{resources:[]}));
-  if(msg.method==='resources/templates/list') return reply(result(id,{resourceTemplates:caller.capabilities.includes('context:read')?
-    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'}]:[]}));
+  if(msg.method==='resources/templates/list') return reply(result(id,{resourceTemplates:(caller.capabilities.includes('context:read')?
+    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[])}));
   if(msg.method==='resources/read') {
-    if(typeof params.uri!=='string'||!params.uri.startsWith('doc://')||!caller.capabilities.includes('context:read'))
-      return reply(error(id,-32602,'Unsupported resource'));
-    let name: string;
-    try { name=decodeURIComponent(params.uri.slice(6)); } catch { return reply(error(id,-32602,'Invalid resource URI')); }
-    const response=await invoke(request,env,dispatch,MCP_TOOLS[0],{name});
+    if(typeof params.uri!=='string') return reply(error(id,-32602,'Unsupported resource'));
+    let selected:typeof MCP_TOOLS[number]|undefined,args:Record<string,unknown>;
+    if(params.uri.startsWith('doc://')&&caller.capabilities.includes('context:read')) {
+      try { args={name:decodeURIComponent(params.uri.slice(6))}; } catch { return reply(error(id,-32602,'Invalid resource URI')); }
+      selected=MCP_TOOLS[0];
+    } else {
+      const match=/^(issue|pr):\/\/([^/]+\/[^/]+)\/([1-9]\d{0,8})$/.exec(params.uri);
+      if(!match||!caller.capabilities.includes('issue:read')) return reply(error(id,-32602,'Unsupported resource'));
+      selected=MCP_TOOLS.find(t=>t.name===(match[1]==='issue'?'issue_get':'pr_get'));
+      args={repo:match[2],number:Number(match[3])};
+    }
+    const response=await invoke(request,env,dispatch,selected!,args!);
     if(!response.ok) return reply(error(id,-32002,`Resource read failed (${response.status})`));
     return reply(result(id,{contents:[{uri:params.uri,mimeType:'application/json',text:await response.text()}]}));
   }
