@@ -1,0 +1,699 @@
+{
+  "checked_at": "2026-12-13T06:22:10Z",
+  "origin": "https://mcp.ariaxhan.com",
+  "version": {
+    "status": 200,
+    "body": {
+      "commit": "d265624219bdf2e0eb9d685aaa74b7e1ad98ffdc",
+      "build_time": "2026-12-13T05:32:00.355Z",
+      "environment": "production",
+      "stage": "shared-core-v1",
+      "mcp_protocol": "2025-06-18",
+      "ops": true
+    }
+  },
+  "probes": {
+    "issue_26_control_plane": {
+      "token_issue": {
+        "status": 201,
+        "token_id": "f3f1889f2c89209f1115f9791d8daa00",
+        "secret_available": true,
+        "has_token": true
+      },
+      "token_issue_replay": {
+        "status": 200,
+        "replayed": true,
+        "secret_available": false,
+        "token_omitted": true
+      },
+      "token_get": {
+        "status": 200,
+        "token_id": "f3f1889f2c89209f1115f9791d8daa00",
+        "principal_id": "probe:g2-verify",
+        "revoked_at": null
+      },
+      "allowlist": {
+        "add_repo": 200,
+        "add_doc": 200,
+        "list_count": 2,
+        "doc_read_when_allowed": 404,
+        "remove_doc": 200,
+        "doc_read_after_remove": 404,
+        "remove_repo": 200
+      },
+      "lifecycle": {
+        "rotate_status": 201,
+        "rotated_token_id": "0859c12f7bcb6e9645f119a70208f625",
+        "predecessor_401": 401,
+        "revoke_status": 200,
+        "revoked_401": 401
+      },
+      "sync_coverage": {
+        "github": {
+          "status": 200,
+          "body": {
+            "target": "github",
+            "coverage": "complete",
+            "repos": [
+              {
+                "repo": "ariaxhan/fleet-mcp",
+                "issues": {
+                  "covered_through": "2026-12-13T06:15:45.124Z",
+                  "reconciled_at": "1970-01-01T00:00:00Z"
+                },
+                "pulls": {
+                  "covered_through": "2026-12-13T06:15:45.124Z",
+                  "reconciled_at": "1970-01-01T00:00:00Z"
+                },
+                "coverage": "complete"
+              }
+            ],
+            "correlation_id": "2c1507d3-3047-4c8c-8c28-5914e75433be"
+          }
+        },
+        "agentdb": {
+          "status": 200,
+          "body": {
+            "target": "agentdb",
+            "coverage": "snapshot",
+            "advanced": false,
+            "source_db": "ariaxhan/fleet-mcp/_meta/agentdb/agent.db",
+            "sync_cursor": {
+              "source_observed_at": "2026-12-13T05:29:08.595350+00:00",
+              "generation": 7,
+              "content_hash": "01bad7fd0146f24c918e3a906cdd409907460e3268f89aa669dbe4ae9128457d"
+            },
+            "correlation_id": "effc0b94-d44f-40a3-962b-b0a95db53a75"
+          }
+        }
+      },
+      "audit": {
+        "status": 200,
+        "entry_count": 20,
+        "leaks_probe_secret": false,
+        "leaks_rot_secret": false,
+        "leaks_admin_secret": false,
+        "sample_operations": [
+          "exemplar_get_doc",
+          "exemplar_get_doc",
+          "ref_publish",
+          "ref_publish",
+          "exemplar_get_doc",
+          "exemplar_get_doc"
+        ]
+      }
+    },
+    "issue_19_exemplar_brief": {
+      "docs_list": {
+        "status": 200,
+        "count": 0,
+        "keys": [
+          "resources",
+          "meta",
+          "correlation_id"
+        ]
+      },
+      "exemplars_list": {
+        "status": 200,
+        "body": {
+          "resources": [],
+          "meta": {
+            "served_at": "2026-12-13T06:22:16.533Z",
+            "source": "d1",
+            "cache_status": "bypass"
+          },
+          "correlation_id": "ebddafd0-9269-4ddd-a822-756926005db7"
+        }
+      },
+      "brief": {
+        "brief_id": "g2-prod-probe-1797142936",
+        "create": {
+          "status": 201,
+          "body": {
+            "id": "g2-prod-probe-1797142936",
+            "version": 1,
+            "content_hash": "64186066ab6673f5d500187ab6c350ab22ab61bc2ee1ea79cbd87da242e1d6a6",
+            "uri": "brief://g2-prod-probe-1797142936",
+            "correlation_id": "37adeb45-41cc-4d5d-acfa-91ca9b073a57"
+          }
+        },
+        "get_v1": {
+          "status": 200,
+          "version": 1
+        },
+        "revise_v2": {
+          "status": 201,
+          "body": {
+            "id": "g2-prod-probe-1797142936",
+            "version": 2,
+            "content_hash": "a93ba9446a6aeb6bb0987bef38628826aaa08a901fc3dd78b4a48cbfb2c6a7c9",
+            "correlation_id": "3a631ce1-ec5c-447d-bd22-79c70e9bc793"
+          }
+        },
+        "get_delta_since_1": {
+          "status": 200,
+          "version": 2,
+          "has_delta_or_body": true
+        },
+        "record_run": {
+          "status": 201,
+          "body": {
+            "brief_id": "g2-prod-probe-1797142936",
+            "brief_version": 2,
+            "n": 1,
+            "uri": "run://g2-prod-probe-1797142936/1",
+            "correlation_id": "47ce9d0f-78da-4658-822f-4712a9fadb99"
+          }
+        },
+        "version_unchanged_after_run": true,
+        "history": {
+          "status": 200,
+          "run_count": 1
+        },
+        "list": {
+          "status": 200,
+          "count": 1
+        }
+      }
+    },
+    "issue_21_issue_context": {
+      "issue_list": {
+        "status": 200,
+        "count": 5,
+        "meta": {
+          "content_hash": "aa97bb028bceed16b47ae81399103fb43ad4bd1a52c125da0a4241e0727d0040",
+          "version": "aa97bb028bceed16b47ae81399103fb43ad4bd1a52c125da0a4241e0727d0040",
+          "cache_status": "bypass",
+          "source": "github+d1",
+          "served_at": "2026-12-13T06:22:21.782Z",
+          "source_observed_at": "2026-12-13T06:22:20.746Z",
+          "last_validated_at": "2026-12-13T06:22:21.737Z",
+          "computed_at": "2026-12-13T06:22:21.737Z"
+        }
+      },
+      "issue_get_21": {
+        "status": 200,
+        "number": 21,
+        "state": "open",
+        "meta": {
+          "content_hash": "a3d035ed45241ab0d41e9ad4d78016ea115938c73e8cc261f0431b8e6deb02e0",
+          "version": 11,
+          "cache_status": "bypass",
+          "served_at": "2026-12-13T06:22:22.786Z",
+          "source_observed_at": "2026-12-13T06:22:22.124Z",
+          "last_validated_at": "2026-12-13T06:22:22.124Z",
+          "computed_at": "2026-12-12T23:57:11.365Z",
+          "source": "github+d1"
+        }
+      },
+      "issue_changes": {
+        "status": 200,
+        "keys": [
+          "bootstrap",
+          "resources",
+          "events",
+          "unchanged",
+          "next_cursor",
+          "has_more",
+          "meta",
+          "coverage",
+          "covered_through",
+          "correlation_id"
+        ],
+        "event_count": 0
+      },
+      "pr_list": {
+        "status": 200,
+        "count": 0,
+        "meta": {
+          "content_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "version": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "cache_status": "hit",
+          "source": "github+d1",
+          "served_at": "2026-12-13T06:22:24.169Z",
+          "source_observed_at": "2026-12-13T06:22:23.474Z",
+          "last_validated_at": "2026-12-13T06:22:23.786Z",
+          "computed_at": "2026-12-13T06:22:23.786Z"
+        },
+        "error": null
+      }
+    },
+    "issue_23_verify": {
+      "list_checks": {
+        "status": 200,
+        "checks": [
+          "json-parse",
+          "em-dash-scan",
+          "copy-slot-scan",
+          "md5",
+          "fleet-mcp-typecheck"
+        ]
+      },
+      "pure_check_first": {
+        "status": 200,
+        "passed": true,
+        "cache_status": "miss",
+        "identity_hash": "3aa62a33df994d09fe021f0cf0a00c40fdbc0348bae692f77cdb597b3b343324"
+      },
+      "pure_check_second": {
+        "status": 200,
+        "passed": true,
+        "cache_status": "hit"
+      },
+      "pure_check_adversarial_mutated": {
+        "status": 200,
+        "passed": true,
+        "cache_status": "miss"
+      },
+      "verify_get_by_hash": {
+        "status": 200,
+        "cache_status": "hit"
+      },
+      "deploy_status_mutable_rejected": {
+        "status": 400,
+        "body": {
+          "error": "immutable_deployment_required",
+          "correlation_id": "72054959-4505-4de6-b867-9b76b2f38644"
+        }
+      }
+    },
+    "issue_24_render": {
+      "usage_before": {
+        "status": 200,
+        "body": {
+          "principal_id": "admin:studio",
+          "today": {
+            "day": "2026-12-13",
+            "enqueued": 0,
+            "complete": 0,
+            "failed": 0,
+            "cancelled": 0,
+            "hits": 0,
+            "browser_ms": 0,
+            "est_cost_usd": 0
+          },
+          "days": [],
+          "total_browser_ms": 0,
+          "total_est_cost_usd": 0,
+          "quota": {
+            "active_limit": 4,
+            "daily_renders": 200,
+            "daily_browser_ms": 1800000,
+            "daily_renders_remaining": 200,
+            "daily_browser_ms_remaining": 1800000
+          },
+          "cost_basis": {
+            "browser_hour_usd": 0.09,
+            "kind": "design assumption applied to measured browser milliseconds, not a billed amount"
+          },
+          "correlation_id": "7655f35c-9d82-4bb7-9074-456ec5b17dd6"
+        }
+      },
+      "enqueue_1": {
+        "status": 202,
+        "id": null,
+        "state": "queued",
+        "error": null
+      },
+      "job_1_final": null,
+      "usage_after": {
+        "status": 200,
+        "body": {
+          "principal_id": "admin:studio",
+          "today": {
+            "day": "2026-12-13",
+            "enqueued": 2,
+            "complete": 0,
+            "failed": 0,
+            "cancelled": 0,
+            "hits": 0,
+            "browser_ms": 0,
+            "est_cost_usd": 0
+          },
+          "days": [
+            {
+              "day": "2026-12-13",
+              "enqueued": 2,
+              "complete": 0,
+              "failed": 0,
+              "cancelled": 0,
+              "hits": 0,
+              "browser_ms": 0,
+              "est_cost_usd": 0
+            }
+          ],
+          "total_browser_ms": 0,
+          "total_est_cost_usd": 0,
+          "quota": {
+            "active_limit": 4,
+            "daily_renders": 200,
+            "daily_browser_ms": 1800000,
+            "daily_renders_remaining": 198,
+            "daily_browser_ms_remaining": 1800000
+          },
+          "cost_basis": {
+            "browser_hour_usd": 0.09,
+            "kind": "design assumption applied to measured browser milliseconds, not a billed amount"
+          },
+          "correlation_id": "7720b00d-e03e-4a4b-b8ee-16c25ac60e4e"
+        }
+      }
+    },
+    "followup": {
+      "docs_list": {
+        "status": 200,
+        "resources": [
+          "ariaxhan/fleet-mcp/AGENTS.md",
+          "ariaxhan/fleet-mcp/PRD.md"
+        ]
+      },
+      "verify_em_dash_fail": {
+        "status": 200,
+        "passed": false,
+        "cache_status": "miss",
+        "records": [
+          {
+            "check": "em-dash-scan",
+            "passed": false,
+            "evidence": {
+              "count": 1,
+              "first_failing_line": 1
+            }
+          },
+          {
+            "check": "json-parse",
+            "passed": true,
+            "evidence": {}
+          }
+        ]
+      },
+      "render_enqueue_1": {
+        "status": 202,
+        "body": {
+          "render_id": "bb6dc189-ec26-4cec-8e8f-2f7c3cdad7fc",
+          "state": "queued",
+          "replayed": false,
+          "correlation_id": "912f3430-b338-4812-9f61-95080e626fd2"
+        }
+      },
+      "render_job_1_final": {
+        "render_id": "bb6dc189-ec26-4cec-8e8f-2f7c3cdad7fc",
+        "state": "queued",
+        "replayed": false,
+        "correlation_id": "912f3430-b338-4812-9f61-95080e626fd2"
+      },
+      "render_usage_final": {
+        "status": 200,
+        "body": {
+          "principal_id": "admin:studio",
+          "today": {
+            "day": "2026-12-13",
+            "enqueued": 4,
+            "complete": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "hits": 0,
+            "browser_ms": 19138,
+            "est_cost_usd": 0.000478
+          },
+          "days": [
+            {
+              "day": "2026-12-13",
+              "enqueued": 4,
+              "complete": 2,
+              "failed": 0,
+              "cancelled": 0,
+              "hits": 0,
+              "browser_ms": 19138,
+              "est_cost_usd": 0.000478
+            }
+          ],
+          "total_browser_ms": 19138,
+          "total_est_cost_usd": 0.000478,
+          "quota": {
+            "active_limit": 4,
+            "daily_renders": 200,
+            "daily_browser_ms": 1800000,
+            "daily_renders_remaining": 196,
+            "daily_browser_ms_remaining": 1780862
+          },
+          "cost_basis": {
+            "browser_hour_usd": 0.09,
+            "kind": "design assumption applied to measured browser milliseconds, not a billed amount"
+          },
+          "correlation_id": "9ca47acb-bd6f-4c77-9cd0-d3ebb66d0c14"
+        }
+      }
+    },
+    "render_and_cli_verified": {
+      "render_job_1": {
+        "id": "bb6dc189-ec26-4cec-8e8f-2f7c3cdad7fc",
+        "input": {
+          "idempotency_key": "g2-render-a-51834694-4180-4f40-9a0f-2ecef571eab3",
+          "delay_ms": 0,
+          "marker": "g2-prod-d265624-v2-1797142970",
+          "viewport": {
+            "width": 390,
+            "height": 600,
+            "device_scale_factor": 1
+          },
+          "state": {
+            "id": "g2-probe",
+            "version": "1",
+            "locale": "en-US",
+            "theme": "light"
+          },
+          "full_page": false
+        },
+        "state": "complete",
+        "queued_at": "2026-12-13T06:22:50.515Z",
+        "started_at": "2026-12-13T06:22:50.612Z",
+        "reused": true,
+        "session_id": "94c8965e-5eae-4476-96a8-0e453f1faeb7",
+        "browser_version": "Chrome/152.0.7977.64",
+        "context_id": "7795EB2A6012B64991B2DEA451D58B67",
+        "initial_cookie_count": 0,
+        "ready": true,
+        "raw_screenshot_hash": "3d714b5b0957591579f49cef5f78f7711a9031cebdf535ed692b1af5e0b22f2f",
+        "screenshot_hash": "3d714b5b0957591579f49cef5f78f7711a9031cebdf535ed692b1af5e0b22f2f",
+        "screenshot_bytes": 9656,
+        "render_identity": {
+          "requested_url": "fixture://fleet-mcp/synthetic-html",
+          "final_url": "fixture://fleet-mcp/synthetic-html",
+          "viewport": {
+            "width": 390,
+            "height": 600,
+            "device_scale_factor": 1
+          },
+          "state_profile": {
+            "id": "g2-probe",
+            "version": "1",
+            "locale": "en-US",
+            "theme": "light"
+          },
+          "renderer_version": "fleet-render-v1",
+          "browser": "Chrome/152.0.7977.64",
+          "readiness": {
+            "rule": "fixture status equals ready",
+            "timeout_ms": 30000
+          },
+          "normalization_version": "norm-1",
+          "full_page": false
+        },
+        "render_identity_hash": "9198188ed7c0d54f023e85d8b07610368e1a699d05d34ed2a40d581933d6cb8f",
+        "cache_status": "miss",
+        "context_closed": true,
+        "completed_at": "2026-12-13T06:22:51.921Z",
+        "browser_ms": 1309,
+        "est_cost_usd": 3.3e-05,
+        "last_validated_at": "2026-12-13T06:22:51.921Z",
+        "concurrency_limit": 1,
+        "fixture": "fleet-mcp synthetic HTML",
+        "renderer": "fleet-render-v1",
+        "viewport": {
+          "width": 390,
+          "height": 600,
+          "device_scale_factor": 1
+        },
+        "readiness": {
+          "rule": "fixture status equals ready",
+          "timeout_ms": 30000
+        },
+        "full_page": false
+      },
+      "render_screenshot": {
+        "status": 200,
+        "bytes": 9656,
+        "is_png_magic": true,
+        "sha256": "3d714b5b0957591579f49cef5f78f7711a9031cebdf535ed692b1af5e0b22f2f",
+        "path": "/Users/slowember/Library/Application Support/runner/attempts/2073-1797142582/siblings/fleet-mcp/checkout/docs/gates/evidence/g2-render-prod-2026-12-13.png"
+      },
+      "render_fingerprint_pair": {
+        "first": {
+          "render_id": "c9d80b5e-b757-458c-97f1-7d2aed925ffc",
+          "state": "complete",
+          "cache_status": "miss",
+          "render_identity_hash": "fc91df500782c384faa8f23078a4a82fa3d53ff7673871884e9c459a830825fb",
+          "reused": true,
+          "browser_ms": 1201,
+          "est_cost_usd": 3e-05
+        },
+        "second": {
+          "render_id": "2bfe69f8-2ee0-4579-be28-35a4fe069ed5",
+          "state": "complete",
+          "cache_status": "hit",
+          "render_identity_hash": "fc91df500782c384faa8f23078a4a82fa3d53ff7673871884e9c459a830825fb",
+          "stored_render_id": "c9d80b5e-b757-458c-97f1-7d2aed925ffc",
+          "browser_ms": 908,
+          "matches_hash": true
+        }
+      },
+      "render_cancel": {
+        "enqueue_status": 202,
+        "render_id": "32d3d681-59e1-4b72-810b-bf9d43d6141e",
+        "cancel_status": 200,
+        "body": {
+          "result": "cancelled",
+          "render_id": "32d3d681-59e1-4b72-810b-bf9d43d6141e"
+        }
+      },
+      "render_usage": {
+        "status": 200,
+        "body": {
+          "principal_id": "admin:studio",
+          "today": {
+            "day": "2026-12-13",
+            "enqueued": 7,
+            "complete": 6,
+            "failed": 0,
+            "cancelled": 1,
+            "hits": 1,
+            "browser_ms": 39111,
+            "est_cost_usd": 0.000978
+          },
+          "days": [
+            {
+              "day": "2026-12-13",
+              "enqueued": 7,
+              "complete": 6,
+              "failed": 0,
+              "cancelled": 1,
+              "hits": 1,
+              "browser_ms": 39111,
+              "est_cost_usd": 0.000978
+            }
+          ],
+          "total_browser_ms": 39111,
+          "total_est_cost_usd": 0.000978,
+          "quota": {
+            "active_limit": 4,
+            "daily_renders": 200,
+            "daily_browser_ms": 1800000,
+            "daily_renders_remaining": 193,
+            "daily_browser_ms_remaining": 1760889
+          },
+          "cost_basis": {
+            "browser_hour_usd": 0.09,
+            "kind": "design assumption applied to measured browser milliseconds, not a billed amount"
+          },
+          "correlation_id": "13472bae-7333-4302-b612-43a2c7b32e2b"
+        }
+      },
+      "fleetctl_cli": {
+        "exit_code": 0,
+        "stdout": {
+          "target": "github",
+          "coverage": "complete",
+          "repos": [
+            {
+              "repo": "ariaxhan/fleet-mcp",
+              "issues": {
+                "covered_through": "2026-12-13T06:22:23.078Z",
+                "reconciled_at": "2026-12-13T06:22:23.454Z"
+              },
+              "pulls": {
+                "covered_through": "2026-12-13T06:22:23.474Z",
+                "reconciled_at": "2026-12-13T06:22:23.786Z"
+              },
+              "coverage": "complete"
+            }
+          ],
+          "correlation_id": "ff3999ea-e98a-4874-bd2b-877d94c25a69"
+        }
+      },
+      "doc_get_agents_md": {
+        "status": 200,
+        "version": 1,
+        "bytes": 3457
+      }
+    },
+    "issue_23_workspace_suite": {
+      "sidecar_run_id": "2a515cde-15d4-43a0-b438-f9257c4ef526",
+      "exact_allow_stale": {
+        "status": 200,
+        "body": {
+          "cache_status": "stale",
+          "run_id": "2a515cde-15d4-43a0-b438-f9257c4ef526",
+          "passed": true,
+          "gate_passed": false,
+          "identity": {
+            "environment_hash": "6c4b270783d765aa6cf5e5cb15eb0de38adc602a1af207e4f0890a4096b6e1ca",
+            "lockfile_hash": "14040d1fbbaffae12b20cfc018f8eda669ea98b7a5200125458ee7aa33cdf87a",
+            "repo": "ariaxhan/fleet-mcp",
+            "runtime_hash": "761bdfad6d2557f8c37bdc40dfe30a18d45c511ef44f4cbdbc6dbbef2fac9db6",
+            "suite": "fleet-mcp-typecheck",
+            "suite_version": "1",
+            "tree_hash": "5e9a72c86e57aaf88f90ede0bacea0193ed6ef7f3e16d6a9aa646b43d39bcaab"
+          },
+          "identity_hash": "e36f7d680862baaef0304b2a93847e1d1173b7393a86badbaf838dcd10b1dc55",
+          "evidence": {
+            "exit_code": 0,
+            "output_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "connector_status": "offline",
+          "computed_at": "2026-12-13T06:24:22.755Z",
+          "source_observed_at": "2026-12-13T06:24:13.808Z",
+          "last_validated_at": "2026-12-13T06:24:13.808Z",
+          "served_at": "2026-12-13T06:24:39.028Z",
+          "correlation_id": "e96e4b3f-e147-4842-a812-cda78542614c"
+        }
+      },
+      "exact_gating": {
+        "status": 409,
+        "body": {
+          "error": "freshness_unmet",
+          "source_observed_at": "2026-12-13T06:24:13.808Z",
+          "connector_status": "offline",
+          "reason": "connector_offline",
+          "correlation_id": "7468a245-da14-424c-9c52-a556a7cea8f5"
+        }
+      },
+      "mutated_lockfile_miss": {
+        "status": 200,
+        "body": {
+          "cache_status": "miss",
+          "reason": "identity_not_observed",
+          "identity_hash": "4a012dea998faacb6f8b750fa1f63c19a1c58633e491499dae2bb6141727d36f",
+          "correlation_id": "66d1e8b6-3694-4dad-9bc9-cdfc7aef04e3"
+        }
+      },
+      "forced_rerun_miss": {
+        "status": 200,
+        "body": {
+          "cache_status": "miss",
+          "reason": "sidecar_rerun_required",
+          "identity_hash": "e36f7d680862baaef0304b2a93847e1d1173b7393a86badbaf838dcd10b1dc55",
+          "correlation_id": "2ca6289b-b51a-4012-bbd6-7c20ab7abefd"
+        }
+      }
+    }
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "fleet-mcp",
+      "stage": "shared-core-v1"
+    }
+  }
+}
