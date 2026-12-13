@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy to benchmark/harness/config.json at freeze. model, effort, CLI and arm args freeze in bench-prereg-v1. Values below are the pre-freeze selection recorded in docs/prereg-status.md (2026-12-13).",
+  "codex_bin": "codex",
+  "codex_cli_version": "0.163.0",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "sandbox": "workspace-write",
+  "isolation_args": ["--ignore-user-config"],
+  "arm_args": {
+    "without": [],
+    "with": ["-c", "mcp_servers.fleet.url=\"https://FLEET_MCP_URL_FROZEN_AT_PREREG\""]
+  },
+  "cache_reset_argv": ["node", "scripts/fleetctl.mjs", "cache-reset", "--namespace", "bench-{run_id}", "--json"]
+}

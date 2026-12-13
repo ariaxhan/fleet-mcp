@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""fleet-mcp benchmark harness. Subcommands: plan, run, confirm-tokens, score.
+
+  plan            seeded paired plan: arm order randomized per task, scheduling blocks, repeat runs
+  run             one run: fresh worktree, fixtures, memory snapshot, cache reset receipt, fresh codex agent
+  confirm-tokens  confirm Codex token fields for the pinned model against a raw stream and rollout
+  score           recompute every reported number from raw data (see score.py)
+
+Standard library only. Nothing here runs an experiment by itself: `run` refuses a "with" arm unless the
+git tag bench-prereg-v1 exists (or --selftest, which stamps the record so the scorer excludes it).
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import capture  # noqa: E402
+
+PREREG_TAG = "bench-prereg-v1"
+ARMS = ("with", "without")
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha256_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for ch in iter(lambda: f.read(1 << 20), b""):
+            h.update(ch)
+    return h.hexdigest()
+
+
+def tree_sha256(root):
+    """Content hash of a directory: sorted relative paths plus file bytes. Used for snapshot checks."""
+    h = hashlib.sha256()
+    for dp, dn, fn in os.walk(root):
+        dn.sort()
+        for f in sorted(fn):
+            p = os.path.join(dp, f)
+            h.update(os.path.relpath(p, root).encode() + b"\0")
+            h.update(sha256_file(p).encode() + b"\0")
+    return h.hexdigest()
+
+
+def load(p):
+    with open(p) as f:
+        return json.load(f)
+
+
+def dump(p, obj):
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+    with open(p, "w") as f:
+        json.dump(obj, f, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+# ---------------------------------------------------------------- plan
+
+def make_plan(tasks, seed, block_size=4, repeat_tasks=(), repeats=2):
+    """tasks: list of {task_id, cohort}. Deterministic in (tasks, seed, block_size, repeat_tasks)."""
+    tasks = sorted(tasks, key=lambda t: t["task_id"])
+    rows = []
+    for i, t in enumerate(tasks):
+        rng = random.Random(f"{seed}|order|{t['task_id']}")
+        order = list(ARMS)
+        rng.shuffle(order)
+        extra = repeats if t["task_id"] in repeat_tasks else 0
+        runs = []
+        for rep in range(1 + extra):
+            ord_r = order if rep == 0 else random.Random(f"{seed}|order|{t['task_id']}|{rep}").sample(list(ARMS), 2)
+            for pos, arm in enumerate(ord_r):
+                rid = sha256_bytes(f"{seed}|{t['task_id']}|{arm}|{rep}".encode())[:12]
+                runs.append({"run_id": rid, "arm": arm, "repeat_index": rep, "position": pos})
+        rows.append({"task_id": t["task_id"], "cohort": t["cohort"], "block": i // block_size, "runs": runs})
+    # execution sequence: blocks in order, tasks within a block shuffled by the seed
+    sequence = []
+    for b in sorted({r["block"] for r in rows}):
+        members = [r for r in rows if r["block"] == b]
+        random.Random(f"{seed}|block|{b}").shuffle(members)
+        for r in members:
+            for rep in sorted({x["repeat_index"] for x in r["runs"]}):
+                sequence += [x["run_id"] for x in sorted(r["runs"], key=lambda x: x["position"]) if x["repeat_index"] == rep]
+    plan = {"schema": "fleet-mcp/plan/v1", "seed": seed, "block_size": block_size,
+            "repeat_tasks": sorted(repeat_tasks), "repeats": repeats, "tasks": rows, "sequence": sequence}
+    plan["plan_sha256"] = sha256_bytes(json.dumps({k: v for k, v in plan.items() if k != "plan_sha256"}, sort_keys=True).encode())
+    return plan
+
+
+def find_run(plan, run_id):
+    for t in plan["tasks"]:
+        for r in t["runs"]:
+            if r["run_id"] == run_id:
+                return t, r
+    raise SystemExit(f"run {run_id} not in plan")
+
+
+# ---------------------------------------------------------------- run
+
+def git(*a, cwd=None, check=True):
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=check)
+
+
+def prereg_frozen(repo):
+    return git("rev-parse", "-q", "--verify", f"refs/tags/{PREREG_TAG}", cwd=repo, check=False).returncode == 0
+
+
+def cache_reset(cfg, arm, run_id, outdir):
+    """Cold cache per run. With arm: run the configured reset command, require zero entries in the
+    KV, verification and render stores in the run namespace, archive the receipt. Without arm: no
+    server stores exist; the receipt records that. Any failure aborts the run before launch."""
+    if arm == "without":
+        rec = {"applicable": False, "reason": "no server in the control arm", "at": now()}
+    else:
+        argv = [a.replace("{run_id}", run_id) for a in cfg["cache_reset_argv"]]
+        p = subprocess.run(argv, capture_output=True, text=True, timeout=120)
+        if p.returncode != 0:
+            raise SystemExit(f"cache reset failed: {p.stderr[-300:]}")
+        r = json.loads(p.stdout)
+        for store in ("kv", "verify", "render"):
+            if r.get(f"{store}_entries") != 0:
+                raise SystemExit(f"cache not empty after reset: {store}_entries={r.get(f'{store}_entries')}")
+        rec = {"applicable": True, "namespace": r.get("namespace"), "kv_entries": 0, "verify_entries": 0,
+               "render_entries": 0, "at": now(), "raw": r}
+    dump(os.path.join(outdir, "cache-reset-receipt.json"), rec)
+    return rec
+
+
+def run_one(args):
+    cfg = load(args.config)
+    plan = load(os.path.join(args.root, "plan.json"))
+    task_row, run = find_run(plan, args.run_id)
+    arm = run["arm"]
+    task = load(os.path.join(args.tasks, task_row["task_id"] + ".json"))
+    repo = task["repo"]
+    if arm == "with" and not args.selftest and not prereg_frozen(args.repo or repo):
+        raise SystemExit(f"refusing a 'with' run: tag {PREREG_TAG} does not exist (hard ordering rule)")
+    outdir = os.path.join(args.root, "runs", args.run_id)
+    attempt = args.attempt
+    adir = os.path.join(outdir, f"attempt-{attempt}")
+    if os.path.exists(adir):
+        raise SystemExit(f"{adir} exists: runs and attempts are never overwritten")
+    os.makedirs(adir)
+    work = os.path.join(args.work, args.run_id, f"attempt-{attempt}")
+    if os.path.exists(work):
+        raise SystemExit(f"{work} exists: worktrees are never reused")
+    os.makedirs(work)
+    tree = os.path.join(work, "tree")
+    git("worktree", "add", "--detach", tree, task["start_commit"], cwd=repo)
+    if task.get("fixtures"):
+        shutil.copytree(task["fixtures"], os.path.join(work, "fixtures"))
+    mem = os.path.join(work, "agentdb")
+    if task.get("memory_snapshot"):
+        shutil.copytree(task["memory_snapshot"], mem)
+        got = tree_sha256(mem)
+        if task.get("memory_sha256") and got != task["memory_sha256"]:
+            raise SystemExit(f"memory snapshot hash mismatch: {got} != {task['memory_sha256']}")
+    else:
+        os.makedirs(mem)
+    start_state = {"tree_head": git("rev-parse", "HEAD", cwd=tree).stdout.strip(), "memory_sha256": tree_sha256(mem),
+                   "fixtures_sha256": tree_sha256(os.path.join(work, "fixtures")) if os.path.isdir(os.path.join(work, "fixtures")) else None}
+    receipt = cache_reset(cfg, arm, args.run_id, adir)
+    prompt = task["brief"] + ("\n\n" + task["treatment_prompt_delta"] if arm == "with" else "")
+    argv = [cfg["codex_bin"], "exec", "--json", "--ephemeral", "-m", cfg["model"],
+            "-c", f'model_reasoning_effort="{cfg["reasoning_effort"]}"', "-C", tree, "-s", cfg.get("sandbox", "workspace-write"),
+            *cfg.get("isolation_args", []), *cfg["arm_args"][arm], "-"]
+    if args.selftest and cfg.get("selftest_argv"):
+        argv = [a.replace("{tree}", tree) for a in cfg["selftest_argv"]]
+    env = dict(os.environ, FLEETBENCH_RUN_ID=args.run_id, AGENTDB_DIR=mem)
+    env.pop("FLEETBENCH_ARM", None)
+    t0, mono = now(), time.monotonic()
+    timed_out = False
+    with open(os.path.join(adir, "events.jsonl"), "w") as out, open(os.path.join(adir, "stderr.log"), "w") as err:
+        try:
+            p = subprocess.run(argv, input=prompt, text=True, stdout=out, stderr=err, env=env, cwd=tree,
+                               timeout=task["timeout_s"])
+            code = p.returncode
+        except subprocess.TimeoutExpired:
+            code, timed_out = None, True
+    wall = time.monotonic() - mono
+    t1 = now()
+    with open(os.path.join(adir, "final.diff"), "w") as f:
+        f.write(git("diff", "HEAD", cwd=tree, check=False).stdout)
+    events = capture.read_events(os.path.join(adir, "events.jsonl"))
+    usage, turns = capture.usage_from_events(events)
+    norm = capture.normalize_usage(usage) if usage else None
+    price = load(args.price_file) if args.price_file else None
+    thread = next((e.get("thread_id") for e in events if e.get("type") == "thread.started"), None)
+    tc = capture.tool_calls_from_events(events)
+    verdict = None
+    if task.get("verifier_argv"):
+        v = subprocess.run(task["verifier_argv"], cwd=tree, capture_output=True, text=True, timeout=task.get("verifier_timeout_s", 600))
+        verdict = {"run_id": args.run_id, "correct": v.returncode == 0, "verifier": task["verifier_argv"],
+                   "exit_code": v.returncode, "stdout_tail": v.stdout[-500:], "at": now()}
+        dump(os.path.join(args.root, "verdicts", f"{args.run_id}-a{attempt}.json"), verdict)
+    rec = {"schema": "fleet-mcp/run/v1", "run_id": args.run_id, "attempt": attempt, "task_id": task_row["task_id"],
+           "arm": arm, "cohort": task_row["cohort"], "repeat_index": run["repeat_index"], "block": task_row["block"],
+           "selftest": bool(args.selftest), "model": cfg["model"], "reasoning_effort": cfg["reasoning_effort"],
+           "codex_cli_version": cfg.get("codex_cli_version"), "argv_sha256": sha256_bytes(json.dumps(argv).encode()),
+           "prompt_sha256": sha256_bytes(prompt.encode()), "thread_id": thread, "start": t0, "end": t1,
+           "wall_s": wall, "timeout_s": task["timeout_s"], "timed_out": timed_out, "exit_code": code,
+           "turn_completed_events": turns, "usage_raw": usage, "tokens": norm,
+           "tool_calls": tc, "price": price, "cost_usd": capture.cost_usd(norm, price),
+           "cache_reset": receipt, "start_state": start_state, "worktree": os.path.relpath(work, args.work),
+           "events_sha256": sha256_file(os.path.join(adir, "events.jsonl")),
+           "plan_sha256": plan["plan_sha256"], "ready_for_scoring": usage is not None}
+    dump(os.path.join(adir, "record.json"), rec)
+    git("worktree", "remove", "--force", tree, cwd=repo, check=False)
+    print(json.dumps({"run_id": args.run_id, "attempt": attempt, "total_tokens": (norm or {}).get("total"),
+                      "thread_id": thread, "verdict": (verdict or {}).get("correct")}))
+
+
+# ---------------------------------------------------------------- confirm-tokens
+
+def confirm(args):
+    events = capture.read_events(args.events)
+    roll = None
+    if args.rollout:
+        d = load(args.rollout)
+        roll = d if isinstance(d, list) else capture.read_events(args.rollout)
+    r = capture.confirm_token_fields(events, roll, args.model)
+    r.update({"events_file": args.events, "events_sha256": sha256_file(args.events), "pinned_model": args.model,
+              "pinned_cli": args.cli, "captured_at": now()})
+    if args.out:
+        dump(args.out, r)
+    print(json.dumps(r, indent=1))
+    return 0 if r["confirmed"] else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("plan")
+    p.add_argument("--tasks-file", required=True, help="JSON list of {task_id, cohort}")
+    p.add_argument("--seed", required=True)
+    p.add_argument("--block-size", type=int, default=4)
+    p.add_argument("--repeat-tasks", nargs="*", default=[])
+    p.add_argument("--root", default="benchmark/data")
+    p = sub.add_parser("run")
+    p.add_argument("--run-id", required=True)
+    p.add_argument("--attempt", type=int, default=1)
+    p.add_argument("--root", default="benchmark/data")
+    p.add_argument("--tasks", default="benchmark/tasks")
+    p.add_argument("--config", default="benchmark/harness/config.json")
+    p.add_argument("--work", default="benchmark/work")
+    p.add_argument("--price-file", help="price record observed at run time (see benchmark/prices/README.md)")
+    p.add_argument("--repo")
+    p.add_argument("--selftest", action="store_true")
+    p = sub.add_parser("confirm-tokens")
+    p.add_argument("--events", required=True)
+    p.add_argument("--rollout")
+    p.add_argument("--model", required=True)
+    p.add_argument("--cli")
+    p.add_argument("--out")
+    p = sub.add_parser("score")
+    p.add_argument("--root", default="benchmark/data")
+    p.add_argument("--scored", default="report/scored.json")
+    p.add_argument("--out", help="write here instead of --scored")
+    p.add_argument("--include-selftest", action="store_true", help="test only; refuses to write the real scored.json")
+    p.add_argument("--check", action="store_true", help="recompute and fail if --scored differs")
+    a = ap.parse_args(argv)
+    if a.cmd == "plan":
+        plan = make_plan(load(a.tasks_file), a.seed, a.block_size, a.repeat_tasks)
+        dump(os.path.join(a.root, "plan.json"), plan)
+        print(plan["plan_sha256"])
+    elif a.cmd == "run":
+        run_one(a)
+    elif a.cmd == "confirm-tokens":
+        return confirm(a)
+    elif a.cmd == "score":
+        import score
+        return score.main(a)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

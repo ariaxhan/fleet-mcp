@@ -7,3 +7,4 @@ dist/
 .mcp.json
 artifacts/
 __pycache__/
+benchmark/work/

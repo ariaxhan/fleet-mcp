@@ -1,0 +1,38 @@
+{
+ "captured_at": "2026-12-13T03:09:59.616111+00:00",
+ "confirmed": true,
+ "events_file": "docs/spike/evidence/token-calibration.jsonl",
+ "events_sha256": "6292c804571647bf1fd57a37f98e5fdd4aa542adf2e38b92530d6939b713de29",
+ "fields_ok": true,
+ "fields_present": [
+  "cache_write_input_tokens",
+  "cached_input_tokens",
+  "input_tokens",
+  "output_tokens",
+  "reasoning_output_tokens"
+ ],
+ "model_matches_pinned": true,
+ "model_observed": "gpt-6.1-sol",
+ "normalized": {
+  "cache_read": 12288,
+  "cache_write": 0,
+  "ok": true,
+  "output": 10,
+  "raw_input": 20137,
+  "raw_output": 10,
+  "reasoning_output": 0,
+  "total": 20147,
+  "uncached_input": 7849
+ },
+ "pinned_cli": "codex-cli-0.163.0",
+ "pinned_model": "gpt-6.1-sol",
+ "reconciles": true,
+ "required_fields": [
+  "input_tokens",
+  "cached_input_tokens",
+  "output_tokens",
+  "reasoning_output_tokens"
+ ],
+ "rollout_total_tokens": 20147,
+ "turn_completed_events": 1
+}
