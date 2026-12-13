@@ -1,0 +1,103 @@
+{
+  "implementation_sha256": {
+    "src/core.ts": "efdd2fd7022cd93d7b126532cd8626813ceabfdc9c98f60dc0635904f656605e",
+    "src/brief.ts": "3e16760db148a280b294d9613d15af2e128ad8e0c9d74d0dfc18a016b30677fe",
+    "src/handler.ts": "aec1800ff68afdcceb416670108fc7755d6cb6c777ead836b5a2b9594d95aa72",
+    "src/mcp.ts": "1ce01a97fe042b824d19dc115a9f179b6ce624a5ba3e0311ce3e4ea1d099c31b",
+    "migrations/0018_briefs.sql": "b3dd0a95646a8e997382cb418ed2da5be839349e962edc7cab619bcdfc91894d"
+  },
+  "purpose": "local functional acceptance, not a benchmark or deployment",
+  "observed_at": "2026-12-13T01:31:02.533Z",
+  "source_checkout": "4118d3fc7f5d28c21ec12340eb179a2426ddb43b",
+  "manifest_sha256": "e3fca8f0c5794b2302b0449b2faade15a36877f8696865e9a41b47e18e0031ba",
+  "seed": [
+    {
+      "entry": {
+        "kind": "doc",
+        "source": {
+          "repo": "ariaxhan/fleet-mcp",
+          "commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+          "path": "AGENTS.md"
+        },
+        "sha256": "d4a3d7df7ef581fe12d4e9f081f4f11e1f4b53601dac02d3f4cb6dba192406ae"
+      },
+      "result": {
+        "name": "ariaxhan/fleet-mcp/AGENTS.md",
+        "version": 1,
+        "content_hash": "d4a3d7df7ef581fe12d4e9f081f4f11e1f4b53601dac02d3f4cb6dba192406ae",
+        "change_feed_seq": 1,
+        "correlation_id": "dfda60fe-03fb-46a5-a03b-63dd80760b31"
+      }
+    },
+    {
+      "entry": {
+        "kind": "exemplar",
+        "source": {
+          "repo": "ariaxhan/fleet-mcp",
+          "commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+          "path": "AGENTS.md"
+        },
+        "sha256": "d4a3d7df7ef581fe12d4e9f081f4f11e1f4b53601dac02d3f4cb6dba192406ae",
+        "name": "fleet-agent-rules"
+      },
+      "result": {
+        "name": "fleet-agent-rules",
+        "version": 1,
+        "content_hash": "d4a3d7df7ef581fe12d4e9f081f4f11e1f4b53601dac02d3f4cb6dba192406ae",
+        "change_feed_seq": 2,
+        "correlation_id": "ed16fb1d-4cb8-49cb-9aab-da963151270e"
+      }
+    },
+    {
+      "entry": {
+        "kind": "brief",
+        "source": {
+          "repo": "ariaxhan/fleet-mcp",
+          "commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+          "path": "docs/execution-plan.md"
+        },
+        "sha256": "1abf74c942d3790fee180b89ae851e24d2dc3df0e729768f426aaa39b089df87",
+        "brief": {
+          "goal": "Build Exemplar plus Brief with control-plane publish and revise paths, and seed the corpus from personal repos per the preregistered seed list. (E)",
+          "inputs": [
+            "ariaxhan/fleet-mcp@c8b92695b054ed0262e781e1c28e40bb11b7be2d:docs/execution-plan.md"
+          ],
+          "acceptance": [
+            "Exemplar and Brief resources are versioned with correct deltas.",
+            "Brief run history is recorded separately from the brief body.",
+            "Control-plane publish and revise paths work end to end."
+          ],
+          "constraints": [
+            "Personal-project corpus only."
+          ],
+          "source_ref": "ariaxhan/fleet-mcp#19"
+        }
+      },
+      "result": {
+        "id": "8096969d-fde6-4793-b4a5-661f32ddb1d8",
+        "version": 1,
+        "content_hash": "fa8d5ae39f5bcab54b3b2df65e86f18018747ba77e3f75544dc4c0e91f655295",
+        "uri": "brief://8096969d-fde6-4793-b4a5-661f32ddb1d8",
+        "correlation_id": "a6b611bc-e3c6-4708-8c72-782b11022d53"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "exemplar_admin_publish_and_exact_delta",
+      "from_version": 1,
+      "to_version": 2,
+      "content_hash": "f0b5b610868abda3d46560458e083cc4884567d6b098bbbad59e18305046303a"
+    },
+    {
+      "name": "brief_revision_exact_delta_and_separate_run_history",
+      "id": "8096969d-fde6-4793-b4a5-661f32ddb1d8",
+      "version": 2,
+      "content_hash": "59127725108f5c26eaacafb0cfe17248f5a1b31d96fa2224c78e4b1de7a1524a",
+      "run_uri": "run://8096969d-fde6-4793-b4a5-661f32ddb1d8/1",
+      "run_brief_version": 1,
+      "body_versions": 2
+    }
+  ],
+  "pass": true
+}

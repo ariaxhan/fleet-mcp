@@ -1,0 +1,50 @@
+TAP version 13
+# (node:70149) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: personal Exemplar publish and Brief revise round trip through MCP tools and versioned resources
+ok 1 - personal Exemplar publish and Brief revise round trip through MCP tools and versioned resources
+  ---
+  duration_ms: 569.929417
+  type: 'test'
+  ...
+# Subtest: control-plane admin aliases enforce grants, preserve history, accept canonical paths and hide brief events
+ok 2 - control-plane admin aliases enforce grants, preserve history, accept canonical paths and hide brief events
+  ---
+  duration_ms: 547.251875
+  type: 'test'
+  ...
+# (node:70151) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: publish, read, version history, feed and audit hold together
+ok 3 - publish, read, version history, feed and audit hold together
+  ---
+  duration_ms: 949.186166
+  type: 'test'
+  ...
+# Subtest: freshness requirement is enforced, never silently downgraded
+ok 4 - freshness requirement is enforced, never silently downgraded
+  ---
+  duration_ms: 304.48125
+  type: 'test'
+  ...
+# Subtest: auth denies by default and hides foreign resources
+ok 5 - auth denies by default and hides foreign resources
+  ---
+  duration_ms: 291.002792
+  type: 'test'
+  ...
+# Subtest: corrupt cached copy is never served
+ok 6 - corrupt cached copy is never served
+  ---
+  duration_ms: 92.286167
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4268.585916

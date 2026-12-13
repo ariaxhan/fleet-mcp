@@ -45,7 +45,7 @@ test('MCP rejects foreign origins, credentials, session IDs and exposes capabili
   assert.equal((await handleMcp(req({},'GET'),env,handle)).status,405);
   assert.equal((await handleMcp(req({'mcp-protocol-version':'unsupported'}),env,handle)).status,400);
   const listed=await (await handleMcp(req({}),env,handle)).json() as any;
-  assert.deepEqual(listed.result.tools.map((t:any)=>t.name),['exemplar_get_doc','doc_what_changed']);
+  assert.deepEqual(listed.result.tools.map((t:any)=>t.name),['exemplar_get_doc','doc_what_changed','exemplar_get','exemplar_list','exemplar_what_changed','exemplar_list_docs']);
    assert.ok(listed.result.tools.every((t:any)=>t.annotations.readOnlyHint===true));
 });
 test('initialized notification accepted, D1 cancellation aborts active dispatch',async()=> {

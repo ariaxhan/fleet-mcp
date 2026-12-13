@@ -17,11 +17,12 @@ export interface Env {
   GITHUB_WEBHOOK_SECRET?: string;
 }
 import { authenticate, writeAudit, writeCompletionAudit, PolicyUnavailable, type Caller } from './auth';
-import { publishDoc, deleteDoc, docHistory, getDoc, changes, CoreError, type Outcome } from './core';
+import { publishDoc, deleteDoc, docHistory, getDoc, listReferences, referenceWhatChanged, changes, CoreError, type Outcome } from './core';
 import { authenticateMachine, ingest, fleetStatus, fleetPreflight, fileCompare, type Machine } from './connector';
 import { enqueueJob, recallLearn, readJob, fleetListJobs, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
 
 import { issueGet, issueList, issueChanges, githubWebhook, reconcile } from './issues';
+import { createBrief, reviseBrief, recordBriefRun, getBrief, listBriefs, briefRunHistory, getBriefRun } from './brief';
 import { issueComment } from './issue-writes';
 import { pullGet, pullList, reconcilePulls } from './pulls';
 import { recallQuery, recallHealth, syncRecall, recallQuarantine } from './recall';
@@ -34,9 +35,26 @@ import { startAttempt, saveCheckpoint, resume, cancelAttempt, finishAttempt, run
 import { renderCall, getRender } from './render';
 import { LIMITS, admit, withDeadline, correlationOf, record, metrics } from './ops';
 
+async function readInput(r: Request): Promise<any> {
+  try { return await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
+}
+async function publishReference(e: Env,c: Caller,r: Request,n: Date,retire = false): Promise<Outcome> {
+  const input = await readInput(r);
+  if (!input || typeof input !== 'object' || Array.isArray(input)
+    || (input.base_version !== undefined && input.expected_version !== undefined && input.base_version !== input.expected_version)) throw new CoreError(400,'invalid_input');
+  const normalized = {...input,name:input.name??input.path,expected_version:input.base_version??input.expected_version};
+  return retire ? deleteDoc(e,c,normalized,n) : publishDoc(e,c,normalized,n);
+}
 const STAGE = 'shared-core-v1';
 const ROUTES: Record<string, { method: string; operation: string;
   run: (env: Env, c: Caller, r: Request, u: URL, now: Date) => Promise<Outcome> }> = {
+  '/v1/briefs/create': { method:'POST', operation:'brief_create', run:async(e,c,r,_u,n)=>createBrief(e,c,await readInput(r),n) },
+  '/v1/briefs/revise': { method:'POST', operation:'brief_revise', run:async(e,c,r,_u,n)=>reviseBrief(e,c,await readInput(r),n) },
+  '/v1/briefs/run': { method:'POST', operation:'brief_record_run', run:async(e,c,r,_u,n)=>recordBriefRun(e,c,await readInput(r),n) },
+  '/v1/briefs/get': { method:'GET', operation:'brief_get', run:(e,c,_r,u,n)=>getBrief(e,c,u.searchParams,n) },
+  '/v1/briefs/list': { method:'GET', operation:'brief_list', run:(e,c,_r,u,n)=>listBriefs(e,c,u.searchParams,n) },
+  '/v1/briefs/history': { method:'GET', operation:'brief_run_history', run:(e,c,_r,u,n)=>briefRunHistory(e,c,u.searchParams,n) },
+  '/v1/briefs/run/get': { method:'GET', operation:'brief_get_run', run:(e,c,_r,u,n)=>getBriefRun(e,c,u.searchParams,n) },
   '/v1/handoff/attempt': { method:'POST', operation:'handoff_start_attempt', run:async(e,c,r,_u,n)=> {
     let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
     return startAttempt(e,c,input,n);
@@ -54,7 +72,7 @@ const ROUTES: Record<string, { method: string; operation: string;
     return finishAttempt(e,c,input,n);
   } },
   '/v1/handoff/resume': { method:'GET', operation:'handoff_resume', run:(e,c,_r,u)=>resume(e,c,u.searchParams) },
-  '/v1/handoff/history': { method:'GET', operation:'handoff_get_run_history', run:(e,c,_r,u)=>runHistory(e,c,u.searchParams) },
+  '/v1/handoff/history': { method:'GET', operation:'handoff_get_run_history', run:(e,c,_r,u,n)=>u.searchParams.has('brief_id')?briefRunHistory(e,c,u.searchParams,n):runHistory(e,c,u.searchParams) },
   '/v1/handoff/sessions': { method:'GET', operation:'handoff_list_sessions', run:(e,c,_r,u)=>listSessions(e,c,u.searchParams) },
   '/v1/verify/check': { method:'POST', operation:'verify_check', run:async(e,c,r,_u,n)=>verificationCheck(e,c,await r.json(),n) },
   '/v1/render/jobs': { method:'POST', operation:'verify_render', run:async(e,c,r)=>renderCall(e,c,await r.json()) },
@@ -80,8 +98,25 @@ const ROUTES: Record<string, { method: string; operation: string;
     const pulls=await reconcilePulls(e,c,repo);
     return {body:{...issues,pulls}};
   } },
+  '/v1/exemplars/get': { method:'GET', operation:'exemplar_get', run:(e,c,_r,u,n)=>getDoc(e,c,{
+    name:u.searchParams.get('name'),version:u.searchParams.get('version'),since_version:u.searchParams.get('since_version'),
+    max_age_s:u.searchParams.get('max_age_s'),allow_stale:u.searchParams.get('allow_stale'),consistency:u.searchParams.get('consistency'),
+  },n,'exemplar') },
+  '/v1/exemplars/list': { method:'GET', operation:'exemplar_list', run:(e,c,_r,u,n)=>listReferences(e,c,'exemplar',u.searchParams.get('prefix'),Number(u.searchParams.get('limit')??50),n) },
+  '/v1/docs/list': { method:'GET', operation:'exemplar_list_docs', run:(e,c,_r,u,n)=>listReferences(e,c,'doc',u.searchParams.get('prefix'),Number(u.searchParams.get('limit')??50),n) },
+  '/v1/exemplars/diff': { method:'GET', operation:'exemplar_what_changed', run:(e,c,_r,u,n)=>referenceWhatChanged(e,c,'exemplar',u.searchParams.get('name'),u.searchParams.get('since_version'),n) },
+  '/v1/docs/diff': { method:'GET', operation:'doc_what_changed', run:(e,c,_r,u,n)=>referenceWhatChanged(e,c,'doc',u.searchParams.get('name')??u.searchParams.get('path'),u.searchParams.get('since_version'),n) },
+  '/v1/refs/publish': { method:'POST', operation:'ref_publish', run:(e,c,r,_u,n)=>publishReference(e,c,r,n) },
+  '/admin/ref/publish': { method:'POST', operation:'ref_publish', run:(e,c,r,_u,n)=> {
+    if (!c.capabilities.includes('admin')) throw new CoreError(403,'forbidden');
+    return publishReference(e,c,r,n);
+  } },
+  '/admin/ref/retire': { method:'POST', operation:'ref_delete', run:(e,c,r,_u,n)=> {
+    if (!c.capabilities.includes('admin')) throw new CoreError(403,'forbidden');
+    return publishReference(e,c,r,n,true);
+  } },
   '/v1/docs/get': { method: 'GET', operation: 'exemplar_get_doc', run: (env, c, _r, u, now) => getDoc(env, c, {
-    name: u.searchParams.get('name'), version: u.searchParams.get('version'), since_version: u.searchParams.get('since_version'),
+    name: u.searchParams.get('name')??u.searchParams.get('path'), version: u.searchParams.get('version'), since_version: u.searchParams.get('since_version'),
     max_age_s: u.searchParams.get('max_age_s'), allow_stale: u.searchParams.get('allow_stale'), consistency: u.searchParams.get('consistency'),
   }, now) },
   '/v1/docs/publish': { method: 'POST', operation: 'ref_publish', run: async (env, c, r, _u, now) => {

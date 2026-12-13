@@ -1,0 +1,800 @@
+
+> fleet-mcp@0.1.0 test
+> tsx --test tests/*.test.ts && python3 tests/migrations.py
+
+TAP version 13
+# (node:12929) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: brief body versions and shared deltas remain independent from append-only run history
+ok 1 - brief body versions and shared deltas remain independent from append-only run history
+  ---
+  duration_ms: 558.590167
+  type: 'test'
+  ...
+# Subtest: concurrent duplicate creates, revisions, and runs have atomic receipts and no duplicate effects
+ok 2 - concurrent duplicate creates, revisions, and runs have atomic receipts and no duplicate effects
+  ---
+  duration_ms: 32.11975
+  type: 'test'
+  ...
+# Subtest: brief permissions, source isolation, validation and integrity fail closed
+ok 3 - brief permissions, source isolation, validation and integrity fail closed
+  ---
+  duration_ms: 435.3535
+  type: 'test'
+  ...
+# Subtest: seeded brief provenance survives revisions and replay respects updated repo permissions
+ok 4 - seeded brief provenance survives revisions and replay respects updated repo permissions
+  ---
+  duration_ms: 369.474125
+  type: 'test'
+  ...
+# (node:12934) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: per-class TTLs match PRD 4.5 and are enforced at read time
+ok 5 - per-class TTLs match PRD 4.5 and are enforced at read time
+  ---
+  duration_ms: 599.168583
+  type: 'test'
+  ...
+# Subtest: invalidation evicts copies by prefix and is scope-bound
+ok 6 - invalidation evicts copies by prefix and is scope-bound
+  ---
+  duration_ms: 484.758125
+  type: 'test'
+  ...
+# Subtest: identity completeness: a missing component is a miss, any changed component is a different key
+ok 7 - identity completeness: a missing component is a miss, any changed component is a different key
+  ---
+  duration_ms: 3.368
+  type: 'test'
+  ...
+# Subtest: freshness: unmet requirement is explicit, stale only when allowed
+ok 8 - freshness: unmet requirement is explicit, stale only when allowed
+  ---
+  duration_ms: 1.130292
+  type: 'test'
+  ...
+# Subtest: stored results: identity hit, freshness bound, forced rerun is a distinct record
+ok 9 - stored results: identity hit, freshness bound, forced rerun is a distinct record
+  ---
+  duration_ms: 201.210125
+  type: 'test'
+  ...
+# Subtest: single-flight lease and fencing: followers wait, a fenced stale worker cannot write
+ok 10 - single-flight lease and fencing: followers wait, a fenced stale worker cannot write
+  ---
+  duration_ms: 437.469125
+  type: 'test'
+  ...
+# (node:12937) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: personal Exemplar publish and Brief revise round trip through MCP tools and versioned resources
+ok 11 - personal Exemplar publish and Brief revise round trip through MCP tools and versioned resources
+  ---
+  duration_ms: 1315.777041
+  type: 'test'
+  ...
+# Subtest: control-plane admin aliases enforce grants, preserve history, accept canonical paths and hide brief events
+ok 12 - control-plane admin aliases enforce grants, preserve history, accept canonical paths and hide brief events
+  ---
+  duration_ms: 543.104625
+  type: 'test'
+  ...
+# (node:13198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real repository files round trip with content-addressed integrity, provenance and deltas
+ok 13 - real repository files round trip with content-addressed integrity, provenance and deltas
+  ---
+  duration_ms: 1549.616209
+  type: 'test'
+  ...
+# Subtest: the allowlist boundary holds for real data: non-personal sources are refused
+ok 14 - the allowlist boundary holds for real data: non-personal sources are refused
+  ---
+  duration_ms: 24.5935
+  type: 'test'
+  ...
+# (node:13199) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: crash between commit and delivery loses no event; recovery applies it and later events are not starved
+ok 15 - crash between commit and delivery loses no event; recovery applies it and later events are not starved
+  ---
+  duration_ms: 1127.797042
+  type: 'test'
+  ...
+# Subtest: one failing event does not block later events
+ok 16 - one failing event does not block later events
+  ---
+  duration_ms: 24.109
+  type: 'test'
+  ...
+# Subtest: optimistic concurrency: racing writers on one expected_version produce exactly one new version
+ok 17 - optimistic concurrency: racing writers on one expected_version produce exactly one new version
+  ---
+  duration_ms: 255.106375
+  type: 'test'
+  ...
+# Subtest: tombstone: delete appends a version, history is kept, feed reports it, reads return deleted
+ok 18 - tombstone: delete appends a version, history is kept, feed reports it, reads return deleted
+  ---
+  duration_ms: 483.67525
+  type: 'test'
+  ...
+# Subtest: delta engine through the API: since_version returns a diff, the full body when no smaller delta exists
+ok 19 - delta engine through the API: since_version returns a diff, the full body when no smaller delta exists
+  ---
+  duration_ms: 32.288958
+  type: 'test'
+  ...
+# Subtest: change feed: expired cursor is explicit, never a partial delta
+ok 20 - change feed: expired cursor is explicit, never a partial delta
+  ---
+  duration_ms: 579.198666
+  type: 'test'
+  ...
+# Subtest: audit: a failed completion write is recovered, not dropped, and reconciles with the original time
+ok 21 - audit: a failed completion write is recovered, not dropped, and reconciles with the original time
+  ---
+  duration_ms: 335.72075
+  type: 'test'
+  ...
+# Subtest: audit failure before dispatch denies the protected operation
+ok 22 - audit failure before dispatch denies the protected operation
+  ---
+  duration_ms: 143.474292
+  type: 'test'
+  ...
+# Subtest: idempotency retention prunes only keys past the window
+ok 23 - idempotency retention prunes only keys past the window
+  ---
+  duration_ms: 22.481208
+  type: 'test'
+  ...
+# (node:13200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: publish, read, version history, feed and audit hold together
+ok 24 - publish, read, version history, feed and audit hold together
+  ---
+  duration_ms: 1294.40575
+  type: 'test'
+  ...
+# Subtest: freshness requirement is enforced, never silently downgraded
+ok 25 - freshness requirement is enforced, never silently downgraded
+  ---
+  duration_ms: 401.417042
+  type: 'test'
+  ...
+# Subtest: auth denies by default and hides foreign resources
+ok 26 - auth denies by default and hides foreign resources
+  ---
+  duration_ms: 216.136834
+  type: 'test'
+  ...
+# Subtest: corrupt cached copy is never served
+ok 27 - corrupt cached copy is never served
+  ---
+  duration_ms: 176.165625
+  type: 'test'
+  ...
+# (node:13201) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: seed validates every boundary before reading immutable source bytes
+ok 28 - seed validates every boundary before reading immutable source bytes
+  ---
+  duration_ms: 1.589209
+  type: 'test'
+  ...
+# Subtest: seed verifies source hash and emits deterministic publication payloads
+ok 29 - seed verifies source hash and emits deterministic publication payloads
+  ---
+  duration_ms: 101.631666
+  type: 'test'
+  ...
+# Subtest: brief source JSON maps to create path without fabricating content
+ok 30 - brief source JSON maps to create path without fabricating content
+  ---
+  duration_ms: 0.182292
+  type: 'test'
+  ...
+# Subtest: publication retains version hashes and stops on a failed entry
+ok 31 - publication retains version hashes and stops on a failed entry
+  ---
+  duration_ms: 133.292
+  type: 'test'
+  ...
+# Subtest: committed personal corpus seeds through real authenticated handlers and replays without new records
+ok 32 - committed personal corpus seeds through real authenticated handlers and replays without new records
+  ---
+  duration_ms: 3269.425459
+  type: 'test'
+  ...
+# Subtest: exemplar seeds preserve kind and explicit resource name
+ok 33 - exemplar seeds preserve kind and explicit resource name
+  ---
+  duration_ms: 0.224167
+  type: 'test'
+  ...
+# Subtest: delta reconstructs the new version and is smaller than the body for small edits
+ok 34 - delta reconstructs the new version and is smaller than the body for small edits
+  ---
+  duration_ms: 20.753375
+  type: 'test'
+  ...
+# Subtest: identical versions are unchanged with an empty diff
+ok 35 - identical versions are unchanged with an empty diff
+  ---
+  duration_ms: 0.345292
+  type: 'test'
+  ...
+# Subtest: edge cases: empty sides, insert at start, trailing newline
+ok 36 - edge cases: empty sides, insert at start, trailing newline
+  ---
+  duration_ms: 0.167542
+  type: 'test'
+  ...
+# Subtest: oversized inputs return null so the caller serves the full body
+ok 37 - oversized inputs return null so the caller serves the full body
+  ---
+  duration_ms: 12.288375
+  type: 'test'
+  ...
+# Subtest: release contracts only after the old reader passes expanded schema, then sweeps new build
+ok 38 - release contracts only after the old reader passes expanded schema, then sweeps new build
+  ---
+  duration_ms: 20.620125
+  type: 'test'
+  ...
+# Subtest: each failure prevents every later release effect
+ok 39 - each failure prevents every later release effect
+  ---
+  duration_ms: 57.880958
+  type: 'test'
+  ...
+# (node:13238) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exemplars share immutable versioning, scoped lists, deltas and retirement with docs
+ok 40 - exemplars share immutable versioning, scoped lists, deltas and retirement with docs
+  ---
+  duration_ms: 1026.493958
+  type: 'test'
+  ...
+# Subtest: JSON exemplar changes report field paths and cached deltas honor historical source access
+ok 41 - JSON exemplar changes report field paths and cached deltas honor historical source access
+  ---
+  duration_ms: 15.584334
+  type: 'test'
+  ...
+# (node:13247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real SQL flight summary, latest observation, filters and permissions
+ok 42 - real SQL flight summary, latest observation, filters and permissions
+  ---
+  duration_ms: 1288.832042
+  type: 'test'
+  ...
+# Subtest: scoped feed bootstrap, delta and tamper refusal
+ok 43 - scoped feed bootstrap, delta and tamper refusal
+  ---
+  duration_ms: 38.777833
+  type: 'test'
+  ...
+# Subtest: bounded timeout, restart resume and event-driven wake without client polling
+ok 44 - bounded timeout, restart resume and event-driven wake without client polling
+  ---
+  duration_ms: 505.71875
+  type: 'test'
+  ...
+# Subtest: repo wait catches events between calls after restart
+ok 45 - repo wait catches events between calls after restart
+  ---
+  duration_ms: 439.684625
+  type: 'test'
+  ...
+# Subtest: resume binds policy and repository scope, invalid payload fails closed
+ok 46 - resume binds policy and repository scope, invalid payload fails closed
+  ---
+  duration_ms: 30.957209
+  type: 'test'
+  ...
+# (node:13248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fenced checkpoints, stale writers rejected, stable attempt ids with supersession
+ok 47 - fenced checkpoints, stale writers rejected, stable attempt ids with supersession
+  ---
+  duration_ms: 792.542208
+  type: 'test'
+  ...
+# Subtest: resume pins versions: a newer doc is flagged, never substituted; complete only when every source composes
+ok 48 - resume pins versions: a newer doc is flagged, never substituted; complete only when every source composes
+  ---
+  duration_ms: 23.283375
+  type: 'test'
+  ...
+# Subtest: partial results are labeled partial when a source cannot be composed
+ok 49 - partial results are labeled partial when a source cannot be composed
+  ---
+  duration_ms: 31.897625
+  type: 'test'
+  ...
+# Subtest: finish sets outcome and respects the fence
+ok 50 - finish sets outcome and respects the fence
+  ---
+  duration_ms: 869.070333
+  type: 'test'
+  ...
+# (node:13249) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: issue list filters and limits summaries; issue feed uses scoped cursor and field changes
+ok 51 - issue list filters and limits summaries; issue feed uses scoped cursor and field changes
+  ---
+  duration_ms: 1323.578833
+  type: 'test'
+  ...
+# Subtest: reconciliation page cannot overwrite an observation committed after page request
+ok 52 - reconciliation page cannot overwrite an observation committed after page request
+  ---
+  duration_ms: 481.584959
+  type: 'test'
+  ...
+# Subtest: check webhook with empty pull refs invalidates PR snapshots for repair
+ok 53 - check webhook with empty pull refs invalidates PR snapshots for repair
+  ---
+  duration_ms: 46.669334
+  type: 'test'
+  ...
+# issue_observation_failed version_conflict
+# Subtest: a webhook fences a first observation even before any issue head exists
+ok 54 - a webhook fences a first observation even before any issue head exists
+  ---
+  duration_ms: 982.293625
+  type: 'test'
+  ...
+# Subtest: check webhook fences a first PR observation with no head or PR refs
+ok 55 - check webhook fences a first PR observation with no head or PR refs
+  ---
+  duration_ms: 105.18075
+  type: 'test'
+  ...
+# Subtest: reconciliation refetches a page invalidated before its per-issue observation starts
+ok 56 - reconciliation refetches a page invalidated before its per-issue observation starts
+  ---
+  duration_ms: 19.41925
+  type: 'test'
+  ...
+# (node:13250) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: comment writes replay, reject mismatched keys and enforce capability and repository boundaries
+ok 57 - comment writes replay, reject mismatched keys and enforce capability and repository boundaries
+  ---
+  duration_ms: 1417.349541
+  type: 'test'
+  ...
+# Subtest: accepted POST with lost response recovers via marker without a second POST
+ok 58 - accepted POST with lost response recovers via marker without a second POST
+  ---
+  duration_ms: 173.406542
+  type: 'test'
+  ...
+# Subtest: concurrent and uncertain retries never duplicate an in-flight POST
+ok 59 - concurrent and uncertain retries never duplicate an in-flight POST
+  ---
+  duration_ms: 509.419083
+  type: 'test'
+  ...
+# Subtest: comment destination requires both personal allowlist and caller repo permission
+ok 60 - comment destination requires both personal allowlist and caller repo permission
+  ---
+  duration_ms: 16.107583
+  type: 'test'
+  ...
+# (node:13251) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MCP session negotiation, discovery, protected calls and error framing
+ok 61 - MCP session negotiation, discovery, protected calls and error framing
+  ---
+  duration_ms: 1327.571667
+  type: 'test'
+  ...
+# Subtest: MCP rejects foreign origins, credentials, session IDs and exposes capability-scoped discovery
+ok 62 - MCP rejects foreign origins, credentials, session IDs and exposes capability-scoped discovery
+  ---
+  duration_ms: 496.350667
+  type: 'test'
+  ...
+# Subtest: initialized notification accepted, D1 cancellation aborts active dispatch
+ok 63 - initialized notification accepted, D1 cancellation aborts active dispatch
+  ---
+  duration_ms: 473.240125
+  type: 'test'
+  ...
+# Subtest: progress token receives SSE notification then one final response
+ok 64 - progress token receives SSE notification then one final response
+  ---
+  duration_ms: 219.543625
+  type: 'test'
+  ...
+# Subtest: cancellation requires the original token even inside the same namespace
+ok 65 - cancellation requires the original token even inside the same namespace
+  ---
+  duration_ms: 170.926333
+  type: 'test'
+  ...
+# Subtest: separate client sessions isolate identical active request IDs and session lifecycle
+ok 66 - separate client sessions isolate identical active request IDs and session lifecycle
+  ---
+  duration_ms: 168.841458
+  type: 'test'
+  ...
+# Subtest: SSE disconnect aborts current observation without deleting transport session
+ok 67 - SSE disconnect aborts current observation without deleting transport session
+  ---
+  duration_ms: 49.819167
+  type: 'test'
+  ...
+# (node:13252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: per-principal and global rate limits reject with retry_after
+ok 68 - per-principal and global rate limits reject with retry_after
+  ---
+  duration_ms: 1.847208
+  type: 'test'
+  ...
+# Subtest: tool concurrency holds until release or lease expiry
+ok 69 - tool concurrency holds until release or lease expiry
+  ---
+  duration_ms: 0.114166
+  type: 'test'
+  ...
+# Subtest: deadline converts a hung operation into 504
+ok 70 - deadline converts a hung operation into 504
+  ---
+  duration_ms: 481.070791
+  type: 'test'
+  ...
+# Subtest: upstream retries within budget, then the breaker opens and fails fast
+ok 71 - upstream retries within budget, then the breaker opens and fails fast
+  ---
+  duration_ms: 2001.421458
+  type: 'test'
+  ...
+# Subtest: routes: payload bound, rate limit and correlation id are enforced end to end
+ok 72 - routes: payload bound, rate limit and correlation id are enforced end to end
+  ---
+  duration_ms: 2367.796709
+  type: 'test'
+  ...
+# Subtest: metrics report every B11 signal; missing required observations alert as unknown
+ok 73 - metrics report every B11 signal; missing required observations alert as unknown
+  ---
+  duration_ms: 166.783791
+  type: 'test'
+  ...
+# (node:13253) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: durable PR snapshots include reviews checks files links and fail closed on stale observations
+ok 74 - durable PR snapshots include reviews checks files links and fail closed on stale observations
+  ---
+  duration_ms: 2359.726417
+  type: 'test'
+  ...
+# Subtest: truncated PR file data is never committed as a complete snapshot
+ok 75 - truncated PR file data is never committed as a complete snapshot
+  ---
+  duration_ms: 207.476375
+  type: 'test'
+  ...
+# Subtest: PR invalidation fences an observation already in flight
+ok 76 - PR invalidation fences an observation already in flight
+  ---
+  duration_ms: 124.467792
+  type: 'test'
+  ...
+# Subtest: generic change feed conceals PR event metadata from callers without issue read
+ok 77 - generic change feed conceals PR event metadata from callers without issue read
+  ---
+  duration_ms: 27.310792
+  type: 'test'
+  ...
+# Subtest: PR reads accept a second personal repo only when the caller allowlist permits it
+ok 78 - PR reads accept a second personal repo only when the caller allowlist permits it
+  ---
+  duration_ms: 229.713042
+  type: 'test'
+  ...
+# (node:13819) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# issue_observation_failed upstream_unavailable
+# issue_observation_failed upstream_unavailable
+# Subtest: issue snapshots, signed invalidation, missed-webhook reconciliation and freshness failure
+ok 79 - issue snapshots, signed invalidation, missed-webhook reconciliation and freshness failure
+  ---
+  duration_ms: 2327.449958
+  type: 'test'
+  ...
+# Subtest: owned recall collection, store report, rank, telemetry, removal and stale refusal
+ok 80 - owned recall collection, store report, rank, telemetry, removal and stale refusal
+  ---
+  duration_ms: 153.17575
+  type: 'test'
+  ...
+# issue_observation_failed version_conflict
+# Subtest: a slower issue observation cannot replace a newer committed snapshot
+ok 81 - a slower issue observation cannot replace a newer committed snapshot
+  ---
+  duration_ms: 214.872291
+  type: 'test'
+  ...
+# Subtest: older concurrent recall sync rolls back membership and freshness atomically
+ok 82 - older concurrent recall sync rolls back membership and freshness atomically
+  ---
+  duration_ms: 20.029208
+  type: 'test'
+  ...
+# issue_observation_failed version_conflict
+# Subtest: repeated invalidation during an observation has a distinct commit fence
+ok 83 - repeated invalidation during an observation has a distinct commit fence
+  ---
+  duration_ms: 19.181875
+  type: 'test'
+  ...
+# Subtest: issue_list reconciles a 60-issue repo with one list call per page and no per-issue refetch
+ok 84 - issue_list reconciles a 60-issue repo with one list call per page and no per-issue refetch
+  ---
+  duration_ms: 895.134375
+  type: 'test'
+  ...
+# (node:13820) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: BM25 ranking: rarer terms and field weight decide order, ties are deterministic
+ok 85 - BM25 ranking: rarer terms and field weight decide order, ties are deterministic
+  ---
+  duration_ms: 1079.403291
+  type: 'test'
+  ...
+# Subtest: corpus generation invalidation: learn, moderation and sync move the generation and a cached ranking never outlives it
+ok 86 - corpus generation invalidation: learn, moderation and sync move the generation and a cached ranking never outlives it
+  ---
+  duration_ms: 246.463583
+  type: 'test'
+  ...
+# Subtest: learn is D1-first: served at once as pending_sync, ok after the sidecar writes, failed when it cannot
+ok 87 - learn is D1-first: served at once as pending_sync, ok after the sidecar writes, failed when it cannot
+  ---
+  duration_ms: 834.060334
+  type: 'test'
+  ...
+# Subtest: learn without any registered connector still stores the lesson durably, acknowledged failed
+ok 88 - learn without any registered connector still stores the lesson durably, acknowledged failed
+  ---
+  duration_ms: 93.211458
+  type: 'test'
+  ...
+# Subtest: quarantine, flag and release through the control plane with capabilities, audit log and idempotency
+ok 89 - quarantine, flag and release through the control plane with capabilities, audit log and idempotency
+  ---
+  duration_ms: 792.704084
+  type: 'test'
+  ...
+# Subtest: store health keeps live connector health apart from the historical schema report
+ok 90 - store health keeps live connector health apart from the historical schema report
+  ---
+  duration_ms: 61.307958
+  type: 'test'
+  ...
+# \# real corpus: 34 lessons, 7 matches, top "fleet-mcp \#33 prereg freeze blocked: G0/G2, task pool \#28, harness \#29", 3 ms (in-memory SQLite, not Worker latency)
+# Subtest: ranks the real personal lesson corpus (skipped where the Studio store is absent)
+ok 91 - ranks the real personal lesson corpus (skipped where the Studio store is absent)
+  ---
+  duration_ms: 24.31475
+  type: 'test'
+  ...
+# (node:14826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: durable queued jobs complete after enqueue response, reuse browser, isolate and close contexts
+ok 92 - durable queued jobs complete after enqueue response, reuse browser, isolate and close contexts
+  ---
+  duration_ms: 1124.743417
+  type: 'test'
+  ...
+# Subtest: capacity and fixture-only inputs are enforced, revocation cancels queued dispatch
+ok 93 - capacity and fixture-only inputs are enforced, revocation cancels queued dispatch
+  ---
+  duration_ms: 418.377208
+  type: 'test'
+  ...
+# Subtest: render failure closes context and an interrupted run is recorded as data loss
+ok 94 - render failure closes context and an interrupted run is recorded as data loss
+  ---
+  duration_ms: 155.542709
+  type: 'test'
+  ...
+# Subtest: total deadline bounds launch and releases queue ownership
+ok 95 - total deadline bounds launch and releases queue ownership
+  ---
+  duration_ms: 162.1165
+  type: 'test'
+  ...
+# Subtest: total deadline bounds context and releases queue ownership
+ok 96 - total deadline bounds context and releases queue ownership
+  ---
+  duration_ms: 101.213542
+  type: 'test'
+  ...
+# Subtest: total deadline bounds screenshot and releases queue ownership
+ok 97 - total deadline bounds screenshot and releases queue ownership
+  ---
+  duration_ms: 240.947166
+  type: 'test'
+  ...
+# Subtest: total deadline bounds r2 and releases queue ownership
+ok 98 - total deadline bounds r2 and releases queue ownership
+  ---
+  duration_ms: 296.311708
+  type: 'test'
+  ...
+# Subtest: total deadline bounds cleanup and releases queue ownership
+ok 99 - total deadline bounds cleanup and releases queue ownership
+  ---
+  duration_ms: 166.089834
+  type: 'test'
+  ...
+# Subtest: total deadline bounds browser-close and releases queue ownership
+not ok 100 - total deadline bounds browser-close and releases queue ownership
+  ---
+  duration_ms: 214.985334
+  type: 'test'
+  location: '/Users/slowember/Library/Application Support/runner/attempts/753-1797124492/checkout/tests/render.test.ts:81:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'context_cleanup_failed'
+    - 'render_deadline_exceeded'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'render_deadline_exceeded'
+  actual: 'context_cleanup_failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/slowember/Library/Application Support/runner/attempts/753-1797124492/checkout/tests/render.test.ts:94:40)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:15070) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: checkout state and checkpoint comparisons are served with observed-at times
+ok 101 - checkout state and checkpoint comparisons are served with observed-at times
+  ---
+  duration_ms: 905.634792
+  type: 'test'
+  ...
+# Subtest: stale connector labels checkout data stale and credential liveness unknown
+ok 102 - stale connector labels checkout data stale and credential liveness unknown
+  ---
+  duration_ms: 21.284166
+  type: 'test'
+  ...
+# Subtest: file upload job: lease is the ack, bytes are hash-validated and served with observed-at
+ok 103 - file upload job: lease is the ack, bytes are hash-validated and served with observed-at
+  ---
+  duration_ms: 461.584
+  type: 'test'
+  ...
+# Subtest: jobs outside the allowlist, unknown kinds and absolute paths are refused at enqueue
+ok 104 - jobs outside the allowlist, unknown kinds and absolute paths are refused at enqueue
+  ---
+  duration_ms: 30.623833
+  type: 'test'
+  ...
+# Subtest: expired and lease-expired jobs end with durable status, never waiting indefinitely
+ok 105 - expired and lease-expired jobs end with durable status, never waiting indefinitely
+  ---
+  duration_ms: 24.69925
+  type: 'test'
+  ...
+# Subtest: recall_learn write-back outbox: pending in D1 until the sidecar reports it written
+ok 106 - recall_learn write-back outbox: pending in D1 until the sidecar reports it written
+  ---
+  duration_ms: 544.639084
+  type: 'test'
+  ...
+# Subtest: sync reconciliation reports keys the server lacks and records durable status
+ok 107 - sync reconciliation reports keys the server lacks and records durable status
+  ---
+  duration_ms: 16.875625
+  type: 'test'
+  ...
+# Subtest: sidecar jobs: unknown kinds, unknown suites, foreign repos and escaping paths are refused locally
+ok 108 - sidecar jobs: unknown kinds, unknown suites, foreign repos and escaping paths are refused locally
+  ---
+  duration_ms: 631.543958
+  type: 'test'
+  ...
+# Subtest: credential probes classify locally and emit only fixed enums
+ok 109 - credential probes classify locally and emit only fixed enums
+  ---
+  duration_ms: 1.31575
+  type: 'test'
+  ...
+# (node:15105) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: signed fleet events enter the change feed with observed-at times, once
+ok 110 - signed fleet events enter the change feed with observed-at times, once
+  ---
+  duration_ms: 1085.283125
+  type: 'test'
+  ...
+# Subtest: unsigned, replayed, foreign and excluded pushes are refused
+ok 111 - unsigned, replayed, foreign and excluded pushes are refused
+  ---
+  duration_ms: 183.765167
+  type: 'test'
+  ...
+# Subtest: probe and file hash are served with freshness, then labeled stale offline, never fabricated
+ok 112 - probe and file hash are served with freshness, then labeled stale offline, never fabricated
+  ---
+  duration_ms: 114.769917
+  type: 'test'
+  ...
+# Subtest: sidecar collects only allowlisted runner rows and guards paths
+ok 113 - sidecar collects only allowlisted runner rows and guards paths
+  ---
+  duration_ms: 9.888833
+  type: 'test'
+  ...
+# (node:15129) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace identity, forced append-only reruns, source freshness and recovery
+ok 114 - workspace identity, forced append-only reruns, source freshness and recovery
+  ---
+  duration_ms: 262.693541
+  type: 'test'
+  ...
+# Subtest: sidecar spool survives offline delivery and drains on recovery
+ok 115 - sidecar spool survives offline delivery and drains on recovery
+  ---
+  duration_ms: 533.345209
+  type: 'test'
+  ...
+# Subtest: public liveness exposes no dependency details
+ok 116 - public liveness exposes no dependency details
+  ---
+  duration_ms: 234.173167
+  type: 'test'
+  ...
+# Subtest: version identifies scaffold without claiming a working protocol
+ok 117 - version identifies scaffold without claiming a working protocol
+  ---
+  duration_ms: 83.32
+  type: 'test'
+  ...
+# Subtest: unconfigured, missing and incorrect fixture credentials fail closed
+ok 118 - unconfigured, missing and incorrect fixture credentials fail closed
+  ---
+  duration_ms: 12.062084
+  type: 'test'
+  ...
+# Subtest: all ingestion and corpus routes remain disabled
+ok 119 - all ingestion and corpus routes remain disabled
+  ---
+  duration_ms: 155.182958
+  type: 'test'
+  ...
+# Subtest: dependency failure returns bounded error without secret details
+ok 120 - dependency failure returns bounded error without secret details
+  ---
+  duration_ms: 0.521666
+  type: 'test'
+  ...
+1..120
+# tests 120
+# suites 0
+# pass 119
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11649.330833

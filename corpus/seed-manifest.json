@@ -1,0 +1,49 @@
+{
+  "schema": "fleet.corpus-seed/v1",
+  "source_observed_at": "2026-12-12T16:34:02-08:00",
+  "entries": [
+    {
+      "kind": "doc",
+      "source": {
+        "repo": "ariaxhan/fleet-mcp",
+        "commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+        "path": "AGENTS.md"
+      },
+      "sha256": "d4a3d7df7ef581fe12d4e9f081f4f11e1f4b53601dac02d3f4cb6dba192406ae"
+    },
+    {
+      "kind": "exemplar",
+      "source": {
+        "repo": "ariaxhan/fleet-mcp",
+        "commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+        "path": "AGENTS.md"
+      },
+      "sha256": "d4a3d7df7ef581fe12d4e9f081f4f11e1f4b53601dac02d3f4cb6dba192406ae",
+      "name": "fleet-agent-rules"
+    },
+    {
+      "kind": "brief",
+      "source": {
+        "repo": "ariaxhan/fleet-mcp",
+        "commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+        "path": "docs/execution-plan.md"
+      },
+      "sha256": "1abf74c942d3790fee180b89ae851e24d2dc3df0e729768f426aaa39b089df87",
+      "brief": {
+        "goal": "Build Exemplar plus Brief with control-plane publish and revise paths, and seed the corpus from personal repos per the preregistered seed list. (E)",
+        "inputs": [
+          "ariaxhan/fleet-mcp@c8b92695b054ed0262e781e1c28e40bb11b7be2d:docs/execution-plan.md"
+        ],
+        "acceptance": [
+          "Exemplar and Brief resources are versioned with correct deltas.",
+          "Brief run history is recorded separately from the brief body.",
+          "Control-plane publish and revise paths work end to end."
+        ],
+        "constraints": [
+          "Personal-project corpus only."
+        ],
+        "source_ref": "ariaxhan/fleet-mcp#19"
+      }
+    }
+  ]
+}

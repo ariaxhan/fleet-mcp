@@ -13,8 +13,19 @@ const tool = (name: string, path: string, capability: string, properties: Props,
     inputSchema: { type: 'object', properties, required, additionalProperties: false } });
 const freshness = { max_age_s: number, allow_stale: boolean, consistency: string };
 export const MCP_TOOLS = [
-  tool('exemplar_get_doc','/v1/docs/get','context:read',{name:string,version:number,since_version:number,...freshness},['name']),
-  tool('doc_what_changed','/v1/changes','context:read',{cursor:string}),
+  tool('exemplar_get_doc','/v1/docs/get','context:read',{name:string,path:string,version:number,since_version:number,...freshness}),
+  tool('doc_what_changed','/v1/docs/diff','context:read',{name:string,path:string,since_version:number},['since_version']),
+  tool('exemplar_get','/v1/exemplars/get','context:read',{name:string,version:number,since_version:number,...freshness},['name']),
+  tool('exemplar_list','/v1/exemplars/list','context:read',{prefix:string,limit:number}),
+  tool('exemplar_what_changed','/v1/exemplars/diff','context:read',{name:string,since_version:number},['name','since_version']),
+  tool('exemplar_list_docs','/v1/docs/list','context:read',{prefix:string,limit:number}),
+  tool('ref_publish','/v1/refs/publish','context:publish',{kind:{type:'string',enum:['doc','exemplar']},name:string,path:string,body:string,base_version:number,change_note:string,source:{type:'object'},source_observed_at:string,idempotency_key:string},['kind','body','change_note','source','source_observed_at','idempotency_key'],true),
+  tool('brief_create','/v1/briefs/create','brief:write',{id:string,goal:string,inputs:{type:'array'},acceptance:{type:'array'},constraints:{type:'array'},source_ref:string,source_repo:string,source:{type:'object'},source_observed_at:string,idempotency_key:string},['goal','inputs','acceptance','idempotency_key'],true),
+  tool('brief_revise','/v1/briefs/revise','brief:write',{brief_id:string,base_version:number,changes:{type:'object'},change_note:string,idempotency_key:string},['brief_id','base_version','changes','change_note','idempotency_key'],true),
+  tool('brief_record_run','/v1/briefs/run','brief:record',{brief_id:string,brief_version:number,outcome:string,summary:string,duration_s:number,worker:string,lesson_ids:{type:'array'},bench_session:string,idempotency_key:string},['brief_id','brief_version','outcome','summary','duration_s','idempotency_key'],true),
+  tool('brief_get','/v1/briefs/get','brief:read',{id:string,version:number,since_version:number,include_runs:boolean},['id']),
+  tool('brief_list','/v1/briefs/list','brief:read',{state:string,source_ref:string,limit:number,cursor:string}),
+  tool('brief_get_run','/v1/briefs/run/get','brief:read',{id:string,n:number},['id','n']),
   tool('issue_get','/v1/issues/get','issue:read',{repo:string,number:number,include_comments:boolean,since_version:number,...freshness},['repo','number']),
   tool('issue_list','/v1/issues/list','issue:read',{repo:string,state:string,labels:string,assignee:string,updated_since:string,limit:number,...freshness},['repo']),
   tool('issue_what_changed','/v1/issues/changes','issue:read',{repo:string,cursor:string},['repo']),
@@ -37,7 +48,7 @@ export const MCP_TOOLS = [
   tool('handoff_cancel_attempt','/v1/handoff/cancel','handoff:write',{attempt_id:string,reason:string,idempotency_key:string},['attempt_id','idempotency_key'],true),
   tool('handoff_finish_attempt','/v1/handoff/finish','handoff:write',{attempt_id:string,fence:number,outcome:string,summary:string,idempotency_key:string},['attempt_id','fence','outcome','idempotency_key'],true),
   tool('handoff_resume','/v1/handoff/resume','handoff:read',{session:string},['session']),
-  tool('handoff_get_run_history','/v1/handoff/history','handoff:read',{task:string},['task']),
+  tool('handoff_get_run_history','/v1/handoff/history','handoff:read',{task:string,brief_id:string}),
   tool('handoff_list_sessions','/v1/handoff/sessions','handoff:read',{state:string,limit:number}),
 ];
 const object = (x: unknown): x is Record<string, any> => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -52,7 +63,7 @@ function validArgs(t: typeof MCP_TOOLS[number], args: unknown): args is Record<s
   if(!object(args) || t.inputSchema.required.some(k=>!(k in args))) return false;
   return Object.entries(args).every(([k,v])=> {
     const schema=t.inputSchema.properties[k];
-    return schema && (schema.type==='object' ? object(v) : schema.type==='array' ? Array.isArray(v) && v.every(x=>typeof x==='string') : typeof v===schema.type)
+    return schema && (schema.type==='object' ? object(v) : schema.type==='array' ? Array.isArray(v) && (!(schema.items && (schema.items as {type?:string}).type==='string') || v.every(x=>typeof x==='string')) : typeof v===schema.type)
       && (typeof v!=='number' || Number.isFinite(v));
   });
 }
@@ -130,13 +141,20 @@ export async function handleMcp(request: Request, env: Env, dispatch: Dispatch):
   if(msg.method==='tools/list') return reply(result(id,{tools:allowed.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))}));
   if(msg.method==='resources/list') return reply(result(id,{resources:[]}));
   if(msg.method==='resources/templates/list') return reply(result(id,{resourceTemplates:(caller.capabilities.includes('context:read')?
-    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('fleet:read')?[{uriTemplate:'flight://{id}',name:'Personal-project flight',mimeType:'application/json'},{uriTemplate:'job://{id}',name:'Personal-project job',mimeType:'application/json'}]:[])}));
+    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'},{uriTemplate:'exemplar://{name}',name:'Personal-project exemplar',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('brief:read')?[{uriTemplate:'brief://{id}',name:'Personal brief',mimeType:'application/json'},{uriTemplate:'run://{brief-id}/{n}',name:'Brief run',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('fleet:read')?[{uriTemplate:'flight://{id}',name:'Personal-project flight',mimeType:'application/json'},{uriTemplate:'job://{id}',name:'Personal-project job',mimeType:'application/json'}]:[])}));
   if(msg.method==='resources/read') {
     if(typeof params.uri!=='string') return reply(error(id,-32602,'Unsupported resource'));
     let selected:typeof MCP_TOOLS[number]|undefined,args:Record<string,unknown>;
-    if(params.uri.startsWith('doc://')&&caller.capabilities.includes('context:read')) {
-      try { args={name:decodeURIComponent(params.uri.slice(6))}; } catch { return reply(error(id,-32602,'Invalid resource URI')); }
-      selected=MCP_TOOLS[0];
+    if(/^(doc|exemplar):\/\//.test(params.uri)&&caller.capabilities.includes('context:read')) {
+      const match=/^(doc|exemplar):\/\/(.+?)(?:#([1-9]\d*))?$/.exec(params.uri);
+      if (!match) return reply(error(id,-32602,'Invalid resource URI'));
+      try { args={name:decodeURIComponent(match[2]),...(match[3]?{version:Number(match[3])}:{})}; } catch { return reply(error(id,-32602,'Invalid resource URI')); }
+      selected=MCP_TOOLS.find(t=>t.name===(match[1]==='doc'?'exemplar_get_doc':'exemplar_get'));
+    } else if (/^(brief|run):\/\//.test(params.uri)&&caller.capabilities.includes('brief:read')) {
+      const match=/^(brief|run):\/\/([\w.-]+)(?:\/([1-9]\d*))?(?:#([1-9]\d*))?$/.exec(params.uri);
+      if (!match || (match[1]==='run'&&!match[3]) || (match[1]==='brief'&&match[3]) || (match[1]==='run'&&match[4])) return reply(error(id,-32602,'Invalid resource URI'));
+      args={id:match[2],...(match[3]?{n:Number(match[3])}:{}),...(match[4]?{version:Number(match[4])}:{})};
+      selected=MCP_TOOLS.find(t=>t.name===(match[1]==='run'?'brief_get_run':'brief_get'));
     } else if (/^(flight|job):\/\//.test(params.uri)&&caller.capabilities.includes('fleet:read')) {
       const match=/^(flight|job):\/\/(.+)$/.exec(params.uri);
       if(!match) return reply(error(id,-32602,'Unsupported resource'));
