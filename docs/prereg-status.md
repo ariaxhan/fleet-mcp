@@ -20,6 +20,18 @@ This is a readiness record, not a preregistration. No `bench-prereg-v1` tag was 
 | Freeze predates first "with" run | HOLDS so far: zero "with" runs exist |
 | PRD 8.6 contents present (model ID, pool and seed, analysis, verification plan) | NOT DONE: pool, server commit, revised 8.6 absent |
 
+## Pre-freeze implementation selection (recorded 2026-12-13, resolves #29/#33 cycle, #52)
+
+Model and CLI selection for #29 pinned-model token-capture confirmation. Not a freeze: status above stays NOT FROZEN, and no benchmark arm may run.
+
+| Field | Value | Source |
+|---|---|---|
+| Codex model | `gpt-6.1-sol` | `~/.codex/config.toml` on Studio; pinned in `~/workspace/goals/fleet-mcp-unified-server/GOAL.md` (Nov 23) |
+| Reasoning effort | `low` | `~/.codex/config.toml` on Studio |
+| CLI | `codex-cli 0.163.0` | `codex --version` on Studio, live check 2026-12-13 (runner inbox 20261213T001851Z_dec5a3); GOAL.md cancellation decision records the same pair |
+
+Commission (owning chat 28a23458, as relayed by the runner inbox; paraphrase, not a quote): Codex solo, most recent version, optimize a single model first.
+
 ## Resume condition
 
 Freeze only after G2 passes and #28, #29, #32 land. Then write `benchmark/preregistration.md` and `.json` from revised PRD Section 8.6, commit, compute SHA-256 of both, create annotated tag `bench-prereg-v1` carrying the hashes, push the tag, and register a remote timestamped record (for example OSF or a public GitHub release plus an RFC 3161 timestamp) before any pilot arm runs.
