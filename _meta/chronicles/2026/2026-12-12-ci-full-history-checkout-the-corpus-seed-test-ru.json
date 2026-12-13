@@ -1,0 +1,24 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-12",
+  "tier": 2,
+  "title": "ci: full-history checkout; the corpus-seed test runs 'git show c8b9269:AGENTS.md' and failed on the shallow clone, so every Deploy since 6a74e38 stopped at staging tests and production stayed at 2ac2913 (holds #19 #23 #24 #26)",
+  "authority": "",
+  "attempted": [
+    "ci: full-history checkout; the corpus-seed test runs 'git show c8b9269:AGENTS.md' and failed on the shallow clone, so every Deploy since 6a74e38 stopped at staging tests and production stayed at 2ac2913 (holds #19 #23 #24 #26)"
+  ],
+  "changed": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/deploy.yml"
+  ],
+  "verified": [
+    "commit d9e4a35 pushed to https://github.com/ariaxhan/fleet-mcp.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/fleet-mcp/commit/d9e4a35e00748ff187039977d542806a4e71380a"
+  ],
+  "artifacts": []
+}
