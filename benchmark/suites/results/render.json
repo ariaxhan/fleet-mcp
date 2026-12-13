@@ -1,0 +1,309 @@
+{
+  "suite": "render",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only deterministic suite. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "node": "v22.23.3",
+  "verdict": "CONDITIONAL",
+  "counts": {
+    "pass": 20,
+    "fail": 0,
+    "pending": 1
+  },
+  "checks": [
+    {
+      "id": "queue/enqueue-returns-202-and-job-completes-later",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        202,
+        "queued",
+        "complete",
+        true
+      ],
+      "observed": [
+        202,
+        "queued",
+        "complete",
+        true
+      ]
+    },
+    {
+      "id": "idempotency/replay-and-conflict",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        409
+      ],
+      "observed": [
+        true,
+        409
+      ]
+    },
+    {
+      "id": "browser/reused-across-jobs-contexts-isolated",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        1,
+        true,
+        true,
+        0,
+        true
+      ],
+      "observed": [
+        1,
+        true,
+        true,
+        0,
+        true
+      ]
+    },
+    {
+      "id": "dedup/same-page-hit-changed-page-miss",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "miss",
+        "hit",
+        true,
+        "miss",
+        true,
+        true
+      ],
+      "observed": [
+        "miss",
+        "hit",
+        true,
+        "miss",
+        true,
+        true
+      ]
+    },
+    {
+      "id": "identity/viewport-change-changes-identity",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "input/viewport-too-small-400",
+      "status": "PASS",
+      "hard": true,
+      "expected": 400,
+      "observed": 400
+    },
+    {
+      "id": "input/unknown-state-400",
+      "status": "PASS",
+      "hard": true,
+      "expected": 400,
+      "observed": 400
+    },
+    {
+      "id": "input/non-fixture-url-400",
+      "status": "PASS",
+      "hard": true,
+      "expected": 400,
+      "observed": 400
+    },
+    {
+      "id": "capacity/principal-limit-enforced",
+      "status": "PASS",
+      "hard": true,
+      "expected": "render_principal_concurrency",
+      "observed": "render_principal_concurrency"
+    },
+    {
+      "id": "capacity/revoked-principal-queued-job-cancelled-no-launch",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        0,
+        "cancelled"
+      ],
+      "observed": [
+        0,
+        "cancelled"
+      ]
+    },
+    {
+      "id": "failure/context-closed-and-interrupted-run-is-data-loss",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        "interrupted_data_loss"
+      ],
+      "observed": [
+        "failed",
+        true,
+        "interrupted_data_loss"
+      ]
+    },
+    {
+      "id": "deadline/launch-bounded-and-queue-released",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        true,
+        202
+      ],
+      "observed": [
+        "failed",
+        true,
+        true,
+        202
+      ]
+    },
+    {
+      "id": "deadline/context-bounded-and-queue-released",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        true,
+        202
+      ],
+      "observed": [
+        "failed",
+        true,
+        true,
+        202
+      ]
+    },
+    {
+      "id": "deadline/screenshot-bounded-and-queue-released",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        true,
+        202
+      ],
+      "observed": [
+        "failed",
+        true,
+        true,
+        202
+      ]
+    },
+    {
+      "id": "deadline/r2-bounded-and-queue-released",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        true,
+        202
+      ],
+      "observed": [
+        "failed",
+        true,
+        true,
+        202
+      ]
+    },
+    {
+      "id": "deadline/cleanup-bounded-and-queue-released",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        true,
+        202
+      ],
+      "observed": [
+        "failed",
+        true,
+        true,
+        202
+      ]
+    },
+    {
+      "id": "deadline/browser-close-bounded-and-queue-released",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "failed",
+        true,
+        true,
+        202
+      ],
+      "observed": [
+        "failed",
+        true,
+        true,
+        202
+      ]
+    },
+    {
+      "id": "cancel/queued-terminal-unknown",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "cancelled",
+        "cancelled",
+        404,
+        "already_complete",
+        true
+      ],
+      "observed": [
+        "cancelled",
+        "cancelled",
+        404,
+        "already_complete",
+        true
+      ]
+    },
+    {
+      "id": "isolation/principal-cannot-read-or-cancel-foreign-job",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        404,
+        404
+      ],
+      "observed": [
+        404,
+        404
+      ]
+    },
+    {
+      "id": "quota/daily-limit-and-usage-report",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        1,
+        1,
+        199,
+        "render_quota_exceeded",
+        "number"
+      ],
+      "observed": [
+        1,
+        1,
+        199,
+        "render_quota_exceeded",
+        "number"
+      ]
+    },
+    {
+      "id": "live/real-browser-rendering-on-production",
+      "status": "PENDING",
+      "hard": false,
+      "expected": "live run",
+      "observed": null,
+      "detail": "The fixture suite uses a synthetic browser. Real Browser Rendering on production is evidenced by docs/gates/evidence/g2-render-prod-2026-12-13.png and scripts/platform-render-proof.mjs, not re-run here."
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "suite": "cache",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only deterministic suite. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "node": "v22.23.3",
+  "verdict": "CERTIFIED",
+  "counts": {
+    "pass": 22,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "id": "ttl/recall_query",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        300,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        300,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/issue_body",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        60,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        60,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/issue_list",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        60,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        60,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/flight_state",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        10,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        10,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/deploy_status",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        30,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        30,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/deploy_failed",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        300,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        300,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/live_check",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        60,
+        {
+          "v": 1
+        },
+        null
+      ],
+      "observed": [
+        60,
+        {
+          "v": 1
+        },
+        null
+      ]
+    },
+    {
+      "id": "ttl/credential_liveness-never-cached",
+      "status": "PASS",
+      "hard": true,
+      "expected": null,
+      "observed": null
+    },
+    {
+      "id": "ttl/doc_body-immutable",
+      "status": "PASS",
+      "hard": true,
+      "expected": "x",
+      "observed": "x"
+    },
+    {
+      "id": "invalidation/prefix-evicts-only-matching",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        2,
+        null,
+        null,
+        "q/1"
+      ],
+      "observed": [
+        2,
+        null,
+        null,
+        "q/1"
+      ]
+    },
+    {
+      "id": "isolation/cross-namespace-copy-not-visible",
+      "status": "PASS",
+      "hard": true,
+      "expected": null,
+      "observed": null
+    },
+    {
+      "id": "identity/change-suite-misses",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "id": "identity/change-suite_version-misses",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "id": "identity/change-tree_hash-misses",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "id": "identity/change-lockfile_hash-misses",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "id": "identity/change-runtime-misses",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "id": "identity/change-environment-misses",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        true,
+        null
+      ]
+    },
+    {
+      "id": "results/identity-hit-then-version-miss",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        null,
+        true,
+        "hit",
+        null
+      ],
+      "observed": [
+        null,
+        true,
+        "hit",
+        null
+      ]
+    },
+    {
+      "id": "results/forced-rerun-keeps-earlier-record",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        2
+      ],
+      "observed": [
+        true,
+        2
+      ]
+    },
+    {
+      "id": "results/incomplete-identity-rejected",
+      "status": "PASS",
+      "hard": true,
+      "expected": "incomplete_identity",
+      "observed": "incomplete_identity"
+    },
+    {
+      "id": "single-flight/follower-coalesces-and-stale-fence-rejected",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        false,
+        true,
+        true,
+        "stale_fence"
+      ],
+      "observed": [
+        true,
+        false,
+        true,
+        true,
+        "stale_fence"
+      ]
+    },
+    {
+      "id": "cold-condition/new-environment-has-empty-stores",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "suite": "e2e",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only pipeline self-test. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "python": "3.12.15",
+  "verdict": "CERTIFIED",
+  "counts": {
+    "pass": 24,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "id": "plan/deterministic-from-seed",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "plan/arm-order-randomized-both-orders-present",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "with",
+        "without"
+      ],
+      "observed": [
+        "with",
+        "without"
+      ]
+    },
+    {
+      "id": "guard/with-arm-refused-before-prereg-tag",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "guard/refused-run-leaves-no-record",
+      "status": "PASS",
+      "hard": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "id": "runs/all-twelve-recorded",
+      "status": "PASS",
+      "hard": true,
+      "expected": 12,
+      "observed": 12
+    },
+    {
+      "id": "runs/threads-and-worktrees-unique-per-run",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        12,
+        12
+      ],
+      "observed": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "runs/with-arm-cache-cold-receipt",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "observed": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "runs/selftest-stamped",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "runs/token-total-equals-raw-input-plus-output",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "runs/rerun-refused-nothing-reused",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "outcome/programmatic-verifier-passes-every-fixture-task",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        12,
+        1.0
+      ],
+      "observed": [
+        12,
+        1.0
+      ]
+    },
+    {
+      "id": "score/exit-zero",
+      "status": "PASS",
+      "hard": true,
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "id": "score/six-complete-pairs",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        6,
+        6
+      ],
+      "observed": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "score/no-threads-reused",
+      "status": "PASS",
+      "hard": true,
+      "expected": [],
+      "observed": []
+    },
+    {
+      "id": "score/fixture-with-arm-fewer-tokens-fixture-arithmetic-only",
+      "status": "PASS",
+      "hard": false,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "score/zero-sleep-commands-in-with-arm",
+      "status": "PASS",
+      "hard": true,
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "id": "score/deterministic-byte-identical-rescore",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        0,
+        true
+      ],
+      "observed": [
+        0,
+        true
+      ]
+    },
+    {
+      "id": "score/selftest-excluded-from-real-scoring",
+      "status": "PASS",
+      "hard": true,
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "id": "score/include-selftest-refuses-real-scored-file",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "score/deleted-raw-run-reported-missing-pair-dropped",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        5,
+        true
+      ],
+      "observed": [
+        5,
+        true
+      ]
+    },
+    {
+      "id": "stats/zero-events-of-12-has-finite-upper-bound",
+      "status": "PASS",
+      "hard": true,
+      "expected": 0.220922,
+      "observed": 0.220922
+    },
+    {
+      "id": "stats/zero-trials-has-no-bound",
+      "status": "PASS",
+      "hard": true,
+      "expected": null,
+      "observed": null
+    },
+    {
+      "id": "stats/30-pairs-cannot-show-5pt-noninferiority",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "verdict/provenance-guard-would-return-not-certified",
+      "status": "PASS",
+      "hard": true,
+      "expected": "NOT CERTIFIED",
+      "observed": "NOT CERTIFIED"
+    }
+  ]
+}

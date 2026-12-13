@@ -1,0 +1,257 @@
+{
+  "suite": "faults",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only deterministic suite. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "node": "v22.23.3",
+  "verdict": "CERTIFIED",
+  "counts": {
+    "pass": 22,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "id": "token/reader-status",
+      "status": "PASS",
+      "hard": true,
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "token/expired-status",
+      "status": "PASS",
+      "hard": true,
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "id": "token/norepo-status",
+      "status": "PASS",
+      "hard": true,
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "token/missing-bearer-401",
+      "status": "PASS",
+      "hard": true,
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "id": "token/unknown-well-formed-401",
+      "status": "PASS",
+      "hard": true,
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "id": "token/malformed-401",
+      "status": "PASS",
+      "hard": true,
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "id": "token/revoked-mid-run-401-after-200",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        200,
+        401
+      ],
+      "observed": [
+        200,
+        401
+      ]
+    },
+    {
+      "id": "token/expiring-mid-run-401-after-200",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        200,
+        401
+      ],
+      "observed": [
+        200,
+        401
+      ]
+    },
+    {
+      "id": "capability/missing-capability-403",
+      "status": "PASS",
+      "hard": true,
+      "expected": 403,
+      "observed": 403
+    },
+    {
+      "id": "connector/offline-blocks-local-needs-only",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "live",
+        [
+          "claude-oauth",
+          "unsupported"
+        ],
+        "connector_offline",
+        false
+      ],
+      "observed": [
+        "live",
+        [
+          "claude-oauth",
+          "unsupported"
+        ],
+        "connector_offline",
+        false
+      ]
+    },
+    {
+      "id": "connector/foreign-account-rejected",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "connector/missing-capability-forbidden",
+      "status": "PASS",
+      "hard": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "id": "connector/stale-probe-is-never-go",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "connector/probe-completes-only-with-new-observation",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "github/http-200-go-and-no-leak",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "github/http-401-expired-go-and-no-leak",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "github/http-403-go-and-no-leak",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "github/http-500-go-and-no-leak",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "github/network-error-go-and-no-leak",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "github/mid-run-expiry-200-then-401",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        "expired",
+        2
+      ],
+      "observed": [
+        true,
+        "expired",
+        2
+      ]
+    },
+    {
+      "id": "github/missing-token-is-not-go",
+      "status": "PASS",
+      "hard": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "id": "github/redirect-refused",
+      "status": "PASS",
+      "hard": true,
+      "expected": "error",
+      "observed": "error"
+    }
+  ]
+}

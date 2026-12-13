@@ -16,7 +16,8 @@
     "migrate:local": "wrangler d1 migrations apply fleet-mcp-staging --env staging --local",
     "migrate:staging": "wrangler d1 migrations apply fleet-mcp-staging --env staging --remote",
     "migrate:production": "wrangler d1 migrations apply fleet-mcp-production --env production --remote",
-    "sweep": "node scripts/sweep.mjs"
+    "sweep": "node scripts/sweep.mjs",
+    "bench:suites": "benchmark/suites/run.sh"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "latest",

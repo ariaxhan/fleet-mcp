@@ -1,0 +1,137 @@
+{
+  "suite": "freshness",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only deterministic suite. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "node": "v22.23.3",
+  "verdict": "CERTIFIED",
+  "counts": {
+    "pass": 14,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "id": "decision/age30-{\"maxAgeS\":60}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "fresh",
+      "observed": "fresh"
+    },
+    {
+      "id": "decision/age60-{\"maxAgeS\":60}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "fresh",
+      "observed": "fresh"
+    },
+    {
+      "id": "decision/age61-{\"maxAgeS\":60}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "unmet",
+      "observed": "unmet"
+    },
+    {
+      "id": "decision/age61-{\"maxAgeS\":60,\"allowStale\":true}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "stale",
+      "observed": "stale"
+    },
+    {
+      "id": "decision/age0-{\"maxAgeS\":0}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "fresh",
+      "observed": "fresh"
+    },
+    {
+      "id": "decision/age1-{\"maxAgeS\":0}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "unmet",
+      "observed": "unmet"
+    },
+    {
+      "id": "decision/age100-{\"defaultTtlS\":30}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "unmet",
+      "observed": "unmet"
+    },
+    {
+      "id": "decision/age10-{\"defaultTtlS\":30}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "fresh",
+      "observed": "fresh"
+    },
+    {
+      "id": "decision/age1000000000-{\"defaultTtlS\":null}",
+      "status": "PASS",
+      "hard": true,
+      "expected": "fresh",
+      "observed": "fresh"
+    },
+    {
+      "id": "doc/new-version-is-served-not-stale-copy",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "one",
+        "two",
+        "one"
+      ],
+      "observed": [
+        "one",
+        "two",
+        "one"
+      ]
+    },
+    {
+      "id": "doc/stale-expected-version-write-rejected",
+      "status": "PASS",
+      "hard": true,
+      "expected": 409,
+      "observed": 409
+    },
+    {
+      "id": "feed/change-visible-after-publish-and-cursor-advances",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        200,
+        true,
+        0
+      ],
+      "observed": [
+        200,
+        true,
+        0
+      ]
+    },
+    {
+      "id": "feed/expired-cursor-is-explicit-410",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        410,
+        "cursor_expired",
+        true
+      ],
+      "observed": [
+        410,
+        "cursor_expired",
+        true
+      ]
+    },
+    {
+      "id": "flight/latest-observation-wins-over-arrival-order",
+      "status": "PASS",
+      "hard": true,
+      "expected": "done",
+      "observed": "done"
+    }
+  ]
+}

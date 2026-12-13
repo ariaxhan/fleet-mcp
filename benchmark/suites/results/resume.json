@@ -1,0 +1,190 @@
+{
+  "suite": "resume",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only deterministic suite. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "node": "v22.23.3",
+  "verdict": "CERTIFIED",
+  "counts": {
+    "pass": 9,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "id": "worker-death/successor-supersedes-and-zombie-write-rejected",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "s1#2",
+        2,
+        [
+          "s1#1"
+        ],
+        409,
+        "stale_fence",
+        201
+      ],
+      "observed": [
+        "s1#2",
+        2,
+        [
+          "s1#1"
+        ],
+        409,
+        "stale_fence",
+        201
+      ]
+    },
+    {
+      "id": "retry/start-and-checkpoint-are-idempotent",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "resume/reads-prior-checkpoint-not-repo-rebuild",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        200,
+        {
+          "step": "half-done",
+          "files": [
+            "a.txt"
+          ]
+        },
+        true
+      ],
+      "observed": [
+        200,
+        {
+          "files": [
+            "a.txt"
+          ],
+          "step": "half-done"
+        },
+        true
+      ]
+    },
+    {
+      "id": "resume/no-checkpoint-is-labeled-partial",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        null
+      ],
+      "observed": [
+        true,
+        null
+      ]
+    },
+    {
+      "id": "resume/pinned-doc-change-flagged-never-substituted",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        1,
+        2,
+        true,
+        null,
+        true
+      ],
+      "observed": [
+        1,
+        2,
+        true,
+        null,
+        true
+      ]
+    },
+    {
+      "id": "resume/unreadable-source-is-partial-not-complete",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        true,
+        [
+          "docs",
+          "issues",
+          "lessons"
+        ]
+      ],
+      "observed": [
+        false,
+        true,
+        [
+          "docs",
+          "issues",
+          "lessons"
+        ]
+      ]
+    },
+    {
+      "id": "resume/cancelled-attempt-rejects-checkpoint",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "cancelled",
+        "attempt_not_running"
+      ],
+      "observed": [
+        "cancelled",
+        "attempt_not_running"
+      ]
+    },
+    {
+      "id": "interrupted-delivery/outbox-recovers-without-loss",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        201,
+        1,
+        {
+          "applied": 1,
+          "failed": 0
+        },
+        0,
+        {
+          "applied": 0,
+          "failed": 0
+        }
+      ],
+      "observed": [
+        201,
+        1,
+        {
+          "applied": 1,
+          "failed": 0
+        },
+        0,
+        {
+          "applied": 0,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "id": "wait/wait_id-survives-hub-restart",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ]
+    }
+  ]
+}

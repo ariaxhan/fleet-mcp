@@ -1,0 +1,142 @@
+{
+  "suite": "cross-side",
+  "suite_version": "1",
+  "selftest": true,
+  "label": "Fixture-only deterministic suite. No agent run, no benchmark arm, no measured saving. Synthetic identifiers only.",
+  "node": "v22.23.3",
+  "verdict": "CERTIFIED",
+  "counts": {
+    "pass": 7,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "id": "context-x-state/checkpoint-pins-doc-then-doc-changes-then-resume-flags",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        [
+          2
+        ]
+      ],
+      "observed": [
+        true,
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "id": "context-x-state/brief-run-history-survives-revision",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        201,
+        2,
+        2,
+        [
+          [
+            1,
+            "failed"
+          ]
+        ]
+      ],
+      "observed": [
+        201,
+        2,
+        2,
+        [
+          [
+            1,
+            "failed"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "verify-x-cache/identical-bytes-hit-forced-rerun-distinct-changed-bytes-miss",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "verify-x-rest-x-mcp/same-record-over-both-surfaces",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        false,
+        true,
+        true
+      ],
+      "observed": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "context-x-mcp/doc-written-over-rest-readable-as-resource-and-tool",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        "hello",
+        true,
+        true
+      ],
+      "observed": [
+        "hello",
+        true,
+        true
+      ]
+    },
+    {
+      "id": "state-x-control/preflight-go-gates-attempt-start",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        {
+          "launched": true
+        },
+        false,
+        1
+      ],
+      "observed": [
+        {
+          "launched": true
+        },
+        false,
+        1
+      ]
+    },
+    {
+      "id": "boundary/excluded-identifiers-rejected-on-every-surface",
+      "status": "PASS",
+      "hard": true,
+      "expected": [
+        400,
+        true,
+        true
+      ],
+      "observed": [
+        400,
+        true,
+        true
+      ]
+    }
+  ]
+}
