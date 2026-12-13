@@ -195,12 +195,15 @@ class Archive:
             if not p.exists() or file_sha(p) != r['sha256'] or p.stat().st_size != r['bytes']:
                 errs.append(('primary', r['id']))
         for dn, spec in self.destinations().items():
-            for s in sorted({r['sha256'] for r in self.rows('index.jsonl')}):
+            shas = sorted({r['sha256'] for r in self.rows('index.jsonl')})
+            remote = remote_shas(spec, shas)        # one connection per destination, not one per object
+            for s in shas:
                 acked = any(a['destination'] == dn and a['sha256'] == s and a.get('ok')
                             for a in self.rows('acknowledgements.jsonl'))
                 if not acked:
                     errs.append(('unacked', dn, s)); continue
-                if not verify_remote(spec, s, (self.root / 'objects' / s).stat().st_size, deep=True):
+                ok = remote[s] if remote is not None else verify_remote(spec, s, (self.root / 'objects' / s).stat().st_size)
+                if not ok:
                     errs.append(('remote-mismatch', dn, s))
         return errs
 
@@ -240,7 +243,11 @@ def sweep(ar, cert, index_out=None):
             ar.capture(f, kind, run)
         dest = ingested / f'{run}__{kind}__{f.name}'
         os.replace(f, dest); n += 1
-    ar.snapshot(); ar.upload()
+    # A snapshot embeds index.jsonl, which gains a row per snapshot, so an unconditional one per sweep (every 60 s)
+    # grew the archive without bound and made each verify slower. Snapshot only when new data arrived or none exists.
+    if n or not any(r['kind'] == 'state-snapshot' for r in ar.rows('index.jsonl')):
+        ar.snapshot()
+    ar.upload()
     ar.prune_spool()
     if index_out: ar.render_index(index_out)
     rec = ar.reconcile()
@@ -281,6 +288,26 @@ def put(spec, src, s):
                        check=True)
     else:
         raise ValueError(spec)
+
+
+def remote_shas(spec, shas):
+    """Batch check for ssh destinations: {sha: matches} from ONE connection, raising if the host is unreachable.
+    Per-object ssh opened hundreds of connections a sweep and any dropped one (exit 255) read as a mismatch.
+    Returns None for other kinds (checked per object)."""
+    kind, rest = _split(spec)
+    if kind != 'ssh' or not shas:
+        return None
+    host, _, path = rest.partition(':')
+    out = subprocess.run(['ssh', host, f'cd {path}/objects && sha256sum -- ' + ' '.join(shas) + ' 2>/dev/null; true'],
+                         capture_output=True, text=True)
+    if out.returncode == 255:
+        raise OSError(f'ssh {host} unreachable: {out.stderr.strip()}')
+    got = {}
+    for line in out.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            got[parts[1]] = parts[0]
+    return {s: got.get(s) == s for s in shas}
 
 
 def verify_remote(spec, s, size, deep=True):
