@@ -1,0 +1,64 @@
+{
+  "runtime": "Cloudflare workerd local, signed Studio producer, actual registered typecheck",
+  "checks": {
+    "actual_suite_passed": true,
+    "stored_run_matches": true,
+    "changed_lockfile_status": "miss",
+    "force_reason": "sidecar_rerun_required"
+  },
+  "suite": {
+    "run_id": "4681d6af-c7bc-48a7-b4b2-9c0b75ca2635",
+    "identity": {
+      "repo": "ariaxhan/fleet-mcp",
+      "suite": "fleet-mcp-typecheck",
+      "suite_version": "1",
+      "tree_hash": "4f8bfb2c3725adc5b21439893e2ae55bf175d2419963daa9338535c3fa24de8a",
+      "lockfile_hash": "14040d1fbbaffae12b20cfc018f8eda669ea98b7a5200125458ee7aa33cdf87a",
+      "runtime_hash": "21d92a7f9e1b0d2e6331c0174f24d42850780986ddcc55c0cc0a3a9cfad06124",
+      "environment_hash": "332611bfe942b815ce26a08be9abd970768fded9b9d4e337fd0c17d419edca1e"
+    },
+    "source_observed_at": "2026-12-13T02:06:56.378Z",
+    "computed_at": "2026-12-13T02:07:04.298Z",
+    "passed": true,
+    "exit_code": 0,
+    "output_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stored": {
+    "cache_status": "hit",
+    "run_id": "4681d6af-c7bc-48a7-b4b2-9c0b75ca2635",
+    "passed": true,
+    "gate_passed": true,
+    "identity": {
+      "environment_hash": "332611bfe942b815ce26a08be9abd970768fded9b9d4e337fd0c17d419edca1e",
+      "lockfile_hash": "14040d1fbbaffae12b20cfc018f8eda669ea98b7a5200125458ee7aa33cdf87a",
+      "repo": "ariaxhan/fleet-mcp",
+      "runtime_hash": "21d92a7f9e1b0d2e6331c0174f24d42850780986ddcc55c0cc0a3a9cfad06124",
+      "suite": "fleet-mcp-typecheck",
+      "suite_version": "1",
+      "tree_hash": "4f8bfb2c3725adc5b21439893e2ae55bf175d2419963daa9338535c3fa24de8a"
+    },
+    "identity_hash": "87cde06d372ed019510fad3864fcd78822bb6b9d82a62b80d7714ef0f6be71a3",
+    "evidence": {
+      "exit_code": 0,
+      "output_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "connector_status": "fresh",
+    "computed_at": "2026-12-13T02:07:04.298Z",
+    "source_observed_at": "2026-12-13T02:06:56.378Z",
+    "last_validated_at": "2026-12-13T02:06:56.378Z",
+    "served_at": "2026-12-13T02:07:04.478Z",
+    "correlation_id": "3900b2b7-9311-4d7e-8f24-e3cbfe4ac1d3"
+  },
+  "changed": {
+    "cache_status": "miss",
+    "reason": "identity_not_observed",
+    "identity_hash": "01ae620d75e047cbc9bdbe3767b557fa3209cd19b0c1aaba699ceda67ab7983e",
+    "correlation_id": "88826267-9c96-4e85-a5ee-0f67262f3737"
+  },
+  "forced": {
+    "cache_status": "miss",
+    "reason": "sidecar_rerun_required",
+    "identity_hash": "87cde06d372ed019510fad3864fcd78822bb6b9d82a62b80d7714ef0f6be71a3",
+    "correlation_id": "6d972a25-76a7-4885-8955-083388351d3f"
+  }
+}

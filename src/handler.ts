@@ -14,8 +14,10 @@ export interface Env {
   SWEEP_TOKEN?: string;
   TOKEN_HMAC_KEY?: string;
   GITHUB_TOKEN?: string;
+  VERIFY_VERCEL_TOKEN?: string;
   GITHUB_WEBHOOK_SECRET?: string;
 }
+import { CacheError } from './cache';
 import { authenticate, writeAudit, writeCompletionAudit, PolicyUnavailable, type Caller } from './auth';
 import { publishDoc, deleteDoc, docHistory, getDoc, listReferences, referenceWhatChanged, changes, CoreError, type Outcome } from './core';
 import { authenticateMachine, ingest, fleetStatus, fleetPreflight, fileCompare, type Machine } from './connector';
@@ -30,8 +32,9 @@ import { recallQuery, recallHealth, recallQuarantine } from './recall';
 import { fleetGet, fleetList, fleetChanges } from './fleet';
 import { fleetWait } from './wait';
 import { handleMcp, MCP_PROTOCOL } from './mcp';
-import { ingestVerification, verificationCheck } from './verification';
 import { startAttempt, saveCheckpoint, resume, cancelAttempt, finishAttempt, runHistory, listSessions } from './handoff';
+import { ingestVerification, verificationCheck, verificationGet, verificationList } from './verification';
+import { verifyDeployStatus, verifyLiveCheck } from './verification-deploy';
 import { renderCall, getRender } from './render';
 import { LIMITS, admit, withDeadline, correlationOf, record, metrics } from './ops';
 
@@ -87,6 +90,10 @@ const ROUTES: Record<string, { method: string; operation: string;
   '/v1/handoff/resume': { method:'GET', operation:'handoff_resume', run:(e,c,_r,u)=>resume(e,c,u.searchParams) },
   '/v1/handoff/history': { method:'GET', operation:'handoff_get_run_history', run:(e,c,_r,u,n)=>u.searchParams.has('brief_id')?briefRunHistory(e,c,u.searchParams,n):runHistory(e,c,u.searchParams) },
   '/v1/handoff/sessions': { method:'GET', operation:'handoff_list_sessions', run:(e,c,_r,u)=>listSessions(e,c,u.searchParams) },
+  '/v1/verify/get': { method:'POST', operation:'verify_get', run:async(e,c,r,_u,n)=>verificationGet(e,c,await r.json(),n) },
+  '/v1/verify/list-checks': { method:'GET', operation:'verify_list_checks', run:async(_e,c)=>verificationList(c) },
+  '/v1/verify/deploy-status': { method:'POST', operation:'verify_deploy_status', run:async(e,c,r,_u,n)=>verifyDeployStatus(e,c,await r.json(),n) },
+  '/v1/verify/live-check': { method:'POST', operation:'verify_live_check', run:async(e,c,r,_u,n)=>verifyLiveCheck(e,c,await r.json(),n) },
   '/v1/verify/check': { method:'POST', operation:'verify_check', run:async(e,c,r,_u,n)=>verificationCheck(e,c,await r.json(),n) },
   '/v1/render/jobs': { method:'POST', operation:'verify_render', run:async(e,c,r)=>renderCall(e,c,await r.json()) },
   '/v1/issues/comment': { method:'POST', operation:'issue_comment', run:async(e,c,r,_u,n)=> {
@@ -216,7 +223,8 @@ async function protectedRoute(request: Request, env: Env, url: URL, route: typeo
     out = await withDeadline(deadline, () => route.run(env, caller, bounded, url, now));
     status = out.status ?? 200; payload = out.body;
   } catch (e) {
-    if (e instanceof CoreError) { status = e.status; payload = { error: e.code, ...e.detail }; }
+    if (e instanceof CoreError || e instanceof CacheError) { status = e.status; payload = { error: e.code, ...e.detail }; }
+    else if (e instanceof SyntaxError) { status = 400; payload = { error: 'invalid_input' }; }
   } finally { await release(); }
   const meta = (payload.meta ?? payload) as Record<string, unknown>;
   if (meta.cache_status === 'stale' && typeof meta.source_observed_at === 'string')

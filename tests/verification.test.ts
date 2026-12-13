@@ -10,7 +10,7 @@ import type { Caller } from '../src/auth';
 // @ts-ignore plain ESM module
 import { pushPending } from '../sidecar/verification.mjs';
 const machine = { machineId: 'm_' + 'a'.repeat(32), tenantId: 'personal', namespaceId: 'personal-docs' };
-const caller: Caller = { tokenId: 'x', principalId: 'x', tenantId: 'personal', namespaceId: 'personal-docs', capabilities: ['verify:read'], sourceRepos: ['ariaxhan/fleet-mcp'], policyRevision: 1 };
+const caller: Caller = { tokenId: 'x', principalId: 'x', tenantId: 'personal', namespaceId: 'personal-docs', capabilities: ['verify:check', 'verify:suite'], sourceRepos: ['ariaxhan/fleet-mcp'], policyRevision: 1 };
 const identity = { repo: 'ariaxhan/fleet-mcp', suite: 'fleet-mcp-typecheck', suite_version: '1', tree_hash: 'a'.repeat(64), lockfile_hash: 'b'.repeat(64), runtime_hash: 'c'.repeat(64), environment_hash: 'd'.repeat(64) };
 test('workspace identity, forced append-only reruns, source freshness and recovery', async () => {
   const { db, env } = await setup();

@@ -5,7 +5,7 @@ import { authenticate, type Caller } from './auth';
 // Reconnect resumes application wait_id; SSE event replay remains unsupported.
 export const MCP_PROTOCOL = '2025-06-18';
 type Dispatch = (request: Request, env: Env) => Promise<Response>;
-type Props = Record<string, { type: string; description?: string; properties?: unknown; items?: unknown; enum?: string[] }>;
+type Props = Record<string, { type: string | string[]; description?: string; properties?: unknown; items?: unknown; enum?: string[] }>;
 const string = { type: 'string' }, number = { type: 'number' }, boolean = { type: 'boolean' };
 const tool = (name: string, path: string, capability: string, properties: Props, required: string[] = [], post = false) =>
   ({ name, path, capability, post, description: `Personal-project ${name}. Uses the protected HTTP route and its authorization, freshness and audit rules.`,
@@ -50,6 +50,12 @@ export const MCP_TOOLS = [
   tool('handoff_resume','/v1/handoff/resume','handoff:read',{session:string},['session']),
   tool('handoff_get_run_history','/v1/handoff/history','handoff:read',{task:string,brief_id:string}),
   tool('handoff_list_sessions','/v1/handoff/sessions','handoff:read',{state:string,limit:number}),
+  tool('verify_check','/v1/verify/check','verify:check',{bytes:string,bytes_base64:string,checks:{type:'array'},identity:{type:'object'},repo:string,force:boolean,gating:boolean,...freshness},[],true),
+  tool('verify_get','/v1/verify/get','verify:check',{identity:{type:['object','string'],description:'Complete identity object or identity hash string'},identity_hash:string,bytes:string,bytes_base64:string,checks:{type:'array'},force:boolean,gating:boolean,...freshness},[],true),
+  tool('verify_list_checks','/v1/verify/list-checks','verify:check',{}),
+  tool('verify_deploy_status','/v1/verify/deploy-status','verify:deploy',{deployment:{type:'object'},force:boolean,gating:boolean,...freshness},['deployment'],true),
+  tool('verify_live_check','/v1/verify/live-check','verify:live',{deployment:{type:'object'},url:string,expected_text:string,force:boolean,gating:boolean,...freshness},['deployment','url','expected_text'],true),
+
 ];
 const object = (x: unknown): x is Record<string, any> => !!x && typeof x === 'object' && !Array.isArray(x);
 const reply = (value: unknown, status = 200) => Response.json(value,{status,headers:{'cache-control':'no-store'}});
@@ -63,7 +69,7 @@ function validArgs(t: typeof MCP_TOOLS[number], args: unknown): args is Record<s
   if(!object(args) || t.inputSchema.required.some(k=>!(k in args))) return false;
   return Object.entries(args).every(([k,v])=> {
     const schema=t.inputSchema.properties[k];
-    return schema && (schema.type==='object' ? object(v) : schema.type==='array' ? Array.isArray(v) && (!(schema.items && (schema.items as {type?:string}).type==='string') || v.every(x=>typeof x==='string')) : typeof v===schema.type)
+    return schema && (Array.isArray(schema.type) ? schema.type.some(t=>t==='object' ? object(v) : typeof v===t) : schema.type==='object' ? object(v) : schema.type==='array' ? Array.isArray(v) && (!(schema.items && (schema.items as {type?:string}).type==='string') || v.every(x=>typeof x==='string')) : typeof v===schema.type)
       && (typeof v!=='number' || Number.isFinite(v));
   });
 }
@@ -141,7 +147,16 @@ export async function handleMcp(request: Request, env: Env, dispatch: Dispatch):
   if(msg.method==='tools/list') return reply(result(id,{tools:allowed.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))}));
   if(msg.method==='resources/list') return reply(result(id,{resources:[]}));
   if(msg.method==='resources/templates/list') return reply(result(id,{resourceTemplates:(caller.capabilities.includes('context:read')?
-    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'},{uriTemplate:'exemplar://{name}',name:'Personal-project exemplar',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('brief:read')?[{uriTemplate:'brief://{id}',name:'Personal brief',mimeType:'application/json'},{uriTemplate:'run://{brief-id}/{n}',name:'Brief run',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('fleet:read')?[{uriTemplate:'flight://{id}',name:'Personal-project flight',mimeType:'application/json'},{uriTemplate:'job://{id}',name:'Personal-project job',mimeType:'application/json'}]:[])}));
+    [{uriTemplate:'doc://{name}',name:'Canonical personal-project document',mimeType:'application/json'},{uriTemplate:'exemplar://{name}',name:'Personal-project exemplar',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('issue:read')?[{uriTemplate:'issue://{repo}/{number}',name:'Personal issue',mimeType:'application/json'},{uriTemplate:'pr://{repo}/{number}',name:'Personal pull request',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('brief:read')?[{uriTemplate:'brief://{id}',name:'Personal brief',mimeType:'application/json'},{uriTemplate:'run://{brief-id}/{n}',name:'Brief run',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('fleet:read')?[{uriTemplate:'flight://{id}',name:'Personal-project flight',mimeType:'application/json'},{uriTemplate:'job://{id}',name:'Personal-project job',mimeType:'application/json'}]:[]).concat(caller.capabilities.includes('verify:check')?[{uriTemplate:'verification://{identity_hash}',name:'Exact verification computation',mimeType:'application/json'}]:[])}));
+  if(msg.method==='resources/read' && typeof params.uri==='string' && params.uri.startsWith('verification://')) {
+    const hash=params.uri.slice('verification://'.length);
+    const t=allowed.find(t=>t.name==='verify_get');
+    if(!t || !/^[a-f0-9]{64}$/.test(hash)) return reply(error(id,-32602,'Unsupported resource'));
+    const response=await invoke(request,env,dispatch,t,{identity_hash:hash});
+    if(!response.ok) return reply(error(id,-32002,`Resource read failed (${response.status})`));
+    return reply(result(id,{contents:[{uri:params.uri,mimeType:'application/json',text:await response.text()}]}));
+  }
+
   if(msg.method==='resources/read') {
     if(typeof params.uri!=='string') return reply(error(id,-32602,'Unsupported resource'));
     let selected:typeof MCP_TOOLS[number]|undefined,args:Record<string,unknown>;

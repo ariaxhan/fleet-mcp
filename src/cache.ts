@@ -23,7 +23,7 @@ export const IDENTITY_FIELDS: Record<string, string[]> = {
   versioned_body: ['content_hash'],
 };
 
-const canonical = (v: unknown): string => Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
+export const canonical = (v: unknown): string => Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
   : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canonical((v as any)[k])}`).join(',')}}`
   : JSON.stringify(v);
 

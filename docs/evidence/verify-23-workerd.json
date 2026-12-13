@@ -1,0 +1,206 @@
+{
+  "runtime": "local Cloudflare workerd via wrangler dev",
+  "observed_at": "2026-12-13T02:07:10.869Z",
+  "checks": {
+    "supplied_bytes_pass": true,
+    "repeat_cache_status": "hit",
+    "changed_bytes_pass": false,
+    "forced_run_distinct": true,
+    "binary_text_rejected": true
+  },
+  "first": {
+    "kind": "pure",
+    "input_hash": "ce42740177dfbb23ebde4cf562665e6b8ece6901ad115cb337556069236d4a34",
+    "passed": true,
+    "cache_status": "miss",
+    "records": [
+      {
+        "run_id": "660d35db-cb78-4f4d-8a4d-aec045a77e02",
+        "identity_hash": "34b1399b3c87bc8c6320713ae3c1dd4fa23f16f98c76c4bb5f285c58b4a319ea",
+        "result": {
+          "name": "json-parse",
+          "version": "1",
+          "passed": true,
+          "evidence": {}
+        },
+        "computed_at": "2026-12-13T02:07:10.598Z",
+        "source_observed_at": "2026-12-13T02:07:10.598Z",
+        "last_validated_at": "2026-12-13T02:07:10.598Z",
+        "cache_status": "miss",
+        "identity": {
+          "input_hash": "ce42740177dfbb23ebde4cf562665e6b8ece6901ad115cb337556069236d4a34",
+          "check_name": "json-parse",
+          "check_version": "1",
+          "config_hash": "c698205dfe66af14dba35c1cf811f0f7bb6024084da3bbcdf25100750f75c134",
+          "runtime": "verify-23-third-local:fleet-pure-js-utf8-v1",
+          "repo": "ariaxhan/fleet-mcp"
+        },
+        "served_at": "2026-12-13T02:07:10.598Z"
+      }
+    ],
+    "served_at": "2026-12-13T02:07:10.598Z",
+    "correlation_id": "0679c4cd-9ace-416f-8b14-1c64b6232a84"
+  },
+  "repeat": {
+    "kind": "pure",
+    "input_hash": "ce42740177dfbb23ebde4cf562665e6b8ece6901ad115cb337556069236d4a34",
+    "passed": true,
+    "cache_status": "hit",
+    "records": [
+      {
+        "run_id": "660d35db-cb78-4f4d-8a4d-aec045a77e02",
+        "identity_hash": "34b1399b3c87bc8c6320713ae3c1dd4fa23f16f98c76c4bb5f285c58b4a319ea",
+        "result": {
+          "name": "json-parse",
+          "version": "1",
+          "passed": true,
+          "evidence": {}
+        },
+        "computed_at": "2026-12-13T02:07:10.598Z",
+        "source_observed_at": "2026-12-13T02:07:10.598Z",
+        "last_validated_at": "2026-12-13T02:07:10.598Z",
+        "cache_status": "hit",
+        "identity": {
+          "input_hash": "ce42740177dfbb23ebde4cf562665e6b8ece6901ad115cb337556069236d4a34",
+          "check_name": "json-parse",
+          "check_version": "1",
+          "config_hash": "c698205dfe66af14dba35c1cf811f0f7bb6024084da3bbcdf25100750f75c134",
+          "runtime": "verify-23-third-local:fleet-pure-js-utf8-v1",
+          "repo": "ariaxhan/fleet-mcp"
+        },
+        "served_at": "2026-12-13T02:07:10.675Z"
+      }
+    ],
+    "served_at": "2026-12-13T02:07:10.675Z",
+    "correlation_id": "7e6cb8dc-a841-4e57-abc8-5ff5ba3a3e5e"
+  },
+  "changed": {
+    "kind": "pure",
+    "input_hash": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+    "passed": false,
+    "cache_status": "miss",
+    "records": [
+      {
+        "run_id": "363922c4-0189-4414-b7f4-4573c45a21eb",
+        "identity_hash": "8fdd74cc215d62b437a0cf42d07291ed8d78d4c473927a89436137779aa50503",
+        "result": {
+          "name": "json-parse",
+          "version": "1",
+          "passed": false,
+          "evidence": {
+            "reason": "invalid_json"
+          }
+        },
+        "computed_at": "2026-12-13T02:07:10.697Z",
+        "source_observed_at": "2026-12-13T02:07:10.697Z",
+        "last_validated_at": "2026-12-13T02:07:10.697Z",
+        "cache_status": "miss",
+        "identity": {
+          "input_hash": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+          "check_name": "json-parse",
+          "check_version": "1",
+          "config_hash": "c698205dfe66af14dba35c1cf811f0f7bb6024084da3bbcdf25100750f75c134",
+          "runtime": "verify-23-third-local:fleet-pure-js-utf8-v1",
+          "repo": "ariaxhan/fleet-mcp"
+        },
+        "served_at": "2026-12-13T02:07:10.697Z"
+      }
+    ],
+    "served_at": "2026-12-13T02:07:10.697Z",
+    "correlation_id": "a4700b0c-944b-47f9-8118-22c5ec3872c1"
+  },
+  "forced": {
+    "kind": "pure",
+    "input_hash": "ce42740177dfbb23ebde4cf562665e6b8ece6901ad115cb337556069236d4a34",
+    "passed": true,
+    "cache_status": "miss",
+    "records": [
+      {
+        "run_id": "517b4d27-2327-4781-b3f8-4ab873c8ac23",
+        "identity_hash": "34b1399b3c87bc8c6320713ae3c1dd4fa23f16f98c76c4bb5f285c58b4a319ea",
+        "result": {
+          "name": "json-parse",
+          "version": "1",
+          "passed": true,
+          "evidence": {}
+        },
+        "computed_at": "2026-12-13T02:07:10.732Z",
+        "source_observed_at": "2026-12-13T02:07:10.732Z",
+        "last_validated_at": "2026-12-13T02:07:10.732Z",
+        "cache_status": "miss",
+        "identity": {
+          "input_hash": "ce42740177dfbb23ebde4cf562665e6b8ece6901ad115cb337556069236d4a34",
+          "check_name": "json-parse",
+          "check_version": "1",
+          "config_hash": "c698205dfe66af14dba35c1cf811f0f7bb6024084da3bbcdf25100750f75c134",
+          "runtime": "verify-23-third-local:fleet-pure-js-utf8-v1",
+          "repo": "ariaxhan/fleet-mcp"
+        },
+        "served_at": "2026-12-13T02:07:10.732Z"
+      }
+    ],
+    "served_at": "2026-12-13T02:07:10.732Z",
+    "correlation_id": "67cfe03b-6215-4b46-aed8-7b8b7e8d5877"
+  },
+  "binary": {
+    "kind": "pure",
+    "input_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+    "passed": false,
+    "cache_status": "miss",
+    "records": [
+      {
+        "run_id": "0a757fc2-bb69-481f-95d0-d2b17f448f01",
+        "identity_hash": "7455ec6b5fa37f6bae23905d789c62fd96d2d41b03df4251a575491606b1767f",
+        "result": {
+          "name": "json-parse",
+          "version": "1",
+          "passed": false,
+          "evidence": {
+            "reason": "invalid_utf8"
+          }
+        },
+        "computed_at": "2026-12-13T02:07:10.754Z",
+        "source_observed_at": "2026-12-13T02:07:10.754Z",
+        "last_validated_at": "2026-12-13T02:07:10.754Z",
+        "cache_status": "miss",
+        "identity": {
+          "input_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+          "check_name": "json-parse",
+          "check_version": "1",
+          "config_hash": "c698205dfe66af14dba35c1cf811f0f7bb6024084da3bbcdf25100750f75c134",
+          "runtime": "verify-23-third-local:fleet-pure-js-utf8-v1",
+          "repo": "ariaxhan/fleet-mcp"
+        },
+        "served_at": "2026-12-13T02:07:10.754Z"
+      },
+      {
+        "run_id": "e5b8b308-1b21-465c-a60c-85ddd0c0f92d",
+        "identity_hash": "22d32f0ca35b5fd2b9dd71e31fce5b713ec03e343bc243c42ab0b5b97f7c0562",
+        "result": {
+          "name": "md5",
+          "version": "1",
+          "passed": true,
+          "evidence": {
+            "md5": "00594fd4f42ba43fc1ca0427a0576295",
+            "bytes": 1
+          }
+        },
+        "computed_at": "2026-12-13T02:07:10.754Z",
+        "source_observed_at": "2026-12-13T02:07:10.754Z",
+        "last_validated_at": "2026-12-13T02:07:10.754Z",
+        "cache_status": "miss",
+        "identity": {
+          "input_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+          "check_name": "md5",
+          "check_version": "1",
+          "config_hash": "c698205dfe66af14dba35c1cf811f0f7bb6024084da3bbcdf25100750f75c134",
+          "runtime": "verify-23-third-local:fleet-pure-js-utf8-v1",
+          "repo": "ariaxhan/fleet-mcp"
+        },
+        "served_at": "2026-12-13T02:07:10.754Z"
+      }
+    ],
+    "served_at": "2026-12-13T02:07:10.754Z",
+    "correlation_id": "74179a92-91d7-4efd-9ef8-c612146f24d9"
+  }
+}
