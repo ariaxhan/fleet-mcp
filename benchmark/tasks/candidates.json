@@ -1,0 +1,3172 @@
+{
+ "schema": "fleet-mcp.pool-candidates/v1",
+ "source": "runner.sqlite tasks state=done, read-only",
+ "eligibility": "state done; repo in personal allowlist; fleet-mcp excluded; no TBS pattern in title or brief; outcome note records a commit; brief body retrievable and non-empty",
+ "personal_repos": [
+  "ariaxhan/Vaults",
+  "ariaxhan/kernel-claude",
+  "ariaxhan/llm-bench",
+  "ariaxhan/model-familiarity-engine",
+  "ariaxhan/modelmind",
+  "ariaxhan/nexus-office",
+  "ariaxhan/oss-contrib",
+  "ariaxhan/our4cuts",
+  "ariaxhan/paper-rooms"
+ ],
+ "tbs_pattern": "\\btbs\\b|thinking[- ]brain|tradition[- ]harness|teaching mcp|\\blessons?\\b|bwon|caleb|homeclass",
+ "stats": {
+  "done_tasks_in_personal_repos": 302,
+  "excluded_tbs_title": 38,
+  "excluded_no_commit_outcome": 50,
+  "excluded_tbs_brief": 45,
+  "excluded_no_brief": 0
+ },
+ "n_eligible": 169,
+ "candidates": [
+  {
+   "ref": "ariaxhan/Vaults#866",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.terminal-window-cleanup: ariasMacStudio.lan",
+   "outcome_note": "commit 876478a72c592639b5d5607d50ede95c4658d0cb on main, live https://github.com/ariaxhan/Vaults/commit/876478a72c592639b5d5607d50ede95c4658d0cb",
+   "attempt_outcomes": [
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/108-1794803915",
+    "/Users/slowember/Library/Application Support/runner/attempts/108-1794804357",
+    "/Users/slowember/Library/Application Support/runner/attempts/108-1794806166"
+   ],
+   "brief_sha256": "4438961bb53fa0d124eebb7bbf020b03ed28c969dc891524df35896172e6d20b"
+  },
+  {
+   "ref": "ariaxhan/Vaults#868",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.terminal-window-cleanup: execution",
+   "outcome_note": "commit 876478a72c592639b5d5607d50ede95c4658d0cb on main, live https://github.com/ariaxhan/Vaults/commit/876478a72c592639b5d5607d50ede95c4658d0cb",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/111-1794806170",
+    "/Users/slowember/Library/Application Support/runner/attempts/111-1794806252"
+   ],
+   "brief_sha256": "14ac13870ad5c8dd3d86359077b4e35eb58f5fe489b56a4a9660cfaa33d1b46c"
+  },
+  {
+   "ref": "ariaxhan/Vaults#873",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 15% free (<25%): run repo-offload sweep, see storage.md",
+   "outcome_note": "commit 0a5c2d6b7c2df4fda9afc257d1ec4912e1ba7296 on main, live https://github.com/ariaxhan/Vaults/commit/0a5c2d6b7c2df4fda9afc257d1ec4912e1ba7296",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/163-1794818140"
+   ],
+   "brief_sha256": "1f1ba60621f08409be1d0ee14a5abf0dd6aec9bd7253fc5e8992a9d51ea59044"
+  },
+  {
+   "ref": "ariaxhan/Vaults#874",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 12% free (<15%): run repo-offload floor, see storage.md",
+   "outcome_note": "commit 1a4e199cb8a5a23bcd13c5878ebfc00a89cf6172 on main, live https://github.com/ariaxhan/Vaults/commit/1a4e199cb8a5a23bcd13c5878ebfc00a89cf6172",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/243-1794859280"
+   ],
+   "brief_sha256": "67e8e06ad515ee21590efee842c0ea76ce32cf53a8996bb2d18490bfc64abb19"
+  },
+  {
+   "ref": "ariaxhan/Vaults#875",
+   "repo": "ariaxhan/Vaults",
+   "title": "Studio internal disk back above 25% free so vaults doctor runs clean",
+   "outcome_note": "commit fd3d8ff4ae81d64508a7b42b140f3ba57fafc2f7 on main, live https://github.com/ariaxhan/Vaults/commit/fd3d8ff4ae81d64508a7b42b140f3ba57fafc2f7",
+   "attempt_outcomes": [
+    "failed",
+    "preempted",
+    "failed",
+    "failed",
+    "done",
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794886734",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794887741",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794894190",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794897376",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794897473",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794899205",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794900275",
+    "/Users/slowember/Library/Application Support/runner/attempts/283-1794914676"
+   ],
+   "brief_sha256": "5447777ece564a2274aa5dad2d9f6169cadb6b07658bf9db48a3bc9c130e8414"
+  },
+  {
+   "ref": "ariaxhan/Vaults#877",
+   "repo": "ariaxhan/Vaults",
+   "title": "Doctor fault-intake files one issue per check, not one per disk percentage",
+   "outcome_note": "commit ca45bf3df98274ad4fe564f9ea05e9baea58a055 on main, live https://github.com/ariaxhan/Vaults/commit/ca45bf3df98274ad4fe564f9ea05e9baea58a055",
+   "attempt_outcomes": [
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "preempted",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891138",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891149",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891164",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891178",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891192",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891206",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891219",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891233",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891260",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891274",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891301",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891315",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891329",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891343",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891372",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891386",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891400",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891413",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891427",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891441",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891468",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891482",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891495",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891510",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891530",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891545",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891560",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891573",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891587",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891601",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891628",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891643",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891681",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891699",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891715",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891730",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891747",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891762",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891778",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891798",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891830",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891849",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891871",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891886",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891899",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891914",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891942",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891956",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794891997",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892010",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892023",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892037",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892050",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892065",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892079",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892092",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892105",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892119",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892134",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892151",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892176",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892211",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892231",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892246",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892260",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892288",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892302",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892327",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892353",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892368",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892385",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892405",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892420",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892449",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892466",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892481",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892495",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892514",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892536",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892552",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892567",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892597",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892612",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892627",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892643",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892658",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892673",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892697",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892712",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892730",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892745",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892770",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892787",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892803",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892819",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892838",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892858",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892875",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892920",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892940",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892955",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892969",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794892986",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893004",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893044",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893061",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893077",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893092",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893108",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893131",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893169",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893187",
+    "/Users/slowember/Library/Application Support/runner/attempts/393-1794893231"
+   ],
+   "brief_sha256": "637ba88d34a69c9cea6ed89e761ceb55fda595fbdcc7fb3e6744aff7e7a5d6ac"
+  },
+  {
+   "ref": "ariaxhan/Vaults#883",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 23% free (<25%): run repo-offload sweep, see storage.md",
+   "outcome_note": "commit 4e9329955d7883ec2d4a822e3e62997e62150c70 on main, live https://github.com/ariaxhan/Vaults/commit/4e9329955d7883ec2d4a822e3e62997e62150c70",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/539-1794989027",
+    "/Users/slowember/Library/Application Support/runner/attempts/539-1795003432"
+   ],
+   "brief_sha256": "39f60e1bdd55b62c6f557a216089b5c5ccec1651220cb10c18bd355b24092d22"
+  },
+  {
+   "ref": "ariaxhan/Vaults#885",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: no unwanted background runtimes",
+   "outcome_note": "commit 459ba7dd865bfd905f494ff92074cb6f162b580d on main, live https://github.com/ariaxhan/Vaults/commit/459ba7dd865bfd905f494ff92074cb6f162b580d",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/544-1795006571"
+   ],
+   "brief_sha256": "8f3bb371ad4dab657d4ac631c1e24e123984125a40a1032d38b4089ab549173a"
+  },
+  {
+   "ref": "ariaxhan/Vaults#886",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 23% free (<25%): run repo-offload sweep, see storage.md",
+   "outcome_note": "commit d219ef11811520792c8d13e584d6e579a02a24cd on main, live https://github.com/ariaxhan/Vaults/commit/d219ef11811520792c8d13e584d6e579a02a24cd",
+   "attempt_outcomes": [
+    "failed",
+    "done",
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/551-1795053808",
+    "/Users/slowember/Library/Application Support/runner/attempts/551-1795068215",
+    "/Users/slowember/Library/Application Support/runner/attempts/551-1795070456",
+    "/Users/slowember/Library/Application Support/runner/attempts/551-1795075420",
+    "/Users/slowember/Library/Application Support/runner/attempts/551-1795089824"
+   ],
+   "brief_sha256": "b118047081e1567cef5c1a607b10e99f56b682667b4c34fd10572c4942325af0"
+  },
+  {
+   "ref": "ariaxhan/Vaults#887",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: every Vaults login works (vaults creds)",
+   "outcome_note": "commit e8392093d0dce0f1ea430a92b5fe07a3b32513d8 on main, live https://github.com/ariaxhan/Vaults/commit/e8392093d0dce0f1ea430a92b5fe07a3b32513d8",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/571-1795075289"
+   ],
+   "brief_sha256": "c601b1a95074003bce46e2d4e008e0bc937ebbace58da6676fc9ff05207788ec"
+  },
+  {
+   "ref": "ariaxhan/Vaults#888",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: every Vaults login works (vaults creds)",
+   "outcome_note": "commit bc780da25a25da59c7139a8f958ac7e51f8960b5 on main, live https://github.com/ariaxhan/Vaults/commit/bc780da25a25da59c7139a8f958ac7e51f8960b5",
+   "attempt_outcomes": [
+    "blocker",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/577-1795118492",
+    "/Users/slowember/Library/Application Support/runner/attempts/577-1795156905",
+    "/Users/slowember/Library/Application Support/runner/attempts/577-1795157728"
+   ],
+   "brief_sha256": "c601b1a95074003bce46e2d4e008e0bc937ebbace58da6676fc9ff05207788ec"
+  },
+  {
+   "ref": "ariaxhan/Vaults#889",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.terminal-window-cleanup: execution",
+   "outcome_note": "commit 869cdd0a4d5153b996152f09e5f773ad3088c3d1 on main, live https://github.com/ariaxhan/Vaults/commit/869cdd0a4d5153b996152f09e5f773ad3088c3d1",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/630-1795152015",
+    "/Users/slowember/Library/Application Support/runner/attempts/630-1795152727"
+   ],
+   "brief_sha256": "6b10615b8a5d766822916384ae86eed6d08298dbb699ee14a57f99bb952bb391"
+  },
+  {
+   "ref": "ariaxhan/Vaults#890",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 14% free (<25%): run repo-offload sweep, see storage.md",
+   "outcome_note": "commit aeb765cca888309b5f48ce1dd7084d45deff5a72 on main, live https://github.com/ariaxhan/Vaults/commit/aeb765cca888309b5f48ce1dd7084d45deff5a72",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/631-1795157353"
+   ],
+   "brief_sha256": "91cecc10c8d0f2a234a71c89262f60bd9390bb83770c8dd7624be69996252319"
+  },
+  {
+   "ref": "ariaxhan/Vaults#891",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:news-ingest",
+   "outcome_note": "commit 1dbb75466e250da5bbbb7c6dedfd6ee532bd7cba on main, live https://github.com/ariaxhan/Vaults/commit/1dbb75466e250da5bbbb7c6dedfd6ee532bd7cba",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/634-1795183441"
+   ],
+   "brief_sha256": "7bd7a492f8ee188b7cd5a1da50ad63bb8d07e6312036e5372776614c77459029"
+  },
+  {
+   "ref": "ariaxhan/Vaults#895",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:kernel-skills-sync",
+   "outcome_note": "commit 9464e0873e3152e5ad55fabfc1a9132a98234424 on main, live https://github.com/ariaxhan/Vaults/commit/9464e0873e3152e5ad55fabfc1a9132a98234424",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/679-1795269761",
+    "/Users/slowember/Library/Application Support/runner/attempts/679-1795269933"
+   ],
+   "brief_sha256": "447da175f3404ae22ff8f697a14dc5ed2616eeb083ebbb78672f8f6128f9e1ac"
+  },
+  {
+   "ref": "ariaxhan/Vaults#896",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:mobile-capture",
+   "outcome_note": "commit 62612f559ce2fa74bad84d504b941151a48fd675 on main, live https://github.com/ariaxhan/Vaults/commit/62612f559ce2fa74bad84d504b941151a48fd675",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/714-1795356243"
+   ],
+   "brief_sha256": "198fe9fe176ece759c6b44b44440668997a345d31df2cfd066bbf7e85b846fcf"
+  },
+  {
+   "ref": "ariaxhan/Vaults#898",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 24% free (<25%): run repo-offload sweep, see storage.md",
+   "outcome_note": "commit 2cfa64046a8155356d1df0dcda7af517273013d2 on main, live https://github.com/ariaxhan/Vaults/commit/2cfa64046a8155356d1df0dcda7af517273013d2",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/806-1795399322"
+   ],
+   "brief_sha256": "ae003de095c02cf9bcf41b8ffe618e744385355df9949df200a90997101ada3c"
+  },
+  {
+   "ref": "ariaxhan/Vaults#901",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:evening-reflection",
+   "outcome_note": "commit 2c18fe008acaa86101f22d00a7b902bbf6469c84 on main, live https://github.com/ariaxhan/Vaults/commit/2c18fe008acaa86101f22d00a7b902bbf6469c84",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795442737",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795507421",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795593713",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795680304",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795680607",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795680908",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795681211",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795681511",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795681811",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795682123",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795682424",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795682726",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795683027",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795683329",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795683631",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795683934",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795684233",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795684543",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795684845",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795685145",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795685446",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795685755",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795686055",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795686363",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795686674",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795686977",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795687281",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795687583",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795687884",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795688184",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795688484",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795688795",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795689097",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795689409",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795689709",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795690011",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795690313",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795690614",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795690914",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795691217",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795691515",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795691824",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795692124",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795692434",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795692735",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795693039",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795693341",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795693641",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795693952",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795694249",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795694554",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795694853",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795695156",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795695464",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795695765",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795696090",
+    "/Users/slowember/Library/Application Support/runner/attempts/841-1795766493"
+   ],
+   "brief_sha256": "b96a879d767ced8ec1b3de6c36b00cc2acff580efca16a7b5aaad00f092c364f"
+  },
+  {
+   "ref": "ariaxhan/Vaults#902",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:money-swarm-scheduler",
+   "outcome_note": "commit 2b2dbbd6d593198a99d233173c10c0577493dde4 on main, live https://github.com/ariaxhan/Vaults/commit/2b2dbbd6d593198a99d233173c10c0577493dde4",
+   "attempt_outcomes": [
+    "blocker",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/840-1795442737",
+    "/Users/slowember/Library/Application Support/runner/attempts/840-1795715165",
+    "/Users/slowember/Library/Application Support/runner/attempts/840-1795715215"
+   ],
+   "brief_sha256": "9e085e2e5d99b109c191a449247496fdac3fd8690769f5d3deacba12574f223c"
+  },
+  {
+   "ref": "ariaxhan/Vaults#905",
+   "repo": "ariaxhan/Vaults",
+   "title": "[watchdog-fix:unowned-issue-904-vaults] Unowned issue #904: Studio internal disk below 25% floor; retention exhausted (16% free)",
+   "outcome_note": "commit 2d3033849589e08709a95c6c04cff30e49bf531a on main, live https://github.com/ariaxhan/Vaults/issues/904",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1359-1796691493",
+    "/Users/slowember/Library/Application Support/runner/attempts/1359-1796691544"
+   ],
+   "brief_sha256": "8402e875c05e575f366a67ab9182fd01ce1566812856ff8efee3ec4a36b068f9"
+  },
+  {
+   "ref": "ariaxhan/Vaults#912",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.aria.heartbeat-supervisor: com.aria.ollama-serve",
+   "outcome_note": "commit 7c43c490c9fee9ea917bb4bea9937e591a64dabd on main, live https://github.com/ariaxhan/Vaults/commit/7c43c490c9fee9ea917bb4bea9937e591a64dabd",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1492-1796883457",
+    "/Users/slowember/Library/Application Support/runner/attempts/1492-1796884142",
+    "/Users/slowember/Library/Application Support/runner/attempts/1492-1796885180"
+   ],
+   "brief_sha256": "931e40a56045b1c2a916db1fbc462bd0f1f34d46270ffc231b67f0b66f8eb4e7"
+  },
+  {
+   "ref": "ariaxhan/Vaults#913",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.agentdb-checks: regression",
+   "outcome_note": "commit 9788ce7929f1164cb1fb16fcbccb906a5488a8ba on main, live https://github.com/ariaxhan/Vaults/commit/e0625c4e53e1a960bf2068786a3cc97d319a0277",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1495-1796883492",
+    "/Users/slowember/Library/Application Support/runner/attempts/1495-1796896906",
+    "/Users/slowember/Library/Application Support/runner/attempts/1495-1797026751",
+    "/Users/slowember/Library/Application Support/runner/attempts/1495-1797119876",
+    "/Users/slowember/Library/Application Support/runner/attempts/1495-1797121047"
+   ],
+   "brief_sha256": "664503e20b9b29048fb8427216547d545fbbfcbe53558573846e8f056744f626"
+  },
+  {
+   "ref": "ariaxhan/Vaults#923",
+   "repo": "ariaxhan/Vaults",
+   "title": "[watchdog-fix:unowned-issue-922-vaults] Unowned issue #922 needs a named owner",
+   "outcome_note": "commit 144dacbf787c8dfb20f83c99b92f1fbb0c1973fc on main, live https://github.com/ariaxhan/Vaults/issues/922",
+   "attempt_outcomes": [
+    "failed",
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1649-1796983826",
+    "/Users/slowember/Library/Application Support/runner/attempts/1649-1796984094",
+    "/Users/slowember/Library/Application Support/runner/attempts/1649-1796984166",
+    "/Users/slowember/Library/Application Support/runner/attempts/1649-1796984458"
+   ],
+   "brief_sha256": "7febf1a3b13c3d5cb3f9d8ab38da4fd41e5e8680afb58e24160c6d5b9d515914"
+  },
+  {
+   "ref": "ariaxhan/Vaults#925",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 24% free (<25%): run repo-offload sweep, see storage.md",
+   "outcome_note": "commit aa70c76447851c96b069a3ec112658566bf0c8d0 on main, live https://github.com/ariaxhan/Vaults/commit/aa70c76447851c96b069a3ec112658566bf0c8d0",
+   "attempt_outcomes": [
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1725-1797026742",
+    "/Users/slowember/Library/Application Support/runner/attempts/1725-1797027108"
+   ],
+   "brief_sha256": "7c37fa543a8c87cad9fe9592de2c0dc6595f640bcd4742d689a1cf20ea53058d"
+  },
+  {
+   "ref": "ariaxhan/Vaults#927",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.terminal-window-cleanup: execution",
+   "outcome_note": "commit 7fe0f75844742f031e7b5eb5790dce21ae00cdf9 on main, live https://github.com/ariaxhan/Vaults/commit/7fe0f75844742f031e7b5eb5790dce21ae00cdf9",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1961-1797122090",
+    "/Users/slowember/Library/Application Support/runner/attempts/1961-1797122567",
+    "/Users/slowember/Library/Application Support/runner/attempts/1961-1797122772"
+   ],
+   "brief_sha256": "7a9961b075716d33380f3c9756e5f65b5edc9789dfcb1180b8b5263b39028a6b"
+  },
+  {
+   "ref": "ariaxhan/Vaults#932",
+   "repo": "ariaxhan/Vaults",
+   "title": "Root cause: ariaxhan/Vaults#917 failed 3 times the same way (blocker)",
+   "outcome_note": "commit 833ade1dbf12ef50169e154cfcf81c568aeaca17 on main, live https://github.com/ariaxhan/Vaults/commit/bfc04fb84a031713fae59bd71b7cee42f28c3556",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/2104-1797129407"
+   ],
+   "brief_sha256": "295f969ed7f2c09670b563fa195acdd631d2ffeb533719a9e37727ec6dd9616b"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#271",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Audit candidate skills for data misuse before the Agensi submission (SkillPrivus method). Done when every skill has a static data-operation audit and all findings are reported.",
+   "outcome_note": "commit 0e4982ca892b3ba1a154bb3bcea2921ccaad0c23 on main, live https://github.com/ariaxhan/kernel-claude/commit/94b380a85ba9cd97bf21c91ce2a80eea9ee76ed1",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796791052",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796793980",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796877090",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796877103",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796877124",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796880030",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796880455",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796880583",
+    "/Users/slowember/Library/Application Support/runner/attempts/1402-1796900482"
+   ],
+   "brief_sha256": "938e5fd9d439eb41a39f6518389214afcb81efd922d58782c27713c32f816a63"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#272",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "agentdb recall fix Phase 1 and the memory experiment",
+   "outcome_note": "commit bd0b82bebfd1db4e56fb7e80c10a8b36cf7b5ee8 on main, live https://github.com/ariaxhan/kernel-claude/commit/bd0b82bebfd1db4e56fb7e80c10a8b36cf7b5ee8",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/892-1795718741",
+    "/Users/slowember/Library/Application Support/runner/attempts/892-1795719353",
+    "/Users/slowember/Library/Application Support/runner/attempts/892-1795720324",
+    "/Users/slowember/Library/Application Support/runner/attempts/892-1795720630"
+   ],
+   "brief_sha256": "7a66c7f6263d05dc8465bc0651e77b01c43202e8f5bc3aa543f20a55b2cab728"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#273",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Fix CI on main: Self-Improvement Loop, Research Scout, and Maintenance workflows are failing",
+   "outcome_note": "commit 7c910da901aeb7fa7fe3539363ec3e20579e2329 on main, live https://github.com/ariaxhan/kernel-claude/commit/7c910da901aeb7fa7fe3539363ec3e20579e2329",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1202-1796276846",
+    "/Users/slowember/Library/Application Support/runner/attempts/1202-1796276863",
+    "/Users/slowember/Library/Application Support/runner/attempts/1202-1796276975",
+    "/Users/slowember/Library/Application Support/runner/attempts/1202-1796433637"
+   ],
+   "brief_sha256": "b02027ee48601093d2ce096176131e987a1596e69035dd909fd5a9b31e7e2a24"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#275",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Evaluate Claude Code's Code Mode to cut tool-call round-trip overhead",
+   "outcome_note": "commit 6cd9f5866fe0f11aaa9503130b71f65dfc5f38d6 on main, live https://github.com/ariaxhan/kernel-claude/commit/6cd9f5866fe0f11aaa9503130b71f65dfc5f38d6",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1290-1796435319"
+   ],
+   "brief_sha256": "a339e0f8bfb5a07f4f0536dd5038e52af65803c53045f57a91e94263bfed2a73"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#276",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Research: does native Agent Teams messaging reduce KERNEL's #1 coordination-failure class?",
+   "outcome_note": "commit 3fd2564c25943e3512112df69f66fe71c707f246 on main, live https://github.com/ariaxhan/kernel-claude/commit/3fd2564c25943e3512112df69f66fe71c707f246",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1289-1796435310"
+   ],
+   "brief_sha256": "780a247aa25df480d841f71017537757a50686c73d8daa8ce31bdcd30464108a"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#277",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Harden claude.yml / test-autofix.yml: concurrency guard, timeout, least-privilege permissions",
+   "outcome_note": "commit 970f9d50f171f2eae285e2cb8071ff4a4198441c on main, live https://github.com/ariaxhan/kernel-claude/commit/970f9d50f171f2eae285e2cb8071ff4a4198441c",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1288-1796435310"
+   ],
+   "brief_sha256": "d51a61eb3621ccd0b711044af1f7493a7032e7fade140a54a10eead9f871f9c1"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#279",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "context-mgmt's '~60% capacity' handoff trigger is now later than Claude Code's own default auto-compact point",
+   "outcome_note": "commit 85bb99b00a969271da8954ccc60469f2f26f1f2d on main, live https://github.com/ariaxhan/kernel-claude/commit/85bb99b00a969271da8954ccc60469f2f26f1f2d",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796507165",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796507217",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796884115",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796884521",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796885602",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796885698",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796886308",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796887021",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796887115",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796887184",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796887438",
+    "/Users/slowember/Library/Application Support/runner/attempts/1298-1796956340"
+   ],
+   "brief_sha256": "df9c103b466decc5d1d936980d5768e6ce7d55a4b3a44cf06915c67b36423a08"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#281",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Cost/budget observability is still zero 9 months after #94 closed it as done",
+   "outcome_note": "commit fc2e42fb53a23d50311e2da053455e87d0bbe04f on main, live https://github.com/ariaxhan/kernel-claude/commit/fc2e42fb53a23d50311e2da053455e87d0bbe04f",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1296-1796507164"
+   ],
+   "brief_sha256": "2d422e9d33f504d5deeddef72c14f76b2905c923b0d4d21757f06ed6aeec1297"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#283",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "GITHUB_TOKEN anti-recursion silently breaks the auto-implementation loop",
+   "outcome_note": "commit 623fa822a7410ece8485f2baf35a88ac74a4c4ec on main, live https://github.com/ariaxhan/kernel-claude/commit/623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796790848",
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796792932",
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796880141",
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796880331",
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796880442",
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796880567",
+    "/Users/slowember/Library/Application Support/runner/attempts/1468-1796962303"
+   ],
+   "brief_sha256": "313ac340167885d4eea1b9ad6b74ea22cebde79126095f2458cb964c7e3716c3"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#284",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Re-dispatch claude.yml against issues 274, 278, 279 and 280 once the trigger fix lands. Done when each has a non-skipped claude.yml run and real implementation progress.",
+   "outcome_note": "commit 109d9d62eb9ef84236d78b9885fb9050efda611a on main, live https://github.com/ariaxhan/kernel-claude/actions/runs/48763192124",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984136",
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984203",
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984394",
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984471",
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984500",
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984546",
+    "/Users/slowember/Library/Application Support/runner/attempts/1467-1796984572"
+   ],
+   "brief_sha256": "be66466a86dea7ac9cb77a455bb8677a89ee300a6b70ab9013bf6099f1b50391"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#286",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Retrospective skill declares a schema version the validator rejects",
+   "outcome_note": "commit 1ea1849e09934e6e131f235e3e41afa7dc40a0c0 on main, live https://github.com/ariaxhan/kernel-claude/commit/1ea1849e09934e6e131f235e3e41afa7dc40a0c0",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1465-1796790846"
+   ],
+   "brief_sha256": "23c017b15bb41e0b7681befd6d72cb36e92820dbbb50f3a2da6160516ae124e0"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#288",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Make direct-to-main automation commits reference the issue they fix. Done when such a commit carries Refs #NNN and the fixed issue is closed by that evidence.",
+   "outcome_note": "commit 0351486594c4d622c4e67caab4f91777d2477b3a on main, live https://github.com/ariaxhan/kernel-claude/commit/0351486594c4d622c4e67caab4f91777d2477b3a",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796791013",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796793519",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796877087",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796877102",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796877114",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796880027",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796880189",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796880280",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796880393",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796894799",
+    "/Users/slowember/Library/Application Support/runner/attempts/1463-1796897501"
+   ],
+   "brief_sha256": "4e140e93a4fddf7a91ba85e4d3223f3ed47ce0a51e98b82ce5030d68ac63bce6"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#292",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Contract file-scope and no-commit constraints for surgeon/lane-worker are honor-system only, not hook-enforced",
+   "outcome_note": "commit 6f82c41fa560fb3921502d6b12e85d4e8d6a9762 on main, live https://github.com/ariaxhan/kernel-claude/commit/ac0d8a9cb45ab085c95ae84d32f4050e4f71ad4f",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1532-1796883526",
+    "/Users/slowember/Library/Application Support/runner/attempts/1532-1796884598",
+    "/Users/slowember/Library/Application Support/runner/attempts/1532-1796885632",
+    "/Users/slowember/Library/Application Support/runner/attempts/1532-1796886397",
+    "/Users/slowember/Library/Application Support/runner/attempts/1532-1796898680"
+   ],
+   "brief_sha256": "9cdcf140b03587338ff6c6983f1747859b2437249c76080efbcf228aebf2cf0e"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#293",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "claude.yml grants write-capable agent access to any @claude commenter on this public repo",
+   "outcome_note": "commit 7fc808615c373f909c04358eff68e70d32188d42 on main, live https://github.com/ariaxhan/kernel-claude/commit/7fc808615c373f909c04358eff68e70d32188d42",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796883525",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796884265",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796885613",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796894813",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796897588",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796899962",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796902394",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796902666",
+    "/Users/slowember/Library/Application Support/runner/attempts/1531-1796903070"
+   ],
+   "brief_sha256": "877ee459003f2f1969b24081623fc767b386554cf9c79f9627fd2796055638ad"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#294",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Let claude.yml be dispatched directly for a bot-filed issue",
+   "outcome_note": "commit e2c78646a5d10c4c165e1eb22561138d8d024f46 on main, live https://github.com/ariaxhan/kernel-claude/commit/e2c78646a5d10c4c165e1eb22561138d8d024f46",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1611-1796894709"
+   ],
+   "brief_sha256": "2fa2ec01efa68dace5bd7c7f26a6f5138641849a79281bf505f3f14813733978"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#295",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Make maintenance, research-scout and self-improve dispatch claude.yml after filing, with a live firing test",
+   "outcome_note": "commit 623fa822a7410ece8485f2baf35a88ac74a4c4ec on main, live https://github.com/ariaxhan/kernel-claude/actions/runs/48709880235",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796901170",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796901864",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796903618",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796904117",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796905076",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796905360",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796905754",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796905833",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796905923",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906008",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906074",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906140",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906283",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906351",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906415",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906480",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906567",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796906648",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796956371",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796956482",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796956626",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796958551",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796959158",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796959361",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796959483",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796959625",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796959914",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796960357",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796960678",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796960876",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796961062",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796961160",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796961294",
+    "/Users/slowember/Library/Application Support/runner/attempts/1610-1796962067"
+   ],
+   "brief_sha256": "0787690ec4a972a9a1e292df7bd3daa51841ddbe627a7672e994b719ec99416b"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#296",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Land claude.yml YAML/bot-dispatch fix and workflow dispatch wiring for maintenance, research-scout, and self-improve",
+   "outcome_note": "commit 623fa822a7410ece8485f2baf35a88ac74a4c4ec on main, live https://github.com/ariaxhan/kernel-claude/commit/623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1679-1796960949"
+   ],
+   "brief_sha256": "93067c61118a4f99c75d79f2098ce9d3a1eec14870c876f07e503a44aedfda45"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#297",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "maintenance: 2026-12-11 health check",
+   "outcome_note": "commit b5d5d864795d0bf4b1b8a798e4d07057d9ef0a2d on main, live https://github.com/ariaxhan/kernel-claude/commit/b5d5d864795d0bf4b1b8a798e4d07057d9ef0a2d",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1681-1796983862"
+   ],
+   "brief_sha256": "4028d6860dd3b226835e3cb2b078fa746ab98dbd903f4b7f89347bcd6f1ee18c"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#298",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Interrupt hook cataloged as unbound since 2026-08-27 -- wire it to back invariant I0.13's external-trigger claim",
+   "outcome_note": "commit 120ddb6b5fd784e596c0c03573a81086357ad6bf on main, live https://github.com/ariaxhan/kernel-claude/commit/449550260d18765b0a89340119496dc414c15c1d",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1682-1796984443"
+   ],
+   "brief_sha256": "068ecf1c612663b62c397849e9c80e80668586277a9a65f4ca460abc08a47eed"
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#299",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "maintenance: 2026-12-11 health check",
+   "outcome_note": "commit a836a7f2abb2f3f6da812ce34f1ec3511902d838 on main, live https://github.com/ariaxhan/kernel-claude/commit/a836a7f2abb2f3f6da812ce34f1ec3511902d838",
+   "attempt_outcomes": [
+    "retired",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1731-1797119890",
+    "/Users/slowember/Library/Application Support/runner/attempts/1731-1797122102"
+   ],
+   "brief_sha256": "87f657e050171b8f744e836eabf0f7e8bd94df9e0ff9726c0ccb9e6b66bae261"
+  },
+  {
+   "ref": "ariaxhan/llm-bench#5",
+   "repo": "ariaxhan/llm-bench",
+   "title": "Run the full 42-test bench on Flint 1.1 and Inkling 2 Mini; publish the comparison",
+   "outcome_note": "commit 525bd842a37173fe02b7f3992c53f4e2efc18343 on main, live https://github.com/ariaxhan/llm-bench/commit/525bd842a37173fe02b7f3992c53f4e2efc18343",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1208-1796433669"
+   ],
+   "brief_sha256": "bdccb75f1698d58c7d0d5c02c01a035f73b600f530a027e676e0fb1ec1196906"
+  },
+  {
+   "ref": "ariaxhan/llm-bench#6",
+   "repo": "ariaxhan/llm-bench",
+   "title": "Publish a results leaderboard from results/*.json",
+   "outcome_note": "commit cff95a80c03843b34a07c99508d7ba690579c92b on main, live https://github.com/ariaxhan/llm-bench/blob/main/LEADERBOARD.md",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1207-1796276852"
+   ],
+   "brief_sha256": "520a2024ff09499127698cb8eb5f106deffb6f26b5373a438976b10ba169d958"
+  },
+  {
+   "ref": "ariaxhan/llm-bench#7",
+   "repo": "ariaxhan/llm-bench",
+   "title": "Set up a scheduled weekly bench run to track model results over time",
+   "outcome_note": "commit b163c802c139ca806e29c4d71c89a9e44819969d on main, live https://github.com/ariaxhan/llm-bench/commit/b163c802c139ca806e29c4d71c89a9e44819969d",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1206-1796276851"
+   ],
+   "brief_sha256": "c118f814f5b2dde41c2ab81c281473980681563e4bfd34c3a318a788d5ce2e63"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1040",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[mechanism] SSH-context test runs hang forever on signed git commits (global commit.gpgsign=true + no keychain path)",
+   "outcome_note": "commit b7dd5b0184dcb1da6114f11d24668e5cc5101ea6 on main, live https://github.com/ariaxhan/nexus-office/commit/b7dd5b0184dcb1da6114f11d24668e5cc5101ea6",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/233-1794851530"
+   ],
+   "brief_sha256": "926e611aed07d87e20dd7f32ae18078ee7b6687f67fc273f3e049bc8896b112e"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1128",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watch] city-foundry-v2-hud-lane-watch 21:39 PT run stuck in execute phase 25+ min (normal ~30s)",
+   "outcome_note": "commit 20daa255e6aa5605f3a39b836fc9b0b2ca46be4f on main, live https://github.com/ariaxhan/nexus-office/blob/main/docs/city-foundry-v2-hud-watch-1128.md",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/133-1794824956",
+    "/Users/slowember/Library/Application Support/runner/attempts/133-1794825262"
+   ],
+   "brief_sha256": "90327491fbf77ac0f3f4a6d5a86aa4667c177672fbd24c7d9679e32372d0fccf"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1129",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:section-invalid-projects] Projects section returns HTTP 500 while /api/health reports ok:true",
+   "outcome_note": "commit 655ad1f4f10472e5416fae14ee62ecfb3e03cf33 on main, live https://office.tail4f309a.ts.net/api/projects",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/132-1794830568",
+    "/Users/slowember/Library/Application Support/runner/attempts/132-1794830676"
+   ],
+   "brief_sha256": "fdfa026a87d45189b0c8d4bbb7538892690482fde86ee414a38244cb516ef0e6"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1135",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[proposal] runner intake: log/flag issues dropped by classify() instead of silently skipping",
+   "outcome_note": "commit ac1898e5a5481debc071f95a43369b45908ba93a on main, live https://github.com/ariaxhan/nexus-office/commit/ac1898e5a5481debc071f95a43369b45908ba93a",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/183-1794823777"
+   ],
+   "brief_sha256": "bb195947ccce9dc0b72800efdb3ccaf1e4ffbae15713d4ed0cc6e00bcd4e8725"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1139",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:stale-conflicted-pr-613-nexus-office] PR #613 stale-conflicted: mergeable=false, 20d since last update",
+   "outcome_note": "commit 840b30844bd65d1dbc6c55a1faa8f8a506a9a9b9 on main, live https://github.com/ariaxhan/nexus-office/pull/613",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/179-1794823702",
+    "/Users/slowember/Library/Application Support/runner/attempts/179-1794823753"
+   ],
+   "brief_sha256": "9184801512027912f8c856d11e208c8e8627b8a3a91f6bddb38c75bfae5e44b1"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1141",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[fault] stay-awake: runner.stay_awake ModuleNotFoundError \u2014 Studio sleep prevention failing",
+   "outcome_note": "commit ae2e7bd8e9f0cbe6e236ac6de788dadc13be158a on main, live https://github.com/ariaxhan/nexus-office/commit/ae2e7bd8e9f0cbe6e236ac6de788dadc13be158a",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/230-1794846793"
+   ],
+   "brief_sha256": "b5ffb64e5309288cce452bfa6e35c09005bafc01e290165021f07e91b1fadc04"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1145",
+   "repo": "ariaxhan/nexus-office",
+   "title": "com.nexus.sustained-metrics-435 failing rc=2 every 30 min \u2014 jobctl resolve rejects registry state",
+   "outcome_note": "commit 546bead65017e3f1f34ec08140e2b4982451e3f9 on main, live https://github.com/ariaxhan/nexus-office/commit/546bead65017e3f1f34ec08140e2b4982451e3f9",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/252-1794866929"
+   ],
+   "brief_sha256": "e2f9e3a61c0b42d070020f9539363981e46593db8c750d1b4f6225afd30ee3bf"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1154",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[muse-channel] Runner-to-Muse direct channel: muse label + inbox watch",
+   "outcome_note": "commit 18e7ffcf086edc7fe9f98c7a93a708ba7a27efea on main, live https://github.com/ariaxhan/nexus-office/commit/18e7ffcf086edc7fe9f98c7a93a708ba7a27efea",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/503-1794941867"
+   ],
+   "brief_sha256": "df4ab9e83d3a0a15b7e88fcd09921b33f252f976da28d19f5d765e3f8e794247"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1157",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ask chat is broken: every message restarts Claude instead of resuming the conversation",
+   "outcome_note": "commit 2e93dfe6026896c700693ec9ddec40285b08f70e on main, live https://github.com/ariaxhan/nexus-office/commit/e50e107",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/516-1794944681"
+   ],
+   "brief_sha256": "ce94df670f0ff042a5f9d88e52a77327271ad48afbb61bd9623f6f4cd93bb887"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1159",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ask tab: render markdown and HTML properly, and generate both as appropriate",
+   "outcome_note": "commit 2eb4667d12eea713004a747b24691db0e87f6421 on main, live https://office.tail4f309a.ts.net/#ask",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/513-1794946957",
+    "/Users/slowember/Library/Application Support/runner/attempts/513-1794974449"
+   ],
+   "brief_sha256": "144685f3b508804e5bbff4be188eb9f8bda0d00fbff6b8317aae51ce03f48f30"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1160",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Verify runner queueing and resuming works end to end",
+   "outcome_note": "commit c4747bfc2a35450a8b3539e114df0e7338939f48 on main, live https://github.com/ariaxhan/nexus-office/commit/c4747bfc2a35450a8b3539e114df0e7338939f48",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/514-1794947292"
+   ],
+   "brief_sha256": "1c5a11e613a9d782d3770a12339cda1cfb8898fdd3eba40a600347d34cdd617c"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1163",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Set up light mode and follow the phone's appearance setting",
+   "outcome_note": "commit cbbe30d52598d73684975b6f21e074d503779092 on main, live https://github.com/ariaxhan/nexus-office/commit/cbbe30d52598d73684975b6f21e074d503779092",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/510-1794946257"
+   ],
+   "brief_sha256": "b00447f44ae7625fe24603543f28580ac2ec756dd4fed3c391772f3f5939a3d0"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1165",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Adopt ssh muse as a runner capability for Muse-side work",
+   "outcome_note": "commit 1aa3c54766e232dec9536d26b84465b0a9ab6803 on main, live https://github.com/ariaxhan/nexus-office/commit/1aa3c54766e232dec9536d26b84465b0a9ab6803",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/508-1794945628"
+   ],
+   "brief_sha256": "e958a31f3827022da12b81511373b31254f2c225dafde060c7e80a769fc1ba99"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1167",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Feed: tailored AI news \u2014 Claude, ChatGPT, Gemini, open-source models, changelogs, analysis",
+   "outcome_note": "commit 49bd8b272fce5e4e7bfa094870e15a655bea5c20 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/506-1794945027",
+    "/Users/slowember/Library/Application Support/runner/attempts/506-1794945287"
+   ],
+   "brief_sha256": "a2084a651fb1af2897a82231c024979db1eeaf21ec927d9279213d1ada47b0ca"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1168",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Audit all 200 jobs: why so many, are they relevant and functional, fix the failing ones",
+   "outcome_note": "commit 057ec1eb41eb91168abccb7eb419ad8e81c6f9ea on main, live https://github.com/ariaxhan/nexus-office/commit/057ec1eb41eb91168abccb7eb419ad8e81c6f9ea",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/505-1794944681",
+    "/Users/slowember/Library/Application Support/runner/attempts/505-1794945308"
+   ],
+   "brief_sha256": "80605a9422144a9c1d41226701906aaacdea29fa45e9552e5f5b4b29b39d1d52"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1169",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ask widget broken: stuck on ASK_WIDGET_1164_OK probe, blocks real conversation; own messages not copyable",
+   "outcome_note": "commit 9c130cefb7a0a89b8ecea9df38a764ebc6198be6 on main, live https://github.com/ariaxhan/nexus-office/commit/9c130cefb7a0a89b8ecea9df38a764ebc6198be6",
+   "attempt_outcomes": [
+    "blocker",
+    "machine",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/521-1794974529",
+    "/Users/slowember/Library/Application Support/runner/attempts/521-1794975304",
+    "/Users/slowember/Library/Application Support/runner/attempts/521-1794975852",
+    "/Users/slowember/Library/Application Support/runner/attempts/521-1794975883"
+   ],
+   "brief_sha256": "07545b82af088040ba2f79596cb9118ba48095a887bd85c375cbee434384eb53"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1172",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:job-log-office-serve-daemon-f3350b80] com.aria.office-serve recurring error signature (58x in 7d)",
+   "outcome_note": "commit db51f0374e6ae8bc5ba8a703c014d112a944bec3 on main, live https://github.com/ariaxhan/nexus-office/commit/db51f0374e6ae8bc5ba8a703c014d112a944bec3",
+   "attempt_outcomes": [
+    "failed",
+    "blocker",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/549-1795027491",
+    "/Users/slowember/Library/Application Support/runner/attempts/549-1795028123",
+    "/Users/slowember/Library/Application Support/runner/attempts/549-1795161612",
+    "/Users/slowember/Library/Application Support/runner/attempts/549-1795161760"
+   ],
+   "brief_sha256": "516b338f96fbe8bb0810531f7009dd1a35fe8fc7b822848a5634abb10cffffcd"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1173",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:receipt-trend-office-feed] com.aria.office-feed chronic receipt failure trend (139/164 ok = 84.8% in 7d)",
+   "outcome_note": "commit 1177bf250123eafd83f5821b0eca8108435ab236 on main, live https://github.com/ariaxhan/nexus-office/commit/1177bf250123eafd83f5821b0eca8108435ab236",
+   "attempt_outcomes": [
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/548-1795027491",
+    "/Users/slowember/Library/Application Support/runner/attempts/548-1795029377",
+    "/Users/slowember/Library/Application Support/runner/attempts/548-1795035757"
+   ],
+   "brief_sha256": "8a373405be6b3272d6ec667c35de5e9d1bf49b58a0edc3a16ce8ccdc7ee7d3c3"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1178",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:liveness-com-aria-ollama-serve] Ollama liveness wedged rc1 again - /api/tags times out while /api/ps answers",
+   "outcome_note": "commit d1bb2fb184d490d40d4da755d64d68c1d67e1e28 on main, live https://github.com/ariaxhan/nexus-office/commit/d1bb2fb184d490d40d4da755d64d68c1d67e1e28",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/621-1795152392"
+   ],
+   "brief_sha256": "77cb96477171487eb47160c930e2c7901f2e059b923845485454992456d0a543"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1183",
+   "repo": "ariaxhan/nexus-office",
+   "title": "tower section card fails: tower_board has no attribute 'card'",
+   "outcome_note": "commit 7891482fb85ce66d961336c011b5c14612cc159b on main, live https://office.tail4f309a.ts.net/api/world",
+   "attempt_outcomes": [
+    "verification-tool",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/620-1795138033",
+    "/Users/slowember/Library/Application Support/runner/attempts/620-1795152253"
+   ],
+   "brief_sha256": "c5e8cccb57681a17d57b6cf124cc7226bfbd1453a4a0c3f4a649a28563bb9b1b"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1186",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:evening-reflection-codex-timeout] Evening Reflection fails on Codex gpt-6-astra 600s timeout in HTML generation",
+   "outcome_note": "commit 8c3281d3866781acd23f371c67ccb848acc4f82e on main, live https://github.com/ariaxhan/nexus-office/commit/8c3281d3866781acd23f371c67ccb848acc4f82e",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/625-1795152662"
+   ],
+   "brief_sha256": "1488d1a2f24fbe0a12647dc818193587c7e658a0238ad71f505f0a3ae0b2783f"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1189",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:liveness-com-aria-mlx-serve] mlx-serve wedged: 1-token request times out at 400s for 4 consecutive liveness cycles",
+   "outcome_note": "commit ac47a1d916ebb6385cb68a33bd03c8ef58286f71 on main, live https://github.com/ariaxhan/nexus-office/commit/ac47a1d916ebb6385cb68a33bd03c8ef58286f71",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/628-1795153358"
+   ],
+   "brief_sha256": "3cdbe433c582b84a6b28f69928709893881e3c52c1773e6d16a062ed03202e7b"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1193",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[cloudflare-digest] Trial: cf CLI 1.0 RC for Studio lanes (re-file of retired #380)",
+   "outcome_note": "commit 1785519684b928b9d203a60d99a45e8446f7764a on main, live https://github.com/ariaxhan/nexus-office/commit/1785519684b928b9d203a60d99a45e8446f7764a",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/639-1795195294"
+   ],
+   "brief_sha256": "0a2dd597cd2fc5d66dfc87a384be60790a2d9ef66b00f8aaaaee11499ff465b2"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1194",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Audition: SenseNova-Loop-9B vs Qwen3.5-9B / Qwen3.8-27B (agentic/data/cowork specialist)",
+   "outcome_note": "commit e0e9450380c2d786d2c548879df65824df3e258b on main, live https://github.com/ariaxhan/nexus-office/commit/e0e9450380c2d786d2c548879df65824df3e258b",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/652-1795213252"
+   ],
+   "brief_sha256": "b86b39496e2c7ca102781a3bde9c9fa1b38ba0aebc8601981dd1e4f8804294dd"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1201",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ask: record why a reply worker died instead of blaming restarts",
+   "outcome_note": "commit 3965f6983f224146df20928adcad3bf41bc6f06b on main, live https://github.com/ariaxhan/nexus-office/commit/3965f6983f224146df20928adcad3bf41bc6f06b",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/703-1795304487"
+   ],
+   "brief_sha256": "ee3962b5c957abc1691415e215d1b024d01f26ac63ad796d6fbd72fbeccc615f"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1202",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ask: office-serve emits a failure signal the moment a reply fails (event trigger, follow-up to #1201)",
+   "outcome_note": "commit acf009986a1b78830ee3d4e153dcd6e663809de1 on main, live https://github.com/ariaxhan/nexus-office/commit/acf009986a1b78830ee3d4e153dcd6e663809de1",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/704-1795305706"
+   ],
+   "brief_sha256": "fcba1518864a776afb9d0a4870637b3207ef9e6b4f94d2c798f9128b4cf482da"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1204",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Convert agentdb-requests-ingest to WatchPaths on the mirror file",
+   "outcome_note": "commit 3510eba1cc84ff0aa3ae5438a90de671d6b6c4ef on main, live https://github.com/ariaxhan/nexus-office/commit/3510eba1cc84ff0aa3ae5438a90de671d6b6c4ef",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/707-1795306932"
+   ],
+   "brief_sha256": "f218437fe240bd80388d00b0ec57612483736c1f1f2b4ae3c768e14fece3c251"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1213",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Runner re-dispatch loop: gate-blocked workers cannot signal hold (blocker defined as human-only in the attempt prompt)",
+   "outcome_note": "commit 1181c629fe36cb78c4d3ed39f2fa4196965ec06e on main, live https://github.com/ariaxhan/nexus-office/commit/1181c629fe36cb78c4d3ed39f2fa4196965ec06e",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/777-1795397388"
+   ],
+   "brief_sha256": "1a9b4511d80696117c565812349bd122487dbdd58c61d72235b5a5094ef68c20"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1216",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Runner retries dependency-blocked tasks every 5 min (fleet-mcp#17: 10 identical blocker attempts)",
+   "outcome_note": "commit add20b8b818ef6771d5df2f409445ffc1ecb7921 on main, live https://github.com/ariaxhan/nexus-office/commit/add20b8b818ef6771d5df2f409445ffc1ecb7921",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/810-1795401759"
+   ],
+   "brief_sha256": "ea001fd42d67390d621fc496b8daced15afba0a005086fe94c78a9f6222131ea"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1219",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Audition: Inkling 2 Mini vs Qwen3.8-27B (workhorse coder)",
+   "outcome_note": "commit 5e66678bf26dc921b8c0a723e6d393c42003889d on main, live https://github.com/ariaxhan/nexus-office/commit/5e66678bf26dc921b8c0a723e6d393c42003889d",
+   "attempt_outcomes": [
+    "done",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/832-1795404164",
+    "/Users/slowember/Library/Application Support/runner/attempts/832-1795412170"
+   ],
+   "brief_sha256": "4ee0472870f485d456ed381f78ceaca7916dff7dd8726e95ae58a4bf84a67455"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1224",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Runner: drain live attempts before restart \u2014 restarts killed 77 attempts (14h)",
+   "outcome_note": "commit 4d3e179dee459b90aeb125f7da54255c1a6c00a7 on main, live https://github.com/ariaxhan/nexus-office/commit/4d3e179dee459b90aeb125f7da54255c1a6c00a7",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/845-1795455525"
+   ],
+   "brief_sha256": "d11cad2dce375a6166e71db208d5a702a83578a191af6d7a2f5f0df5c63506eb"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1225",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Runner: pre-flight auth check before dispatch \u2014 OAuth kills burn up to 4h per attempt",
+   "outcome_note": "commit d1f381fc3f4513b73a5eb8dd8da1622dc0b41d06 on main, live https://github.com/ariaxhan/nexus-office/commit/d1f381fc3f4513b73a5eb8dd8da1622dc0b41d06",
+   "attempt_outcomes": [
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/844-1795455525",
+    "/Users/slowember/Library/Application Support/runner/attempts/844-1795455650"
+   ],
+   "brief_sha256": "84d6aff730f2700e801eb52d590a444ee69f7a6281ce96290e51af00ecc9b35b"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1229",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Restart: Oct 28 fix-every-failure order, items 5+6 + consolidated report",
+   "outcome_note": "commit e9e08e7dc3beefb0a001ef8a839906a350a244b1 on main, live https://github.com/ariaxhan/nexus-office/commit/e9e08e7dc3beefb0a001ef8a839906a350a244b1",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795462019",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795507436",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795508204",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795508817",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795509121",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795509427",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795509726",
+    "/Users/slowember/Library/Application Support/runner/attempts/848-1795510030"
+   ],
+   "brief_sha256": "12d1365bb9e9124e76ef50d44d39764387c3f001542368dc3db9b1156b656502"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1244",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[cloudflare-digest] Trial: Email Sending on Workers Free for worker alerts to verified addresses",
+   "outcome_note": "commit edd35989e962fe2c75ef9c28831b2b8e4baf52f8 on main, live https://github.com/ariaxhan/nexus-office/commit/edd35989e962fe2c75ef9c28831b2b8e4baf52f8",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/869-1795544820",
+    "/Users/slowember/Library/Application Support/runner/attempts/869-1795544939",
+    "/Users/slowember/Library/Application Support/runner/attempts/869-1795545001"
+   ],
+   "brief_sha256": "69a1abf453ad1c21d1e953a4016bffd4199729bd40cb2b48491b2b868e28d6e0"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1250",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:job-log-office-feed-rc124-1c7ed623] com.aria.office-feed recurring error signature (34x in 7d)",
+   "outcome_note": "commit 1c4c5c297b1347a07fb602a135d5bd87ce8410ed on main, live https://github.com/ariaxhan/nexus-office/commit/1c4c5c297b1347a07fb602a135d5bd87ce8410ed",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/878-1795627256",
+    "/Users/slowember/Library/Application Support/runner/attempts/878-1795680302"
+   ],
+   "brief_sha256": "0689fe3990d7d5c3c48d5f94e9e73c40ae1b6fc9f943d6bf25569c665dad7aef"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1259",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:receipt-trend-agentdb-requests-ingest] com.aria.agentdb-requests-ingest chronic receipt failure trend (7/60 ok = 11.7% in 7d)",
+   "outcome_note": "commit 7b401f94de03aed2484b0ac231427cc0eb2e12a0 on main, live https://github.com/ariaxhan/nexus-office/commit/7b401f94de03aed2484b0ac231427cc0eb2e12a0",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "failed",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1795631211",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1795631283",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796025684",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796025723",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796025995",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796026304",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796026607",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796026915",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796027215",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796027519",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796027820",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796028126",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796028426",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796034859",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796035164",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796035474",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796035770",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796036077",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796036378",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796036685",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796036985",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796037292",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796037595",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796037901",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796038202",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796038508",
+    "/Users/slowember/Library/Application Support/runner/attempts/882-1796038819"
+   ],
+   "brief_sha256": "b3d6c14dddba7adde042a56ad104f0f036a4632a7912ed4593ece909db460b4d"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1263",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Add llm-bench, model-familiarity-engine, and kernel-claude to the office runner",
+   "outcome_note": "commit da0764194d46eb9f643e381d8e9aba177991c698 on main, live https://github.com/ariaxhan/nexus-office/commit/da0764194d46eb9f643e381d8e9aba177991c698",
+   "attempt_outcomes": [
+    "done",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/891-1795715299",
+    "/Users/slowember/Library/Application Support/runner/attempts/891-1795718573"
+   ],
+   "brief_sha256": "34b9cc5231465d514a7fc479ea7bcbd6528fdbee83fd126cfd82856375fa9ab2"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1265",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Calculate the Office streak from GitHub commit days",
+   "outcome_note": "commit 7b17b1a11e21032ed631c9a0cc8359e25fb438a1 on main, live https://github.com/ariaxhan/nexus-office/commit/7b17b1a11e21032ed631c9a0cc8359e25fb438a1",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/893-1795719354"
+   ],
+   "brief_sha256": "7425c202ff0d912621d819dd18e0a67f85e4bd0a7560470cc4b2f603ed6dc520"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1276",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Compare Claude Ship's repair/approval split with the runner repair path. Done when the mapping, the observation-mode finding and the adopt/adapt/no-change verdict are recorded with evidence.",
+   "outcome_note": "commit 2e3bfa8b555689b4ac451f65cc47ac15ac09459b on main, live https://github.com/ariaxhan/nexus-office/commit/2e3bfa8b555689b4ac451f65cc47ac15ac09459b",
+   "attempt_outcomes": [
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1435-1796794001",
+    "/Users/slowember/Library/Application Support/runner/attempts/1435-1796863006"
+   ],
+   "brief_sha256": "60cd1fd4a6de745665d97166202a09bbae91e8422e05489be2958e09eca0cdf8"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1364",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:job-log-tradition-dashboard-rc124-ecf223ca] com.aria.tradition-dashboard recurring error signature (126x in 7d)",
+   "outcome_note": "commit 151df0798781c786881cfa64cdedbece4881f625 on main, live https://github.com/ariaxhan/nexus-office/commit/151df0798781c786881cfa64cdedbece4881f625",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796232177",
+    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796285185",
+    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796285791",
+    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796371746"
+   ],
+   "brief_sha256": "06b4fba58e2b8b47c5bcfce3c2fd2fb12b5d8c44a0e75d0ae320eb1c27314f8c"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1382",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Issues tab: all open issues, broken down by repo",
+   "outcome_note": "commit d1c82ce4375e5c3dca36499ac955ebd089245fc1 on main, live https://github.com/ariaxhan/nexus-office/commit/d1c82ce4375e5c3dca36499ac955ebd089245fc1",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1199-1796273740"
+   ],
+   "brief_sha256": "22cee9d7435a45bfec9536a2be35ab868909c98ad95c1447671adb5048cd1e68"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1398",
+   "repo": "ariaxhan/nexus-office",
+   "title": "All open work card: add Needs You filter/sort controls to its detail; remove the separate Issues tab",
+   "outcome_note": "commit e73ad40fa736d45c12ca113d3742c64d6e6daf5a on main, live https://github.com/ariaxhan/nexus-office/commit/e73ad40fa736d45c12ca113d3742c64d6e6daf5a",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1201-1796276715"
+   ],
+   "brief_sha256": "2d6002bcad3552e12ecdbc32920bf2c8ad67b466e38b700f0ae5e6fca9f77c66"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1404",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Paper reader: restyle to the Office theme (system font, Office Palette), drop the Paper Rooms look",
+   "outcome_note": "commit 4bd77088f230b645a78b69ef8fcd90b77442cd21 on main, live https://github.com/ariaxhan/nexus-office/commit/4bd77088f230b645a78b69ef8fcd90b77442cd21",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1210-1796282005"
+   ],
+   "brief_sha256": "7b53c1efa54f90cf18d354aafd14a68a5eb41e1c7d6cf67b744bb53fa64f6944"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1405",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Feed card: body text wraps around the image instead of staying in a narrow left column",
+   "outcome_note": "commit a888678425c9c2e53b733ad2a0b87b0602d94cd6 on main, live https://github.com/ariaxhan/nexus-office/commit/a888678425c9c2e53b733ad2a0b87b0602d94cd6",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1214-1796283380"
+   ],
+   "brief_sha256": "fb5934cb2509a0048b8c818a924f34b1a7e84268e8024b06768254b1edb75480"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1407",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Browse: tap any registered repo to see its files, details, commit history, issues, and PRs",
+   "outcome_note": "commit de85870 on main, live https://github.com/ariaxhan/nexus-office/commit/de85870",
+   "attempt_outcomes": [
+    "verification-tool",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1212-1796282459",
+    "/Users/slowember/Library/Application Support/runner/attempts/1212-1796283482"
+   ],
+   "brief_sha256": "f5e3a5a969153a5073d09df524db78e35ed14173ecbed765e77b6dbcf47a962c"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1430",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Issue detail: render the body as formatted markdown, not one plain-text blob",
+   "outcome_note": "commit 96d93dbd00541b75b6db5c8eadef953251296dc3 on main, live https://github.com/ariaxhan/nexus-office/commit/96d93dbd00541b75b6db5c8eadef953251296dc3",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1243-1796318860"
+   ],
+   "brief_sha256": "0ed98f23681249b5a1585aef93ed29e153142ff782dbf518d382581a25d9a590"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1431",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Summary: Papers and News stacked vertically like other cards, right after Shipped",
+   "outcome_note": "commit e7982230054a3c52c859d4ae1f03f96d0c85f26c on main, live https://github.com/ariaxhan/nexus-office/commit/e7982230054a3c52c859d4ae1f03f96d0c85f26c",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1242-1796318181"
+   ],
+   "brief_sha256": "a29e17ce464008d7b42fa445237762a2ff7b5e0548accc477f21b6a814e14387"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1432",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Browse: fetch the registered-repo list once and cache it; only re-fetch when something changes",
+   "outcome_note": "commit eacdb5d86bb044c0afb7312a3fb2bfb8406602a8 on main, live https://github.com/ariaxhan/nexus-office/commit/eacdb5d86bb044c0afb7312a3fb2bfb8406602a8",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1241-1796318176",
+    "/Users/slowember/Library/Application Support/runner/attempts/1241-1796319438"
+   ],
+   "brief_sha256": "d91f99a4cc27fb63993380158acc4ae1d63ebbe73f57afe5152621c0fbcaf8d9"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1438",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Review pull requests in the Office app, with the same diff view as commit history",
+   "outcome_note": "commit 05b2dd01f52ba5ed7a7182cfe260d85381e2a509 on main, live https://github.com/ariaxhan/nexus-office/commit/05b2dd01f52ba5ed7a7182cfe260d85381e2a509",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1249-1796325825"
+   ],
+   "brief_sha256": "df2baad5a7acf5ef1fc8ec079fe1b62da2f8ab758b57fe3e5302c43c3ff5accc"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1465",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Fresh news with stronger comparisons and all-source in-app reading",
+   "outcome_note": "commit d2a01827d966365277651ededa9b377315f44951 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "failed",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1279-1796412610",
+    "/Users/slowember/Library/Application Support/runner/attempts/1279-1796413232",
+    "/Users/slowember/Library/Application Support/runner/attempts/1279-1796414766",
+    "/Users/slowember/Library/Application Support/runner/attempts/1279-1796414914",
+    "/Users/slowember/Library/Application Support/runner/attempts/1279-1796415386"
+   ],
+   "brief_sha256": "73a135a8977abef15ded1d9cd79a505303042a8528a9b3dcf8c8fd86d6875b5e"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1466",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:ask-worker-1000000147] Ask failure: _answer_turn empty-answer: backend returned nothing usable (personal-codex): The flooding text is also stored in existing posts: a cheetah story, for example, h",
+   "outcome_note": "commit ee0eb98d6d166ab09703dbc5f17975ae0b8ebf14 on main, live https://github.com/ariaxhan/nexus-office/commit/ee0eb98d6d166ab09703dbc5f17975ae0b8ebf14",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1280-1796413227"
+   ],
+   "brief_sha256": "a5e52eb449124bc33d4d1e4c59f296174bc2e3de681f9d7a3e8ac3552bac00fa"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1484",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Record Code as Orchestration (arXiv:2612.03504) as a runner design reference. Done when the finding, its application and the adopt/adapt/no-change verdict are recorded here.",
+   "outcome_note": "commit 8c3a5924a5d0cfe048fd706c09898ee58c7755dc on main, live https://github.com/ariaxhan/nexus-office/commit/8c3a5924a5d0cfe048fd706c09898ee58c7755dc",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1389-1796803534",
+    "/Users/slowember/Library/Application Support/runner/attempts/1389-1796804906",
+    "/Users/slowember/Library/Application Support/runner/attempts/1389-1796805380",
+    "/Users/slowember/Library/Application Support/runner/attempts/1389-1796877627"
+   ],
+   "brief_sha256": "0f7c372b4c9030741c9f597201cf46e777d98f74c516b5cbed6f2b69f1aafbf7"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1488",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Record the verifier-gated cascade as a runner design reference. Done when the finding, its application and the adopt/adapt/no-change verdict are recorded here.",
+   "outcome_note": "commit 3799872a2cfca120d7a3e21746c86ce0716de869 on main, live https://github.com/ariaxhan/nexus-office/issues/1488",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1387-1796802551",
+    "/Users/slowember/Library/Application Support/runner/attempts/1387-1796803533",
+    "/Users/slowember/Library/Application Support/runner/attempts/1387-1796804905",
+    "/Users/slowember/Library/Application Support/runner/attempts/1387-1796879624"
+   ],
+   "brief_sha256": "155b7cb1778ddbf9f2c74a68804130cb6fb67d6f60dbe959f8fdca6328127a1a"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1492",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:ask-worker-1000000165] Ask failure: recover: Reply worker exited with code 1 before finishing",
+   "outcome_note": "commit b793c164ab9945d80c5fbe870301bd9bad014932 on main, live https://github.com/ariaxhan/nexus-office/commit/b793c164ab9945d80c5fbe870301bd9bad014932",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1301-1796530823"
+   ],
+   "brief_sha256": "e2f7589f0fac6464e2a1864d80961d323f119ac48d1c81ea3aa57cf594988205"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1493",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:ask-worker-1000000167] Ask failure: recover: Reply worker exited with code 1 before finishing",
+   "outcome_note": "commit 2780193af692373f9cda269a7754d0e5c7f0d297 on main, live https://github.com/ariaxhan/nexus-office/commit/2780193af692373f9cda269a7754d0e5c7f0d297",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1303-1796531124"
+   ],
+   "brief_sha256": "4b1c9f91fa71f90ed506f64950211944ef0725444a31c9c5de6e991f278ccf4f"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1498",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:dependabot-cross-spawn-nexus-office] Critical/high Dependabot alerts: cross-spawn 7.0.6 in package-lock.json (alerts #36 #37 #38)",
+   "outcome_note": "commit 3cbc078e128e092f3c11f53a0d6cb2c213212b0f on main, live https://github.com/ariaxhan/nexus-office/commit/3cbc078e128e092f3c11f53a0d6cb2c213212b0f",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1361-1796692989"
+   ],
+   "brief_sha256": "99dc88423699db7afd0c2eb3727679c28e3e44ceaea873c8dfa328187e4f6277"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1499",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Door (office-serve) can be down while the job looks running; no health check restarts it",
+   "outcome_note": "commit 755fbb6c4409b079be4b0dcfba26e753cbcb3eea on main, live https://github.com/ariaxhan/nexus-office/commit/755fbb6c4409b079be4b0dcfba26e753cbcb3eea",
+   "attempt_outcomes": [
+    "done",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1302-1796531124",
+    "/Users/slowember/Library/Application Support/runner/attempts/1302-1796552369"
+   ],
+   "brief_sha256": "69319c929a9400a798747ca0e225656ec6168b6d15c3a147b32fd4a6c0df09a0"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1503",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Runner: DAG ordering and execution (dependencies between tasks)",
+   "outcome_note": "commit 5d2ed2ea58d31fdd539303a6c96fd4d9d19489d3 on main, live https://github.com/ariaxhan/nexus-office/commit/5d2ed2ea58d31fdd539303a6c96fd4d9d19489d3",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1304-1796532354"
+   ],
+   "brief_sha256": "bfd72187f707507e3ded1151283b0059d66160bbdf2ef81033af8e57afe62c54"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1505",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Epic planner: split a complex task into an epic with fully-specified subissues",
+   "outcome_note": "commit fd01d4511d234c11ce75b087438fe55f37fcf63c on main, live https://github.com/ariaxhan/nexus-office/commit/fd01d4511d234c11ce75b087438fe55f37fcf63c",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1305-1796536490"
+   ],
+   "brief_sha256": "fb75025e0d55b0b298653c91cec32291f3e75426f78000bb5d0950c8082a435d"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1508",
+   "repo": "ariaxhan/nexus-office",
+   "title": "News/briefing reader redesign: readability, inline sources, layout and scroll",
+   "outcome_note": "commit f10f7a37b6c088624be9365f49a05793dc27c5ce on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796536950",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796537636",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796537697",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796537739",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796537800",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796544451",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796545010",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796545625",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796546241",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796546855",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796547463",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796548078",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796548685",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796549301",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796549918",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796550524",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796551141",
+    "/Users/slowember/Library/Application Support/runner/attempts/1307-1796551755"
+   ],
+   "brief_sha256": "7dcbee69c9399f5f7b1e46f08a064808b483c5985ddd2609bb688513dde22b7e"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1509",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Document the epic planner commands and recovery workflow",
+   "outcome_note": "commit 65783ea348b5e80d4489c12849e10df8e712fc10 on main, live https://github.com/ariaxhan/nexus-office/commit/65783ea348b5e80d4489c12849e10df8e712fc10",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1309-1796537265"
+   ],
+   "brief_sha256": "813c9c48e29f1800a878551109355969069b052176397517241d72cbf3ccbb52"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1510",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Verify epic planning rejects unsafe ownership and dependency briefs",
+   "outcome_note": "commit 88e3d8aad458e30cd366e5912cde6e8dcc884f30 on main, live https://github.com/ariaxhan/nexus-office/commit/88e3d8aad458e30cd366e5912cde6e8dcc884f30",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1308-1796537264"
+   ],
+   "brief_sha256": "84f0ffc129e082a5b8f6fc0ee4ea9cc332eb1b46a5f0a0f6f6406a98f85c7802"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1513",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Main news page layout: multiple view options (list, cards, digest)",
+   "outcome_note": "commit c0c44289ac2d185515a3a8249134a20ab0ec65aa on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1311-1796552676",
+    "/Users/slowember/Library/Application Support/runner/attempts/1311-1796554416",
+    "/Users/slowember/Library/Application Support/runner/attempts/1311-1796555142",
+    "/Users/slowember/Library/Application Support/runner/attempts/1311-1796555819",
+    "/Users/slowember/Library/Application Support/runner/attempts/1311-1796556434",
+    "/Users/slowember/Library/Application Support/runner/attempts/1311-1796673488"
+   ],
+   "brief_sha256": "80f6cc6f3961b5042a1fd4c773a81c87a93e8d5969455b4b74d1988b725044d1"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1514",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Issues blocked on Aria input should appear in Needs You",
+   "outcome_note": "commit b3ba395094516911750739d83b1cfedbdd2ea386 on main, live https://office.tail4f309a.ts.net/#watch",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1314-1796552994"
+   ],
+   "brief_sha256": "5b92a67df449523f5f641bd669915f540703721f0cd0994a6e5faa9d96613462"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1515",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Detail views (PR/issue) still use classic styling, not the current v2 shell",
+   "outcome_note": "commit 300abe16b0b8357e0989fa163862fc565decabb5 on main, live https://office.tail4f309a.ts.net/?detail=%7B%22kind%22%3A%22github%22%2C%22id%22%3A%22%7B%5C%22repo%5C%22%3A%5C%22ariaxhan%2Fnexus-office%5C%22%2C%5C%22number%5C%22%3A1411%2C%5C%22kind%5C%22%3A%5C%22prs%5C%22%7D%22%7D#watch",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1316-1796553317"
+   ],
+   "brief_sha256": "07c846b1e9b51917fbac7ac45a2546c20e686cf7649eb16355744ec59794b6de"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1516",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Open Mac screen sharing from native Office with light haptics",
+   "outcome_note": "commit 27adffabd94497412b5f8695341b0544af8e97af on main, live https://github.com/ariaxhan/nexus-office/commit/27adffabd94497412b5f8695341b0544af8e97af",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1318-1796554108",
+    "/Users/slowember/Library/Application Support/runner/attempts/1318-1796554637"
+   ],
+   "brief_sha256": "bae43407e0934cbc67b9422b493cc27bce8168cc30fdf9539b6d79b45034fcba"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1517",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Weather: own simple dedicated view, not first in news and not a jumbled story",
+   "outcome_note": "commit bcda1e91db7e58a222c2e2c5b5116caa8cf780e7 on main, live https://office.tail4f309a.ts.net/#weather",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1317-1796553923",
+    "/Users/slowember/Library/Application Support/runner/attempts/1317-1796555516"
+   ],
+   "brief_sha256": "6e18f912ecaef9584424a37b88cac1e079259f7ce978eac3121bbc819c518081"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1518",
+   "repo": "ariaxhan/nexus-office",
+   "title": "News tab header: Top Stories color, date top right, weather in the top space",
+   "outcome_note": "commit d72dcc43898bcb656349d70d83c8d298551abe8e on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1320-1796673667",
+    "/Users/slowember/Library/Application Support/runner/attempts/1320-1796674923"
+   ],
+   "brief_sha256": "a69cb9cd750e0f7e8d370f8debf817de7ea439c7a9c84143685d0ad4e8c0f01e"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1519",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Paper scrape: remove physics at the source, select the most useful and relevant AI papers",
+   "outcome_note": "commit 4133681158bf4b4884e5276b42fd1744d1290e70 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796554238",
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796555045",
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796555684",
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796555757",
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796555831",
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796555917",
+    "/Users/slowember/Library/Application Support/runner/attempts/1319-1796680142"
+   ],
+   "brief_sha256": "496b30568c49e1a36e981ad05c3c2c6cb87d2626090098cf247b801e52ce37a5"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1520",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Record FrontierCS 2 per-requirement acceptance as an eval design reference. Done when the finding, its application and the adopt/adapt/no-change verdict are recorded here.",
+   "outcome_note": "commit 3f675e8f3ae27eb19b024265434c8f03f5257cf3 on main, live https://github.com/ariaxhan/nexus-office/commit/67007b59b3b5e78273ab4aa8fb568de52637e648",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1386-1796801162",
+    "/Users/slowember/Library/Application Support/runner/attempts/1386-1796802540",
+    "/Users/slowember/Library/Application Support/runner/attempts/1386-1796803495",
+    "/Users/slowember/Library/Application Support/runner/attempts/1386-1796879499"
+   ],
+   "brief_sha256": "760949b2db451227aa51a56ca3a5c956bf8ca1deb38152b3e25ec49aac94a30a"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1523",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Test a mid-conversation permission change in a resumed runner session (Interactions API finding). Done when the finding, its application and the verdict are recorded here.",
+   "outcome_note": "commit 5491a5b34190dd42134b84479079a6fea6ce848d on main, live https://github.com/ariaxhan/nexus-office/commit/2a6c9fd154f3cd7a1c4493a1b20c51c4ec5fbb43",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1384-1796801109",
+    "/Users/slowember/Library/Application Support/runner/attempts/1384-1796802519",
+    "/Users/slowember/Library/Application Support/runner/attempts/1384-1796804904",
+    "/Users/slowember/Library/Application Support/runner/attempts/1384-1796879498"
+   ],
+   "brief_sha256": "e01b3d5853503fba4f59a4fef236e713f989841fd581920ba9b8e440ea574241"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1524",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Supervisor placement: measure authorized-work completion alongside attack prevention (arXiv:2612.00080v1)",
+   "outcome_note": "commit b9e2b8ec10bd6ee955f9deaf30281967c6482759 on main, live https://github.com/ariaxhan/nexus-office/commit/b9e2b8ec10bd6ee955f9deaf30281967c6482759",
+   "attempt_outcomes": [
+    "blocker",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796801076",
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796801614",
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796801657",
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796801988",
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796815404",
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796815471",
+    "/Users/slowember/Library/Application Support/runner/attempts/1383-1796817260"
+   ],
+   "brief_sha256": "3979382732bee22a9a63d8095cf2afe7f55f63dbc35c22b05a84662525a0fd9d"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1525",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Finish the news work: verify live on the phone that News shows substantial event explanations and opens attributed reporting, with the focused checks passing; the weather tab removal, headline survival, and prompt comparison are already done. \u2014 done when Live phone News shows substantial event explanations and opens attributed reporting, and the focused checks pass.",
+   "outcome_note": "commit 15646200009ebabe4aac899c290e675975694969 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1331-1796641382",
+    "/Users/slowember/Library/Application Support/runner/attempts/1331-1796861210",
+    "/Users/slowember/Library/Application Support/runner/attempts/1331-1796861977",
+    "/Users/slowember/Library/Application Support/runner/attempts/1331-1796894790",
+    "/Users/slowember/Library/Application Support/runner/attempts/1331-1796897786"
+   ],
+   "brief_sha256": "815f03d4bed72623527a07789ac84c8698f5dae4c09676ae26300c3c20dd6bcd"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1526",
+   "repo": "ariaxhan/nexus-office",
+   "title": "News articles disappear: superseded posts are hidden and the feed is not searchable",
+   "outcome_note": "commit 6cc4aa6062fedf08b2c1e130a29986453f680068 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1342-1796668902"
+   ],
+   "brief_sha256": "9ad7c7f7ace4b56aa21484a3b78cbe8eec5f36fb629d95fa504d8e05cba9d010"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1530",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Make the Papers screenshot wait for its live data",
+   "outcome_note": "commit d96e0b9 on main, live https://github.com/ariaxhan/nexus-office/commit/d96e0b9",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1351-1796690265"
+   ],
+   "brief_sha256": "19d61100ca5b890ed394920fb15b9bc47d257ede9dc34e81e1307408e059a488"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1532",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Keep recurring Office tests out of shared Xcode build databases",
+   "outcome_note": "commit 7ee27ed6164fb94e6d09f2bfecce126ae9a6d7cf on main, live https://github.com/ariaxhan/nexus-office/commit/7ee27ed6164fb94e6d09f2bfecce126ae9a6d7cf",
+   "attempt_outcomes": [
+    "blocker",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1349-1796690196",
+    "/Users/slowember/Library/Application Support/runner/attempts/1349-1796693604",
+    "/Users/slowember/Library/Application Support/runner/attempts/1349-1796693718"
+   ],
+   "brief_sha256": "561fa6d826c7461b264155981458ccb6f4f4c9e496b52eaf414a95641879d3ea"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1533",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Refuse stress tests when Python disables assertions",
+   "outcome_note": "commit 8c5bb143e1a779b12e98de4b39d173cc99639289 on main, live https://github.com/ariaxhan/nexus-office/commit/8c5bb143e1a779b12e98de4b39d173cc99639289",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1354-1796691106"
+   ],
+   "brief_sha256": "968520594ba664c0c01e31018bd78db4da31effe73329b6fa8953767841b256a"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1534",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Git lock recovery is broken: reap path is dead, the hook is unregistered, sync-clean has no schedule, so a stale lock can still block the runner indefinitely",
+   "outcome_note": "commit ce43f22b2244905b36d462cdb4a3d4aecd8177be on main, live https://github.com/ariaxhan/nexus-office/commit/ce43f22b2244905b36d462cdb4a3d4aecd8177be",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1353-1796690386"
+   ],
+   "brief_sha256": "2161463fa9fff0565df7e1da52e35f3487b589f1b8ea8544e26ebf4b7e512fa2"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1536",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Door trusts loopback unconditionally and /api/exec runs arbitrary shell as slowember with no auth (CRITICAL)",
+   "outcome_note": "commit e61e187059ab3ea723bff3e45caedcb48b6b322a on main, live https://github.com/ariaxhan/nexus-office/commit/e61e187059ab3ea723bff3e45caedcb48b6b322a",
+   "attempt_outcomes": [
+    "verification-tool",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1358-1796691219",
+    "/Users/slowember/Library/Application Support/runner/attempts/1358-1796694097"
+   ],
+   "brief_sha256": "ddc9af6335e0350bf8ef6326417068e58eec58fd92fedb723493e6297bf7cd98"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1579",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:receipt-trend-office-feed] com.aria.office-feed chronic receipt failure trend (72/163 ok = 44.2% in 7d)",
+   "outcome_note": "commit 250f18c7b2a32c3e3fcb71ce7e8fe6fe254d6afc on main, live https://github.com/ariaxhan/nexus-office/commit/cb6b04489b86145e73e6b066a078088208e96690",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1500-1796883504",
+    "/Users/slowember/Library/Application Support/runner/attempts/1500-1797026759",
+    "/Users/slowember/Library/Application Support/runner/attempts/1500-1797123890",
+    "/Users/slowember/Library/Application Support/runner/attempts/1500-1797126499",
+    "/Users/slowember/Library/Application Support/runner/attempts/1500-1797127878"
+   ],
+   "brief_sha256": "07db8c2c5396f59865107b8cd88a9a6ba0c9cfb9a4507170a4501d902ebff4c2"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1592",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: repair broken dependency ariaxhan/kernel-claude#283",
+   "outcome_note": "commit 1293fa309027fb05c5b695c083f8f66a844af80b on main, live https://github.com/ariaxhan/kernel-claude/commit/623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+   "attempt_outcomes": [
+    "blocker",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1523-1796877335",
+    "/Users/slowember/Library/Application Support/runner/attempts/1523-1796962665",
+    "/Users/slowember/Library/Application Support/runner/attempts/1523-1796962709",
+    "/Users/slowember/Library/Application Support/runner/attempts/1523-1796962734"
+   ],
+   "brief_sha256": "149cf03bf1c03c0b049d13a382e22f8287ab798037effc1b51391220ded03ae9"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1594",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Search Console for ariaxhan.com: identify 'Page with redirect' URLs, submit sitemap, confirm coverage (blocked on Google access)",
+   "outcome_note": "commit 560b1550deb582fc921c6c309124f20a67096cab on main, live https://github.com/ariaxhan/nexus-office/commit/3d034c339c6301bffabeb461691ac3afe97227d2",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796893427",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796894122",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796905424",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796905781",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796906107",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796906300",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796906583",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796906861",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796907215",
+    "/Users/slowember/Library/Application Support/runner/attempts/1526-1796956370"
+   ],
+   "brief_sha256": "25bb1ace809bb932a04d81a5a24c8612b8e3e063e6419246d984f1dda4809faf"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1595",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Verify GUI-session lane reads the brokered ElevenLabs key (ssh-gui fix proof)",
+   "outcome_note": "commit 3d9da28f2d76f005afa127005771d5d8dec156c6 on main, live https://github.com/ariaxhan/nexus-office/commit/4ca4f18ab0dc1143cce076a5f5dbc2456140be14",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1525-1796878195",
+    "/Users/slowember/Library/Application Support/runner/attempts/1525-1796878277"
+   ],
+   "brief_sha256": "37697eefcc4601a9037a29bc9117e4940ea1a516efef03b82b4559abe088cee8"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1601",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Test: Needs You auto-release pickup (no-op lane)",
+   "outcome_note": "commit 57ac8c664556d4aadb2c557b57c6bfaf1965fdc1 on main, live https://github.com/ariaxhan/nexus-office/issues/1601",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1539-1796885390"
+   ],
+   "brief_sha256": "8e0824c144539d9394eeec13ca0cfb2b82f45832d5f074e040430529acf2056b"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1655",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Needs You items return to the queue when the issues they wait on close",
+   "outcome_note": "commit a7771cc5aac50c966c6fd76c7a666e400668bda7 on main, live https://github.com/ariaxhan/nexus-office/issues/1601#issuecomment-7579309790",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1564-1796889468"
+   ],
+   "brief_sha256": "ec1860d454c222a21232520248ec9b9bdee7024c7dc18bce0d57d3c61e150de2"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1658",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Know how many real people visit each domain, and keep measuring it",
+   "outcome_note": "commit 97350f5195b8d17801904d68dfdd97e3ae466132 on main, live https://office.tail4f309a.ts.net/domains/",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1563-1796889292"
+   ],
+   "brief_sha256": "9509ca7f2c992f151f761dfda9d20817038f374c5ca5b2890e9ba928eca0a33a"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1662",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Issue body collapsible by default in the detail view",
+   "outcome_note": "commit f12635b393939b0b9a2229cebbda7ae657a80ed7 on main, live https://github.com/ariaxhan/nexus-office/commit/09d2ffc60e034cf11b75d424c60d5a2823bba081",
+   "attempt_outcomes": [
+    "blocker",
+    "machine",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1575-1796893426",
+    "/Users/slowember/Library/Application Support/runner/attempts/1575-1796894312",
+    "/Users/slowember/Library/Application Support/runner/attempts/1575-1796896104",
+    "/Users/slowember/Library/Application Support/runner/attempts/1575-1796897798"
+   ],
+   "brief_sha256": "7e4b52edb9de3c79c86468314fe26ca8fd196facc64f71f6ca3c92b7e2b83a8e"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1671",
+   "repo": "ariaxhan/nexus-office",
+   "title": "1527b: recover papers rejected by summary validation. Done when rejected count reduced to papers whose sources genuinely cannot be summarized, each with its reason; regression test fails before and passes after; fix on main.",
+   "outcome_note": "commit 67d181082f3ff35959493334a7ba7b8c5fab77b0 on main, live https://github.com/ariaxhan/nexus-office/commit/01b04289758891124ae6cdb55e3ce3ebaf7df84c",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1628-1796958546",
+    "/Users/slowember/Library/Application Support/runner/attempts/1628-1796959481"
+   ],
+   "brief_sha256": "888da3bef14d1181828e861b2eaaf999d43ca5cd0760e28a63a760f60a7b8a1d"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1678",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Phone Feed Build 60: locked expanded view (synthesis, Key Points, Try it, Who's talking, If you liked this), structured article formatting, six categories",
+   "outcome_note": "commit 0e1c80fb89ee54bf4d371fd2cb269f0f69f7f0b1 on main, live https://github.com/ariaxhan/nexus-office/commit/0e1c80fb89ee54bf4d371fd2cb269f0f69f7f0b1",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1634-1796904695",
+    "/Users/slowember/Library/Application Support/runner/attempts/1634-1796905384",
+    "/Users/slowember/Library/Application Support/runner/attempts/1634-1796905779",
+    "/Users/slowember/Library/Application Support/runner/attempts/1634-1796956368"
+   ],
+   "brief_sha256": "0f029a325784004af85059cb6595198539ec3422a4a44e7a187f717d08e1375a"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1700",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: repair runner dependency disk",
+   "outcome_note": "commit 07b84fd3b682f0eb33bfa587ff7b5b200e344c43 on main, live https://github.com/ariaxhan/nexus-office/commit/07b84fd3b682f0eb33bfa587ff7b5b200e344c43",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1678-1796958534"
+   ],
+   "brief_sha256": "2af3a7ca49c2d9ce0bdad5e7002e1f700668d17d211ba7610ad679cea2c87175"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1706",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: repair runner dependency ollama",
+   "outcome_note": "commit 9d96ec69b66c8ec1695d76bf6a804c9f5a5b1d5e on main, live https://github.com/ariaxhan/nexus-office/commit/9d96ec69b66c8ec1695d76bf6a804c9f5a5b1d5e",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1688-1796966680"
+   ],
+   "brief_sha256": "0e5c5bed423aff8a6d2f80227225a5746059615f1b5422cdc36e89e505271dab"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1711",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Phone feed: Papers view overflows horizontally at 390 px",
+   "outcome_note": "commit e335773283a141118f83e6921a1d7929372e9589 on main, live https://office.tail4f309a.ts.net/#feed?category=papers",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1694-1796984177",
+    "/Users/slowember/Library/Application Support/runner/attempts/1694-1796984497"
+   ],
+   "brief_sha256": "e85566a56dd971f5741dc4c95a57a78ba818f35eebb39fc75660d587e90ab8e1"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1712",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:unowned-issue-1711-nexus-office] Unowned issue #1711 needs a named owner",
+   "outcome_note": "commit e79f9a645fd073b56cecf6f548d37b5a01fb0196 on main, live https://github.com/ariaxhan/nexus-office/issues/1711",
+   "attempt_outcomes": [
+    "failed",
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1693-1796983834",
+    "/Users/slowember/Library/Application Support/runner/attempts/1693-1796984099",
+    "/Users/slowember/Library/Application Support/runner/attempts/1693-1796984171",
+    "/Users/slowember/Library/Application Support/runner/attempts/1693-1796984208"
+   ],
+   "brief_sha256": "f893f3ce4e358407e1389d45d8192e19c68062e0d146a59b675770d8731467b5"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1727",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Trial: Clef 2 as the Attest re-score model (replacing full Clef)",
+   "outcome_note": "commit 900a1a573f72188d496de3398cb7eeb7c9e10c9e on main, live https://github.com/ariaxhan/nexus-office/commit/8808bbda344ecd820baa6d27097e757abf75a7f0",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1724-1797026886"
+   ],
+   "brief_sha256": "cdcfba1ba20384c7dcb257147cfbaffdbe1008836e39756460f071520cad634f"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1728",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:unowned-issue-1727-nexus-office] Unowned issue #1727 needs a named owner",
+   "outcome_note": "commit 900a1a573f72188d496de3398cb7eeb7c9e10c9e on main, live https://github.com/ariaxhan/nexus-office/issues/1727",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1723-1797027114"
+   ],
+   "brief_sha256": "bf5f5a0df93a0979fb2ad0f1d97e6bb6d3892b723e952a3f3a0fb551cf4da5b1"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1731",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: repair runner dependency disk",
+   "outcome_note": "commit 1206a6ab746bd9c8fd50e0b7b891bbac82fc2d5a on main, live https://github.com/ariaxhan/nexus-office/commit/1206a6ab746bd9c8fd50e0b7b891bbac82fc2d5a",
+   "attempt_outcomes": [
+    "blocker",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1739-1797045542",
+    "/Users/slowember/Library/Application Support/runner/attempts/1739-1797045569",
+    "/Users/slowember/Library/Application Support/runner/attempts/1739-1797045583"
+   ],
+   "brief_sha256": "444b5d55cbb5dff07466bb878c75221c3b2ebfea3a37600200935e1522d99fa4"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1759",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/nexus-office#buzz",
+   "outcome_note": "commit 3a3a0be02247d1da393fdde7d07cefd46a222e44 on main, live https://github.com/ariaxhan/nexus-office/commit/889235c1e35949e328f7a735467755980959a817",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1863-1797121018"
+   ],
+   "brief_sha256": "0a039970ecc4da727a92659cc9d9c58ab152dabc5593639e205c1bba46db8360"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1883",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/nexus-office#1584 (escalation 2)",
+   "outcome_note": "commit 250f18c7b2a32c3e3fcb71ce7e8fe6fe254d6afc on main, live https://github.com/ariaxhan/nexus-office/commit/250f18c7b2a32c3e3fcb71ce7e8fe6fe254d6afc",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/2008-1797125510",
+    "/Users/slowember/Library/Application Support/runner/attempts/2008-1797127912",
+    "/Users/slowember/Library/Application Support/runner/attempts/2008-1797128504",
+    "/Users/slowember/Library/Application Support/runner/attempts/2008-1797128541"
+   ],
+   "brief_sha256": "754cd3b55f621d355337aace0f643a21e70f3b6df5bc9921a2dbfe5f4677b36a"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1888",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/Vaults#911",
+   "outcome_note": "commit bf29b0d35c731fb8929ede6e2ee6d2d79d7767bf on main, live https://github.com/ariaxhan/nexus-office/commit/1ec431da0e337033e89f1529904af2fa32c3639b",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/2058-1797129152",
+    "/Users/slowember/Library/Application Support/runner/attempts/2058-1797129195",
+    "/Users/slowember/Library/Application Support/runner/attempts/2058-1797129270",
+    "/Users/slowember/Library/Application Support/runner/attempts/2058-1797129302",
+    "/Users/slowember/Library/Application Support/runner/attempts/2058-1797129393",
+    "/Users/slowember/Library/Application Support/runner/attempts/2058-1797129468"
+   ],
+   "brief_sha256": "79d7d189d59679bd3e9f2f02ae4aac4dc859481ea0c442bfa010e7211325250b"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1889",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/paper-rooms#74",
+   "outcome_note": "commit bf29b0d35c731fb8929ede6e2ee6d2d79d7767bf on main, live https://github.com/ariaxhan/nexus-office/commit/bf29b0d35c731fb8929ede6e2ee6d2d79d7767bf",
+   "attempt_outcomes": [
+    "verification-tool",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/2064-1797129390",
+    "/Users/slowember/Library/Application Support/runner/attempts/2064-1797129511"
+   ],
+   "brief_sha256": "254464240cbec4289e9642787a050d1b072aafce3d07bf6b63a7df6b0140f327"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1951",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:unowned-issue-1949-nexus-office] nexus-office #1949 is unowned (no assignee, no owner named in body)",
+   "outcome_note": "commit 5652ea82ed8eefdc81c2e3dc52bde5fe01ada298 on main, live https://github.com/ariaxhan/nexus-office/commit/5652ea82ed8eefdc81c2e3dc52bde5fe01ada298",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/2130-1797131073"
+   ],
+   "brief_sha256": "d1e53f83fa159e21305be845e06bc9f7c75f4738964c08fe0d9465bbe07cb9e6"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#774",
+   "repo": "ariaxhan/nexus-office",
+   "title": "VM-to-Mac work dispatch no longer depends on the single egress proxy",
+   "outcome_note": "commit a718b547d415cbecebd5ac414b11440295829131 on main, live https://github.com/ariaxhan/nexus-office/commit/a718b547d415cbecebd5ac414b11440295829131",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/396-1794893793"
+   ],
+   "brief_sha256": "1f89b80080b5bb9f4d5657c74ca75622350e515456b27edec947557d95bd563e"
+  },
+  {
+   "ref": "ariaxhan/nexus-office#987",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Nightly tab tidy closes the right Chrome tabs even when a headless Chrome is running",
+   "outcome_note": "commit 12c29acc4f4b2f9c3d9e6ee883413f682041f492 on main, live https://github.com/ariaxhan/nexus-office/commit/12c29acc4f4b2f9c3d9e6ee883413f682041f492",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/395-1794893617",
+    "/Users/slowember/Library/Application Support/runner/attempts/395-1794940252",
+    "/Users/slowember/Library/Application Support/runner/attempts/395-1794974448"
+   ],
+   "brief_sha256": "ca7dc2f6fe1f605fb82fb1e213c75ad666d8bc2d06c8ffd3bb421d63876ccdad"
+  },
+  {
+   "ref": "ariaxhan/oss-contrib#4",
+   "repo": "ariaxhan/oss-contrib",
+   "title": "Re-check ComposioHQ awesome-claude-skills PR #1742 (systematic-debugging) and record its state in ledger.md",
+   "outcome_note": "commit edc11ddac717a3152b71f5f69b6803a87fed048c on main, live https://github.com/ariaxhan/oss-contrib/commit/edc11ddac717a3152b71f5f69b6803a87fed048c",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1395-1796774895",
+    "/Users/slowember/Library/Application Support/runner/attempts/1395-1796793632"
+   ],
+   "brief_sha256": "36672716b70fbc939d412fa55df332a4be1c9341c799710a7a1801202bc7b71f"
+  },
+  {
+   "ref": "ariaxhan/oss-contrib#7",
+   "repo": "ariaxhan/oss-contrib",
+   "title": "Add a records index to README.md",
+   "outcome_note": "commit ab913024e340c708d1ac2517355ce8c1f93d4372 on main, live https://github.com/ariaxhan/oss-contrib/commit/ab913024e340c708d1ac2517355ce8c1f93d4372",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/834-1795404845"
+   ],
+   "brief_sha256": "34035d81d9dbf351304d7d56a2a2ed51fc338f47e375499777545fbebceeea54"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#317",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Branded orders ship without the logo: Stripe webhook never copies uploads into the events row",
+   "outcome_note": "commit ad3c6fc60aea22c6e3c79871306eb216e3ccf202 on main, live https://our4cuts.com/v/appreciation-night-0cff8afb/",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/617-1795152686"
+   ],
+   "brief_sha256": "2340688c6d415e9e64c21919c6ad55723ccf854928d19f71e60252bd6a5537cd"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#319",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Venue self-serve checkout drops order notes (shipping address) and sends no team notification",
+   "outcome_note": "commit d0ae0adc3999a3fdba35722fbb3d0450e3e5881a on main, live https://github.com/ariaxhan/our4cuts/commit/d0ae0adc3999a3fdba35722fbb3d0450e3e5881a",
+   "attempt_outcomes": [
+    "failed",
+    "machine",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/615-1795136818",
+    "/Users/slowember/Library/Application Support/runner/attempts/615-1795151224",
+    "/Users/slowember/Library/Application Support/runner/attempts/615-1795151888"
+   ],
+   "brief_sha256": "467188a22cf20be435340852a5e11e1b5d37305c4c5440b6ebe5c234419c8d0e"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#320",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Purchase welcome email tells buyers to Add to Home Screen - contradicts the camera rule",
+   "outcome_note": "commit d19c8af38da05aa3874437a2d174822167d83c0e on main, live https://our4cuts.com/e/welcome?slug=donmelt&lang=en",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/614-1795136818",
+    "/Users/slowember/Library/Application Support/runner/attempts/614-1795151223"
+   ],
+   "brief_sha256": "35b691f514137d83252e2b9e19f95f2e501b36756b4b602421268b223331ad7d"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#321",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Promo prices valid through September 30, 2026 still advertised site-wide (nav banner + pricing/events/restaurants)",
+   "outcome_note": "commit cb20196a5f90000174caed7d85e5fb33fd3361ae on main, live https://our4cuts.com/pricing/",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/613-1795152447"
+   ],
+   "brief_sha256": "f742ca7b784e68afbb0f7557419d0124cc1b070a28ca904367e757259f193ec2"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#322",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Expired event bridgeone never finalizes: sweep finalize stage skips expired rows with NULL purge_at",
+   "outcome_note": "commit 5139bb956b5d545eacac4b35b8e8155183476821 on main, live https://github.com/ariaxhan/our4cuts/commit/5139bb956b5d545eacac4b35b8e8155183476821",
+   "attempt_outcomes": [
+    "failed",
+    "machine",
+    "failed",
+    "failed",
+    "failed",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795136818",
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795151221",
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795151886",
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795152763",
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795152839",
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795152925",
+    "/Users/slowember/Library/Application Support/runner/attempts/612-1795541117"
+   ],
+   "brief_sha256": "f4efd9f44e6beba5f7fdfd1353fc863553b6fd15f195fde64a04cdc2753d4287"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#324",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[inbound] inquiry: How long does the branded gallery stay live after the event?",
+   "outcome_note": "commit 15834e88fc120817894d90d25c959bc02c5153b6 on main, live https://github.com/ariaxhan/our4cuts/commit/15834e88fc120817894d90d25c959bc02c5153b6",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/624-1795153020"
+   ],
+   "brief_sha256": "dc7f3a1dfb731de6efcc14822f249a540beeb8c59822a39572b2b29742e86488"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#325",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Standby image renders landscape covers zoomed and cropped",
+   "outcome_note": "commit 59f3b10fb49a4bc59bfeeb1c6cca5b81b817128f on main, live https://our4cuts.com/v/appreciation-night-0cff8afb/",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/627-1795153228"
+   ],
+   "brief_sha256": "ef45c320d1211ef66cedf47be77994c1e6c5a343fe1c93d124e9f8d52830ba48"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#327",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Fix \"1-2 business days\" copy \u2014 webhook delivers instantly",
+   "outcome_note": "commit aa4d83282ad1f7bae32c3b65dfd78ef7b7757f4f on main, live https://our4cuts.com/events/order/",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/863-1795525522"
+   ],
+   "brief_sha256": "903de96c50277068e314991d56a3f14baac0480a6a04392ae0249d750f72e9cc"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#328",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add GIF and boomerang capture",
+   "outcome_note": "commit e1dfd39eaa59fc0be3111ff76ed9dc618916a055 on main, live https://our4cuts.com/v/test-event/",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/862-1795525456",
+    "/Users/slowember/Library/Application Support/runner/attempts/862-1795526211"
+   ],
+   "brief_sha256": "cc07d92ca1c6759cf943453744b7d77aff918524ff1a7b78400f3324f8b7a6ab"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#332",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Improve Instagram presence",
+   "outcome_note": "commit 275d42adfe243fe8bc6f6baf635318e7cf3ba6b9 on main, live https://our4cuts.com/#instagram",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/858-1795525306",
+    "/Users/slowember/Library/Application Support/runner/attempts/858-1795525794",
+    "/Users/slowember/Library/Application Support/runner/attempts/858-1795593712",
+    "/Users/slowember/Library/Application Support/runner/attempts/858-1795680293",
+    "/Users/slowember/Library/Application Support/runner/attempts/858-1796192655"
+   ],
+   "brief_sha256": "da7ae3797b0d422c9db2aefd2abbac1707812285d8009050814d6ed2b2018936"
+  },
+  {
+   "ref": "ariaxhan/our4cuts#334",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Permanent test events need a sweep exemption (bridgeone was finalized by the #322 repair)",
+   "outcome_note": "commit cf1f399eccdf8ed6526965b672ff8412cb96b458 on main, live https://our4cuts.com/admin-page/",
+   "attempt_outcomes": [
+    "blocker",
+    "failed",
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/871-1795573675",
+    "/Users/slowember/Library/Application Support/runner/attempts/871-1795574280",
+    "/Users/slowember/Library/Application Support/runner/attempts/871-1795574372"
+   ],
+   "brief_sha256": "beac807330b5cc642d0b0991d8c4ed930140e84218247a7f783542fbfe7a1c97"
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#41",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify full-body caching of free-to-read web articles. Done when the Quanta URL opens with the full body in the reading room, proven by the WebKit fixture test and a TestFlight device check.",
+   "outcome_note": "commit 7c0e4ea33ead7ac5cd58bfa393c62ea96ed3bc36 on main, live https://github.com/ariaxhan/paper-rooms/commit/7c0e4ea33ead7ac5cd58bfa393c62ea96ed3bc36",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1515-1797121345"
+   ],
+   "brief_sha256": "5d7caca99dff4d67eed78ebe883b29559e23b2209c77299cd997bbf0ed9eb735"
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#67",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify the Share Sheet extension on a TestFlight build. Done when Paper Rooms appears in the iOS share sheet, arXiv and DOI URLs open in the reading room and unsupported URLs show the circulation notice.",
+   "outcome_note": "commit 11ff28f7a3323cbee93ea5e5e60d89a6e469738d on main, live https://github.com/ariaxhan/paper-rooms/commit/e2f4f4bd142dd8f7d584fd4af408f0da8c681569",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1511-1797122576"
+   ],
+   "brief_sha256": "521cb7372c75ee214dcbae0ca429f9a081996d891b8c2e2591f7c68de3482183"
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#69",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify one-tap BibTeX, Markdown and Obsidian export on a TestFlight build. Done when all three formats export offline on iOS with valid BibTeX and highlights and notes in Markdown.",
+   "outcome_note": "commit 8e1a4ca7bd046e215d56e42c3459782fa944c2f1 on main, live https://github.com/ariaxhan/paper-rooms/commit/8e1a4ca7bd046e215d56e42c3459782fa944c2f1",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1510-1797122385"
+   ],
+   "brief_sha256": "2ae789ea55564e773f8cafc92de9877415aacca4d0f2c4d684c9038bfe28a0ec"
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#71",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify the Add paper Shortcuts action on a TestFlight build. Done when it saves a paper by arXiv ID or DOI on device and returns a clear error for an invalid ID.",
+   "outcome_note": "commit 1858eed5f47ddb8c61939b7dfaf638b82cb2f1b0 on main, live https://github.com/ariaxhan/paper-rooms/commit/cbb831221cde8698924aef5534f8cd19baac8155",
+   "attempt_outcomes": [
+    "done"
+   ],
+   "log_dirs": [
+    "/Users/slowember/Library/Application Support/runner/attempts/1509-1797122309"
+   ],
+   "brief_sha256": "e7087a0485f6b7e85a766cd8f39cce159230f7e1ac01b651a3be6bf0f00cf073"
+  }
+ ]
+}

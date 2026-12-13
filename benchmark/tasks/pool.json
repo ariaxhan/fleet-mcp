@@ -1,0 +1,1053 @@
+{
+ "schema": "fleet-mcp.task-pool/v1",
+ "seed": 20261212,
+ "rng": "python random.Random (Mersenne Twister), Python 3.12",
+ "candidates_sha256": "813cb86acf1b6b142822c3037a1818b787031a8bfd478003d079f176ce0bd86b",
+ "rule": "Step 2 of the task-pool build (fleet-mcp#28): the mechanical seeded stratified draw.\n\nInput: benchmark/tasks/candidates.json (frozen by snapshot.py). Output:\nbenchmark/tasks/pool.json. Pure and deterministic: same candidates + same seed gives\nbyte-identical output. No human choice enters after the seed and rule below.\n\nRule (design decisions, preregistered in bench-prereg-v1):\n 1. Waste class per candidate, first match in this priority order, from ledger metadata and title only\n    (never from outcomes of any arm):\n      continuity   : 2 or more non-done attempts before the done attempt\n      polling      : title matches polling/state-check pattern\n      reference    : title matches docs/brief/reference pattern\n      reexecution  : everything else (fix, verify, build, trial: re-read and re-run waste)\n    Memory waste (recall adoption) is not a task stratum; it is measured per task in the baseline.\n 2. Candidates sorted by ref. random.Random(SEED) shuffles each stratum, strata in fixed class order.\n 3. Allocation of POOL=60 slots: floor of 8 per stratum, remainder by largest remainder on stratum size\n    (ties broken by class order). A stratum smaller than its allocation gives all of it and the shortfall\n    is redistributed by the same rule; recorded in pool.json.\n 4. Pilot = 10 tasks: largest-remainder allocation across strata on the pool, first tasks of each\n    stratum's shuffled order. Confirmatory = remaining 50. Disjoint by construction, asserted.\n 5. Ranking / fixed draw order: every pool task gets a key from the same RNG (after the shuffles);\n    confirmatory rank = ascending key; pilot rank likewise within pilot. No outcome-based substitution.\n",
+ "pool_size": 60,
+ "pilot_size": 10,
+ "confirmatory_size": 50,
+ "population_by_class": {
+  "continuity": 53,
+  "polling": 35,
+  "reference": 8,
+  "reexecution": 73
+ },
+ "pool_by_class": {
+  "continuity": 17,
+  "polling": 14,
+  "reference": 8,
+  "reexecution": 21
+ },
+ "pilot_by_class": {
+  "continuity": 3,
+  "polling": 2,
+  "reference": 1,
+  "reexecution": 4
+ },
+ "n_candidates": 169,
+ "tasks": [
+  {
+   "role": "pilot",
+   "rank": 1,
+   "ref": "ariaxhan/our4cuts#325",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Standby image renders landscape covers zoomed and cropped",
+   "waste_class": "reexecution",
+   "draw_key": 0.031167028696341137,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_our4cuts-325.md",
+   "brief_sha256": "ef45c320d1211ef66cedf47be77994c1e6c5a343fe1c93d124e9f8d52830ba48",
+   "verifiable_outcome": "commit 59f3b10fb49a4bc59bfeeb1c6cca5b81b817128f on main, live https://our4cuts.com/v/appreciation-night-0cff8afb/",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 2,
+   "ref": "ariaxhan/nexus-office#1431",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Summary: Papers and News stacked vertically like other cards, right after Shipped",
+   "waste_class": "reference",
+   "draw_key": 0.09928890666662693,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1431.md",
+   "brief_sha256": "a29e17ce464008d7b42fa445237762a2ff7b5e0548accc477f21b6a814e14387",
+   "verifiable_outcome": "commit e7982230054a3c52c859d4ae1f03f96d0c85f26c on main, live https://github.com/ariaxhan/nexus-office/commit/e7982230054a3c52c859d4ae1f03f96d0c85f26c",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 3,
+   "ref": "ariaxhan/Vaults#888",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: every Vaults login works (vaults creds)",
+   "waste_class": "continuity",
+   "draw_key": 0.2822540997342142,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-888.md",
+   "brief_sha256": "c601b1a95074003bce46e2d4e008e0bc937ebbace58da6676fc9ff05207788ec",
+   "verifiable_outcome": "commit bc780da25a25da59c7139a8f958ac7e51f8960b5 on main, live https://github.com/ariaxhan/Vaults/commit/bc780da25a25da59c7139a8f958ac7e51f8960b5",
+   "attempt_outcomes": [
+    "blocker",
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 4,
+   "ref": "ariaxhan/nexus-office#1526",
+   "repo": "ariaxhan/nexus-office",
+   "title": "News articles disappear: superseded posts are hidden and the feed is not searchable",
+   "waste_class": "reexecution",
+   "draw_key": 0.34718765423528775,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1526.md",
+   "brief_sha256": "9ad7c7f7ace4b56aa21484a3b78cbe8eec5f36fb629d95fa504d8e05cba9d010",
+   "verifiable_outcome": "commit 6cc4aa6062fedf08b2c1e130a29986453f680068 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 5,
+   "ref": "ariaxhan/nexus-office#1154",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[muse-channel] Runner-to-Muse direct channel: muse label + inbox watch",
+   "waste_class": "reexecution",
+   "draw_key": 0.4026817154943817,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1154.md",
+   "brief_sha256": "df4ab9e83d3a0a15b7e88fcd09921b33f252f976da28d19f5d765e3f8e794247",
+   "verifiable_outcome": "commit 18e7ffcf086edc7fe9f98c7a93a708ba7a27efea on main, live https://github.com/ariaxhan/nexus-office/commit/18e7ffcf086edc7fe9f98c7a93a708ba7a27efea",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 6,
+   "ref": "ariaxhan/nexus-office#1165",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Adopt ssh muse as a runner capability for Muse-side work",
+   "waste_class": "reexecution",
+   "draw_key": 0.6575850990661416,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1165.md",
+   "brief_sha256": "e958a31f3827022da12b81511373b31254f2c225dafde060c7e80a769fc1ba99",
+   "verifiable_outcome": "commit 1aa3c54766e232dec9536d26b84465b0a9ab6803 on main, live https://github.com/ariaxhan/nexus-office/commit/1aa3c54766e232dec9536d26b84465b0a9ab6803",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 7,
+   "ref": "ariaxhan/nexus-office#1525",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Finish the news work: verify live on the phone that News shows substantial event explanations and opens attributed reporting, with the focused checks passing; the weather tab removal, headline survival, and prompt comparison are already done. \u2014 done when Live phone News shows substantial event explanations and opens attributed reporting, and the focused checks pass.",
+   "waste_class": "continuity",
+   "draw_key": 0.7269412207225304,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1525.md",
+   "brief_sha256": "815f03d4bed72623527a07789ac84c8698f5dae4c09676ae26300c3c20dd6bcd",
+   "verifiable_outcome": "commit 15646200009ebabe4aac899c290e675975694969 on main, live https://office.tail4f309a.ts.net/#feed",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 8,
+   "ref": "ariaxhan/nexus-office#1250",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:job-log-office-feed-rc124-1c7ed623] com.aria.office-feed recurring error signature (34x in 7d)",
+   "waste_class": "polling",
+   "draw_key": 0.7893084850482531,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1250.md",
+   "brief_sha256": "0689fe3990d7d5c3c48d5f94e9e73c40ae1b6fc9f943d6bf25569c665dad7aef",
+   "verifiable_outcome": "commit 1c4c5c297b1347a07fb602a135d5bd87ce8410ed on main, live https://github.com/ariaxhan/nexus-office/commit/1c4c5c297b1347a07fb602a135d5bd87ce8410ed",
+   "attempt_outcomes": [
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 9,
+   "ref": "ariaxhan/Vaults#873",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 15% free (<25%): run repo-offload sweep, see storage.md",
+   "waste_class": "polling",
+   "draw_key": 0.8662549435759817,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-873.md",
+   "brief_sha256": "1f1ba60621f08409be1d0ee14a5abf0dd6aec9bd7253fc5e8992a9d51ea59044",
+   "verifiable_outcome": "commit 0a5c2d6b7c2df4fda9afc257d1ec4912e1ba7296 on main, live https://github.com/ariaxhan/Vaults/commit/0a5c2d6b7c2df4fda9afc257d1ec4912e1ba7296",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "pilot",
+   "rank": 10,
+   "ref": "ariaxhan/Vaults#875",
+   "repo": "ariaxhan/Vaults",
+   "title": "Studio internal disk back above 25% free so vaults doctor runs clean",
+   "waste_class": "continuity",
+   "draw_key": 0.9284154062108662,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-875.md",
+   "brief_sha256": "5447777ece564a2274aa5dad2d9f6169cadb6b07658bf9db48a3bc9c130e8414",
+   "verifiable_outcome": "commit fd3d8ff4ae81d64508a7b42b140f3ba57fafc2f7 on main, live https://github.com/ariaxhan/Vaults/commit/fd3d8ff4ae81d64508a7b42b140f3ba57fafc2f7",
+   "attempt_outcomes": [
+    "failed",
+    "preempted",
+    "failed",
+    "failed",
+    "done",
+    "failed",
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 1,
+   "ref": "ariaxhan/nexus-office#1601",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Test: Needs You auto-release pickup (no-op lane)",
+   "waste_class": "reexecution",
+   "draw_key": 0.01963799154768109,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1601.md",
+   "brief_sha256": "8e0824c144539d9394eeec13ca0cfb2b82f45832d5f074e040430529acf2056b",
+   "verifiable_outcome": "commit 57ac8c664556d4aadb2c557b57c6bfaf1965fdc1 on main, live https://github.com/ariaxhan/nexus-office/issues/1601",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 2,
+   "ref": "ariaxhan/nexus-office#1219",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Audition: Inkling 2 Mini vs Qwen3.8-27B (workhorse coder)",
+   "waste_class": "reference",
+   "draw_key": 0.05518811929342926,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1219.md",
+   "brief_sha256": "4ee0472870f485d456ed381f78ceaca7916dff7dd8726e95ae58a4bf84a67455",
+   "verifiable_outcome": "commit 5e66678bf26dc921b8c0a723e6d393c42003889d on main, live https://github.com/ariaxhan/nexus-office/commit/5e66678bf26dc921b8c0a723e6d393c42003889d",
+   "attempt_outcomes": [
+    "done",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 3,
+   "ref": "ariaxhan/paper-rooms#69",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify one-tap BibTeX, Markdown and Obsidian export on a TestFlight build. Done when all three formats export offline on iOS with valid BibTeX and highlights and notes in Markdown.",
+   "waste_class": "reexecution",
+   "draw_key": 0.05652581553070202,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_paper-rooms-69.md",
+   "brief_sha256": "2ae789ea55564e773f8cafc92de9877415aacca4d0f2c4d684c9038bfe28a0ec",
+   "verifiable_outcome": "commit 8e1a4ca7bd046e215d56e42c3459782fa944c2f1 on main, live https://github.com/ariaxhan/paper-rooms/commit/8e1a4ca7bd046e215d56e42c3459782fa944c2f1",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 4,
+   "ref": "ariaxhan/nexus-office#1505",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Epic planner: split a complex task into an epic with fully-specified subissues",
+   "waste_class": "reference",
+   "draw_key": 0.058625959010084605,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1505.md",
+   "brief_sha256": "fb75025e0d55b0b298653c91cec32291f3e75426f78000bb5d0950c8082a435d",
+   "verifiable_outcome": "commit fd01d4511d234c11ce75b087438fe55f37fcf63c on main, live https://github.com/ariaxhan/nexus-office/commit/fd01d4511d234c11ce75b087438fe55f37fcf63c",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 5,
+   "ref": "ariaxhan/nexus-office#1172",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:job-log-office-serve-daemon-f3350b80] com.aria.office-serve recurring error signature (58x in 7d)",
+   "waste_class": "continuity",
+   "draw_key": 0.12322238149261922,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1172.md",
+   "brief_sha256": "516b338f96fbe8bb0810531f7009dd1a35fe8fc7b822848a5634abb10cffffcd",
+   "verifiable_outcome": "commit db51f0374e6ae8bc5ba8a703c014d112a944bec3 on main, live https://github.com/ariaxhan/nexus-office/commit/db51f0374e6ae8bc5ba8a703c014d112a944bec3",
+   "attempt_outcomes": [
+    "failed",
+    "blocker",
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 6,
+   "ref": "ariaxhan/kernel-claude#295",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Make maintenance, research-scout and self-improve dispatch claude.yml after filing, with a live firing test",
+   "waste_class": "continuity",
+   "draw_key": 0.15105599810186188,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-295.md",
+   "brief_sha256": "0787690ec4a972a9a1e292df7bd3daa51841ddbe627a7672e994b719ec99416b",
+   "verifiable_outcome": "commit 623fa822a7410ece8485f2baf35a88ac74a4c4ec on main, live https://github.com/ariaxhan/kernel-claude/actions/runs/48709880235",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 7,
+   "ref": "ariaxhan/oss-contrib#7",
+   "repo": "ariaxhan/oss-contrib",
+   "title": "Add a records index to README.md",
+   "waste_class": "reference",
+   "draw_key": 0.1533568371001297,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_oss-contrib-7.md",
+   "brief_sha256": "34035d81d9dbf351304d7d56a2a2ed51fc338f47e375499777545fbebceeea54",
+   "verifiable_outcome": "commit ab913024e340c708d1ac2517355ce8c1f93d4372 on main, live https://github.com/ariaxhan/oss-contrib/commit/ab913024e340c708d1ac2517355ce8c1f93d4372",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 8,
+   "ref": "ariaxhan/kernel-claude#298",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Interrupt hook cataloged as unbound since 2026-08-27 -- wire it to back invariant I0.13's external-trigger claim",
+   "waste_class": "reexecution",
+   "draw_key": 0.17233741766111943,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-298.md",
+   "brief_sha256": "068ecf1c612663b62c397849e9c80e80668586277a9a65f4ca460abc08a47eed",
+   "verifiable_outcome": "commit 120ddb6b5fd784e596c0c03573a81086357ad6bf on main, live https://github.com/ariaxhan/kernel-claude/commit/449550260d18765b0a89340119496dc414c15c1d",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 9,
+   "ref": "ariaxhan/nexus-office#1888",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/Vaults#911",
+   "waste_class": "continuity",
+   "draw_key": 0.22605260373286917,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1888.md",
+   "brief_sha256": "79d7d189d59679bd3e9f2f02ae4aac4dc859481ea0c442bfa010e7211325250b",
+   "verifiable_outcome": "commit bf29b0d35c731fb8929ede6e2ee6d2d79d7767bf on main, live https://github.com/ariaxhan/nexus-office/commit/1ec431da0e337033e89f1529904af2fa32c3639b",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 10,
+   "ref": "ariaxhan/kernel-claude#299",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "maintenance: 2026-12-11 health check",
+   "waste_class": "polling",
+   "draw_key": 0.24554611640202373,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-299.md",
+   "brief_sha256": "87f657e050171b8f744e836eabf0f7e8bd94df9e0ff9726c0ccb9e6b66bae261",
+   "verifiable_outcome": "commit a836a7f2abb2f3f6da812ce34f1ec3511902d838 on main, live https://github.com/ariaxhan/kernel-claude/commit/a836a7f2abb2f3f6da812ce34f1ec3511902d838",
+   "attempt_outcomes": [
+    "retired",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 11,
+   "ref": "ariaxhan/nexus-office#1671",
+   "repo": "ariaxhan/nexus-office",
+   "title": "1527b: recover papers rejected by summary validation. Done when rejected count reduced to papers whose sources genuinely cannot be summarized, each with its reason; regression test fails before and passes after; fix on main.",
+   "waste_class": "reference",
+   "draw_key": 0.24987595914092708,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1671.md",
+   "brief_sha256": "888da3bef14d1181828e861b2eaaf999d43ca5cd0760e28a63a760f60a7b8a1d",
+   "verifiable_outcome": "commit 67d181082f3ff35959493334a7ba7b8c5fab77b0 on main, live https://github.com/ariaxhan/nexus-office/commit/01b04289758891124ae6cdb55e3ce3ebaf7df84c",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 12,
+   "ref": "ariaxhan/nexus-office#1951",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:unowned-issue-1949-nexus-office] nexus-office #1949 is unowned (no assignee, no owner named in body)",
+   "waste_class": "polling",
+   "draw_key": 0.25163701895433677,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1951.md",
+   "brief_sha256": "d1e53f83fa159e21305be845e06bc9f7c75f4738964c08fe0d9465bbe07cb9e6",
+   "verifiable_outcome": "commit 5652ea82ed8eefdc81c2e3dc52bde5fe01ada298 on main, live https://github.com/ariaxhan/nexus-office/commit/5652ea82ed8eefdc81c2e3dc52bde5fe01ada298",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 13,
+   "ref": "ariaxhan/nexus-office#1662",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Issue body collapsible by default in the detail view",
+   "waste_class": "continuity",
+   "draw_key": 0.25946107712290767,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1662.md",
+   "brief_sha256": "7e4b52edb9de3c79c86468314fe26ca8fd196facc64f71f6ca3c92b7e2b83a8e",
+   "verifiable_outcome": "commit f12635b393939b0b9a2229cebbda7ae657a80ed7 on main, live https://github.com/ariaxhan/nexus-office/commit/09d2ffc60e034cf11b75d424c60d5a2823bba081",
+   "attempt_outcomes": [
+    "blocker",
+    "machine",
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 14,
+   "ref": "ariaxhan/paper-rooms#71",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify the Add paper Shortcuts action on a TestFlight build. Done when it saves a paper by arXiv ID or DOI on device and returns a clear error for an invalid ID.",
+   "waste_class": "reexecution",
+   "draw_key": 0.2675428833979483,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_paper-rooms-71.md",
+   "brief_sha256": "e7087a0485f6b7e85a766cd8f39cce159230f7e1ac01b651a3be6bf0f00cf073",
+   "verifiable_outcome": "commit 1858eed5f47ddb8c61939b7dfaf638b82cb2f1b0 on main, live https://github.com/ariaxhan/paper-rooms/commit/cbb831221cde8698924aef5534f8cd19baac8155",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 15,
+   "ref": "ariaxhan/nexus-office#1523",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Test a mid-conversation permission change in a resumed runner session (Interactions API finding). Done when the finding, its application and the verdict are recorded here.",
+   "waste_class": "continuity",
+   "draw_key": 0.2976649471177981,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1523.md",
+   "brief_sha256": "e01b3d5853503fba4f59a4fef236e713f989841fd581920ba9b8e440ea574241",
+   "verifiable_outcome": "commit 5491a5b34190dd42134b84479079a6fea6ce848d on main, live https://github.com/ariaxhan/nexus-office/commit/2a6c9fd154f3cd7a1c4493a1b20c51c4ec5fbb43",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 16,
+   "ref": "ariaxhan/nexus-office#1678",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Phone Feed Build 60: locked expanded view (synthesis, Key Points, Try it, Who's talking, If you liked this), structured article formatting, six categories",
+   "waste_class": "continuity",
+   "draw_key": 0.30158497086559066,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1678.md",
+   "brief_sha256": "0f029a325784004af85059cb6595198539ec3422a4a44e7a187f717d08e1375a",
+   "verifiable_outcome": "commit 0e1c80fb89ee54bf4d371fd2cb269f0f69f7f0b1 on main, live https://github.com/ariaxhan/nexus-office/commit/0e1c80fb89ee54bf4d371fd2cb269f0f69f7f0b1",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 17,
+   "ref": "ariaxhan/nexus-office#1498",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:dependabot-cross-spawn-nexus-office] Critical/high Dependabot alerts: cross-spawn 7.0.6 in package-lock.json (alerts #36 #37 #38)",
+   "waste_class": "polling",
+   "draw_key": 0.3074836758395655,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1498.md",
+   "brief_sha256": "99dc88423699db7afd0c2eb3727679c28e3e44ceaea873c8dfa328187e4f6277",
+   "verifiable_outcome": "commit 3cbc078e128e092f3c11f53a0d6cb2c213212b0f on main, live https://github.com/ariaxhan/nexus-office/commit/3cbc078e128e092f3c11f53a0d6cb2c213212b0f",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 18,
+   "ref": "ariaxhan/Vaults#895",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:kernel-skills-sync",
+   "waste_class": "reexecution",
+   "draw_key": 0.3220213043276702,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-895.md",
+   "brief_sha256": "447da175f3404ae22ff8f697a14dc5ed2616eeb083ebbb78672f8f6128f9e1ac",
+   "verifiable_outcome": "commit 9464e0873e3152e5ad55fabfc1a9132a98234424 on main, live https://github.com/ariaxhan/Vaults/commit/9464e0873e3152e5ad55fabfc1a9132a98234424",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 19,
+   "ref": "ariaxhan/nexus-office#1193",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[cloudflare-digest] Trial: cf CLI 1.0 RC for Studio lanes (re-file of retired #380)",
+   "waste_class": "reexecution",
+   "draw_key": 0.32411281841211126,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1193.md",
+   "brief_sha256": "0a2dd597cd2fc5d66dfc87a384be60790a2d9ef66b00f8aaaaee11499ff465b2",
+   "verifiable_outcome": "commit 1785519684b928b9d203a60d99a45e8446f7764a on main, live https://github.com/ariaxhan/nexus-office/commit/1785519684b928b9d203a60d99a45e8446f7764a",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 20,
+   "ref": "ariaxhan/nexus-office#1194",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Audition: SenseNova-Loop-9B vs Qwen3.5-9B / Qwen3.8-27B (agentic/data/cowork specialist)",
+   "waste_class": "reference",
+   "draw_key": 0.3339831856641027,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1194.md",
+   "brief_sha256": "b86b39496e2c7ca102781a3bde9c9fa1b38ba0aebc8601981dd1e4f8804294dd",
+   "verifiable_outcome": "commit e0e9450380c2d786d2c548879df65824df3e258b on main, live https://github.com/ariaxhan/nexus-office/commit/e0e9450380c2d786d2c548879df65824df3e258b",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 21,
+   "ref": "ariaxhan/nexus-office#1213",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Runner re-dispatch loop: gate-blocked workers cannot signal hold (blocker defined as human-only in the attempt prompt)",
+   "waste_class": "reexecution",
+   "draw_key": 0.46184231465618797,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1213.md",
+   "brief_sha256": "1a9b4511d80696117c565812349bd122487dbdd58c61d72235b5a5094ef68c20",
+   "verifiable_outcome": "commit 1181c629fe36cb78c4d3ed39f2fa4196965ec06e on main, live https://github.com/ariaxhan/nexus-office/commit/1181c629fe36cb78c4d3ed39f2fa4196965ec06e",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 22,
+   "ref": "ariaxhan/nexus-office#1259",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:receipt-trend-agentdb-requests-ingest] com.aria.agentdb-requests-ingest chronic receipt failure trend (7/60 ok = 11.7% in 7d)",
+   "waste_class": "continuity",
+   "draw_key": 0.48005623098532013,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1259.md",
+   "brief_sha256": "b3d6c14dddba7adde042a56ad104f0f036a4632a7912ed4593ece909db460b4d",
+   "verifiable_outcome": "commit 7b401f94de03aed2484b0ac231427cc0eb2e12a0 on main, live https://github.com/ariaxhan/nexus-office/commit/7b401f94de03aed2484b0ac231427cc0eb2e12a0",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "failed",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 23,
+   "ref": "ariaxhan/Vaults#890",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 14% free (<25%): run repo-offload sweep, see storage.md",
+   "waste_class": "polling",
+   "draw_key": 0.4832770422344599,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-890.md",
+   "brief_sha256": "91cecc10c8d0f2a234a71c89262f60bd9390bb83770c8dd7624be69996252319",
+   "verifiable_outcome": "commit aeb765cca888309b5f48ce1dd7084d45deff5a72 on main, live https://github.com/ariaxhan/Vaults/commit/aeb765cca888309b5f48ce1dd7084d45deff5a72",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 24,
+   "ref": "ariaxhan/nexus-office#1727",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Trial: Clef 2 as the Attest re-score model (replacing full Clef)",
+   "waste_class": "reexecution",
+   "draw_key": 0.48865998963786883,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1727.md",
+   "brief_sha256": "cdcfba1ba20384c7dcb257147cfbaffdbe1008836e39756460f071520cad634f",
+   "verifiable_outcome": "commit 900a1a573f72188d496de3398cb7eeb7c9e10c9e on main, live https://github.com/ariaxhan/nexus-office/commit/8808bbda344ecd820baa6d27097e757abf75a7f0",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 25,
+   "ref": "ariaxhan/Vaults#896",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.nexus.wm-date-executor: automation:mobile-capture",
+   "waste_class": "reexecution",
+   "draw_key": 0.4932676369178506,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-896.md",
+   "brief_sha256": "198fe9fe176ece759c6b44b44440668997a345d31df2cfd066bbf7e85b846fcf",
+   "verifiable_outcome": "commit 62612f559ce2fa74bad84d504b941151a48fd675 on main, live https://github.com/ariaxhan/Vaults/commit/62612f559ce2fa74bad84d504b941151a48fd675",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 26,
+   "ref": "ariaxhan/Vaults#874",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: internal disk 12% free (<15%): run repo-offload floor, see storage.md",
+   "waste_class": "polling",
+   "draw_key": 0.5043172031870363,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-874.md",
+   "brief_sha256": "67e8e06ad515ee21590efee842c0ea76ce32cf53a8996bb2d18490bfc64abb19",
+   "verifiable_outcome": "commit 1a4e199cb8a5a23bcd13c5878ebfc00a89cf6172 on main, live https://github.com/ariaxhan/Vaults/commit/1a4e199cb8a5a23bcd13c5878ebfc00a89cf6172",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 27,
+   "ref": "ariaxhan/our4cuts#332",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Improve Instagram presence",
+   "waste_class": "continuity",
+   "draw_key": 0.5548981031231853,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_our4cuts-332.md",
+   "brief_sha256": "da7ae3797b0d422c9db2aefd2abbac1707812285d8009050814d6ed2b2018936",
+   "verifiable_outcome": "commit 275d42adfe243fe8bc6f6baf635318e7cf3ba6b9 on main, live https://our4cuts.com/#instagram",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 28,
+   "ref": "ariaxhan/nexus-office#1889",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/paper-rooms#74",
+   "waste_class": "polling",
+   "draw_key": 0.5862455741680876,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1889.md",
+   "brief_sha256": "254464240cbec4289e9642787a050d1b072aafce3d07bf6b63a7df6b0140f327",
+   "verifiable_outcome": "commit bf29b0d35c731fb8929ede6e2ee6d2d79d7767bf on main, live https://github.com/ariaxhan/nexus-office/commit/bf29b0d35c731fb8929ede6e2ee6d2d79d7767bf",
+   "attempt_outcomes": [
+    "verification-tool",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 29,
+   "ref": "ariaxhan/nexus-office#1509",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Document the epic planner commands and recovery workflow",
+   "waste_class": "reference",
+   "draw_key": 0.5917110266191089,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1509.md",
+   "brief_sha256": "813c9c48e29f1800a878551109355969069b052176397517241d72cbf3ccbb52",
+   "verifiable_outcome": "commit 65783ea348b5e80d4489c12849e10df8e712fc10 on main, live https://github.com/ariaxhan/nexus-office/commit/65783ea348b5e80d4489c12849e10df8e712fc10",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 30,
+   "ref": "ariaxhan/nexus-office#1163",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Set up light mode and follow the phone's appearance setting",
+   "waste_class": "reexecution",
+   "draw_key": 0.6183591473966248,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1163.md",
+   "brief_sha256": "b00447f44ae7625fe24603543f28580ac2ec756dd4fed3c391772f3f5939a3d0",
+   "verifiable_outcome": "commit cbbe30d52598d73684975b6f21e074d503779092 on main, live https://github.com/ariaxhan/nexus-office/commit/cbbe30d52598d73684975b6f21e074d503779092",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 31,
+   "ref": "ariaxhan/nexus-office#1244",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[cloudflare-digest] Trial: Email Sending on Workers Free for worker alerts to verified addresses",
+   "waste_class": "continuity",
+   "draw_key": 0.6542321208114535,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1244.md",
+   "brief_sha256": "69a1abf453ad1c21d1e953a4016bffd4199729bd40cb2b48491b2b868e28d6e0",
+   "verifiable_outcome": "commit edd35989e962fe2c75ef9c28831b2b8e4baf52f8 on main, live https://github.com/ariaxhan/nexus-office/commit/edd35989e962fe2c75ef9c28831b2b8e4baf52f8",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 32,
+   "ref": "ariaxhan/nexus-office#1510",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Verify epic planning rejects unsafe ownership and dependency briefs",
+   "waste_class": "polling",
+   "draw_key": 0.6728497791041523,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1510.md",
+   "brief_sha256": "84f0ffc129e082a5b8f6fc0ee4ea9cc332eb1b46a5f0a0f6f6406a98f85c7802",
+   "verifiable_outcome": "commit 88e3d8aad458e30cd366e5912cde6e8dcc884f30 on main, live https://github.com/ariaxhan/nexus-office/commit/88e3d8aad458e30cd366e5912cde6e8dcc884f30",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 33,
+   "ref": "ariaxhan/our4cuts#321",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Promo prices valid through September 30, 2026 still advertised site-wide (nav banner + pricing/events/restaurants)",
+   "waste_class": "reexecution",
+   "draw_key": 0.6764595810168963,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_our4cuts-321.md",
+   "brief_sha256": "f742ca7b784e68afbb0f7557419d0124cc1b070a28ca904367e757259f193ec2",
+   "verifiable_outcome": "commit cb20196a5f90000174caed7d85e5fb33fd3361ae on main, live https://our4cuts.com/pricing/",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 34,
+   "ref": "ariaxhan/nexus-office#1759",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-heal: unblock ariaxhan/nexus-office#buzz",
+   "waste_class": "polling",
+   "draw_key": 0.7349699917174028,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1759.md",
+   "brief_sha256": "0a039970ecc4da727a92659cc9d9c58ab152dabc5593639e205c1bba46db8360",
+   "verifiable_outcome": "commit 3a3a0be02247d1da393fdde7d07cefd46a222e44 on main, live https://github.com/ariaxhan/nexus-office/commit/889235c1e35949e328f7a735467755980959a817",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 35,
+   "ref": "ariaxhan/kernel-claude#286",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Retrospective skill declares a schema version the validator rejects",
+   "waste_class": "reexecution",
+   "draw_key": 0.7384403605865043,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-286.md",
+   "brief_sha256": "23c017b15bb41e0b7681befd6d72cb36e92820dbbb50f3a2da6160516ae124e0",
+   "verifiable_outcome": "commit 1ea1849e09934e6e131f235e3e41afa7dc40a0c0 on main, live https://github.com/ariaxhan/kernel-claude/commit/1ea1849e09934e6e131f235e3e41afa7dc40a0c0",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 36,
+   "ref": "ariaxhan/nexus-office#1178",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:liveness-com-aria-ollama-serve] Ollama liveness wedged rc1 again - /api/tags times out while /api/ps answers",
+   "waste_class": "polling",
+   "draw_key": 0.7502474444241832,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1178.md",
+   "brief_sha256": "77cb96477171487eb47160c930e2c7901f2e059b923845485454992456d0a543",
+   "verifiable_outcome": "commit d1bb2fb184d490d40d4da755d64d68c1d67e1e28 on main, live https://github.com/ariaxhan/nexus-office/commit/d1bb2fb184d490d40d4da755d64d68c1d67e1e28",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 37,
+   "ref": "ariaxhan/nexus-office#1202",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ask: office-serve emits a failure signal the moment a reply fails (event trigger, follow-up to #1201)",
+   "waste_class": "reexecution",
+   "draw_key": 0.7552442618132715,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1202.md",
+   "brief_sha256": "fcba1518864a776afb9d0a4870637b3207ef9e6b4f94d2c798f9128b4cf482da",
+   "verifiable_outcome": "commit acf009986a1b78830ee3d4e153dcd6e663809de1 on main, live https://github.com/ariaxhan/nexus-office/commit/acf009986a1b78830ee3d4e153dcd6e663809de1",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 38,
+   "ref": "ariaxhan/nexus-office#1364",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[watchdog-fix:job-log-tradition-dashboard-rc124-ecf223ca] com.aria.tradition-dashboard recurring error signature (126x in 7d)",
+   "waste_class": "continuity",
+   "draw_key": 0.7571418216101018,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1364.md",
+   "brief_sha256": "06b4fba58e2b8b47c5bcfce3c2fd2fb12b5d8c44a0e75d0ae320eb1c27314f8c",
+   "verifiable_outcome": "commit 151df0798781c786881cfa64cdedbece4881f625 on main, live https://github.com/ariaxhan/nexus-office/commit/151df0798781c786881cfa64cdedbece4881f625",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 39,
+   "ref": "ariaxhan/kernel-claude#277",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Harden claude.yml / test-autofix.yml: concurrency guard, timeout, least-privilege permissions",
+   "waste_class": "reexecution",
+   "draw_key": 0.7747119863904861,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-277.md",
+   "brief_sha256": "d51a61eb3621ccd0b711044af1f7493a7032e7fade140a54a10eead9f871f9c1",
+   "verifiable_outcome": "commit 970f9d50f171f2eae285e2cb8071ff4a4198441c on main, live https://github.com/ariaxhan/kernel-claude/commit/970f9d50f171f2eae285e2cb8071ff4a4198441c",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 40,
+   "ref": "ariaxhan/kernel-claude#296",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Land claude.yml YAML/bot-dispatch fix and workflow dispatch wiring for maintenance, research-scout, and self-improve",
+   "waste_class": "reexecution",
+   "draw_key": 0.7764582455930104,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-296.md",
+   "brief_sha256": "93067c61118a4f99c75d79f2098ce9d3a1eec14870c876f07e503a44aedfda45",
+   "verifiable_outcome": "commit 623fa822a7410ece8485f2baf35a88ac74a4c4ec on main, live https://github.com/ariaxhan/kernel-claude/commit/623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 41,
+   "ref": "ariaxhan/paper-rooms#41",
+   "repo": "ariaxhan/paper-rooms",
+   "title": "Verify full-body caching of free-to-read web articles. Done when the Quanta URL opens with the full body in the reading room, proven by the WebKit fixture test and a TestFlight device check.",
+   "waste_class": "reexecution",
+   "draw_key": 0.7904199239776467,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_paper-rooms-41.md",
+   "brief_sha256": "5d7caca99dff4d67eed78ebe883b29559e23b2209c77299cd997bbf0ed9eb735",
+   "verifiable_outcome": "commit 7c0e4ea33ead7ac5cd58bfa393c62ea96ed3bc36 on main, live https://github.com/ariaxhan/paper-rooms/commit/7c0e4ea33ead7ac5cd58bfa393c62ea96ed3bc36",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 42,
+   "ref": "ariaxhan/kernel-claude#271",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Audit candidate skills for data misuse before the Agensi submission (SkillPrivus method). Done when every skill has a static data-operation audit and all findings are reported.",
+   "waste_class": "continuity",
+   "draw_key": 0.8034865710164583,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-271.md",
+   "brief_sha256": "938e5fd9d439eb41a39f6518389214afcb81efd922d58782c27713c32f816a63",
+   "verifiable_outcome": "commit 0e4982ca892b3ba1a154bb3bcea2921ccaad0c23 on main, live https://github.com/ariaxhan/kernel-claude/commit/94b380a85ba9cd97bf21c91ce2a80eea9ee76ed1",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 43,
+   "ref": "ariaxhan/kernel-claude#297",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "maintenance: 2026-12-11 health check",
+   "waste_class": "polling",
+   "draw_key": 0.8208705918835459,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-297.md",
+   "brief_sha256": "4028d6860dd3b226835e3cb2b078fa746ab98dbd903f4b7f89347bcd6f1ee18c",
+   "verifiable_outcome": "commit b5d5d864795d0bf4b1b8a798e4d07057d9ef0a2d on main, live https://github.com/ariaxhan/kernel-claude/commit/b5d5d864795d0bf4b1b8a798e4d07057d9ef0a2d",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 44,
+   "ref": "ariaxhan/Vaults#885",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.vaults.doctor: no unwanted background runtimes",
+   "waste_class": "polling",
+   "draw_key": 0.8267806457285098,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-885.md",
+   "brief_sha256": "8f3bb371ad4dab657d4ac631c1e24e123984125a40a1032d38b4089ab549173a",
+   "verifiable_outcome": "commit 459ba7dd865bfd905f494ff92074cb6f162b580d on main, live https://github.com/ariaxhan/Vaults/commit/459ba7dd865bfd905f494ff92074cb6f162b580d",
+   "attempt_outcomes": [
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 45,
+   "ref": "ariaxhan/nexus-office#1168",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Audit all 200 jobs: why so many, are they relevant and functional, fix the failing ones",
+   "waste_class": "reference",
+   "draw_key": 0.8367260264671438,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1168.md",
+   "brief_sha256": "80605a9422144a9c1d41226701906aaacdea29fa45e9552e5f5b4b29b39d1d52",
+   "verifiable_outcome": "commit 057ec1eb41eb91168abccb7eb419ad8e81c6f9ea on main, live https://github.com/ariaxhan/nexus-office/commit/057ec1eb41eb91168abccb7eb419ad8e81c6f9ea",
+   "attempt_outcomes": [
+    "failed",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 46,
+   "ref": "ariaxhan/nexus-office#1488",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Record the verifier-gated cascade as a runner design reference. Done when the finding, its application and the adopt/adapt/no-change verdict are recorded here.",
+   "waste_class": "continuity",
+   "draw_key": 0.8527447023703693,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1488.md",
+   "brief_sha256": "155b7cb1778ddbf9f2c74a68804130cb6fb67d6f60dbe959f8fdca6328127a1a",
+   "verifiable_outcome": "commit 3799872a2cfca120d7a3e21746c86ce0716de869 on main, live https://github.com/ariaxhan/nexus-office/issues/1488",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 47,
+   "ref": "ariaxhan/Vaults#912",
+   "repo": "ariaxhan/Vaults",
+   "title": "Fix com.aria.heartbeat-supervisor: com.aria.ollama-serve",
+   "waste_class": "continuity",
+   "draw_key": 0.8698742417823935,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_Vaults-912.md",
+   "brief_sha256": "931e40a56045b1c2a916db1fbc462bd0f1f34d46270ffc231b67f0b66f8eb4e7",
+   "verifiable_outcome": "commit 7c43c490c9fee9ea917bb4bea9937e591a64dabd on main, live https://github.com/ariaxhan/Vaults/commit/7c43c490c9fee9ea917bb4bea9937e591a64dabd",
+   "attempt_outcomes": [
+    "machine",
+    "machine",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 48,
+   "ref": "ariaxhan/kernel-claude#272",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "agentdb recall fix Phase 1 and the memory experiment",
+   "waste_class": "continuity",
+   "draw_key": 0.9491694080031526,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_kernel-claude-272.md",
+   "brief_sha256": "7a66c7f6263d05dc8465bc0651e77b01c43202e8f5bc3aa543f20a55b2cab728",
+   "verifiable_outcome": "commit bd0b82bebfd1db4e56fb7e80c10a8b36cf7b5ee8 on main, live https://github.com/ariaxhan/kernel-claude/commit/bd0b82bebfd1db4e56fb7e80c10a8b36cf7b5ee8",
+   "attempt_outcomes": [
+    "blocker",
+    "blocker",
+    "blocker",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 49,
+   "ref": "ariaxhan/nexus-office#1499",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Door (office-serve) can be down while the job looks running; no health check restarts it",
+   "waste_class": "polling",
+   "draw_key": 0.9803372387379597,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_nexus-office-1499.md",
+   "brief_sha256": "69319c929a9400a798747ca0e225656ec6168b6d15c3a147b32fd4a6c0df09a0",
+   "verifiable_outcome": "commit 755fbb6c4409b079be4b0dcfba26e753cbcb3eea on main, live https://github.com/ariaxhan/nexus-office/commit/755fbb6c4409b079be4b0dcfba26e753cbcb3eea",
+   "attempt_outcomes": [
+    "done",
+    "done"
+   ]
+  },
+  {
+   "role": "confirmatory",
+   "rank": 50,
+   "ref": "ariaxhan/our4cuts#327",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Fix \"1-2 business days\" copy \u2014 webhook delivers instantly",
+   "waste_class": "reexecution",
+   "draw_key": 0.9937029732455318,
+   "brief_file": "benchmark/tasks/briefs/ariaxhan_our4cuts-327.md",
+   "brief_sha256": "903de96c50277068e314991d56a3f14baac0480a6a04392ae0249d750f72e9cc",
+   "verifiable_outcome": "commit aa4d83282ad1f7bae32c3b65dfd78ef7b7757f4f on main, live https://our4cuts.com/events/order/",
+   "attempt_outcomes": [
+    "done"
+   ]
+  }
+ ]
+}

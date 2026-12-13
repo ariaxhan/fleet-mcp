@@ -1,0 +1,1022 @@
+{
+ "schema": "fleet-mcp.baseline-waste/v1",
+ "pool_sha256_note": "computed from benchmark/tasks/pool.json at seed 20261212",
+ "attempt_log_availability": {
+  "missing": 148,
+  "claude-result-only": 17,
+  "codex": 10,
+  "unparsed": 7
+ },
+ "overall": {
+  "tasks": 60,
+  "tasks_with_codex_trace": 6,
+  "totals": {
+   "commands": 448,
+   "repeat_commands_extra": 12,
+   "file_reads": 481,
+   "file_rereads_extra": 282,
+   "sleep_commands": 0,
+   "poll_commands": 7,
+   "gh_commands": 26,
+   "recall_commands": 32
+  },
+  "tasks_with_recall_command": 6,
+  "tasks_with_sleep_command": 0,
+  "rereads_per_read": [
+   282,
+   481
+  ],
+  "repeat_commands_per_command": [
+   12,
+   448
+  ],
+  "sleep_per_command": [
+   0,
+   448
+  ],
+  "poll_per_command": [
+   7,
+   448
+  ],
+  "tasks_with_multiple_attempts": [
+   25,
+   60
+  ],
+  "nondone_attempts_per_attempt": [
+   118,
+   182
+  ]
+ },
+ "by_role": {
+  "pilot": {
+   "tasks": 10,
+   "tasks_with_codex_trace": 0,
+   "totals": {
+    "commands": 0,
+    "repeat_commands_extra": 0,
+    "file_reads": 0,
+    "file_rereads_extra": 0,
+    "sleep_commands": 0,
+    "poll_commands": 0,
+    "gh_commands": 0,
+    "recall_commands": 0
+   },
+   "tasks_with_recall_command": 0,
+   "tasks_with_sleep_command": 0,
+   "rereads_per_read": [
+    0,
+    0
+   ],
+   "repeat_commands_per_command": [
+    0,
+    0
+   ],
+   "sleep_per_command": [
+    0,
+    0
+   ],
+   "poll_per_command": [
+    0,
+    0
+   ],
+   "tasks_with_multiple_attempts": [
+    4,
+    10
+   ],
+   "nondone_attempts_per_attempt": [
+    13,
+    24
+   ]
+  },
+  "confirmatory": {
+   "tasks": 50,
+   "tasks_with_codex_trace": 6,
+   "totals": {
+    "commands": 448,
+    "repeat_commands_extra": 12,
+    "file_reads": 481,
+    "file_rereads_extra": 282,
+    "sleep_commands": 0,
+    "poll_commands": 7,
+    "gh_commands": 26,
+    "recall_commands": 32
+   },
+   "tasks_with_recall_command": 6,
+   "tasks_with_sleep_command": 0,
+   "rereads_per_read": [
+    282,
+    481
+   ],
+   "repeat_commands_per_command": [
+    12,
+    448
+   ],
+   "sleep_per_command": [
+    0,
+    448
+   ],
+   "poll_per_command": [
+    7,
+    448
+   ],
+   "tasks_with_multiple_attempts": [
+    21,
+    50
+   ],
+   "nondone_attempts_per_attempt": [
+    105,
+    158
+   ]
+  }
+ },
+ "by_class": {
+  "continuity": {
+   "tasks": 17,
+   "tasks_with_codex_trace": 1,
+   "totals": {
+    "commands": 75,
+    "repeat_commands_extra": 8,
+    "file_reads": 75,
+    "file_rereads_extra": 26,
+    "sleep_commands": 0,
+    "poll_commands": 2,
+    "gh_commands": 20,
+    "recall_commands": 11
+   },
+   "tasks_with_recall_command": 1,
+   "tasks_with_sleep_command": 0,
+   "rereads_per_read": [
+    26,
+    75
+   ],
+   "repeat_commands_per_command": [
+    8,
+    75
+   ],
+   "sleep_per_command": [
+    0,
+    75
+   ],
+   "poll_per_command": [
+    2,
+    75
+   ],
+   "tasks_with_multiple_attempts": [
+    17,
+    17
+   ],
+   "nondone_attempts_per_attempt": [
+    112,
+    131
+   ]
+  },
+  "polling": {
+   "tasks": 14,
+   "tasks_with_codex_trace": 2,
+   "totals": {
+    "commands": 54,
+    "repeat_commands_extra": 0,
+    "file_reads": 54,
+    "file_rereads_extra": 27,
+    "sleep_commands": 0,
+    "poll_commands": 2,
+    "gh_commands": 2,
+    "recall_commands": 6
+   },
+   "tasks_with_recall_command": 2,
+   "tasks_with_sleep_command": 0,
+   "rereads_per_read": [
+    27,
+    54
+   ],
+   "repeat_commands_per_command": [
+    0,
+    54
+   ],
+   "sleep_per_command": [
+    0,
+    54
+   ],
+   "poll_per_command": [
+    2,
+    54
+   ],
+   "tasks_with_multiple_attempts": [
+    4,
+    14
+   ],
+   "nondone_attempts_per_attempt": [
+    3,
+    18
+   ]
+  },
+  "reference": {
+   "tasks": 8,
+   "tasks_with_codex_trace": 1,
+   "totals": {
+    "commands": 119,
+    "repeat_commands_extra": 0,
+    "file_reads": 184,
+    "file_rereads_extra": 136,
+    "sleep_commands": 0,
+    "poll_commands": 1,
+    "gh_commands": 2,
+    "recall_commands": 4
+   },
+   "tasks_with_recall_command": 1,
+   "tasks_with_sleep_command": 0,
+   "rereads_per_read": [
+    136,
+    184
+   ],
+   "repeat_commands_per_command": [
+    0,
+    119
+   ],
+   "sleep_per_command": [
+    0,
+    119
+   ],
+   "poll_per_command": [
+    1,
+    119
+   ],
+   "tasks_with_multiple_attempts": [
+    3,
+    8
+   ],
+   "nondone_attempts_per_attempt": [
+    2,
+    11
+   ]
+  },
+  "reexecution": {
+   "tasks": 21,
+   "tasks_with_codex_trace": 2,
+   "totals": {
+    "commands": 200,
+    "repeat_commands_extra": 4,
+    "file_reads": 168,
+    "file_rereads_extra": 93,
+    "sleep_commands": 0,
+    "poll_commands": 2,
+    "gh_commands": 2,
+    "recall_commands": 11
+   },
+   "tasks_with_recall_command": 2,
+   "tasks_with_sleep_command": 0,
+   "rereads_per_read": [
+    93,
+    168
+   ],
+   "repeat_commands_per_command": [
+    4,
+    200
+   ],
+   "sleep_per_command": [
+    0,
+    200
+   ],
+   "poll_per_command": [
+    2,
+    200
+   ],
+   "tasks_with_multiple_attempts": [
+    1,
+    21
+   ],
+   "nondone_attempts_per_attempt": [
+    1,
+    22
+   ]
+  }
+ },
+ "limits": [
+  "Only Codex attempt logs carry a command trace; Claude logs are result-only and are NOT MEASURABLE for repeat reads, polling, sleeps and recall.",
+  "Many attempt log directories were offloaded or deleted; those attempts are counted as missing, not imputed.",
+  "Counts measure repetition, not necessity: avoidability is bounded, not proven (PRD Section 1.2).",
+  "Read detection matches cat/sed -n/head/tail/nl/bat of a path; reads by other tools are not counted (lower bound).",
+  "Attempts per task and non-done attempts come from the runner ledger and cover every pool task."
+ ],
+ "tasks": [
+  {
+   "ref": "ariaxhan/our4cuts#325",
+   "role": "pilot",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1431",
+   "role": "pilot",
+   "waste_class": "reference",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#888",
+   "role": "pilot",
+   "waste_class": "continuity",
+   "attempts": 3,
+   "nondone_attempts": 2,
+   "log_attempts": {
+    "missing": 3
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1526",
+   "role": "pilot",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1154",
+   "role": "pilot",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1165",
+   "role": "pilot",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1525",
+   "role": "pilot",
+   "waste_class": "continuity",
+   "attempts": 5,
+   "nondone_attempts": 4,
+   "log_attempts": {
+    "missing": 5
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1250",
+   "role": "pilot",
+   "waste_class": "polling",
+   "attempts": 2,
+   "nondone_attempts": 1,
+   "log_attempts": {
+    "missing": 2
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#873",
+   "role": "pilot",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#875",
+   "role": "pilot",
+   "waste_class": "continuity",
+   "attempts": 8,
+   "nondone_attempts": 6,
+   "log_attempts": {
+    "missing": 8
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1601",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1219",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 2,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 2
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#69",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "claude-result-only": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1505",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1172",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#295",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 34,
+   "nondone_attempts": 33,
+   "log_attempts": {
+    "missing": 21,
+    "claude-result-only": 1,
+    "codex": 5,
+    "unparsed": 7
+   },
+   "trace": {
+    "commands": 75,
+    "repeat_commands_extra": 8,
+    "file_reads": 75,
+    "file_rereads_extra": 26,
+    "sleep_commands": 0,
+    "poll_commands": 2,
+    "gh_commands": 20,
+    "recall_commands": 11
+   }
+  },
+  {
+   "ref": "ariaxhan/oss-contrib#7",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#298",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "claude-result-only": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1888",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 6,
+   "nondone_attempts": 5,
+   "log_attempts": {
+    "claude-result-only": 6
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#299",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 2,
+   "nondone_attempts": 1,
+   "log_attempts": {
+    "codex": 1,
+    "claude-result-only": 1
+   },
+   "trace": {
+    "commands": 27,
+    "repeat_commands_extra": 0,
+    "file_reads": 29,
+    "file_rereads_extra": 17,
+    "sleep_commands": 0,
+    "poll_commands": 0,
+    "gh_commands": 0,
+    "recall_commands": 3
+   }
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1671",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 2,
+   "nondone_attempts": 1,
+   "log_attempts": {
+    "claude-result-only": 1,
+    "codex": 1
+   },
+   "trace": {
+    "commands": 119,
+    "repeat_commands_extra": 0,
+    "file_reads": 184,
+    "file_rereads_extra": 136,
+    "sleep_commands": 0,
+    "poll_commands": 1,
+    "gh_commands": 2,
+    "recall_commands": 4
+   }
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1951",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "claude-result-only": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1662",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#71",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "codex": 1
+   },
+   "trace": {
+    "commands": 148,
+    "repeat_commands_extra": 1,
+    "file_reads": 114,
+    "file_rereads_extra": 71,
+    "sleep_commands": 0,
+    "poll_commands": 1,
+    "gh_commands": 1,
+    "recall_commands": 7
+   }
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1523",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1678",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1498",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#895",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 2,
+   "nondone_attempts": 1,
+   "log_attempts": {
+    "missing": 2
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1193",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1194",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1213",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1259",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 27,
+   "nondone_attempts": 25,
+   "log_attempts": {
+    "missing": 27
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#890",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1727",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "claude-result-only": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#896",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#874",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/our4cuts#332",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 5,
+   "nondone_attempts": 4,
+   "log_attempts": {
+    "missing": 5
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1889",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 2,
+   "nondone_attempts": 1,
+   "log_attempts": {
+    "claude-result-only": 2
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1509",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1163",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1244",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 3,
+   "nondone_attempts": 2,
+   "log_attempts": {
+    "missing": 3
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1510",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/our4cuts#321",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1759",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "codex": 1
+   },
+   "trace": {
+    "commands": 27,
+    "repeat_commands_extra": 0,
+    "file_reads": 25,
+    "file_rereads_extra": 10,
+    "sleep_commands": 0,
+    "poll_commands": 2,
+    "gh_commands": 2,
+    "recall_commands": 3
+   }
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#286",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1178",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1202",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1364",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#277",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#296",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "claude-result-only": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/paper-rooms#41",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "codex": 1
+   },
+   "trace": {
+    "commands": 52,
+    "repeat_commands_extra": 3,
+    "file_reads": 54,
+    "file_rereads_extra": 22,
+    "sleep_commands": 0,
+    "poll_commands": 1,
+    "gh_commands": 1,
+    "recall_commands": 4
+   }
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#271",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 9,
+   "nondone_attempts": 8,
+   "log_attempts": {
+    "missing": 9
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#297",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "claude-result-only": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#885",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1168",
+   "role": "confirmatory",
+   "waste_class": "reference",
+   "attempts": 2,
+   "nondone_attempts": 1,
+   "log_attempts": {
+    "missing": 2
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1488",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/Vaults#912",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 3,
+   "nondone_attempts": 2,
+   "log_attempts": {
+    "missing": 3
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/kernel-claude#272",
+   "role": "confirmatory",
+   "waste_class": "continuity",
+   "attempts": 4,
+   "nondone_attempts": 3,
+   "log_attempts": {
+    "missing": 4
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/nexus-office#1499",
+   "role": "confirmatory",
+   "waste_class": "polling",
+   "attempts": 2,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 2
+   },
+   "trace": null
+  },
+  {
+   "ref": "ariaxhan/our4cuts#327",
+   "role": "confirmatory",
+   "waste_class": "reexecution",
+   "attempts": 1,
+   "nondone_attempts": 0,
+   "log_attempts": {
+    "missing": 1
+   },
+   "trace": null
+  }
+ ]
+}
