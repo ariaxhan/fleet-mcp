@@ -13,15 +13,15 @@
   "ariaxhan/our4cuts",
   "ariaxhan/paper-rooms"
  ],
- "tbs_pattern": "\\btbs\\b|thinking[- ]brain|tradition[- ]harness|teaching mcp|\\blessons?\\b|bwon|caleb|homeclass",
+ "tbs_pattern": "\\btbs\\b|thinking[- ]brain|tradition|teaching mcp|\\blessons?\\b|bwon|caleb|homeclass",
  "stats": {
   "done_tasks_in_personal_repos": 302,
-  "excluded_tbs_title": 38,
-  "excluded_no_commit_outcome": 50,
-  "excluded_tbs_brief": 45,
+  "excluded_tbs_title": 40,
+  "excluded_no_commit_outcome": 49,
+  "excluded_tbs_brief": 47,
   "excluded_no_brief": 0
  },
- "n_eligible": 169,
+ "n_eligible": 166,
  "candidates": [
   {
    "ref": "ariaxhan/Vaults#866",
@@ -1580,19 +1580,6 @@
    "brief_sha256": "0a2dd597cd2fc5d66dfc87a384be60790a2d9ef66b00f8aaaaee11499ff465b2"
   },
   {
-   "ref": "ariaxhan/nexus-office#1194",
-   "repo": "ariaxhan/nexus-office",
-   "title": "Audition: SenseNova-Loop-9B vs Qwen3.5-9B / Qwen3.8-27B (agentic/data/cowork specialist)",
-   "outcome_note": "commit e0e9450380c2d786d2c548879df65824df3e258b on main, live https://github.com/ariaxhan/nexus-office/commit/e0e9450380c2d786d2c548879df65824df3e258b",
-   "attempt_outcomes": [
-    "done"
-   ],
-   "log_dirs": [
-    "/Users/slowember/Library/Application Support/runner/attempts/652-1795213252"
-   ],
-   "brief_sha256": "b86b39496e2c7ca102781a3bde9c9fa1b38ba0aebc8601981dd1e4f8804294dd"
-  },
-  {
    "ref": "ariaxhan/nexus-office#1201",
    "repo": "ariaxhan/nexus-office",
    "title": "Ask: record why a reply worker died instead of blaming restarts",
@@ -1656,21 +1643,6 @@
     "/Users/slowember/Library/Application Support/runner/attempts/810-1795401759"
    ],
    "brief_sha256": "ea001fd42d67390d621fc496b8daced15afba0a005086fe94c78a9f6222131ea"
-  },
-  {
-   "ref": "ariaxhan/nexus-office#1219",
-   "repo": "ariaxhan/nexus-office",
-   "title": "Audition: Inkling 2 Mini vs Qwen3.8-27B (workhorse coder)",
-   "outcome_note": "commit 5e66678bf26dc921b8c0a723e6d393c42003889d on main, live https://github.com/ariaxhan/nexus-office/commit/5e66678bf26dc921b8c0a723e6d393c42003889d",
-   "attempt_outcomes": [
-    "done",
-    "done"
-   ],
-   "log_dirs": [
-    "/Users/slowember/Library/Application Support/runner/attempts/832-1795404164",
-    "/Users/slowember/Library/Application Support/runner/attempts/832-1795412170"
-   ],
-   "brief_sha256": "4ee0472870f485d456ed381f78ceaca7916dff7dd8726e95ae58a4bf84a67455"
   },
   {
    "ref": "ariaxhan/nexus-office#1224",
@@ -1866,25 +1838,6 @@
     "/Users/slowember/Library/Application Support/runner/attempts/1435-1796863006"
    ],
    "brief_sha256": "60cd1fd4a6de745665d97166202a09bbae91e8422e05489be2958e09eca0cdf8"
-  },
-  {
-   "ref": "ariaxhan/nexus-office#1364",
-   "repo": "ariaxhan/nexus-office",
-   "title": "[watchdog-fix:job-log-tradition-dashboard-rc124-ecf223ca] com.aria.tradition-dashboard recurring error signature (126x in 7d)",
-   "outcome_note": "commit 151df0798781c786881cfa64cdedbece4881f625 on main, live https://github.com/ariaxhan/nexus-office/commit/151df0798781c786881cfa64cdedbece4881f625",
-   "attempt_outcomes": [
-    "blocker",
-    "blocker",
-    "blocker",
-    "done"
-   ],
-   "log_dirs": [
-    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796232177",
-    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796285185",
-    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796285791",
-    "/Users/slowember/Library/Application Support/runner/attempts/1109-1796371746"
-   ],
-   "brief_sha256": "06b4fba58e2b8b47c5bcfce3c2fd2fb12b5d8c44a0e75d0ae320eb1c27314f8c"
   },
   {
    "ref": "ariaxhan/nexus-office#1382",

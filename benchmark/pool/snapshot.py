@@ -17,7 +17,7 @@ PERSONAL = {"ariaxhan/nexus-office", "ariaxhan/Vaults", "ariaxhan/kernel-claude"
             "ariaxhan/paper-rooms", "ariaxhan/llm-bench", "ariaxhan/oss-contrib",
             "ariaxhan/modelmind", "ariaxhan/model-familiarity-engine"}
 # fleet-mcp itself is excluded: its tasks build the treatment, so they cannot be control or held-out work.
-TBS = re.compile(r"\btbs\b|thinking[- ]brain|tradition[- ]harness|teaching mcp|\blessons?\b|bwon|caleb|homeclass", re.I)
+TBS = re.compile(r"\btbs\b|thinking[- ]brain|tradition|teaching mcp|\blessons?\b|bwon|caleb|homeclass", re.I)
 COMMIT = re.compile(r"commit [0-9a-f]{7,40}")
 
 def fetch(ref):

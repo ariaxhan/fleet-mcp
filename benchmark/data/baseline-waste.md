@@ -2,16 +2,16 @@
 
 Source: `benchmark/data/baseline-waste.json`, produced by `benchmark/pool/baseline.py` from `benchmark/tasks/pool.json` and the runner attempt logs. Measured before preregistration. Counts measure repetition, not proven avoidability.
 
-Attempt log availability (all pool attempts): {'missing': 148, 'claude-result-only': 17, 'codex': 10, 'unparsed': 7}
+Attempt log availability (all pool attempts): {'missing': 161, 'codex': 11, 'claude-result-only': 19, 'unparsed': 7}
 
 | Slice | Tasks | Tasks with Codex trace | Extra file re-reads / reads | Extra repeat commands / commands | Sleep commands / commands | Poll commands / commands | Tasks with recall | Tasks with sleep | Multi-attempt tasks | Non-done / all attempts |
 |---|---|---|---|---|---|---|---|---|---|---|
-| overall | 60 | 6 | 282/481 = 58.6% | 12/448 = 2.7% | 0/448 = 0.0% | 7/448 = 1.6% | 6/6 | 0/6 | 25/60 = 41.7% | 118/182 = 64.8% |
-| role pilot | 10 | 0 | 0/0 (undefined, denominator 0) | 0/0 (undefined, denominator 0) | 0/0 (undefined, denominator 0) | 0/0 (undefined, denominator 0) | 0/0 | 0/0 | 4/10 = 40.0% | 13/24 = 54.2% |
-| role confirmatory | 50 | 6 | 282/481 = 58.6% | 12/448 = 2.7% | 0/448 = 0.0% | 7/448 = 1.6% | 6/6 | 0/6 | 21/50 = 42.0% | 105/158 = 66.5% |
-| class continuity | 17 | 1 | 26/75 = 34.7% | 8/75 = 10.7% | 0/75 = 0.0% | 2/75 = 2.7% | 1/1 | 0/1 | 17/17 = 100.0% | 112/131 = 85.5% |
-| class polling | 14 | 2 | 27/54 = 50.0% | 0/54 = 0.0% | 0/54 = 0.0% | 2/54 = 3.7% | 2/2 | 0/2 | 4/14 = 28.6% | 3/18 = 16.7% |
-| class reference | 8 | 1 | 136/184 = 73.9% | 0/119 = 0.0% | 0/119 = 0.0% | 1/119 = 0.8% | 1/1 | 0/1 | 3/8 = 37.5% | 2/11 = 18.2% |
+| overall | 60 | 7 | 282/488 = 57.8% | 12/460 = 2.6% | 0/460 = 0.0% | 10/460 = 2.2% | 7/7 | 0/7 | 25/60 = 41.7% | 135/198 = 68.2% |
+| role pilot | 10 | 1 | 10/25 = 40.0% | 0/27 = 0.0% | 0/27 = 0.0% | 2/27 = 7.4% | 1/1 | 0/1 | 4/10 = 40.0% | 11/22 = 50.0% |
+| role confirmatory | 50 | 6 | 272/463 = 58.7% | 12/433 = 2.8% | 0/433 = 0.0% | 8/433 = 1.8% | 6/6 | 0/6 | 21/50 = 42.0% | 124/176 = 70.5% |
+| class continuity | 18 | 2 | 26/82 = 31.7% | 8/87 = 9.2% | 0/87 = 0.0% | 5/87 = 5.7% | 2/2 | 0/2 | 18/18 = 100.0% | 129/149 = 86.6% |
+| class polling | 15 | 2 | 27/54 = 50.0% | 0/54 = 0.0% | 0/54 = 0.0% | 2/54 = 3.7% | 2/2 | 0/2 | 4/15 = 26.7% | 3/19 = 15.8% |
+| class reference | 6 | 1 | 136/184 = 73.9% | 0/119 = 0.0% | 0/119 = 0.0% | 1/119 = 0.8% | 1/1 | 0/1 | 2/6 = 33.3% | 2/8 = 25.0% |
 | class reexecution | 21 | 2 | 93/168 = 55.4% | 4/200 = 2.0% | 0/200 = 0.0% | 2/200 = 1.0% | 2/2 | 0/2 | 1/21 = 4.8% | 1/22 = 4.5% |
 
 ## Limits

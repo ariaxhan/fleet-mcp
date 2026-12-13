@@ -17,10 +17,14 @@ Runner task in state `done`; repo in the personal allowlist (nexus-office, Vault
 
 ## Waste-class strata
 
-Assigned from ledger metadata and title only, first match wins: continuity (2+ non-done attempts before done), polling (state-check titles), reference (docs and brief titles), reexecution (all other). These patterns and the floor of 8 per stratum are design decisions, not measured results. The reference stratum has only 8 candidates, so the pool takes all of them. Memory waste (recall adoption) is a per-task measurement, not a stratum.
+Assigned from ledger metadata and title only, first match wins: continuity (2+ non-done attempts before done), polling (state-check titles), reference (docs and brief titles), reexecution (all other). These patterns and the floor of 8 per stratum are design decisions, not measured results. The reference stratum has only 6 candidates, so the pool takes all of them. Memory waste (recall adoption) is a per-task measurement, not a stratum.
 
 ## Known limits (reported, not hidden)
 
-- Baseline trace coverage is thin: only Codex attempt logs carry command traces and most attempt directories were offloaded. 6 of 60 pool tasks (0 of 10 pilot) have a Codex trace. Repeat-read, polling, sleep and recall rates are therefore UNPROVEN as pool-level baselines. To prove them: recover offloaded attempt logs from `/Volumes/Vaults4TB/Archive` or instrument the pool tasks' next runs, then rerun `baseline.py`. Attempts-per-task and non-done rates come from the ledger and cover all 60 tasks.
+- Baseline trace coverage is thin: only Codex attempt logs carry command traces and most attempt directories were offloaded. 7 of 60 pool tasks (1 of 10 pilot) have a Codex trace. Repeat-read, polling, sleep and recall rates are therefore UNPROVEN as pool-level baselines. To prove them: recover offloaded attempt logs from `/Volumes/Vaults4TB/Archive` or instrument the pool tasks' next runs, then rerun `baseline.py`. Attempts-per-task and non-done rates come from the ledger and cover all 60 tasks.
 - The pool is drawn from tasks that already completed, so it is biased toward tasks that finished. Runner-operations tasks dominate (nexus-office, Vaults).
 - Ledger outcome notes are runner records, not an independent oracle. Re-verifying each outcome is harness work (#29).
+
+## Revision note
+
+First draw (commit 0d3418c) used a TBS pattern that only caught `tradition-harness`; the independent verifier flagged three briefs mentioning "Tradition". The pattern was widened to `tradition` and the whole pipeline rerun from scratch (documented re-run, not a hand swap). The first audit is kept at `benchmark/verification/pool-audit-v1.md`.
