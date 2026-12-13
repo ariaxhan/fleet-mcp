@@ -188,7 +188,9 @@ class Archive:
         orphans = sorted({r['run'] for r in idx if r['run'] not in known and not r['run'].startswith('_')})
         return {'expected': len(known), 'incomplete_runs': problems, 'orphan_runs': orphans}
 
-    def verify(self):
+    def verify(self, waits=None):
+        """Unreachable destination = a named wait (copies stay pending, retried next sweep), not a verify error.
+        Mismatches and unacked objects on a reachable destination are still errors."""
         errs = []
         for r in self.rows('index.jsonl'):
             p = self.root / r['object']
@@ -196,7 +198,11 @@ class Archive:
                 errs.append(('primary', r['id']))
         for dn, spec in self.destinations().items():
             shas = sorted({r['sha256'] for r in self.rows('index.jsonl')})
-            remote = remote_shas(spec, shas)        # one connection per destination, not one per object
+            try:
+                remote = remote_shas(spec, shas)    # one connection per destination, not one per object
+            except OSError as e:
+                if waits is None: raise
+                waits.append({'destination': dn, 'reason': str(e)}); continue
             for s in shas:
                 acked = any(a['destination'] == dn and a['sha256'] == s and a.get('ok')
                             for a in self.rows('acknowledgements.jsonl'))
@@ -250,8 +256,9 @@ def sweep(ar, cert, index_out=None):
     ar.upload()
     ar.prune_spool()
     if index_out: ar.render_index(index_out)
-    rec = ar.reconcile()
-    return {'ingested': n, 'verify_errors': ar.verify(), 'reconcile': {'expected': rec['expected'],
+    rec = ar.reconcile(); waits = []
+    errs = ar.verify(waits)
+    return {'ingested': n, 'verify_errors': errs, 'waiting_on': waits, 'reconcile': {'expected': rec['expected'],
             'incomplete': len(rec['incomplete_runs']), 'orphans': rec['orphan_runs']}}
 
 

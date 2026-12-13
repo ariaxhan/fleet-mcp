@@ -78,4 +78,22 @@ class T(unittest.TestCase):
         finally:
             fa.subprocess.run = real
 
+    def test_unreachable_destination_is_named_wait(self):
+        self.a.add_destination('down', 'ssh:down:/p')
+        real_rs, real_put = fa.remote_shas, fa.put
+        def rs(spec, shas):
+            if spec.startswith('ssh:'): raise OSError('ssh down unreachable: refused')
+            return real_rs(spec, shas)
+        def put(spec, src, s):
+            if spec.startswith('ssh:'): raise OSError('refused')
+            return real_put(spec, src, s)
+        fa.remote_shas, fa.put = rs, put
+        try:
+            r = fa.sweep(self.a, self.t / 'c.pem')
+            self.assertEqual(r['verify_errors'], [])
+            self.assertEqual([w['destination'] for w in r['waiting_on']], ['down'])
+            self.assertEqual(fa.main(['--root', str(self.a.root), 'sweep', '--cert', str(self.t / 'c.pem')]), 0)
+        finally:
+            fa.remote_shas, fa.put = real_rs, real_put
+
 if __name__ == '__main__': unittest.main()
