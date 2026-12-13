@@ -16,7 +16,12 @@ if path.is_symlink() or path.resolve() != path:
 origin = sys.argv[1]
 if origin not in ('https://fleet-mcp-staging.ariaxhan.workers.dev', 'https://fleet-mcp.ariaxhan.workers.dev', 'https://mcp.ariaxhan.com'):
     raise RuntimeError('Origin not allowlisted')
-db = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+# A WAL DB whose -wal/-shm were removed by a checkpoint cannot be opened mode=ro (sqlite must
+# create -shm): 'unable to open database file'. With no -wal there is nothing beyond the main
+# file, so immutable=1 reads exactly the committed state without writing anything.
+wal = Path(f'{path}-wal')
+flags = 'mode=ro' if wal.exists() and wal.stat().st_size else 'mode=ro&immutable=1'
+db = sqlite3.connect(f'file:{path}?{flags}', uri=True)
 db.row_factory = sqlite3.Row
 # This project DB is an explicit collection. Only its project-tagged lessons are
 # eligible; no global/imported corpus or confidential/human-only lessons.
