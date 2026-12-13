@@ -21,11 +21,11 @@ import { publishDoc, deleteDoc, docHistory, getDoc, listReferences, referenceWha
 import { authenticateMachine, ingest, fleetStatus, fleetPreflight, fileCompare, type Machine } from './connector';
 import { enqueueJob, recallLearn, readJob, fleetListJobs, leaseWork, jobResult, reconcile as reconcileConnector } from './jobs';
 
-import { issueGet, issueList, issueChanges, githubWebhook, reconcile } from './issues';
+import { issueGet, issueList, issueChanges, githubWebhook } from './issues';
 import { createBrief, reviseBrief, recordBriefRun, getBrief, listBriefs, briefRunHistory, getBriefRun } from './brief';
 import { issueComment } from './issue-writes';
-import { pullGet, pullList, reconcilePulls } from './pulls';
-import { recallQuery, recallHealth, syncRecall, recallQuarantine } from './recall';
+import { pullGet, pullList } from './pulls';
+import { recallQuery, recallHealth, recallQuarantine } from './recall';
 
 import { fleetGet, fleetList, fleetChanges } from './fleet';
 import { fleetWait } from './wait';
@@ -35,6 +35,12 @@ import { startAttempt, saveCheckpoint, resume, cancelAttempt, finishAttempt, run
 import { renderCall, getRender } from './render';
 import { LIMITS, admit, withDeadline, correlationOf, record, metrics } from './ops';
 
+import { tokenAdminRoutes } from './token-admin';
+import { allowlistAdmin, listAllowlist } from './allowlist-admin';
+import { runSync, syncCoverage } from './sync-admin';
+import { readAudit } from './audit';
+
+const adminInput = async (r: Request): Promise<any> => { try { return await r.json(); } catch { throw new CoreError(400, 'invalid_input'); } };
 async function readInput(r: Request): Promise<any> {
   try { return await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
 }
@@ -48,6 +54,13 @@ async function publishReference(e: Env,c: Caller,r: Request,n: Date,retire = fal
 const STAGE = 'shared-core-v1';
 const ROUTES: Record<string, { method: string; operation: string;
   run: (env: Env, c: Caller, r: Request, u: URL, now: Date) => Promise<Outcome> }> = {
+  ...tokenAdminRoutes,
+  '/admin/allowlist/add': { method:'POST', operation:'allowlist_add', run:async(e,c,r,_u,n)=>allowlistAdmin(e,c,await adminInput(r),n,'add') },
+  '/admin/allowlist/remove': { method:'POST', operation:'allowlist_remove', run:async(e,c,r,_u,n)=>allowlistAdmin(e,c,await adminInput(r),n,'remove') },
+  '/admin/allowlist/list': { method:'GET', operation:'allowlist_list', run:(e,c,_r,u)=>listAllowlist(e,c,Object.fromEntries(u.searchParams) as any) },
+  '/admin/sync/run': { method:'POST', operation:'sync_run', run:async(e,c,r,u,n)=>runSync(e,c,await adminInput(r),u.searchParams.get('target')??'',n) },
+  '/admin/sync/coverage': { method:'GET', operation:'sync_coverage', run:(e,c,_r,u)=>syncCoverage(e,c,u.searchParams.get('target')??'') },
+  '/admin/audit': { method:'GET', operation:'audit_read', run:(e,c,_r,u)=>readAudit(e,c,u.searchParams) },
   '/v1/briefs/create': { method:'POST', operation:'brief_create', run:async(e,c,r,_u,n)=>createBrief(e,c,await readInput(r),n) },
   '/v1/briefs/revise': { method:'POST', operation:'brief_revise', run:async(e,c,r,_u,n)=>reviseBrief(e,c,await readInput(r),n) },
   '/v1/briefs/run': { method:'POST', operation:'brief_record_run', run:async(e,c,r,_u,n)=>recordBriefRun(e,c,await readInput(r),n) },
@@ -87,17 +100,6 @@ const ROUTES: Record<string, { method: string; operation: string;
   '/v1/issues/list': { method:'GET', operation:'issue_list', run:(e,c,_r,u,n)=>issueList(e,c,u.searchParams,n) },
   '/v1/recall/query': { method:'GET', operation:'recall_query', run:(e,c,_r,u,n)=>recallQuery(e,c,u.searchParams,n) },
   '/v1/recall/health': { method:'GET', operation:'recall_store_health', run:(e,c,_r,u,n)=>recallHealth(e,c,u.searchParams,n) },
-  '/admin/sync/recall': { method:'POST', operation:'recall_sync', run:async(e,c,r,_u,n)=> {
-    let input; try { input=await r.json(); } catch { throw new CoreError(400,'invalid_input'); }
-    return syncRecall(e,c,input,n);
-  } },
-  '/admin/sync/github': { method:'POST', operation:'github_reconcile', run:async(e,c,_r,u)=> {
-    if(!c.capabilities.includes('admin')) throw new CoreError(403,'forbidden');
-    const repo=u.searchParams.get('repo')??'';
-    const issues=await reconcile(e,c,repo);
-    const pulls=await reconcilePulls(e,c,repo);
-    return {body:{...issues,pulls}};
-  } },
   '/v1/exemplars/get': { method:'GET', operation:'exemplar_get', run:(e,c,_r,u,n)=>getDoc(e,c,{
     name:u.searchParams.get('name'),version:u.searchParams.get('version'),since_version:u.searchParams.get('since_version'),
     max_age_s:u.searchParams.get('max_age_s'),allow_stale:u.searchParams.get('allow_stale'),consistency:u.searchParams.get('consistency'),
@@ -186,7 +188,7 @@ async function connectorIngest(request: Request, env: Env, operation: string, op
   try { payload = (await op(env, machine, raw, now)).body; } catch (e) {
     status = e instanceof CoreError ? e.status : 500; payload = { error: e instanceof CoreError ? e.code : 'internal_error' };
   }
-  await writeAudit(env, { ...base, result: status < 400 ? 'ok' : String(payload.error), targetId: machine.machineId,
+  await writeCompletionAudit(env, { ...base, result: status < 400 ? 'ok' : String(payload.error), targetId: machine.machineId,
     latencyMs: Date.now() - start, size: raw.byteLength }, new Date()).catch(() => {});
   return json({ ...payload, correlation_id: correlationId }, status);
 }
@@ -208,6 +210,7 @@ async function protectedRoute(request: Request, env: Env, url: URL, route: typeo
   const deadline = LIMITS.deadlineMs[route.operation] ?? LIMITS.defaultDeadlineMs;
   let release = async () => {};
   try {
+    if (url.pathname.startsWith('/admin/') && !caller.capabilities.includes('admin')) throw new CoreError(403, 'forbidden');
     release = await admit(env, caller.principalId, route.operation, deadline);
     const bounded = await boundedBody(request, route.operation);
     out = await withDeadline(deadline, () => route.run(env, caller, bounded, url, now));
@@ -219,7 +222,14 @@ async function protectedRoute(request: Request, env: Env, url: URL, route: typeo
   if (meta.cache_status === 'stale' && typeof meta.source_observed_at === 'string')
     await record(env, 'stale_served', route.operation, (Date.now() - Date.parse(meta.source_observed_at)) / 1000, correlationId);
   await writeCompletionAudit(env, { ...base, result: status < 400 ? 'ok' : String(payload.error), targetId: out?.targetId,
-    latencyMs: Date.now() - start, size: out?.size, contentDigest: out?.digest }, new Date());
+    latencyMs: Date.now() - start, size: out?.size, contentDigest: out?.digest, ...out?.audit }, new Date());
+  // No response payload survives revocation while a bounded operation was running.
+  try {
+    const current = await authenticate(request, env, new Date());
+    if (!current) return json({ error: 'unauthorized', correlation_id: correlationId }, 401);
+    if (current.policyRevision !== caller.policyRevision && !url.pathname.startsWith('/admin/'))
+      return json({ error: 'policy_changed', correlation_id: correlationId }, 409);
+  } catch { return json({ error: 'policy_unavailable', correlation_id: correlationId }, 503); }
   return json({ ...payload, correlation_id: correlationId }, status);
 }
 

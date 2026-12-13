@@ -1,0 +1,218 @@
+{
+  "source_tree_sha256": "12c9fb9555642dc2a07aadd0fcddfbcb849d1582e7afbf6bf70e7caabd975c5d",
+  "surface": "local workerd HTTP, real SQLite D1 and R2/KV bindings",
+  "at": "2026-12-13T01:48:32.907Z",
+  "baseline_commit": "c8b92695b054ed0262e781e1c28e40bb11b7be2d",
+  "rows": [
+    {
+      "name": "token_issue",
+      "pass": true
+    },
+    {
+      "name": "secret_once",
+      "pass": true
+    },
+    {
+      "name": "token_lookup",
+      "pass": true
+    },
+    {
+      "name": "personal_doc_publish",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_repo",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_document",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_exemplar",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_source_path",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_lesson_collection",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_source_db",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_upload",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_artifact",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_checkpoint",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_session",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_url",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_deployment",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_deployment_project",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_resource",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_browser_profile",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_benchmark_run",
+      "pass": true
+    },
+    {
+      "name": "allowlist_add_fixture_manifest",
+      "pass": true
+    },
+    {
+      "name": "authorized_personal_doc",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove",
+      "pass": true
+    },
+    {
+      "name": "history_denied_after_remove",
+      "pass": true
+    },
+    {
+      "name": "rotate",
+      "pass": true
+    },
+    {
+      "name": "predecessor_expired",
+      "pass": true
+    },
+    {
+      "name": "revoke",
+      "pass": true
+    },
+    {
+      "name": "revocation_effective",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_repo",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_document",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_exemplar",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_source_path",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_lesson_collection",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_source_db",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_upload",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_artifact",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_checkpoint",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_session",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_url",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_deployment",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_deployment_project",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_resource",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_browser_profile",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_benchmark_run",
+      "pass": true
+    },
+    {
+      "name": "allowlist_remove_fixture_manifest",
+      "pass": true
+    },
+    {
+      "name": "allowlist_empty",
+      "pass": true
+    },
+    {
+      "name": "github_coverage_report",
+      "pass": true
+    },
+    {
+      "name": "missing_coverage_partial",
+      "pass": true
+    },
+    {
+      "name": "agentdb_reconcile",
+      "pass": true
+    },
+    {
+      "name": "no_fabricated_cursor",
+      "pass": true
+    },
+    {
+      "name": "audit_read",
+      "pass": true
+    },
+    {
+      "name": "audit_no_secrets",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "production_deployed": false
+}

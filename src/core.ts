@@ -1,3 +1,4 @@
+import { resourceAllowed } from './allowlist-admin';
 import type { Env } from './handler';
 import { type Caller, hmacHex, sha256Hex, constantTimeEqual } from './auth';
 import { copyInvalidate, copyGet, copyPut, freshnessStatus, CacheError } from './cache';
@@ -13,7 +14,7 @@ const FEED_PAGE = 100; // Design decision.
 export class CoreError extends Error {
   constructor(public status: number, public code: string, public detail: Record<string, unknown> = {}) { super(code); }
 }
-export interface Outcome { body: Record<string, unknown>; status?: number; targetId?: string; size?: number; digest?: string }
+export interface Outcome { body: Record<string, unknown>; status?: number; targetId?: string; size?: number; digest?: string; audit?: { reasonCode?: string; filterId?: string } }
 
 const blobKey = (c: Caller, hash: string) => `${c.tenantId}/${c.namespaceId}/blobs/${hash}`;
 const canonical = (v: unknown): string => Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
@@ -24,6 +25,18 @@ function requireCap(c: Caller, cap: string) {
   if (!c.capabilities.includes(cap)) throw new CoreError(403, 'forbidden');
 }
 const visible = (c: Caller, repo: string) => PERSONAL_SOURCE_REPOS.includes(repo) && c.sourceRepos.includes(repo);
+
+async function referenceAllowed(env: Env,c: Caller,kind: string,name: string,row: {source_repo:string;source_path:string;version:number}): Promise<boolean> {
+  const metadata={source_repo:row.source_repo,path:row.source_path,version:String(row.version)};
+  return visible(c,row.source_repo) && await resourceAllowed(env,c,kind === 'exemplar' ? 'exemplar' : 'document',name,metadata)
+    && await resourceAllowed(env,c,'source_path',`${row.source_repo}/${row.source_path}`,metadata);
+}
+
+async function eventReferenceAllowed(env: Env,c: Caller,event: any): Promise<boolean> {
+  const row=await env.DB.prepare('SELECT source_repo,source_path,version FROM versions WHERE tenant_id=? AND namespace_id=? AND kind=? AND name=? AND version=?')
+    .bind(c.tenantId,c.namespaceId,event.kind,event.name,event.version).first<any>();
+  return !!row && await referenceAllowed(env,c,event.kind,event.name,row);
+}
 
 export type ReferenceKind = 'doc' | 'exemplar';
 export interface PublishInput {
@@ -53,6 +66,7 @@ async function commitVersion(env: Env, c: Caller, input: PublishInput, now: Date
   requireCap(c, 'context:publish');
   validate(input, !tombstone);
   const s = input.source;
+  if (!await resourceAllowed(env, c, input.kind === 'exemplar' ? 'exemplar' : 'document', input.name ?? `${s.repo}/${s.path}`, {source_repo:s.repo,path:s.path}) || !await resourceAllowed(env, c, 'source_path', `${s.repo}/${s.path}`, {source_repo:s.repo,path:s.path})) throw new CoreError(403, 'forbidden');
   if (!visible(c, s.repo)) throw new CoreError(403, 'source_not_allowlisted');
   const observed = new Date(Math.min(Date.parse(input.source_observed_at), now.getTime())).toISOString();
   const bytes = new TextEncoder().encode(input.body);
@@ -146,6 +160,11 @@ export async function applyOutbox(env: Env, c: Caller, now: Date): Promise<{ app
   let applied = 0, failed = 0;
   for (const row of results) {
     try {
+      if (['token', 'policy', 'sync'].includes(row.kind)) {
+        // These decisions are read from D1 on every request, never cached positively.
+        await env.DB.prepare('UPDATE outbox SET applied_at = ?, last_error = NULL WHERE seq = ?').bind(now.toISOString(), row.seq).run();
+        applied++; continue;
+      }
       if (row.kind === 'fleet_event' || row.kind === 'connector_job') {
         if (!env.FLEET_WAIT) throw new Error('wait_unavailable');
         const name = JSON.stringify([c.tenantId, c.namespaceId]);
@@ -168,7 +187,7 @@ export async function applyOutbox(env: Env, c: Caller, now: Date): Promise<{ app
       const attempts = row.attempts + 1;
       const wait = Math.min(OUTBOX_BACKOFF_CAP_S, OUTBOX_BACKOFF_BASE_S ** Math.min(attempts, 16));
       await env.DB.prepare('UPDATE outbox SET attempts = ?, next_attempt_at = ?, last_error = ? WHERE seq = ?')
-        .bind(attempts, new Date(now.getTime() + wait * 1000).toISOString(), String((e as Error).message).slice(0, 120), row.seq).run();
+        .bind(attempts, new Date(now.getTime() + wait * 1000).toISOString(), (e instanceof Error && ['kv_down', 'blob_missing'].includes(e.message) ? e.message : 'copy_delivery_failed'), row.seq).run();
       failed++;
     }
   }
@@ -212,7 +231,7 @@ export async function getDoc(env: Env, c: Caller, p: ReadParams, now: Date, kind
     ON v.tenant_id = r.tenant_id AND v.namespace_id = r.namespace_id AND v.kind = r.kind AND v.name = r.name
     WHERE r.tenant_id = ? AND r.namespace_id = ? AND r.kind = ? AND r.name = ? AND v.version = COALESCE(?, r.current_version)`)
     .bind(c.tenantId, c.namespaceId, kind, p.name, version).first<Record<string, any>>();
-  if (!row || !visible(c, row.source_repo)) throw new CoreError(404, 'not_found');
+  if (!row || !visible(c, row.source_repo) || !await resourceAllowed(env, c, kind === 'doc' ? 'document' : 'exemplar', p.name, {source_repo:row.source_repo,path:row.source_path,version:String(row.version)}) || !await resourceAllowed(env,c,'source_path',`${row.source_repo}/${row.source_path}`,{source_repo:row.source_repo,path:row.source_path,version:String(row.version)})) throw new CoreError(404, 'not_found');
   if (row.status === 'deleted') throw new CoreError(410, 'deleted', { current_version: row.current_version });
   const validatedAt = new Date().toISOString();
 
@@ -260,9 +279,9 @@ export async function getDoc(env: Env, c: Caller, p: ReadParams, now: Date, kind
 }
 
 async function versionBody(env: Env, c: Caller, name: string, version: number, kind: ReferenceKind): Promise<string | null> {
-  const v = await env.DB.prepare(`SELECT content_hash, status, source_repo FROM versions WHERE tenant_id = ? AND namespace_id = ? AND kind = ? AND name = ? AND version = ?`)
-    .bind(c.tenantId, c.namespaceId, kind, name, version).first<{ content_hash: string; status: string; source_repo: string }>();
-  if (!v || v.status !== 'active' || !visible(c, v.source_repo)) return null;
+  const v = await env.DB.prepare(`SELECT content_hash, status, source_repo, source_path FROM versions WHERE tenant_id = ? AND namespace_id = ? AND kind = ? AND name = ? AND version = ?`)
+    .bind(c.tenantId, c.namespaceId, kind, name, version).first<{ content_hash: string; status: string; source_repo: string; source_path: string }>();
+  if (!v || v.status !== 'active' || !await referenceAllowed(env,c,kind,name,{...v,version})) return null;
   const obj = await env.BLOBS.get(blobKey(c, v.content_hash));
   if (!obj) return null;
   const bytes = await obj.arrayBuffer();
@@ -273,9 +292,11 @@ async function versionBody(env: Env, c: Caller, name: string, version: number, k
 /** Delta between two immutable versions; the result is immutable too, so the copy is cached until the outbox evicts it. */
 async function versionDelta(env: Env, c: Caller, name: string, from: number, to: number, now: Date, useCopy: boolean, kind: ReferenceKind) {
   const key = `${kind}/${name}/delta/${from}/${to}`;
-  const source = await env.DB.prepare('SELECT source_repo FROM versions WHERE tenant_id = ? AND namespace_id = ? AND kind = ? AND name = ? AND version = ?')
-    .bind(c.tenantId, c.namespaceId, kind, name, from).first<{ source_repo: string }>();
-  if (!source || !visible(c, source.source_repo)) return null;
+  for (const version of [from,to]) {
+    const source = await env.DB.prepare('SELECT source_repo, source_path, version FROM versions WHERE tenant_id = ? AND namespace_id = ? AND kind = ? AND name = ? AND version = ?')
+      .bind(c.tenantId,c.namespaceId,kind,name,version).first<any>();
+    if (!source || !await referenceAllowed(env,c,kind,name,source)) return null;
+  }
   if (useCopy) {
     const hit = await copyGet<ReturnType<typeof computeDelta>>(env, c, 'doc_body', key, now);
     if (hit) return { delta: hit, source: 'kv' };
@@ -293,9 +314,9 @@ async function versionDelta(env: Env, c: Caller, name: string, from: number, to:
 export async function docHistory(env: Env, c: Caller, name: string | null, now: Date): Promise<Outcome> {
   requireCap(c, 'context:read');
   if (!name) throw new CoreError(400, 'invalid_input');
-  const { results } = await env.DB.prepare(`SELECT version, content_hash, size, status, change_note, source_repo, source_commit, created_at
+  const { results } = await env.DB.prepare(`SELECT version, content_hash, size, status, change_note, source_repo, source_path, source_commit, created_at
     FROM versions WHERE tenant_id = ? AND namespace_id = ? AND kind = 'doc' AND name = ? ORDER BY version`).bind(c.tenantId, c.namespaceId, name).all<any>();
-  const rows = results.filter(r => visible(c, r.source_repo));
+  const rows = (await Promise.all(results.map(async r => visible(c,r.source_repo) && await resourceAllowed(env,c,'document',name,{source_repo:r.source_repo,path:r.source_path,version:String(r.version)}) && await resourceAllowed(env,c,'source_path',`${r.source_repo}/${r.source_path}`,{source_repo:r.source_repo,path:r.source_path,version:String(r.version)}) ? r : null))).filter(Boolean);
   if (!rows.length) throw new CoreError(404, 'not_found');
   return { body: { name, versions: rows.map(({ source_repo, ...r }) => r), meta: { served_at: now.toISOString(), source: 'd1', cache_status: 'bypass' } }, targetId: name };
 }
@@ -322,11 +343,11 @@ export async function changes(env: Env, c: Caller, cursor: string | null, now: D
   if (from === null) {
     const headRow = await env.DB.prepare('SELECT COALESCE(MAX(seq), 0) AS s FROM change_events WHERE tenant_id = ? AND namespace_id = ?')
       .bind(...scope).first<{ s: number }>();
-    const { results } = await env.DB.prepare(`SELECT r.kind, r.name, r.current_version AS version, v.content_hash, v.source_repo FROM resources r
+    const { results } = await env.DB.prepare(`SELECT r.kind, r.name, r.current_version AS version, v.content_hash, v.source_repo, v.source_path FROM resources r
       JOIN versions v ON v.tenant_id = r.tenant_id AND v.namespace_id = r.namespace_id AND v.kind = r.kind
         AND v.name = r.name AND v.version = r.current_version
       WHERE r.tenant_id = ? AND r.namespace_id = ? AND v.status = 'active' ORDER BY r.name`).bind(...scope).all<any>();
-    return { body: { bootstrap: true, resources: results.filter(r => visible(c, r.source_repo)).map(({ source_repo, ...r }) => r),
+    return { body: { bootstrap: true, resources: (await Promise.all(results.map(async r => visible(c, r.source_repo) && await resourceAllowed(env, c, r.kind === 'exemplar' ? 'exemplar' : 'document', r.name,{source_repo:r.source_repo,path:r.source_path,version:String(r.version)}) && await resourceAllowed(env,c,'source_path',`${r.source_repo}/${r.source_path}`,{source_repo:r.source_repo,path:r.source_path,version:String(r.version)}) ? r : null))).filter(Boolean).map(({ source_repo, ...r }) => r),
       next_cursor: await cursorFor(env, c, headRow!.s), meta: { served_at: now.toISOString(), source: 'd1', cache_status: 'bypass' } } };
   }
   const bounds = await env.DB.prepare('SELECT COALESCE(MIN(seq), 0) AS lo, COALESCE(MAX(seq), 0) AS hi FROM change_events WHERE tenant_id = ? AND namespace_id = ?')
@@ -335,10 +356,9 @@ export async function changes(env: Env, c: Caller, cursor: string | null, now: D
   // A cursor older than the retained window is never answered with a silently partial delta (PRD 3).
   if (bounds!.lo > 1 && from < bounds!.lo - 1) throw new CoreError(410, 'cursor_expired', { next_cursor: await cursorFor(env, c, bounds!.hi) });
   const { results } = await env.DB.prepare(`SELECT seq, kind, name, version, change_kind, source_repo, created_at, source_observed_at FROM change_events
-    WHERE tenant_id = ? AND namespace_id = ? AND seq > ? ORDER BY seq LIMIT ?`).bind(...scope, from, FEED_PAGE).all<any>();
+    WHERE tenant_id = ? AND namespace_id = ? AND seq > ? AND kind NOT IN ('token','policy','sync') ORDER BY seq LIMIT ?`).bind(...scope, from, FEED_PAGE).all<any>();
   const last = results.length ? results[results.length - 1].seq : from;
-  const events = results.filter(e => visible(c, e.source_repo) && (!['issue','pr'].includes(e.kind) || c.capabilities.includes('issue:read'))
-      && (!['brief','run'].includes(e.kind) || c.capabilities.includes('brief:read')))
+  const events = (await Promise.all(results.map(async e => visible(c, e.source_repo) && (!['issue','pr'].includes(e.kind) || c.capabilities.includes('issue:read')) && (!['brief','run'].includes(e.kind) || c.capabilities.includes('brief:read')) && (!['doc','exemplar'].includes(e.kind) || await eventReferenceAllowed(env,c,e)) ? e : null))).filter(Boolean)
     .map(({ seq, source_repo, source_observed_at, ...e }) => source_observed_at ? { ...e, source_observed_at } : e);
   return { body: { events, unchanged: events.length === 0, has_more: results.length === FEED_PAGE,
     next_cursor: await cursorFor(env, c, last), meta: { served_at: now.toISOString(), source: 'd1', cache_status: 'bypass' } } };
@@ -350,13 +370,15 @@ export async function listReferences(env: Env, c: Caller, kind: ReferenceKind, p
   if (!Number.isInteger(limit) || limit < 1 || limit > 100 || (prefix !== null && prefix.length > 512)) throw new CoreError(400, 'invalid_input');
   const repos = c.sourceRepos.filter(repo => PERSONAL_SOURCE_REPOS.includes(repo));
   if (!repos.length) return { body: { resources: [] } };
-  const { results } = await env.DB.prepare(`SELECT r.name, r.current_version AS version, v.content_hash, v.size, v.created_at AS updated_at
+  const { results } = await env.DB.prepare(`SELECT r.name, r.current_version AS version, v.content_hash, v.size, v.source_repo, v.source_path, v.created_at AS updated_at
     FROM resources r JOIN versions v ON v.tenant_id = r.tenant_id AND v.namespace_id = r.namespace_id
       AND v.kind = r.kind AND v.name = r.name AND v.version = r.current_version
     WHERE r.tenant_id = ? AND r.namespace_id = ? AND r.kind = ? AND v.status = 'active'
       AND v.source_repo IN (${repos.map(() => '?').join(',')}) AND substr(r.name, 1, length(?)) = ? ORDER BY r.name LIMIT ?`)
-    .bind(c.tenantId, c.namespaceId, kind, ...repos, prefix ?? '', prefix ?? '', limit).all();
-  return { body: { resources: results, meta: { served_at: now.toISOString(), source: 'd1', cache_status: 'bypass' } } };
+    .bind(c.tenantId, c.namespaceId, kind, ...repos, prefix ?? '', prefix ?? '', limit).all<any>();
+  const permitted = (await Promise.all(results.map(async r => await referenceAllowed(env,c,kind,r.name,r) ? r : null))).filter(Boolean)
+    .map(({source_repo,source_path,...r}) => r);
+  return { body: { resources: permitted, meta: { served_at: now.toISOString(), source: 'd1', cache_status: 'bypass' } } };
 }
 
 /** Explicit diff always returns a delta when the bounded shared engine can compute it. */

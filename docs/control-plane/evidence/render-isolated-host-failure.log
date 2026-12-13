@@ -1,0 +1,96 @@
+TAP version 13
+# (node:75347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: durable queued jobs complete after enqueue response, reuse browser, isolate and close contexts
+ok 1 - durable queued jobs complete after enqueue response, reuse browser, isolate and close contexts
+  ---
+  duration_ms: 2985.027042
+  type: 'test'
+  ...
+# Subtest: capacity and fixture-only inputs are enforced, revocation cancels queued dispatch
+ok 2 - capacity and fixture-only inputs are enforced, revocation cancels queued dispatch
+  ---
+  duration_ms: 1167.805667
+  type: 'test'
+  ...
+# Subtest: render failure closes context and an interrupted run is recorded as data loss
+ok 3 - render failure closes context and an interrupted run is recorded as data loss
+  ---
+  duration_ms: 1038.881959
+  type: 'test'
+  ...
+# Subtest: total deadline bounds launch and releases queue ownership
+not ok 4 - total deadline bounds launch and releases queue ownership
+  ---
+  duration_ms: 1110.259333
+  type: 'test'
+  location: '/Users/slowember/Library/Application Support/runner/attempts/746-1797124757/checkout/tests/render.test.ts:1:5386'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 1000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: total deadline bounds context and releases queue ownership
+not ok 5 - total deadline bounds context and releases queue ownership
+  ---
+  duration_ms: 2246.110125
+  type: 'test'
+  location: '/Users/slowember/Library/Application Support/runner/attempts/746-1797124757/checkout/tests/render.test.ts:1:5386'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 1000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: total deadline bounds screenshot and releases queue ownership
+not ok 6 - total deadline bounds screenshot and releases queue ownership
+  ---
+  duration_ms: 1003.407917
+  type: 'test'
+  location: '/Users/slowember/Library/Application Support/runner/attempts/746-1797124757/checkout/tests/render.test.ts:1:5386'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 1000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: total deadline bounds r2 and releases queue ownership
+ok 7 - total deadline bounds r2 and releases queue ownership
+  ---
+  duration_ms: 688.929667
+  type: 'test'
+  ...
+# Subtest: total deadline bounds cleanup and releases queue ownership
+ok 8 - total deadline bounds cleanup and releases queue ownership
+  ---
+  duration_ms: 459.87625
+  type: 'test'
+  ...
+# Subtest: total deadline bounds browser-close and releases queue ownership
+not ok 9 - total deadline bounds browser-close and releases queue ownership
+  ---
+  duration_ms: 407.661792
+  type: 'test'
+  location: '/Users/slowember/Library/Application Support/runner/attempts/746-1797124757/checkout/tests/render.test.ts:1:5386'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'context_cleanup_failed'
+    - 'render_deadline_exceeded'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'render_deadline_exceeded'
+  actual: 'context_cleanup_failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/slowember/Library/Application Support/runner/attempts/746-1797124757/checkout/tests/render.test.ts:94:40)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 5
+# fail 1
+# cancelled 3
+# skipped 0
+# todo 0
+# duration_ms 20646.137375

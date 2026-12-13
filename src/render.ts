@@ -1,3 +1,4 @@
+import { resourceAllowed } from './allowlist-admin';
 import puppeteer, { type Browser } from '@cloudflare/puppeteer';
 import { record } from './ops';
 import type { Caller } from './auth';
@@ -41,6 +42,7 @@ function inputOf(v: any): Input {
 }
 export async function renderCall(env: RenderEnv,c: Caller,input: unknown): Promise<Outcome> {
   permitted(c); inputOf(input);
+  if (!await resourceAllowed(env,c,'browser_profile','fleet-mcp-fixture')) throw new CoreError(403,'forbidden');
   const r=await env.RENDER_HUB.get(env.RENDER_HUB.idFromName(name(c))).fetch('https://render/enqueue',
     {method:'POST',body:JSON.stringify({caller:c,input})});
   const body=await r.json() as Record<string,unknown>;
@@ -49,6 +51,7 @@ export async function renderCall(env: RenderEnv,c: Caller,input: unknown): Promi
 }
 export async function getRender(env: RenderEnv,c: Caller,id: string,screenshot=false): Promise<Response> {
   permitted(c);
+  if (!await resourceAllowed(env,c,'resource',`render://${id}`)) throw new CoreError(404,'not_found');
   if(!/^[a-f0-9-]{36}$/.test(id)) throw new CoreError(400,'invalid_render_id');
   return env.RENDER_HUB.get(env.RENDER_HUB.idFromName(name(c))).fetch(`https://render/${screenshot?'screenshot':'jobs'}/${id}`,
     {method:'POST',body:JSON.stringify({caller:c})});
@@ -64,6 +67,7 @@ export class RenderHub {
     private timing={totalMs:RENDER_TIMEOUT_MS,cleanupMs:CLEANUP_RESERVE_MS}) {}
   private async authorized(c: Caller) {
     permitted(c);
+    if (!await resourceAllowed(this.env,c,'browser_profile','fleet-mcp-fixture')) throw new CoreError(403,'forbidden');
     const row=await this.env.DB.prepare(`SELECT t.*, n.policy_revision FROM tokens t JOIN namespaces n
       ON n.tenant_id=t.tenant_id AND n.namespace_id=t.namespace_id WHERE t.token_id=?`).bind(c.tokenId).first<any>();
     if(!row || row.revoked_at!==null || Date.parse(row.expires_at)<=Date.now() || row.policy_revision!==c.policyRevision
@@ -163,7 +167,7 @@ export class RenderHub {
         job.error=e instanceof CoreError?e.code:e instanceof RenderDeadline?'render_deadline_exceeded':'render_failed';
       } finally {
         if(context) try {await until(totalEnd,()=>context!.close());job.context_closed=true;}
-        catch {job.context_closed=false;job.state='failed';job.error='context_cleanup_failed';discard=true;}
+        catch(e) {job.context_closed=false;job.state='failed';job.error=e instanceof RenderDeadline?'render_deadline_exceeded':'context_cleanup_failed';discard=true;}
         if(discard) {
           const browser=this.browser;this.browser=undefined;
           if(browser) {

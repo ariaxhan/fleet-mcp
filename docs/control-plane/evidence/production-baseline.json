@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-13T01:31:12.895Z",
+  "purpose": "Read-only existing deployment baseline; new control-plane code is not deployed by this lane",
+  "observations": [
+    {
+      "url": "https://mcp.ariaxhan.com/version",
+      "status": 200,
+      "commit": "4118d3fc7f5d28c21ec12340eb179a2426ddb43b"
+    },
+    {
+      "url": "https://fleet-mcp.ariaxhan.workers.dev/version",
+      "status": 200,
+      "commit": "4118d3fc7f5d28c21ec12340eb179a2426ddb43b"
+    }
+  ]
+}

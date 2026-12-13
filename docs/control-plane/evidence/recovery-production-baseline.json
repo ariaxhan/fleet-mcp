@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-13T02:04:38.329112+00:00",
+  "checks": [
+    {
+      "origin": "https://mcp.ariaxhan.com",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "fleet-mcp",
+        "stage": "shared-core-v1"
+      }
+    },
+    {
+      "origin": "https://fleet-mcp.ariaxhan.workers.dev",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "fleet-mcp",
+        "stage": "shared-core-v1"
+      }
+    }
+  ],
+  "note": "Read-only baseline, this revision is not deployed by the lane."
+}

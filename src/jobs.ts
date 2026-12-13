@@ -1,3 +1,4 @@
+import { resourceAllowed } from './allowlist-admin';
 import type { Env } from './handler';
 import { type Caller, sha256Hex, hmacHex, constantTimeEqual } from './auth';
 import { CoreError, PERSONAL_SOURCE_REPOS, applyOutbox, type Outcome } from './core';
@@ -65,6 +66,7 @@ export async function enqueueJob(env: Env, c: Caller, input: any, now: Date): Pr
   if (!c.capabilities.includes('fleet:write')) throw new CoreError(403, 'forbidden');
   if (!JOB_KINDS.includes(input?.kind) || input.kind === 'lesson_writeback') throw new CoreError(400, 'unsupported_kind');
   const params = jobParams(c, input.kind, input.params);
+  if (input.kind === 'file_upload' && !await resourceAllowed(env,c,'source_path',`${params.repo}/${params.path}`,{source_repo:String(params.repo),path:String(params.path)})) throw new CoreError(403,'forbidden');
   const machineId = await targetMachine(env, c, input.machine_id, now);
   const expiry = Number.isInteger(input.expires_in_s) && input.expires_in_s > 0 && input.expires_in_s <= DEFAULT_EXPIRY_S ? input.expires_in_s : DEFAULT_EXPIRY_S;
   const jobId = await insertJob(env, c, machineId, input.kind, params, expiry, now);
@@ -94,6 +96,7 @@ export async function sweepNamespace(env: Env, c: Caller, now: Date) {
  */
 export async function recallLearn(env: Env, c: Caller, input: any, now: Date): Promise<Outcome> {
   if (!c.capabilities.includes('recall:write') || !c.sourceRepos.includes('ariaxhan/fleet-mcp')) throw new CoreError(403, 'forbidden');
+  if (!await resourceAllowed(env,c,'source_db',SOURCE_DB) || !await resourceAllowed(env,c,'lesson_collection',SOURCE_DB)) throw new CoreError(403,'forbidden');
   const params = jobParams(c, 'lesson_writeback', input);
   const idem = input.idempotency_key, supersedes = input.supersedes, source = input.source;
   if ((idem !== undefined && !(typeof idem === 'string' && /^[\w.:-]{1,128}$/.test(idem)))
@@ -184,6 +187,7 @@ export async function readJob(env: Env, c: Caller, p: URLSearchParams, now: Date
   if (p.get('include') === 'bytes' && r.kind === 'file_upload' && r.status === 'done') {
     if (!c.capabilities.includes('context:read')) throw new CoreError(403, 'forbidden');
     const res = JSON.parse(r.result_json);
+    if (!await resourceAllowed(env,c,'artifact',res.content_hash)) throw new CoreError(404,'not_found');
     const obj = await env.BLOBS.get(res.artifact_key);
     // A missing artifact is a recorded data-loss failure, never reconstructed.
     if (!obj) throw new CoreError(410, 'artifact_missing', { artifact_key: res.artifact_key });

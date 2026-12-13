@@ -7,6 +7,8 @@ import { RenderHub } from './render';
 import { OpsGuardState, alertSweep } from './ops';
 import { recoverOutbox, pruneIdempotency, PERSONAL_SOURCE_REPOS } from './core';
 import { reconcileAudit } from './auth';
+import { expireTokenOverlaps } from './token-admin';
+import { retainAudit } from './audit';
 export default { fetch: handle, scheduled: (_event: ScheduledController, env: Env, ctx: ExecutionContext) => {
   ctx.waitUntil((async()=>{
     const {results}=await env.DB.prepare('SELECT DISTINCT tenant_id,namespace_id,repo FROM issue_heads UNION SELECT DISTINCT tenant_id,namespace_id,repo FROM pull_heads UNION SELECT DISTINCT tenant_id,namespace_id,repo FROM issue_invalidation_epochs').all<{tenant_id:string;namespace_id:string;repo:string}>();
@@ -21,7 +23,7 @@ export default { fetch: handle, scheduled: (_event: ScheduledController, env: En
     }
   })());
   ctx.waitUntil(alertSweep(env));
-  ctx.waitUntil(Promise.all([recoverOutbox(env, new Date()), reconcileAudit(env, new Date()), pruneIdempotency(env, new Date())]));
+  ctx.waitUntil(Promise.all([recoverOutbox(env, new Date()), reconcileAudit(env, new Date()), expireTokenOverlaps(env, new Date()), retainAudit(env, new Date()), pruneIdempotency(env, new Date())]));
 } };
 export class FleetWait extends DurableObject<Env> {
   private hub = new WaitHub(this.ctx.storage, this.env);

@@ -1,0 +1,44 @@
+TAP version 13
+# (node:26706) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: versioned audit sanitizer drops unknown fields, secret-shaped IDs, unapproved digests and raw errors
+ok 1 - versioned audit sanitizer drops unknown fields, secret-shaped IDs, unapproved digests and raw errors
+  ---
+  duration_ms: 1355.219084
+  type: 'test'
+  ...
+# {"alert":"audit_completion_deferred","operation":"token_revoke","correlation_id":"audit-5678"}
+# Subtest: completion recovery uses the same sanitizer before durable retry
+ok 2 - completion recovery uses the same sanitizer before durable retry
+  ---
+  duration_ms: 697.001375
+  type: 'test'
+  ...
+# Subtest: retention preserves benchmark pins and immutable daily metadata summaries
+ok 3 - retention preserves benchmark pins and immutable daily metadata summaries
+  ---
+  duration_ms: 1704.995209
+  type: 'test'
+  ...
+# Subtest: correlation sanitizer runs before metrics can persist a request header
+ok 4 - correlation sanitizer runs before metrics can persist a request header
+  ---
+  duration_ms: 1269.206292
+  type: 'test'
+  ...
+# {"alert":"audit_completion_deferred","operation":"token_issue","correlation_id":"audit-late-row"}
+# Subtest: late completion recovery versions a prior summary and overlapping replay cannot duplicate rows
+ok 5 - late completion recovery versions a prior summary and overlapping replay cannot duplicate rows
+  ---
+  duration_ms: 776.125542
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22757.522375

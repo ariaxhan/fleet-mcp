@@ -1,0 +1,33 @@
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+file:///Users/slowember/Library/Application%20Support/runner/attempts/746-1797124757/checkout/scripts/control-plane-proof.mjs:31
+ for(let n=0;;n++){try{await fetch(origin+'/health');break;}catch{if(n===99||server.exitCode!==null)throw Error('workerd readiness failed: '+diagnostic);await new Promise(r=>setTimeout(r,100));}}
+                                                                                                          ^
+
+Error: workerd readiness failed:
+    at file:///Users/slowember/Library/Application%20Support/runner/attempts/746-1797124757/checkout/scripts/control-plane-proof.mjs:31:107
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.3

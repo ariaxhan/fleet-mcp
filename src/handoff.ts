@@ -1,6 +1,8 @@
+import { resourceAllowed } from './allowlist-admin';
 import type { Env } from './handler';
 import { type Caller, sha256Hex } from './auth';
 import { CoreError, PERSONAL_SOURCE_REPOS, type Outcome } from './core';
+import { SOURCE_DB } from './recall-store';
 
 // Handoff (PRD 3.2): fenced checkpoints, version-pinned resume with per-source watermarks,
 // stable attempt ids, cancellation and supersession. One path; no parallel resume mechanism.
@@ -34,6 +36,7 @@ async function idempotent(env: Env, c: Caller, tool: string, key: string, reques
 }
 
 async function session(env: Env, c: Caller, id: string) {
+  if (!await resourceAllowed(env,c,'session',id)) throw new CoreError(404,'not_found');
   const row = await env.DB.prepare('SELECT * FROM handoff_sessions WHERE tenant_id = ? AND namespace_id = ? AND session = ?')
     .bind(...scope(c), id).first<any>();
   if (!row) throw new CoreError(404, 'not_found');
@@ -44,6 +47,7 @@ async function session(env: Env, c: Caller, id: string) {
 export async function startAttempt(env: Env, c: Caller, raw: unknown, now: Date): Promise<Outcome> {
   need(c, 'handoff:write');
   const i = obj(raw), id = str(i.session), key = str(i.idempotency_key, /^[\w.-]{8,128}$/), worker = str(i.worker);
+  if (!await resourceAllowed(env,c,'session',id)) throw new CoreError(403,'forbidden');
   const task = str(i.task, /^[\w./#:-]{1,200}$/);
   return idempotent(env, c, 'handoff_start_attempt', key, { session: id, worker, task }, now, async () => {
     const at = now.toISOString(), [t, n] = scope(c);
@@ -146,6 +150,7 @@ export async function resume(env: Env, c: Caller, p: URLSearchParams): Promise<O
   if (!cp) return { targetId: id, body: { ...base, checkpoint: null, complete: false, partial: true,
     partial_reasons: [{ source: 'checkpoint', reason: 'no_checkpoint' }], composition: null } };
 
+  if (!await resourceAllowed(env,c,'checkpoint',`${id}/${cp.checkpoint_n}`)) throw new CoreError(404,'not_found');
   const pins: Pins = JSON.parse(cp.pins), marks = JSON.parse(cp.watermarks), reasons: { source: string; reason: string }[] = [];
   const composition: Record<string, unknown> = {};
 
@@ -158,14 +163,14 @@ export async function resume(env: Env, c: Caller, p: URLSearchParams): Promise<O
     const pinned: unknown[] = [];
     for (const [name, v] of Object.entries(pins.docs)) {
       const repo = name.split('/').slice(0, 2).join('/');
-      if (!c.sourceRepos.includes(repo)) { reasons.push({ source: `doc:${name}`, reason: 'not_authorized' }); continue; }
+      if (!c.sourceRepos.includes(repo) || !await resourceAllowed(env,c,'document',name,{source_repo:repo,path:name.split('/').slice(2).join('/'),version:String(v)}) || !await resourceAllowed(env,c,'source_path',name,{source_repo:repo,path:name.split('/').slice(2).join('/'),version:String(v)})) { reasons.push({ source: `doc:${name}`, reason: 'not_authorized' }); continue; }
       const cur = await env.DB.prepare('SELECT current_version AS v FROM resources WHERE tenant_id = ? AND namespace_id = ? AND kind = \'doc\' AND name = ?').bind(t, n, name).first<{ v: number }>();
       const row = await env.DB.prepare(`SELECT content_hash, status FROM versions WHERE tenant_id = ? AND namespace_id = ? AND kind = 'doc' AND name = ? AND version = ?`).bind(t, n, name, v).first<any>();
       if (!row) { reasons.push({ source: `doc:${name}`, reason: 'pinned_version_missing' }); continue; }
       pinned.push({ name, pinned_version: v, pinned_content_hash: row.content_hash, current_version: cur?.v ?? null,
         changed: (cur?.v ?? null) !== v, read_with: `exemplar_get_doc version=${v}` });
     }
-    composition.docs = { watermark: marks.docs, pinned, events_since_checkpoint: events.results.filter(e => c.sourceRepos.some(r => e.name.startsWith(`${r}/`))),
+    composition.docs = { watermark: marks.docs, pinned, events_since_checkpoint: (await Promise.all(events.results.map(async e => c.sourceRepos.some(r => e.name.startsWith(`${r}/`)) && await resourceAllowed(env,c,'document',e.name,{version:String(e.version)}) ? e : null))).filter(Boolean),
       events_truncated: events.results.length >= 500 };
   }
 
@@ -183,7 +188,7 @@ export async function resume(env: Env, c: Caller, p: URLSearchParams): Promise<O
     composition.issues = { watermark: marks.issues, pinned: out };
   }
 
-  if (marks.lessons !== null && c.capabilities.includes('recall:read')) {
+  if (marks.lessons !== null && c.capabilities.includes('recall:read') && await resourceAllowed(env,c,'source_db',SOURCE_DB) && await resourceAllowed(env,c,'lesson_collection',SOURCE_DB)) {
     const les = await env.DB.prepare(`SELECT id, version, kind FROM recall_lessons WHERE tenant_id = ? AND namespace_id = ? AND moderation = 'active' AND status = 'active'
       AND updated_at > ? ORDER BY updated_at LIMIT ?`).bind(t, n, marks.lessons.updated_through ?? '', LESSON_CAP + 1).all<any>();
     composition.lessons = { watermark: marks.lessons, since_checkpoint: les.results.slice(0, LESSON_CAP), truncated: les.results.length > LESSON_CAP,
@@ -264,5 +269,6 @@ export async function listSessions(env: Env, c: Caller, p: URLSearchParams): Pro
   const rows = await env.DB.prepare(`SELECT session, task, status, fence, attempt_count, checkpoint_count, updated_at FROM handoff_sessions
     WHERE tenant_id = ? AND namespace_id = ? ${state ? 'AND status = ?' : ''} ORDER BY updated_at DESC LIMIT ?`)
     .bind(...(state ? [t, n, state, lim] : [t, n, lim])).all<any>();
-  return { body: { sessions: rows.results } };
+  const permitted = await Promise.all(rows.results.map(async r => await resourceAllowed(env,c,'session',r.session) ? r : null));
+  return { body: { sessions: permitted.filter(Boolean) } };
 }

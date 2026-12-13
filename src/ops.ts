@@ -4,11 +4,11 @@ import { CoreError } from './core';
 // All limits below are design decisions (#27), not measured capacity.
 export const LIMITS = {
   globalPerMin: 600, principalPerMin: 120,
-  concurrency: { verify_render: 2, recall_sync: 1, github_reconcile: 1, fleet_wait_for: 16 } as Record<string, number>,
+  concurrency: { verify_render: 2, sync_run: 1, recall_sync: 1, github_reconcile: 1, fleet_wait_for: 16 } as Record<string, number>,
   defaultConcurrency: 8,
-  payloadBytes: { ref_publish: 1_500_000, recall_sync: 4_000_000 } as Record<string, number>,
+  payloadBytes: { ref_publish: 1_500_000, sync_run: 4_000_000, recall_sync: 4_000_000 } as Record<string, number>,
   defaultPayloadBytes: 65_536,
-  deadlineMs: { fleet_wait_for: 25_000, github_reconcile: 25_000, recall_sync: 25_000, issue_list: 28_000 } as Record<string, number>,
+  deadlineMs: { fleet_wait_for: 25_000, sync_run: 25_000, github_reconcile: 25_000, recall_sync: 25_000, issue_list: 28_000 } as Record<string, number>,
   defaultDeadlineMs: 15_000,
   upstreamRetries: 2, retryBudgetRatio: 0.2, retryBudgetFloor: 5,
   breakerFailures: 5, breakerOpenMs: 60_000,
@@ -17,7 +17,7 @@ const MINUTE = 60_000;
 
 export const correlationOf = (r: Request) => {
   const v = r.headers.get('x-correlation-id') ?? '';
-  return /^[\w.-]{8,64}$/.test(v) ? v : crypto.randomUUID();
+  return /^[\w.-]{8,64}$/.test(v) && !/fmt_|[A-Za-z0-9_-]{43,}/i.test(v) ? v : crypto.randomUUID();
 };
 
 export async function record(env: Env, kind: string, name: string, value: number, correlationId?: string) {

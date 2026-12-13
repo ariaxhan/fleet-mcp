@@ -1,5 +1,6 @@
 """Read only the enumerated personal-project lesson DB, push to authenticated Worker."""
 import json
+import uuid
 import os
 from pathlib import Path
 import sqlite3
@@ -38,9 +39,9 @@ report = dict(schema_version=migrations[-1] if migrations else 'unversioned',
               source_rows=len(lessons),
               top_failure_classes=[dict(kind=r['type'],count=r['n']) for r in db.execute("""SELECT type,count(*) n FROM learnings
                WHERE insight LIKE '%fleet-mcp%' AND visibility='agent' AND sensitivity='low' AND archived_at IS NULL GROUP BY type""")])
-payload = dict(source_db='ariaxhan/fleet-mcp/_meta/agentdb/agent.db',source_repo='ariaxhan/fleet-mcp',
+payload = dict(idempotency_key=str(uuid.uuid4()),source_db='ariaxhan/fleet-mcp/_meta/agentdb/agent.db',source_repo='ariaxhan/fleet-mcp',
                observed_at=datetime.now(timezone.utc).isoformat(),lessons=lessons,report=report)
-request = Request(origin+'/admin/sync/recall',data=json.dumps(payload).encode(),
+request = Request(origin+'/admin/sync/run?target=agentdb',data=json.dumps(payload).encode(),
                   headers={'Authorization':'Bearer '+os.environ['FLEET_READ_PATH_TOKEN'],'Content-Type':'application/json','User-Agent':'fleet-mcp-recall-sync/0.1'})
 with urlopen(request, timeout=60) as response:
     print(response.read().decode())

@@ -1,3 +1,4 @@
+import { resourceAllowed } from './allowlist-admin';
 import type { Env } from './handler';
 import type { Caller } from './auth';
 import { sha256Hex } from './auth';
@@ -13,6 +14,7 @@ function permit(c: Caller, cap: string) {
 }
 const moderator = (c: Caller) => c.capabilities.includes('recall:moderate') && c.capabilities.includes('admin');
 async function collection(env: Env,c: Caller,p: URLSearchParams,now: Date) {
+  if (!await resourceAllowed(env,c,'source_db',SOURCE_DB) || !await resourceAllowed(env,c,'lesson_collection',SOURCE_DB)) throw new CoreError(404,'not_found');
   const row=await env.DB.prepare('SELECT * FROM recall_collections WHERE tenant_id=? AND namespace_id=? AND source_db=?')
     .bind(...scope(c),SOURCE_DB).first<any>();
   if (!row) throw new CoreError(503,'store_not_synced');
@@ -139,6 +141,7 @@ const ACTIONS:Record<string,{to:string;from:string[]}>={
   flag:{to:'flagged',from:['active']},quarantine:{to:'quarantined',from:['active','flagged']},release:{to:'active',from:['flagged','quarantined']}};
 /** recall_quarantine: flag needs recall:flag, quarantine and release need recall:moderate plus admin. A flagged lesson is withheld at once. */
 export async function recallQuarantine(env:Env,c:Caller,input:any,now:Date):Promise<Outcome> {
+  if (!await resourceAllowed(env,c,'source_db',SOURCE_DB) || !await resourceAllowed(env,c,'lesson_collection',SOURCE_DB)) throw new CoreError(404,'not_found');
   const a=ACTIONS[input?.action as string];
   if (!a||!Object.hasOwn(ACTIONS,input.action)||typeof input.lesson_id!=='string'||!/^[\w.-]{1,128}$/.test(input.lesson_id)
     ||typeof input.reason!=='string'||!input.reason.trim()||input.reason.length>500||/[\u0000-\u0008\u000b-\u001f]/.test(input.reason)
@@ -172,6 +175,7 @@ export async function recallQuarantine(env:Env,c:Caller,input:any,now:Date):Prom
 }
 
 export async function syncRecall(env:Env,c:Caller,input:any,now:Date):Promise<Outcome> {
+  if (!await resourceAllowed(env,c,'source_db',SOURCE_DB)) throw new CoreError(403,'forbidden');
   permit(c,'recall:sync'); permit(c,'admin');
   if (input?.source_db!==SOURCE_DB||input.source_repo!==REPO||!Array.isArray(input.lessons)||input.lessons.length>1000
     ||!input.report||typeof input.report.schema_version!=='string'||!Array.isArray(input.report.drift_flags)

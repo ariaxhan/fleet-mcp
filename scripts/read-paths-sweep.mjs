@@ -23,7 +23,7 @@ try {
  await call('signed_real_issue_revalidation','/webhooks/github',(r,b)=>r.ok&&b.accepted,{method:'POST',body:payload,headers:{'x-github-event':'issues','x-hub-signature-256':'sha256='+createHmac('sha256',secret).update(payload).digest('hex')}});
  const after=await call('issue_after_invalidation','/v1/issues/get?repo=ariaxhan/fleet-mcp&number=13',(r,b)=>r.ok&&b.meta.cache_status==='hit');
  assert.ok(Date.parse(after.meta.source_observed_at)>=Date.parse(first.meta.source_observed_at));
- await call('reconcile','/admin/sync/github?repo=ariaxhan/fleet-mcp',(r,b)=>r.ok&&b.coverage==='complete',{method:'POST'});
+ await call('reconcile','/admin/sync/run?target=github',(r,b)=>r.ok&&b.coverage==='complete',{method:'POST',body:JSON.stringify({repo:'ariaxhan/fleet-mcp',idempotency_key:crypto.randomUUID()}),headers:{'content-type':'application/json'}});
  await call('issue_list','/v1/issues/list?repo=ariaxhan/fleet-mcp&state=all',(r,b)=>r.ok&&b.coverage==='complete'&&b.issues.some(i=>i.number===13));
  await call('recall_query','/v1/recall/query?query=fleet-mcp',(r,b)=>r.ok&&b.lessons.length>0&&Number.isFinite(b.latency_ms));
  await call('recall_health','/v1/recall/health',(r,b)=>r.ok&&b.stores.length===1&&b.stores[0].learnings_count>0&&typeof b.stores[0].schema_version==='string');

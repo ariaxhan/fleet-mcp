@@ -1,4 +1,6 @@
 import type { Env } from './handler';
+import { sanitizeAudit, sanitizeStoredAudit } from './audit';
+import { effectiveSourceRepos } from './allowlist-admin';
 
 export interface Caller {
   tokenId: string; principalId: string; tenantId: string; namespaceId: string;
@@ -41,26 +43,29 @@ export async function authenticate(request: Request, env: Env, now: Date): Promi
   const ok = constantTimeEqual(String(row?.verifier ?? ''), expected) && row !== null
     && row.key_version === 1 && row.revoked_at === null && Date.parse(String(row.expires_at)) > now.getTime();
   if (!ok || !row) return null;
-  return {
+  const caller: Caller = {
     tokenId: String(row.token_id), principalId: String(row.principal_id), tenantId: String(row.tenant_id),
     namespaceId: String(row.namespace_id), capabilities: JSON.parse(String(row.capabilities)),
     sourceRepos: JSON.parse(String(row.source_repos)), policyRevision: Number(row.policy_revision),
   };
+  try { caller.sourceRepos = await effectiveSourceRepos(env, caller); } catch { throw new PolicyUnavailable(); }
+  return caller;
 }
 
 export interface AuditEntry {
   caller?: Caller | null; operation: string; correlationId: string; result: string;
-  targetId?: string | null; latencyMs?: number; size?: number | null; contentDigest?: string | null;
+  targetId?: string | null; latencyMs?: number; size?: number | null; contentDigest?: string | null; reasonCode?: string; filterId?: string;
 }
 
 /** Typed field allowlist only: identifiers, enums, sizes, digests. Never bodies or headers. */
-export async function writeAudit(env: Env, e: AuditEntry, now: Date): Promise<void> {
+export async function writeAudit(env: Env, input: AuditEntry, now: Date): Promise<void> {
+  const e = sanitizeAudit(input);
   await env.DB.prepare(`INSERT INTO audit (tenant_id, namespace_id, principal_id, token_id, operation, target_id,
-    policy_revision, correlation_id, result, latency_ms, size, content_digest, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    policy_revision, correlation_id, result, latency_ms, size, content_digest, created_at, reason_code, filter_id, sanitizer_version)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`).bind(
     e.caller?.tenantId ?? null, e.caller?.namespaceId ?? null, e.caller?.principalId ?? null,
     e.caller?.tokenId ?? null, e.operation, e.targetId ?? null, e.caller?.policyRevision ?? null,
-    e.correlationId, e.result, e.latencyMs ?? null, e.size ?? null, e.contentDigest ?? null, now.toISOString(),
+    e.correlationId, e.result, e.latencyMs ?? null, e.size ?? null, e.contentDigest ?? null, now.toISOString(), e.reasonCode ?? null, e.filterId ?? null,
   ).run();
 }
 
@@ -68,13 +73,15 @@ export async function writeAudit(env: Env, e: AuditEntry, now: Date): Promise<vo
  * Completion audit for an effect that already happened: a failed write goes to the durable reconciliation outbox
  * (audit_recovery) instead of being dropped, and an operator alert event is recorded (PRD 6 audit).
  */
-export async function writeCompletionAudit(env: Env, e: AuditEntry, now: Date): Promise<void> {
+export async function writeCompletionAudit(env: Env, input: AuditEntry, now: Date): Promise<void> {
+  const e = sanitizeAudit(input);
   try { await writeAudit(env, e, now); return; } catch { /* fall through to the reconciliation outbox */ }
+  console.error(JSON.stringify({ alert: 'audit_completion_deferred', operation: e.operation, correlation_id: e.correlationId }));
   await env.DB.prepare(`INSERT INTO audit_recovery (tenant_id, namespace_id, principal_id, token_id, operation, target_id,
-    policy_revision, correlation_id, result, latency_ms, size, content_digest, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    policy_revision, correlation_id, result, latency_ms, size, content_digest, created_at, reason_code, filter_id, sanitizer_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`).bind(
     e.caller?.tenantId ?? null, e.caller?.namespaceId ?? null, e.caller?.principalId ?? null, e.caller?.tokenId ?? null,
     e.operation, e.targetId ?? null, e.caller?.policyRevision ?? null, e.correlationId, e.result, e.latencyMs ?? null,
-    e.size ?? null, e.contentDigest ?? null, now.toISOString()).run()
+    e.size ?? null, e.contentDigest ?? null, now.toISOString(), e.reasonCode ?? null, e.filterId ?? null).run()
     .catch(() => console.error(JSON.stringify({ alert: 'audit_completion_lost', operation: e.operation, correlation_id: e.correlationId })));
 }
 
@@ -82,11 +89,13 @@ export async function writeCompletionAudit(env: Env, e: AuditEntry, now: Date): 
 export async function reconcileAudit(env: Env, now: Date): Promise<number> {
   const { results } = await env.DB.prepare('SELECT * FROM audit_recovery WHERE resolved_at IS NULL ORDER BY id LIMIT 100').all<any>();
   for (const r of results) {
+    const e = sanitizeStoredAudit(r);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO audit (tenant_id, namespace_id, principal_id, token_id, operation, target_id, policy_revision,
-        correlation_id, result, latency_ms, size, content_digest, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .bind(r.tenant_id, r.namespace_id, r.principal_id, r.token_id, r.operation, r.target_id, r.policy_revision, r.correlation_id,
-          r.result, r.latency_ms, r.size, r.content_digest, r.created_at),
+        correlation_id, result, latency_ms, size, content_digest, created_at, reason_code, filter_id, sanitizer_version) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1
+        WHERE EXISTS (SELECT 1 FROM audit_recovery WHERE id=? AND resolved_at IS NULL)`)
+        .bind(e.caller?.tenantId??null,e.caller?.namespaceId??null,e.caller?.principalId??null,e.caller?.tokenId??null,e.operation,e.targetId??null,e.caller?.policyRevision??null,e.correlationId,
+          e.result,e.latencyMs??null,e.size??null,e.contentDigest??null,r.created_at,e.reasonCode??null,e.filterId??null,r.id),
       env.DB.prepare('UPDATE audit_recovery SET resolved_at = ? WHERE id = ?').bind(now.toISOString(), r.id),
     ]);
   }
