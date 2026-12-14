@@ -58,7 +58,10 @@ test('approve once: code + PKCE yields a working scoped token; grant and code ar
   const c = await (await register()).json() as any;
   const consent = await req('/oauth/authorize?' + authQ(c.client_id));
   assert.equal(consent.status, 200); assert.match(await consent.text(), /Approve/);
+  const gid = (await env.DB.prepare('SELECT grant_id FROM oauth_grants').first<any>()).grant_id;
   const p = authQ(c.client_id); p.set('decision', 'approve');
+  assert.equal((await req('/oauth/authorize', { method: 'POST', body: p })).status, 403, 'approve must name the shown grant');
+  p.set('grant_id', gid);
   const r = await req('/oauth/authorize', { method: 'POST', body: p });
   assert.equal(r.status, 302);
   const loc = new URL(r.headers.get('location')!);
@@ -86,4 +89,6 @@ test('a wrong redirect or missing PKCE never yields a code', async () => {
 test('arming needs admin and auth:manage', async () => {
   const { env } = await fixture();
   await assert.rejects(armGrant(env, { ...admin, capabilities: ['admin'] }, { principal_id: 'x', capabilities: [], source_repos: [] }, new Date()), /forbidden/);
+  await assert.rejects(armGrant(env, admin, { principal_id: 'x', capabilities: ['nonexistent'], source_repos: [] }, new Date()), /invalid_input/);
+  await assert.rejects(armGrant(env, admin, { principal_id: 'x', capabilities: ['issue:read'], source_repos: ['someone/else'] }, new Date()), /invalid_input/);
 });

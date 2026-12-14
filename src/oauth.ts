@@ -1,6 +1,6 @@
 import type { Env } from './handler';
 import { type Caller, hex, sha256Hex, writeCompletionAudit } from './auth';
-import { CoreError, type Outcome } from './core';
+import { CoreError, PERSONAL_SOURCE_REPOS, type Outcome } from './core';
 import { issueToken } from './token-admin';
 
 // OAuth 2.1 authorization-code + PKCE for hosted MCP clients (muse-asks#125).
@@ -27,7 +27,10 @@ function redirectAllowed(env: Env, uri: unknown): uri is string {
 export async function armGrant(env: Env, c: Caller, input: any, now: Date): Promise<Outcome> {
   if (!c.capabilities.includes('admin') || !c.capabilities.includes('auth:manage')) throw new CoreError(403, 'forbidden');
   const hours = input?.ttl_hours ?? 168;
-  if (!input || typeof input.principal_id !== 'string' || !Array.isArray(input.capabilities) || !Array.isArray(input.source_repos)
+  const caps = input?.capabilities, repos = input?.source_repos;
+  if (!input || typeof input.principal_id !== 'string' || !/^[\w:.-]{1,128}$/.test(input.principal_id)
+    || !Array.isArray(caps) || !caps.length || caps.some((v: unknown) => typeof v !== 'string' || !c.capabilities.includes(v))
+    || !Array.isArray(repos) || repos.some((v: unknown) => typeof v !== 'string' || !c.sourceRepos.includes(v) || !PERSONAL_SOURCE_REPOS.includes(v))
     || !Number.isInteger(hours) || hours < 1 || hours > 336) throw new CoreError(400, 'invalid_input');
   const id = hex(crypto.getRandomValues(new Uint8Array(16)).buffer);
   const spec = { principal_id: input.principal_id, capabilities: input.capabilities, source_repos: input.source_repos };
@@ -57,6 +60,8 @@ export async function handleOAuth(request: Request, env: Env): Promise<Response 
 async function register(request: Request, env: Env, now: Date) {
   let body: any; try { body = await request.json(); } catch { return err('invalid_client_metadata'); }
   const uris = body?.redirect_uris;
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM oauth_clients').first<any>();
+  if (Number(n?.n) >= 50) return err('registration_closed', 403);
   if (!Array.isArray(uris) || !uris.length || uris.length > 5 || !uris.every(u => redirectAllowed(env, u))) return err('invalid_redirect_uri');
   const method = body.token_endpoint_auth_method ?? 'none';
   if (!['none', 'client_secret_post', 'client_secret_basic'].includes(method)) return err('invalid_client_metadata');
@@ -89,11 +94,13 @@ async function authorize(request: Request, env: Env, url: URL, now: Date) {
   if (q.response_type !== 'code' || q.code_challenge_method !== 'S256' || !/^[\w-]{43,128}$/.test(q.code_challenge))
     return back({ error: 'invalid_request' });
   if (q.resource && q.resource !== resourceUrl(url.origin)) return back({ error: 'invalid_target' });
-  const grant = await openGrant(env, now);
+  const grant = request.method === 'POST'
+    ? await env.DB.prepare('SELECT * FROM oauth_grants WHERE grant_id=? AND consumed_at IS NULL AND expires_at>?').bind(p.get('grant_id') ?? '', now.toISOString()).first<any>()
+    : await openGrant(env, now);
   if (!grant) return page('Nothing to approve', '<p>No Fleet connection is armed right now. Ask the Fleet owner lane to arm one, then retry.</p>', 403);
   const spec = JSON.parse(grant.spec);
   if (request.method !== 'POST') {
-    const hidden = Object.entries(q).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('');
+    const hidden = Object.entries({ ...q, grant_id: grant.grant_id }).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('');
     return page('Approve Fleet connection', `<p><b>${esc(client.client_name ?? 'A client')}</b> (returns to ${esc(new URL(q.redirect_uri).hostname)}) asks for Fleet access.</p>`
       + `<p>Access: ${esc(spec.capabilities.join(', '))}<br>Repos: ${esc(spec.source_repos.join(', ') || 'none')}<br>Approval expires ${esc(grant.expires_at)}.</p>`
       + `<form method="post">${hidden}<button name="decision" value="approve" style="font:inherit;padding:.6rem 1.4rem">Approve</button> `
