@@ -16,6 +16,7 @@ export interface Env {
   GITHUB_TOKEN?: string;
   VERIFY_VERCEL_TOKEN?: string;
   GITHUB_WEBHOOK_SECRET?: string;
+  OAUTH_REDIRECT_HOSTS?: string;
 }
 import { CacheError } from './cache';
 import { authenticate, writeAudit, writeCompletionAudit, PolicyUnavailable, type Caller } from './auth';
@@ -42,6 +43,7 @@ import { tokenAdminRoutes } from './token-admin';
 import { allowlistAdmin, listAllowlist } from './allowlist-admin';
 import { runSync, syncCoverage } from './sync-admin';
 import { readAudit } from './audit';
+import { armGrant, handleOAuth } from './oauth';
 
 const adminInput = async (r: Request): Promise<any> => { try { return await r.json(); } catch { throw new CoreError(400, 'invalid_input'); } };
 async function readInput(r: Request): Promise<any> {
@@ -58,6 +60,7 @@ const STAGE = 'shared-core-v1';
 const ROUTES: Record<string, { method: string; operation: string;
   run: (env: Env, c: Caller, r: Request, u: URL, now: Date) => Promise<Outcome> }> = {
   ...tokenAdminRoutes,
+  '/admin/oauth/arm': { method:'POST', operation:'oauth_arm', run:async(e,c,r,_u,n)=>armGrant(e,c,await adminInput(r),n) },
   '/admin/allowlist/add': { method:'POST', operation:'allowlist_add', run:async(e,c,r,_u,n)=>allowlistAdmin(e,c,await adminInput(r),n,'add') },
   '/admin/allowlist/remove': { method:'POST', operation:'allowlist_remove', run:async(e,c,r,_u,n)=>allowlistAdmin(e,c,await adminInput(r),n,'remove') },
   '/admin/allowlist/list': { method:'GET', operation:'allowlist_list', run:(e,c,_r,u)=>listAllowlist(e,c,Object.fromEntries(u.searchParams) as any) },
@@ -267,6 +270,8 @@ export async function handle(request: Request, env: Env): Promise<Response> {
 async function route(request: Request, env: Env, correlationId: string): Promise<Response> {
   const url = new URL(request.url), path = url.pathname;
   if(path === '/mcp') return handleMcp(request,env,handle);
+  const oauth = await handleOAuth(request, env);
+  if (oauth) return oauth;
   const signed = CONNECTOR_ROUTES[path];
   if (signed) return request.method === signed[0] ? connectorIngest(request, env, signed[1], signed[2], correlationId) : json({ error: 'method_not_allowed' }, 405);
   const cancelMatch=/^\/v1\/render\/jobs\/([a-f0-9-]{36})\/cancel$/.exec(path);

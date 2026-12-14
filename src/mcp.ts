@@ -1,5 +1,6 @@
 import type { Env } from './handler';
 import { authenticate, type Caller } from './auth';
+import { challengeHeader } from './oauth';
 
 // Bounded Streamable HTTP spike. Durable sessions isolate concurrent client request IDs.
 // Reconnect resumes application wait_id; SSE event replay remains unsupported.
@@ -90,7 +91,7 @@ export async function handleMcp(request: Request, env: Env, dispatch: Dispatch):
   let caller: Caller|null;
   try { caller=await authenticate(request,env,new Date()); }
   catch { return reply({error:'policy_unavailable'},503); }
-  if(!caller) return reply({error:'unauthorized'},401);
+  if(!caller) { const r=reply({error:'unauthorized'},401); r.headers.set('www-authenticate',challengeHeader(new URL(request.url).origin)); return r; }
   let session=request.headers.get('mcp-session-id');
   if(session) {
     try {

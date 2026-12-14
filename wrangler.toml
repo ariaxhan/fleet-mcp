@@ -28,6 +28,7 @@ crons = ["*/15 * * * *"] # Spike reconciliation interval, design decision.
 [env.staging.vars]
 ENVIRONMENT = "staging"
 FIXTURE_NAMESPACE = "fixture-staging"
+OAUTH_REDIRECT_HOSTS = "muse.ai,platform.muse.ai"
 [env.staging.browser]
 binding = "BROWSER"
 [[env.staging.d1_databases]]
@@ -56,6 +57,7 @@ crons = ["*/15 * * * *"] # Spike reconciliation interval, design decision.
 [env.production.vars]
 ENVIRONMENT = "production"
 FIXTURE_NAMESPACE = "fixture-production"
+OAUTH_REDIRECT_HOSTS = "muse.ai,platform.muse.ai"
 [env.production.browser]
 binding = "BROWSER"
 [[env.production.d1_databases]]

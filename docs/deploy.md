@@ -245,3 +245,19 @@ Restore a live database (destructive to current D1 state, owner decision require
    verify its SHA-256 against the receipt, create a fresh D1 database, `npx wrangler d1 execute
    NEW --remote --file F`, rebind `database_id` in wrangler.toml, deploy, and sweep.
 3. After either: run the fixture sweep and `node scripts/backup.mjs ENV` again.
+
+## OAuth connect for hosted MCP clients (muse-asks#125)
+
+A hosted client (Muse) connects with no pasted token: it registers at `/oauth/register`
+(return host must be on `OAUTH_REDIRECT_HOSTS`), sends the owner to `/oauth/authorize`,
+and exchanges the code with PKCE at `/oauth/token` for an ordinary audited `fmt_` token.
+Approval needs one armed single-use grant, created by an admin caller:
+
+```sh
+node scripts/fleetctl.mjs https://mcp.ariaxhan.com oauth arm \
+  '{"principal_id":"muse:runtime","capabilities":["issue:read","recall:read","context:read"],"source_repos":["ariaxhan/fleet-mcp"],"ttl_hours":168}'
+```
+
+While a grant is armed, any client on an allowed return host that reaches the consent page first
+consumes it. Arm only for a connect you expect; revoke the issued token by principal if the owner's
+own approval then reports "Nothing to approve".
