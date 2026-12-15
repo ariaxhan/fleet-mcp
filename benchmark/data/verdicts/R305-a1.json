@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T11:45:34.152001+00:00",
+ "correct": true,
+ "duration_s": 0.16007366601843387,
+ "exit_code": 0,
+ "output_cap_bytes": 20000000,
+ "run_id": "R305",
+ "status": "passed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 84,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "555c560607d3fffb4f3a7a4ddb2fc869288bd8ba6595d62f4c4aa432959fe7a2",
+ "stdout_tail": "PASS: epic planner guide covers public schema, commands and safe recovery semantics\n",
+ "timeout_s": 30,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/epic_planner_docs.py"
+ ]
+}
