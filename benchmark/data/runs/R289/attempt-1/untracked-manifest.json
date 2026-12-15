@@ -1,0 +1,18 @@
+{
+ "ignored_count": 3,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  ".claude/hooks/block-local-browsers.py",
+  "_meta/chronicles/2026/2026-12-15-browser-policy.md",
+  "_meta/reports/browser-policy/hook-runs.txt"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/browser-policy.test.mjs",
+   "sha256": "b13c6c1c3abf48897969d1e27fd86b89470edd88067ce7024c1ffbc0fc7f678d",
+   "size": 2343
+  }
+ ]
+}
