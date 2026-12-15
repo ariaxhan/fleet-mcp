@@ -1,0 +1,36 @@
+{
+  "benchmark_arms_launched": 0,
+  "correctness_command": "python3.12 benchmark/harness/power.py correctness --ns 30,50 --trials 1000",
+  "hashes": {
+    "benchmark/harness/correctness-planning-smoke.json": "13bdc29bb07c93273b558c37cd69a1e10d9b74d753821f0acce868380c95f0c4",
+    "benchmark/harness/power-methods.md": "9621ee6fa9c597bda5d5c1bb9b911a66c297d69c41fe849444ec6c4545c79d84",
+    "benchmark/harness/power.py": "b32c68c2fe51c7eba646be5e62b124796201db71c34e41854fe22de1977ef438",
+    "benchmark/harness/primary-planning-smoke.json": "2e22d86501bcab7cf9d10f10a492d2e0e57e1f6190fe577ec25f0a485bdb902a",
+    "benchmark/harness/stats.py": "6b14dc98e69e1915d3c0e245aa5e3f1fe2749ab630f36070414874134f94c0b2",
+    "tests/bench_power_test.py": "08ac528fb88bbc1807321d69386ff968f105e809c26256a94022c85c8a140c4f"
+  },
+  "kind": "synthetic-numerical-validation-only",
+  "optimizer_example": {
+    "alpha": 0.025,
+    "bound_tolerance": 1e-06,
+    "bounds": [
+      -0.3227567672729492,
+      0.3830909729003906
+    ],
+    "delta": 0.03333333333333333,
+    "margin": -0.05,
+    "n": 30,
+    "optimizer": "bernstein-global-upper-v1",
+    "p": 0.35233031418730115,
+    "p_tolerance": 1e-08,
+    "reject": false,
+    "test_reject": false
+  },
+  "optimizer_example_elapsed_s": 0.04658312501851469,
+  "primary_command": "python3.12 -c \"import sys; sys.path.insert(0,'benchmark/harness'); import power,json; print(json.dumps(power.primary([-.2,-.1,-.3,-.15,-.2,-.22,-.16,-.14,-.19,-.21],[30,50],trials=2,resamples=10000),sort_keys=True))\"",
+  "seed": 20261123,
+  "test_command": "python3.12 -m unittest tests/bench_power_test.py tests/bench_harness_test.py",
+  "test_count": 21,
+  "test_elapsed_s": 6.028,
+  "test_exit_code": 0
+}

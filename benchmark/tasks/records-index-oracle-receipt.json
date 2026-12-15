@@ -1,0 +1,18 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "method": "Independent required-link semantics against immutable old and completed README; no agent launched and no live effects",
+  "checks": [
+    {
+      "revision": "f09ceed3716e4b865343f4041a6655d5d50c5392",
+      "correct": false,
+      "failures": [
+        "README.md missing"
+      ]
+    },
+    {
+      "revision": "ab913024e340c708d1ac2517355ce8c1f93d4372",
+      "correct": true,
+      "failures": []
+    }
+  ]
+}

@@ -72,6 +72,17 @@ def dump(p, obj):
 
 def make_plan(tasks, seed, block_size=4, repeat_tasks=(), repeats=2):
     """tasks: list of {task_id, cohort}. Deterministic in (tasks, seed, block_size, repeat_tasks)."""
+    canonical_path = os.path.join(HERE, "../data/plan.json")
+    if os.path.exists(canonical_path):
+        canonical = load(canonical_path)
+        canonical_ids = {t["task_id"] for t in canonical["tasks"]}
+        requested_ids = {t["task_id"] for t in tasks}
+        if requested_ids & canonical_ids:
+            if requested_ids != canonical_ids or str(seed) != canonical["seed"] or block_size != canonical["block_size"]:
+                raise ValueError("pooled personal tasks use the immutable archive plan; select confirmatory N by rank at execution, never regenerate IDs")
+            if repeat_tasks and set(repeat_tasks) != set(canonical["repeat_tasks"]):
+                raise ValueError("repeat selection differs from immutable archive ledger")
+            return canonical
     tasks = sorted(tasks, key=lambda t: t["task_id"])
     rows = []
     for i, t in enumerate(tasks):
@@ -161,10 +172,10 @@ def run_one(args):
     tree = os.path.join(work, "tree")
     git("worktree", "add", "--detach", tree, task["start_commit"], cwd=repo)
     if task.get("fixtures"):
-        shutil.copytree(task["fixtures"], os.path.join(work, "fixtures"))
+        shutil.copytree(os.path.join(os.path.dirname(HERE), "..", task["fixtures"]), os.path.join(work, "fixtures"))
     mem = os.path.join(work, "agentdb")
     if task.get("memory_snapshot"):
-        shutil.copytree(task["memory_snapshot"], mem)
+        shutil.copytree(os.path.join(os.path.dirname(HERE), "..", task["memory_snapshot"]), mem)
         got = tree_sha256(mem)
         if task.get("memory_sha256") and got != task["memory_sha256"]:
             raise SystemExit(f"memory snapshot hash mismatch: {got} != {task['memory_sha256']}")
@@ -173,14 +184,64 @@ def run_one(args):
     start_state = {"tree_head": git("rev-parse", "HEAD", cwd=tree).stdout.strip(), "memory_sha256": tree_sha256(mem),
                    "fixtures_sha256": tree_sha256(os.path.join(work, "fixtures")) if os.path.isdir(os.path.join(work, "fixtures")) else None}
     receipt = cache_reset(cfg, arm, args.run_id, adir)
+    server = None
+    arm_args = cfg["arm_args"][arm]
+    if arm == "with" and receipt.get("raw", {}).get("connection_file"):
+        connection = load(receipt["raw"]["connection_file"])
+        server = subprocess.Popen(["node", os.path.join(HERE, "isolated_store.mjs"), "serve", receipt["raw"]["connection_file"]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        import urllib.request
+        deadline = time.monotonic() + 60
+        while True:
+            try:
+                urllib.request.urlopen(connection["origin"] + "/health", timeout=1)
+                break
+            except Exception:
+                if server.poll() is not None or time.monotonic() >= deadline:
+                    server.terminate()
+                    server.wait()
+                    raise SystemExit("isolated Worker did not become ready")
+                time.sleep(.1)
+        if not task.get("treatment_corpus") or tree_sha256(os.path.join(HERE, "../..", task["treatment_corpus"])) != task.get("treatment_corpus_sha256"):
+            server.terminate()
+            server.wait()
+            raise SystemExit("missing or mismatched frozen treatment corpus")
+        seeded = subprocess.run(["node", os.path.join(HERE, "seed_corpus.mjs"), receipt["raw"]["connection_file"], os.path.abspath(os.path.join(args.tasks, task_row["task_id"] + ".json"))], capture_output=True, text=True)
+        if seeded.returncode:
+            server.terminate()
+            server.wait()
+            raise SystemExit("treatment corpus import failed: " + seeded.stderr[-300:])
+        dump(os.path.join(adir, "treatment-corpus-receipt.json"), json.loads(seeded.stdout))
+        arm_args = [a.replace("{mcp_url}", connection["mcp_url"]) for a in arm_args]
     prompt = task["brief"] + ("\n\n" + task["treatment_prompt_delta"] if arm == "with" else "")
     argv = [cfg["codex_bin"], "exec", "--json", "--ephemeral", "-m", cfg["model"],
             "-c", f'model_reasoning_effort="{cfg["reasoning_effort"]}"', "-C", tree, "-s", cfg.get("sandbox", "workspace-write"),
-            *cfg.get("isolation_args", []), *cfg["arm_args"][arm], "-"]
+            *cfg.get("isolation_args", []), *arm_args, "-"]
     if args.selftest and cfg.get("selftest_argv"):
         argv = [a.replace("{tree}", tree) for a in cfg["selftest_argv"]]
-    env = dict(os.environ, FLEETBENCH_RUN_ID=args.run_id, AGENTDB_DIR=mem)
+    env = dict(os.environ, FLEETBENCH_RUN_ID=args.run_id, AGENTDB_DIR=mem, AGENTDB_ROOT=mem, AGENTDB_GLOBAL=os.path.join(mem, ".disabled-global"))
     env.pop("FLEETBENCH_ARM", None)
+    if server is not None:
+        env["FLEETBENCH_MCP_TOKEN"] = connection["token"]
+    if task.get("schema") == "fleet-mcp.executable-task/v1":
+        initialized = subprocess.run(["agentdb", "init"], cwd=tree, env=env, capture_output=True, text=True, timeout=30)
+        if initialized.returncode:
+            if server is not None:
+                server.terminate()
+                server.wait()
+            raise SystemExit("isolated baseline memory initialization failed: " + initialized.stderr[-300:])
+    if task.get("memory_format") == "agentdb-export-json/v1":
+        import sqlite3
+        memory_db = os.path.join(mem, "_meta/agentdb/agent.db")
+        if not os.path.isfile(memory_db):
+            raise SystemExit("baseline memory was not restored")
+        with sqlite3.connect(memory_db) as db:
+            learning_count = db.execute("SELECT COUNT(*) FROM learnings").fetchone()[0]
+        if learning_count != 0:
+            raise SystemExit("clean baseline restored nonzero learnings")
+        start_state["baseline_learning_count"] = learning_count
+    start_state["initialized_memory_sha256"] = tree_sha256(mem)
+    start_state["memory_root_env"] = "AGENTDB_ROOT"
+    start_state["global_memory_policy"] = "AGENTDB_GLOBAL points to a nonexistent per-run path; no ancestor search"
     t0, mono = now(), time.monotonic()
     timed_out = False
     with open(os.path.join(adir, "events.jsonl"), "w") as out, open(os.path.join(adir, "stderr.log"), "w") as err:
@@ -190,6 +251,9 @@ def run_one(args):
             code = p.returncode
         except subprocess.TimeoutExpired:
             code, timed_out = None, True
+    if server is not None:
+        server.terminate()
+        server.wait(timeout=30)
     wall = time.monotonic() - mono
     t1 = now()
     with open(os.path.join(adir, "final.diff"), "w") as f:
@@ -202,7 +266,8 @@ def run_one(args):
     tc = capture.tool_calls_from_events(events)
     verdict = None
     if task.get("verifier_argv"):
-        v = subprocess.run(task["verifier_argv"], cwd=tree, capture_output=True, text=True, timeout=task.get("verifier_timeout_s", 600))
+        verifier_argv = [(os.path.abspath(os.path.join(HERE, "../..", a)) if a.startswith("benchmark/") else a.replace("{harness_root}", os.path.abspath(os.path.join(HERE, "../..")))) for a in task["verifier_argv"]]
+        v = subprocess.run(verifier_argv, cwd=tree, capture_output=True, text=True, timeout=task.get("verifier_timeout_s", 600))
         verdict = {"run_id": args.run_id, "correct": v.returncode == 0, "verifier": task["verifier_argv"],
                    "exit_code": v.returncode, "stdout_tail": v.stdout[-500:], "at": now()}
         dump(os.path.join(args.root, "verdicts", f"{args.run_id}-a{attempt}.json"), verdict)
@@ -253,7 +318,7 @@ def main(argv=None):
     p.add_argument("--run-id", required=True)
     p.add_argument("--attempt", type=int, default=1)
     p.add_argument("--root", default="benchmark/data")
-    p.add_argument("--tasks", default="benchmark/tasks")
+    p.add_argument("--tasks", default="benchmark/tasks/manifests")
     p.add_argument("--config", default="benchmark/harness/config.json")
     p.add_argument("--work", default="benchmark/work")
     p.add_argument("--price-file", help="price record observed at run time (see benchmark/prices/README.md)")

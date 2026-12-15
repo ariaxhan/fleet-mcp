@@ -318,7 +318,12 @@ def _fill_outcomes(scored, conf, faults):
                  status="MET (exploratory)" if h3["pct_change"] is not None and h3["pct_change"] <= -50 else "NOT MET (exploratory)")
     ni = conf["H4_correctness"]["noninferiority"]
     if ni and ni.get("delta") is not None:
-        by["H4"].update(n=ni["n"], abs_diff=_fmt(100 * ni["delta"], 3), status="NON-INFERIORITY SHOWN" if ni["p"] < 0.025 else "UNPROVEN: non-inferiority not shown at this N")
+        bounds = ni.get("bounds", [-1.0, 1.0])
+        adjusted_reject = by["H4"].get("holm_reject", 2 * ni["p"] <= 0.05)
+        shown = adjusted_reject and bounds[0] > ni["margin"]
+        by["H4"].update(n=ni["n"], abs_diff=_fmt(100 * ni["delta"], 3),
+                        ci95=[_fmt(100 * x, 3) for x in bounds],
+                        status="NON-INFERIORITY SHOWN" if shown else "UNPROVEN: non-inferiority not shown at this N")
     h5 = scored["fault_injection"]
     if h5["opportunities"]:
         by["H5"].update(control="n/a", treatment=h5["dead_credential_launches"], n=h5["opportunities"], ci95=h5["upper95_if_zero"],

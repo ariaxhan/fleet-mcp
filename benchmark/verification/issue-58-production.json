@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-15T00:39:18.667384+00:00",
+  "kind": "operational read, no benchmark arm",
+  "origin": "https://mcp.ariaxhan.com",
+  "responses": {
+    "health": {
+      "http_status": 200,
+      "body": {
+        "status": "ok",
+        "service": "fleet-mcp",
+        "stage": "shared-core-v1"
+      }
+    },
+    "version": {
+      "http_status": 200,
+      "body": {
+        "commit": "2bb9d3c7e9dad577e500ea6fcecce146d545adf4",
+        "build_time": "2026-12-14T21:54:16.675Z",
+        "environment": "production",
+        "stage": "shared-core-v1",
+        "mcp_protocol": "2025-06-18",
+        "ops": true
+      }
+    }
+  },
+  "transport_note": "Python urllib default request received HTTP 403; curl received HTTP 200."
+}

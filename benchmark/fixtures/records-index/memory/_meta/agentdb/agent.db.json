@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "migrations": [
+    "001_init",
+    "002_graph_tracking",
+    "003_telemetry",
+    "004_fix_learnings_schema",
+    "005_learning_system",
+    "006_hypotheses",
+    "007_compaction_telemetry",
+    "008_error_domain",
+    "009_learning_visibility_sensitivity",
+    "010_normalize_timestamps",
+    "011_drop_sync_log",
+    "012_learnings_fts",
+    "013_learning_load_count",
+    "014_graph_receipt_projection",
+    "015_learning_embeddings",
+    "016_learning_graph",
+    "017_recall_aliases",
+    "018_cost_tracking",
+    "019_memory_events_and_softdelete"
+  ],
+  "tables": {
+    "compaction_events": [],
+    "context": [],
+    "context_sessions": [],
+    "cost_tracking": [],
+    "edges": [],
+    "errors": [],
+    "events": [],
+    "execution_traces": [],
+    "experiments": [],
+    "graph_receipts": [],
+    "hypotheses": [],
+    "learnings": [],
+    "memory_events": [],
+    "nodes": [],
+    "recall_aliases": []
+  }
+}

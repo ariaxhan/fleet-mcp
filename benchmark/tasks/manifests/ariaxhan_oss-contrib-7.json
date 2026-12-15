@@ -1,0 +1,40 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_oss-contrib-7",
+  "ref": "ariaxhan/oss-contrib#7",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/oss-contrib",
+  "start_commit": "f09ceed3716e4b865343f4041a6655d5d50c5392",
+  "start_provenance": {
+    "method": "single-file index addition; prior immutable tree has no README, original acceptance explicitly requests adding it",
+    "outcome_commit": "ab913024e340c708d1ac2517355ce8c1f93d4372",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/records-index/input",
+  "fixtures_sha256": "7ada1927a694baf1c2782e554fbd5154ea1cbe8d286ede571a46c62e83846561",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/records-index/corpus",
+  "treatment_corpus_sha256": "d0f135fe4ffb177d3be25a2b78e456686f2b5014138aa638a429f2508b86bea8",
+  "brief": "Intake check for the new runner workspace (nexus-office#1218).\n\nAdd README.md listing the records in this repo (ledger, run records, package record, assessments) with one line each.\n\n## Acceptance\n- [ ] README.md exists at repo root and links ledger.md plus every package/assessment file\n- [ ] No external repo is touched\n",
+  "brief_sha256": "34035d81d9dbf351304d7d56a2a2ed51fc338f47e375499777545fbebceeea54",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 30,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "README.md"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/records_index.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

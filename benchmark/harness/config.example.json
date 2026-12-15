@@ -1,14 +1,29 @@
 {
-  "_comment": "Copy to benchmark/harness/config.json at freeze. model, effort, CLI and arm args freeze in bench-prereg-v1. Values below are the pre-freeze selection recorded in docs/prereg-status.md (2026-12-13).",
+  "_comment": "Pinned pre-freeze local Worker config. No arm is authorized until #33 records bench-prereg-v1. Each run owns separate local D1/KV/R2/DO stores.",
   "codex_bin": "codex",
   "codex_cli_version": "0.163.0",
   "model": "gpt-6.1-sol",
   "reasoning_effort": "low",
   "sandbox": "workspace-write",
-  "isolation_args": ["--ignore-user-config"],
+  "isolation_args": [
+    "--ignore-user-config"
+  ],
   "arm_args": {
     "without": [],
-    "with": ["-c", "mcp_servers.fleet.url=\"https://FLEET_MCP_URL_FROZEN_AT_PREREG\""]
+    "with": [
+      "-c",
+      "mcp_servers.fleet.url=\"{mcp_url}\"",
+      "-c",
+      "mcp_servers.fleet.bearer_token_env_var=\"FLEETBENCH_MCP_TOKEN\"",
+      "-c",
+      "mcp_servers.fleet.enabled_tools=[\"exemplar_get_doc\", \"doc_what_changed\", \"exemplar_get\", \"exemplar_list\", \"exemplar_what_changed\", \"exemplar_list_docs\", \"ref_publish\", \"brief_create\", \"brief_revise\", \"brief_record_run\", \"brief_get\", \"brief_list\", \"brief_get_run\", \"issue_get\", \"issue_list\", \"issue_what_changed\", \"issue_comment\", \"pr_get\", \"pr_list\", \"recall_query\", \"recall_learn\", \"recall_quarantine\", \"recall_store_health\", \"fleet_get_flight\", \"fleet_list_flights\", \"fleet_what_changed_since\", \"fleet_get_job\", \"fleet_list_jobs\", \"fleet_preflight\", \"fleet_wait_for\", \"handoff_start_attempt\", \"handoff_save_checkpoint\", \"handoff_cancel_attempt\", \"handoff_finish_attempt\", \"handoff_resume\", \"handoff_get_run_history\", \"handoff_list_sessions\", \"verify_check\", \"verify_get\", \"verify_list_checks\", \"verify_deploy_status\", \"verify_live_check\"]"
+    ]
   },
-  "cache_reset_argv": ["node", "scripts/fleetctl.mjs", "cache-reset", "--namespace", "bench-{run_id}", "--json"]
+  "cache_reset_argv": [
+    "node",
+    "benchmark/harness/isolated_store.mjs",
+    "reset",
+    "{run_id}"
+  ],
+  "treatment_surface": "benchmark/harness/treatment-surface.json"
 }

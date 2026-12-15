@@ -1,0 +1,1684 @@
+{
+  "block_size": 4,
+  "plan_sha256": "4329a52f503707f9e0aa53251cae9809f87cde5555add5628de90d0eea404706",
+  "policy": "Archive R001-R160 IDs and within-pair arm order are immutable. Pilot before confirmatory; rank blocks of four shuffled with Python Random seed 20261213|cohort|block|index. Ten repeat tasks are seeded from confirmatory ranks 1-30, guaranteeing all ten are selected for every permitted N30-50. Legacy repeat rows outside that set are inactive before freeze, retained in mapping. Added repeat identities extend the ledger without recycling IDs.",
+  "repeat_tasks": [
+    "ariaxhan_kernel-claude-299",
+    "ariaxhan_nexus-office-1172",
+    "ariaxhan_nexus-office-1498",
+    "ariaxhan_nexus-office-1510",
+    "ariaxhan_nexus-office-1601",
+    "ariaxhan_nexus-office-1727",
+    "ariaxhan_nexus-office-1883",
+    "ariaxhan_oss-contrib-7",
+    "ariaxhan_paper-rooms-69",
+    "ariaxhan_paper-rooms-71"
+  ],
+  "repeats": 2,
+  "schema": "fleet-mcp/plan/v1",
+  "seed": "20261213",
+  "sequence": [
+    "R007",
+    "R008",
+    "R005",
+    "R006",
+    "R001",
+    "R002",
+    "R003",
+    "R004",
+    "R015",
+    "R016",
+    "R013",
+    "R014",
+    "R011",
+    "R012",
+    "R009",
+    "R010",
+    "R017",
+    "R018",
+    "R019",
+    "R020",
+    "R023",
+    "R024",
+    "R031",
+    "R032",
+    "R165",
+    "R166",
+    "R167",
+    "R168",
+    "R029",
+    "R030",
+    "R161",
+    "R162",
+    "R163",
+    "R164",
+    "R021",
+    "R022",
+    "R035",
+    "R036",
+    "R033",
+    "R034",
+    "R169",
+    "R170",
+    "R171",
+    "R172",
+    "R037",
+    "R038",
+    "R173",
+    "R174",
+    "R175",
+    "R176",
+    "R039",
+    "R040",
+    "R047",
+    "R048",
+    "R181",
+    "R182",
+    "R183",
+    "R184",
+    "R045",
+    "R046",
+    "R177",
+    "R178",
+    "R179",
+    "R180",
+    "R049",
+    "R050",
+    "R051",
+    "R052",
+    "R053",
+    "R054",
+    "R057",
+    "R058",
+    "R059",
+    "R060",
+    "R055",
+    "R056",
+    "R185",
+    "R186",
+    "R187",
+    "R188",
+    "R071",
+    "R072",
+    "R189",
+    "R190",
+    "R191",
+    "R192",
+    "R065",
+    "R066",
+    "R061",
+    "R062",
+    "R063",
+    "R064",
+    "R075",
+    "R076",
+    "R083",
+    "R084",
+    "R193",
+    "R194",
+    "R195",
+    "R196",
+    "R077",
+    "R078",
+    "R073",
+    "R074",
+    "R087",
+    "R088",
+    "R089",
+    "R090",
+    "R091",
+    "R092",
+    "R085",
+    "R086",
+    "R093",
+    "R094",
+    "R197",
+    "R198",
+    "R199",
+    "R200",
+    "R101",
+    "R102",
+    "R095",
+    "R096",
+    "R107",
+    "R108",
+    "R119",
+    "R120",
+    "R117",
+    "R118",
+    "R109",
+    "R110",
+    "R111",
+    "R112",
+    "R121",
+    "R122",
+    "R123",
+    "R124",
+    "R129",
+    "R130",
+    "R131",
+    "R132",
+    "R137",
+    "R138",
+    "R135",
+    "R136",
+    "R139",
+    "R140",
+    "R133",
+    "R134",
+    "R151",
+    "R152",
+    "R149",
+    "R150",
+    "R141",
+    "R142",
+    "R147",
+    "R148",
+    "R153",
+    "R154",
+    "R155",
+    "R156"
+  ],
+  "tasks": [
+    {
+      "block": 0,
+      "cohort": "pilot",
+      "rank": 1,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R001"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R002"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1250",
+      "task_id": "ariaxhan_nexus-office-1250"
+    },
+    {
+      "block": 0,
+      "cohort": "pilot",
+      "rank": 2,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R003"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R004"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1509",
+      "task_id": "ariaxhan_nexus-office-1509"
+    },
+    {
+      "block": 0,
+      "cohort": "pilot",
+      "rank": 3,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R005"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R006"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#888",
+      "task_id": "ariaxhan_Vaults-888"
+    },
+    {
+      "block": 0,
+      "cohort": "pilot",
+      "rank": 4,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R007"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R008"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1526",
+      "task_id": "ariaxhan_nexus-office-1526"
+    },
+    {
+      "block": 1,
+      "cohort": "pilot",
+      "rank": 5,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R009"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R010"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1154",
+      "task_id": "ariaxhan_nexus-office-1154"
+    },
+    {
+      "block": 1,
+      "cohort": "pilot",
+      "rank": 6,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R011"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R012"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1165",
+      "task_id": "ariaxhan_nexus-office-1165"
+    },
+    {
+      "block": 1,
+      "cohort": "pilot",
+      "rank": 7,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R013"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R014"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1532",
+      "task_id": "ariaxhan_nexus-office-1532"
+    },
+    {
+      "block": 1,
+      "cohort": "pilot",
+      "rank": 8,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R015"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R016"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1759",
+      "task_id": "ariaxhan_nexus-office-1759"
+    },
+    {
+      "block": 2,
+      "cohort": "pilot",
+      "rank": 9,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R017"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R018"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#873",
+      "task_id": "ariaxhan_Vaults-873"
+    },
+    {
+      "block": 2,
+      "cohort": "pilot",
+      "rank": 10,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R019"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R020"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#875",
+      "task_id": "ariaxhan_Vaults-875"
+    },
+    {
+      "block": 0,
+      "cohort": "confirmatory",
+      "rank": 1,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R021"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R022"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1671",
+      "task_id": "ariaxhan_nexus-office-1671"
+    },
+    {
+      "block": 0,
+      "cohort": "confirmatory",
+      "rank": 2,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R023"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R024"
+        }
+      ],
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "block": 0,
+      "cohort": "confirmatory",
+      "rank": 3,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R029"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R030"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R161"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R162"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R163"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R164"
+        }
+      ],
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "block": 0,
+      "cohort": "confirmatory",
+      "rank": 4,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R031"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R032"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R165"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R166"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R167"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R168"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "block": 1,
+      "cohort": "confirmatory",
+      "rank": 5,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R033"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R034"
+        },
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R169"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R170"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R171"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R172"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "block": 1,
+      "cohort": "confirmatory",
+      "rank": 6,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R035"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R036"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#295",
+      "task_id": "ariaxhan_kernel-claude-295"
+    },
+    {
+      "block": 1,
+      "cohort": "confirmatory",
+      "rank": 7,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R037"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R038"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R173"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R174"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R175"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R176"
+        }
+      ],
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "block": 1,
+      "cohort": "confirmatory",
+      "rank": 8,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R039"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R040"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "block": 2,
+      "cohort": "confirmatory",
+      "rank": 9,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R045"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R046"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R177"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R178"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R179"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R180"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "block": 2,
+      "cohort": "confirmatory",
+      "rank": 10,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R047"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R048"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R181"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R182"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R183"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R184"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "block": 2,
+      "cohort": "confirmatory",
+      "rank": 11,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R049"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R050"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1700",
+      "task_id": "ariaxhan_nexus-office-1700"
+    },
+    {
+      "block": 2,
+      "cohort": "confirmatory",
+      "rank": 12,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R051"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R052"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1951",
+      "task_id": "ariaxhan_nexus-office-1951"
+    },
+    {
+      "block": 3,
+      "cohort": "confirmatory",
+      "rank": 13,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R053"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R054"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1678",
+      "task_id": "ariaxhan_nexus-office-1678"
+    },
+    {
+      "block": 3,
+      "cohort": "confirmatory",
+      "rank": 14,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R055"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R056"
+        },
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R185"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R186"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R187"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R188"
+        }
+      ],
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "block": 3,
+      "cohort": "confirmatory",
+      "rank": 15,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R057"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R058"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1712",
+      "task_id": "ariaxhan_nexus-office-1712"
+    },
+    {
+      "block": 3,
+      "cohort": "confirmatory",
+      "rank": 16,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R059"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R060"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1505",
+      "task_id": "ariaxhan_nexus-office-1505"
+    },
+    {
+      "block": 4,
+      "cohort": "confirmatory",
+      "rank": 17,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R061"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R062"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#895",
+      "task_id": "ariaxhan_Vaults-895"
+    },
+    {
+      "block": 4,
+      "cohort": "confirmatory",
+      "rank": 18,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R063"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R064"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1193",
+      "task_id": "ariaxhan_nexus-office-1193"
+    },
+    {
+      "block": 4,
+      "cohort": "confirmatory",
+      "rank": 19,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R065"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R066"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "block": 4,
+      "cohort": "confirmatory",
+      "rank": 20,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R071"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R072"
+        },
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R189"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R190"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R191"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R192"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "block": 5,
+      "cohort": "confirmatory",
+      "rank": 21,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R073"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R074"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1244",
+      "task_id": "ariaxhan_nexus-office-1244"
+    },
+    {
+      "block": 5,
+      "cohort": "confirmatory",
+      "rank": 22,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R075"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R076"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1465",
+      "task_id": "ariaxhan_nexus-office-1465"
+    },
+    {
+      "block": 5,
+      "cohort": "confirmatory",
+      "rank": 23,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R077"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R078"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "block": 5,
+      "cohort": "confirmatory",
+      "rank": 24,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R083"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R084"
+        },
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R193"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R194"
+        },
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R195"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R196"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "block": 6,
+      "cohort": "confirmatory",
+      "rank": 25,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R085"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R086"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#896",
+      "task_id": "ariaxhan_Vaults-896"
+    },
+    {
+      "block": 6,
+      "cohort": "confirmatory",
+      "rank": 26,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R087"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R088"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#874",
+      "task_id": "ariaxhan_Vaults-874"
+    },
+    {
+      "block": 6,
+      "cohort": "confirmatory",
+      "rank": 27,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R089"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R090"
+        }
+      ],
+      "source_ref": "ariaxhan/our4cuts#332",
+      "task_id": "ariaxhan_our4cuts-332"
+    },
+    {
+      "block": 6,
+      "cohort": "confirmatory",
+      "rank": 28,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R091"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R092"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1889",
+      "task_id": "ariaxhan_nexus-office-1889"
+    },
+    {
+      "block": 7,
+      "cohort": "confirmatory",
+      "rank": 29,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R093"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R094"
+        },
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 1,
+          "run_id": "R197"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 1,
+          "run_id": "R198"
+        },
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 2,
+          "run_id": "R199"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 2,
+          "run_id": "R200"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    },
+    {
+      "block": 7,
+      "cohort": "confirmatory",
+      "rank": 30,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R095"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R096"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "block": 7,
+      "cohort": "confirmatory",
+      "rank": 31,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R101"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R102"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "block": 7,
+      "cohort": "confirmatory",
+      "rank": 32,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R107"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R108"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1524",
+      "task_id": "ariaxhan_nexus-office-1524"
+    },
+    {
+      "block": 8,
+      "cohort": "confirmatory",
+      "rank": 33,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R109"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R110"
+        }
+      ],
+      "source_ref": "ariaxhan/our4cuts#321",
+      "task_id": "ariaxhan_our4cuts-321"
+    },
+    {
+      "block": 8,
+      "cohort": "confirmatory",
+      "rank": 34,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R111"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R112"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "block": 8,
+      "cohort": "confirmatory",
+      "rank": 35,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R117"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R118"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1178",
+      "task_id": "ariaxhan_nexus-office-1178"
+    },
+    {
+      "block": 8,
+      "cohort": "confirmatory",
+      "rank": 36,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R119"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R120"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1213",
+      "task_id": "ariaxhan_nexus-office-1213"
+    },
+    {
+      "block": 9,
+      "cohort": "confirmatory",
+      "rank": 37,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R121"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R122"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1484",
+      "task_id": "ariaxhan_nexus-office-1484"
+    },
+    {
+      "block": 9,
+      "cohort": "confirmatory",
+      "rank": 38,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R123"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R124"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "block": 9,
+      "cohort": "confirmatory",
+      "rank": 39,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R129"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R130"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#296",
+      "task_id": "ariaxhan_kernel-claude-296"
+    },
+    {
+      "block": 9,
+      "cohort": "confirmatory",
+      "rank": 40,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R131"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R132"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1431",
+      "task_id": "ariaxhan_nexus-office-1431"
+    },
+    {
+      "block": 10,
+      "cohort": "confirmatory",
+      "rank": 41,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R133"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R134"
+        }
+      ],
+      "source_ref": "ariaxhan/paper-rooms#41",
+      "task_id": "ariaxhan_paper-rooms-41"
+    },
+    {
+      "block": 10,
+      "cohort": "confirmatory",
+      "rank": 42,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R135"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R136"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#271",
+      "task_id": "ariaxhan_kernel-claude-271"
+    },
+    {
+      "block": 10,
+      "cohort": "confirmatory",
+      "rank": 43,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R137"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R138"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#297",
+      "task_id": "ariaxhan_kernel-claude-297"
+    },
+    {
+      "block": 10,
+      "cohort": "confirmatory",
+      "rank": 44,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R139"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R140"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#885",
+      "task_id": "ariaxhan_Vaults-885"
+    },
+    {
+      "block": 11,
+      "cohort": "confirmatory",
+      "rank": 45,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R141"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R142"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "block": 11,
+      "cohort": "confirmatory",
+      "rank": 46,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R147"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R148"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1499",
+      "task_id": "ariaxhan_nexus-office-1499"
+    },
+    {
+      "block": 11,
+      "cohort": "confirmatory",
+      "rank": 47,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R149"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R150"
+        }
+      ],
+      "source_ref": "ariaxhan/Vaults#912",
+      "task_id": "ariaxhan_Vaults-912"
+    },
+    {
+      "block": 11,
+      "cohort": "confirmatory",
+      "rank": 48,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R151"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R152"
+        }
+      ],
+      "source_ref": "ariaxhan/kernel-claude#272",
+      "task_id": "ariaxhan_kernel-claude-272"
+    },
+    {
+      "block": 12,
+      "cohort": "confirmatory",
+      "rank": 49,
+      "runs": [
+        {
+          "arm": "with",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R153"
+        },
+        {
+          "arm": "without",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R154"
+        }
+      ],
+      "source_ref": "ariaxhan/nexus-office#1508",
+      "task_id": "ariaxhan_nexus-office-1508"
+    },
+    {
+      "block": 12,
+      "cohort": "confirmatory",
+      "rank": 50,
+      "runs": [
+        {
+          "arm": "without",
+          "position": 0,
+          "repeat_index": 0,
+          "run_id": "R155"
+        },
+        {
+          "arm": "with",
+          "position": 1,
+          "repeat_index": 0,
+          "run_id": "R156"
+        }
+      ],
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    }
+  ]
+}

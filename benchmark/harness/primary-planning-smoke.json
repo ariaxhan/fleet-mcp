@@ -1,0 +1,97 @@
+{
+  "input_source": "synthetic pilot log ratios, not observed agent outcomes",
+  "kind": "synthetic-planning-not-benchmark",
+  "pilot_n": 10,
+  "pilot_sd": 0.05437523946307424,
+  "required_n": 30,
+  "required_n_exceeds_search": null,
+  "resamples": 10000,
+  "rows": [
+    {
+      "bca_degenerate": 0.0,
+      "bca_improvement": 1.0,
+      "bca_joint": 0.0,
+      "mc_se_max": 0.35355339059327373,
+      "n": 30,
+      "point_target": 0.0,
+      "shape": "normal",
+      "t_improvement": 1.0,
+      "t_joint": 0.0,
+      "trials": 2
+    },
+    {
+      "bca_degenerate": 0.0,
+      "bca_improvement": 1.0,
+      "bca_joint": 0.5,
+      "mc_se_max": 0.35355339059327373,
+      "n": 50,
+      "point_target": 0.5,
+      "shape": "normal",
+      "t_improvement": 1.0,
+      "t_joint": 0.5,
+      "trials": 2
+    },
+    {
+      "bca_degenerate": 0.0,
+      "bca_improvement": 1.0,
+      "bca_joint": 0.5,
+      "mc_se_max": 0.35355339059327373,
+      "n": 30,
+      "point_target": 0.5,
+      "shape": "student_t5",
+      "t_improvement": 1.0,
+      "t_joint": 0.5,
+      "trials": 2
+    },
+    {
+      "bca_degenerate": 0.0,
+      "bca_improvement": 1.0,
+      "bca_joint": 1.0,
+      "mc_se_max": 0.35355339059327373,
+      "n": 50,
+      "point_target": 1.0,
+      "shape": "student_t5",
+      "t_improvement": 1.0,
+      "t_joint": 1.0,
+      "trials": 2
+    },
+    {
+      "bca_degenerate": 0.0,
+      "bca_improvement": 1.0,
+      "bca_joint": 0.0,
+      "mc_se_max": 0.35355339059327373,
+      "n": 30,
+      "point_target": 0.0,
+      "shape": "centered_exponential",
+      "t_improvement": 1.0,
+      "t_joint": 0.0,
+      "trials": 2
+    },
+    {
+      "bca_degenerate": 0.0,
+      "bca_improvement": 1.0,
+      "bca_joint": 0.5,
+      "mc_se_max": 0.35355339059327373,
+      "n": 50,
+      "point_target": 0.5,
+      "shape": "centered_exponential",
+      "t_improvement": 1.0,
+      "t_joint": 0.5,
+      "trials": 2
+    }
+  ],
+  "sd_upper95": 0.08945801207175466,
+  "seed": 20261123,
+  "selected_n": 30,
+  "simulation_parameters": {
+    "ns": [
+      30,
+      50
+    ],
+    "pilot_n": 10,
+    "resamples": 10000,
+    "trials": 2
+  },
+  "target_claim": "power-planned-only",
+  "validation_only": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "fleet-mcp.clean-memory-validation/v1",
+  "snapshot_sha256": "21aad05b84eab8d68cba255b27ed0aa5250d4ee6e112c85013125af52a78e5ae",
+  "cli_sha256": "a66bfc178290f737f854a985ec6cb286e29e078ed61409c76075014e439574d0",
+  "source": "New isolated temporary AGENTDB_ROOT, agentdb init then agentdb export-json; no host DB or global recall read.",
+  "restore": "AGENTDB_ROOT=<fresh-temp> agentdb import-json <snapshot>",
+  "learnings_after_restore": 0,
+  "sqlite_tables_after_restore": 22,
+  "canonical_snapshot_tables": {
+    "compaction_events": 0,
+    "context": 0,
+    "context_sessions": 0,
+    "cost_tracking": 0,
+    "edges": 0,
+    "errors": 0,
+    "events": 0,
+    "execution_traces": 0,
+    "experiments": 0,
+    "graph_receipts": 0,
+    "hypotheses": 0,
+    "learnings": 0,
+    "memory_events": 0,
+    "nodes": 0,
+    "recall_aliases": 0
+  },
+  "note": "agentdb query formats column headers; numeric validation used sqlite3 SELECT on isolated restored database."
+}

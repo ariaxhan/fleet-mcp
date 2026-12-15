@@ -171,35 +171,116 @@ def exact_binomial_ci(k, n, conf=0.95):
     return [lo, hi]
 
 
-def paired_noninferiority(b, c, n_both_ok, n_both_bad, margin=-0.05, alpha=0.025, grid=400):
-    """Exact unconditional paired-binomial non-inferiority for Delta = P(with ok) - P(control ok).
+def _sum_distribution(n, p, q):
+    """Law of a sum of n independent {-1, 0, 1} observations."""
+    rows = [[1.0]]
+    for k in range(n):
+        old = rows[-1]
+        new = [0.0] * (len(old) + 2)
+        for i, v in enumerate(old):
+            new[i] += v * q
+            new[i + 1] += v * (1 - p - q)
+            new[i + 2] += v * p
+        rows.append(new)
+    return rows
 
-    b = with ok, control not; c = control ok, with not. Null: Delta <= margin.
-    Test statistic: observed with-minus-control proportion (b - c) / n. The p value is the maximum,
-    over nuisance parameters on the boundary Delta = margin, of P(stat >= observed). Returns p and
-    the observed Delta. The nuisance grid is explicit (design decision: 400 points per axis).
+
+def _tail_bernstein(n, observed, delta):
+    # Feasible segment: p10=(s+delta)/2, p01=(s-delta)/2,
+    # s in [abs(delta), 1]. Bernstein coefficients mix endpoint laws.
+    low = abs(delta)
+    left = _sum_distribution(n, (low + delta) / 2, (low - delta) / 2)
+    right = _sum_distribution(n, (1 + delta) / 2, (1 - delta) / 2)
+    coeff = []
+    for k in range(n + 1):
+        a, b = left[n-k], right[k]
+        suffix = [0.0] * (len(b) + 1)
+        for j in range(len(b)-1, -1, -1):
+            suffix[j] = suffix[j+1] + b[j]
+        coeff.append(sum(v * suffix[min(max(observed+n-i, 0), len(b))]
+                         for i, v in enumerate(a)))
+    return coeff
+
+
+def _split_bernstein(coeff):
+    left, right = [coeff[0]], [coeff[-1]]
+    row = coeff
+    while len(row) > 1:
+        row = [(a+b)/2 for a, b in zip(row, row[1:])]
+        left.append(row[0]); right.append(row[-1])
+    return left, right[::-1]
+
+
+def paired_tail(n, observed, delta, tolerance=1e-8):
+    """Certified global upper-tail maximum, conservative within tolerance.
+
+    Bernstein convex-hull branch bounds include both feasible endpoints and all
+    interior maxima. Returns an upper bound, never a nuisance-grid underestimate.
+    The null Delta <= delta attains its supremum on Delta = delta: increasing
+    Delta at fixed discordance stochastically increases each paired difference.
     """
-    n = b + c + n_both_ok + n_both_bad
-    if n == 0:
-        return {"n": 0, "delta": None, "p": None}
-    obs = b - c
-    best = 0.0
-    # cell probs: p10 (with ok only) = u + margin_pos, p01 = u (with Delta = p10 - p01 = margin => p01 = p10 - margin)
-    for i in range(grid + 1):
-        p10 = i / grid * min(1.0, 1.0 + margin)
-        p01 = p10 - margin
-        if p01 < 0 or p10 + p01 > 1:
+    if not 0 < tolerance < 1 or not -1 <= delta <= 1:
+        raise ValueError("invalid optimizer tolerance or difference")
+    if observed <= -n:
+        return 1.0
+    if observed > n:
+        return 0.0
+    coeff = _tail_bernstein(n, observed, delta)
+    best = max(coeff[0], coeff[-1])
+    pending = [coeff]
+    upper = best
+    while pending:
+        row = pending.pop()
+        bound = max(row)
+        if bound <= best + tolerance:
+            upper = max(upper, bound)
             continue
-        # remaining mass split between both-ok and both-bad does not change the statistic's law
-        rest = 1 - p10 - p01
-        # trinomial over (with-only, control-only, tied) since the statistic depends on b - c only
-        tail = 0.0
-        for x in range(n + 1):
-            for y in range(n - x + 1):
-                if x - y >= obs:
-                    tail += _trinom(n, x, y, p10, p01, rest)
-        best = max(best, tail)
-    return {"n": n, "delta": obs / n, "p": min(1.0, best), "margin": margin, "alpha": alpha}
+        l, r = _split_bernstein(row)
+        best = max(best, l[-1])
+        pending.extend((l, r))
+    return min(1.0, max(best, upper) + 2e-14 * (n+1))
+
+
+def paired_bounds(b, c, n_both_ok, n_both_bad, alpha=0.025,
+                  tolerance=1e-8, bound_tolerance=1e-6):
+    """Invert the same unconditional test; conservative endpoints on [-1, 1]."""
+    n = b + c + n_both_ok + n_both_bad
+    if not n:
+        return [-1.0, 1.0]
+    def lower(observed):
+        if observed == -n:
+            return -1.0
+        lo, hi = -1.0, 1.0
+        while hi-lo > bound_tolerance:
+            mid = (lo+hi)/2
+            if paired_tail(n, observed, mid, tolerance) <= alpha:
+                lo = mid
+            else:
+                hi = mid
+        return lo
+    return [lower(b-c), -lower(c-b)]
+
+
+def paired_noninferiority(b, c, n_both_ok, n_both_bad, margin=-0.05,
+                          alpha=0.025, grid=None, tolerance=1e-8):
+    """Exact unconditional paired test with certified global maximization.
+
+    grid is accepted only for compatibility; it does not control optimization.
+    Bounds use the conservative Holm first-step alpha unless explicitly changed.
+    """
+    cells = (b, c, n_both_ok, n_both_bad)
+    if any(not isinstance(x, int) or x < 0 for x in cells):
+        raise ValueError("paired cells must be nonnegative integers")
+    n = sum(cells)
+    if n == 0:
+        return {"n": 0, "delta": None, "p": None, "bounds": [-1.0, 1.0]}
+    p = paired_tail(n, b-c, margin, tolerance)
+    bounds = paired_bounds(*cells, alpha=alpha, tolerance=tolerance)
+    return {"n": n, "delta": (b-c)/n, "p": p, "margin": margin,
+            "alpha": alpha, "bounds": bounds, "test_reject": p <= alpha,
+            "reject": p <= alpha and bounds[0] > margin,
+            "optimizer": "bernstein-global-upper-v1", "p_tolerance": tolerance,
+            "bound_tolerance": 1e-6}
 
 
 def _trinom(n, x, y, p, q, r):

@@ -1,0 +1,1806 @@
+{
+  "ledger_sha256": "fb30a73451f64443b8738ab97dafc1034d370839275f4dbda6b372a7f59547b4",
+  "runs": [
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "4cfaa76bcdc7",
+      "repeat_index": 0,
+      "run_id": "R001",
+      "source_ref": "ariaxhan/nexus-office#1250",
+      "task_id": "ariaxhan_nexus-office-1250"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "71d419d53142",
+      "repeat_index": 0,
+      "run_id": "R002",
+      "source_ref": "ariaxhan/nexus-office#1250",
+      "task_id": "ariaxhan_nexus-office-1250"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "cf60d1e1781c",
+      "repeat_index": 0,
+      "run_id": "R003",
+      "source_ref": "ariaxhan/nexus-office#1509",
+      "task_id": "ariaxhan_nexus-office-1509"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "32260a383c18",
+      "repeat_index": 0,
+      "run_id": "R004",
+      "source_ref": "ariaxhan/nexus-office#1509",
+      "task_id": "ariaxhan_nexus-office-1509"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "881b77f2043d",
+      "repeat_index": 0,
+      "run_id": "R005",
+      "source_ref": "ariaxhan/Vaults#888",
+      "task_id": "ariaxhan_Vaults-888"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "a2c34aa7fd45",
+      "repeat_index": 0,
+      "run_id": "R006",
+      "source_ref": "ariaxhan/Vaults#888",
+      "task_id": "ariaxhan_Vaults-888"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "978f1066ce4c",
+      "repeat_index": 0,
+      "run_id": "R007",
+      "source_ref": "ariaxhan/nexus-office#1526",
+      "task_id": "ariaxhan_nexus-office-1526"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "36354f8bff2a",
+      "repeat_index": 0,
+      "run_id": "R008",
+      "source_ref": "ariaxhan/nexus-office#1526",
+      "task_id": "ariaxhan_nexus-office-1526"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "247f6803c33a",
+      "repeat_index": 0,
+      "run_id": "R009",
+      "source_ref": "ariaxhan/nexus-office#1154",
+      "task_id": "ariaxhan_nexus-office-1154"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "b6aec9e29628",
+      "repeat_index": 0,
+      "run_id": "R010",
+      "source_ref": "ariaxhan/nexus-office#1154",
+      "task_id": "ariaxhan_nexus-office-1154"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "89d662b914b9",
+      "repeat_index": 0,
+      "run_id": "R011",
+      "source_ref": "ariaxhan/nexus-office#1165",
+      "task_id": "ariaxhan_nexus-office-1165"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "657bb1f3cbd9",
+      "repeat_index": 0,
+      "run_id": "R012",
+      "source_ref": "ariaxhan/nexus-office#1165",
+      "task_id": "ariaxhan_nexus-office-1165"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "58fa19b73fa8",
+      "repeat_index": 0,
+      "run_id": "R013",
+      "source_ref": "ariaxhan/nexus-office#1532",
+      "task_id": "ariaxhan_nexus-office-1532"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "74e94cec83af",
+      "repeat_index": 0,
+      "run_id": "R014",
+      "source_ref": "ariaxhan/nexus-office#1532",
+      "task_id": "ariaxhan_nexus-office-1532"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "9f548a3cae71",
+      "repeat_index": 0,
+      "run_id": "R015",
+      "source_ref": "ariaxhan/nexus-office#1759",
+      "task_id": "ariaxhan_nexus-office-1759"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "5e650a6d6eba",
+      "repeat_index": 0,
+      "run_id": "R016",
+      "source_ref": "ariaxhan/nexus-office#1759",
+      "task_id": "ariaxhan_nexus-office-1759"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "b372bf3c1bda",
+      "repeat_index": 0,
+      "run_id": "R017",
+      "source_ref": "ariaxhan/Vaults#873",
+      "task_id": "ariaxhan_Vaults-873"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "3c60d1a133e4",
+      "repeat_index": 0,
+      "run_id": "R018",
+      "source_ref": "ariaxhan/Vaults#873",
+      "task_id": "ariaxhan_Vaults-873"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "5df292318fc9",
+      "repeat_index": 0,
+      "run_id": "R019",
+      "source_ref": "ariaxhan/Vaults#875",
+      "task_id": "ariaxhan_Vaults-875"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "cd54d6994fef",
+      "repeat_index": 0,
+      "run_id": "R020",
+      "source_ref": "ariaxhan/Vaults#875",
+      "task_id": "ariaxhan_Vaults-875"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "a508749103b0",
+      "repeat_index": 0,
+      "run_id": "R021",
+      "source_ref": "ariaxhan/nexus-office#1671",
+      "task_id": "ariaxhan_nexus-office-1671"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "2dc0d1ac47f4",
+      "repeat_index": 0,
+      "run_id": "R022",
+      "source_ref": "ariaxhan/nexus-office#1671",
+      "task_id": "ariaxhan_nexus-office-1671"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "8926c75f8b52",
+      "repeat_index": 0,
+      "run_id": "R023",
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "50307a73e04a",
+      "repeat_index": 0,
+      "run_id": "R024",
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "c4be75a5d3d0",
+      "repeat_index": 1,
+      "run_id": "R025",
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "416efebddc7c",
+      "repeat_index": 1,
+      "run_id": "R026",
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "c6679753dab4",
+      "repeat_index": 2,
+      "run_id": "R027",
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "5487eec1d14e",
+      "repeat_index": 2,
+      "run_id": "R028",
+      "source_ref": "ariaxhan/our4cuts#325",
+      "task_id": "ariaxhan_our4cuts-325"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "62268fbcb2da",
+      "repeat_index": 0,
+      "run_id": "R029",
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "9f2a66e1dea3",
+      "repeat_index": 0,
+      "run_id": "R030",
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "dec280266a84",
+      "repeat_index": 0,
+      "run_id": "R031",
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "3863e7d229f9",
+      "repeat_index": 0,
+      "run_id": "R032",
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "063958fb99cb",
+      "repeat_index": 0,
+      "run_id": "R033",
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "8d6db40f41f0",
+      "repeat_index": 0,
+      "run_id": "R034",
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "72998e63e14c",
+      "repeat_index": 0,
+      "run_id": "R035",
+      "source_ref": "ariaxhan/kernel-claude#295",
+      "task_id": "ariaxhan_kernel-claude-295"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "ec4055563988",
+      "repeat_index": 0,
+      "run_id": "R036",
+      "source_ref": "ariaxhan/kernel-claude#295",
+      "task_id": "ariaxhan_kernel-claude-295"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "4dc9a86583da",
+      "repeat_index": 0,
+      "run_id": "R037",
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "0ae5bec82af0",
+      "repeat_index": 0,
+      "run_id": "R038",
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "1cacc97d3925",
+      "repeat_index": 0,
+      "run_id": "R039",
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "f290e5088966",
+      "repeat_index": 0,
+      "run_id": "R040",
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "2e283665c35a",
+      "repeat_index": 1,
+      "run_id": "R041",
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "72b63ab195ce",
+      "repeat_index": 1,
+      "run_id": "R042",
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "1128555c5b99",
+      "repeat_index": 2,
+      "run_id": "R043",
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "194de3218584",
+      "repeat_index": 2,
+      "run_id": "R044",
+      "source_ref": "ariaxhan/kernel-claude#298",
+      "task_id": "ariaxhan_kernel-claude-298"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "d486f9bc924c",
+      "repeat_index": 0,
+      "run_id": "R045",
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "1b2fe2683bd0",
+      "repeat_index": 0,
+      "run_id": "R046",
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "81dc1b0c3e62",
+      "repeat_index": 0,
+      "run_id": "R047",
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "9676e849901b",
+      "repeat_index": 0,
+      "run_id": "R048",
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "4260bdae78df",
+      "repeat_index": 0,
+      "run_id": "R049",
+      "source_ref": "ariaxhan/nexus-office#1700",
+      "task_id": "ariaxhan_nexus-office-1700"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "08a044e21c49",
+      "repeat_index": 0,
+      "run_id": "R050",
+      "source_ref": "ariaxhan/nexus-office#1700",
+      "task_id": "ariaxhan_nexus-office-1700"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "ecbc9b53f035",
+      "repeat_index": 0,
+      "run_id": "R051",
+      "source_ref": "ariaxhan/nexus-office#1951",
+      "task_id": "ariaxhan_nexus-office-1951"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "89870952c4cb",
+      "repeat_index": 0,
+      "run_id": "R052",
+      "source_ref": "ariaxhan/nexus-office#1951",
+      "task_id": "ariaxhan_nexus-office-1951"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "5240f8f95257",
+      "repeat_index": 0,
+      "run_id": "R053",
+      "source_ref": "ariaxhan/nexus-office#1678",
+      "task_id": "ariaxhan_nexus-office-1678"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "7af1bd46981c",
+      "repeat_index": 0,
+      "run_id": "R054",
+      "source_ref": "ariaxhan/nexus-office#1678",
+      "task_id": "ariaxhan_nexus-office-1678"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "7404484cc42d",
+      "repeat_index": 0,
+      "run_id": "R055",
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "f6adf92f682e",
+      "repeat_index": 0,
+      "run_id": "R056",
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "1ab1b07ae221",
+      "repeat_index": 0,
+      "run_id": "R057",
+      "source_ref": "ariaxhan/nexus-office#1712",
+      "task_id": "ariaxhan_nexus-office-1712"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "e07a313d6da8",
+      "repeat_index": 0,
+      "run_id": "R058",
+      "source_ref": "ariaxhan/nexus-office#1712",
+      "task_id": "ariaxhan_nexus-office-1712"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "5eee36c2cf46",
+      "repeat_index": 0,
+      "run_id": "R059",
+      "source_ref": "ariaxhan/nexus-office#1505",
+      "task_id": "ariaxhan_nexus-office-1505"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "170c821b170d",
+      "repeat_index": 0,
+      "run_id": "R060",
+      "source_ref": "ariaxhan/nexus-office#1505",
+      "task_id": "ariaxhan_nexus-office-1505"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "8e8cf921a5c7",
+      "repeat_index": 0,
+      "run_id": "R061",
+      "source_ref": "ariaxhan/Vaults#895",
+      "task_id": "ariaxhan_Vaults-895"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "6aab8d8081ce",
+      "repeat_index": 0,
+      "run_id": "R062",
+      "source_ref": "ariaxhan/Vaults#895",
+      "task_id": "ariaxhan_Vaults-895"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "3cb0f7ef6eb7",
+      "repeat_index": 0,
+      "run_id": "R063",
+      "source_ref": "ariaxhan/nexus-office#1193",
+      "task_id": "ariaxhan_nexus-office-1193"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "d10ac2775d82",
+      "repeat_index": 0,
+      "run_id": "R064",
+      "source_ref": "ariaxhan/nexus-office#1193",
+      "task_id": "ariaxhan_nexus-office-1193"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "26a83bd3d1ea",
+      "repeat_index": 0,
+      "run_id": "R065",
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "73af92374aee",
+      "repeat_index": 0,
+      "run_id": "R066",
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "e1ea18f02e44",
+      "repeat_index": 1,
+      "run_id": "R067",
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "a5c4fee936e4",
+      "repeat_index": 1,
+      "run_id": "R068",
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "bc98793ba33e",
+      "repeat_index": 2,
+      "run_id": "R069",
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "1cc45cae8a70",
+      "repeat_index": 2,
+      "run_id": "R070",
+      "source_ref": "ariaxhan/nexus-office#1202",
+      "task_id": "ariaxhan_nexus-office-1202"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "beae235e68ed",
+      "repeat_index": 0,
+      "run_id": "R071",
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "50931d8bee01",
+      "repeat_index": 0,
+      "run_id": "R072",
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "cb05d4832a8e",
+      "repeat_index": 0,
+      "run_id": "R073",
+      "source_ref": "ariaxhan/nexus-office#1244",
+      "task_id": "ariaxhan_nexus-office-1244"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "a2819bf9d376",
+      "repeat_index": 0,
+      "run_id": "R074",
+      "source_ref": "ariaxhan/nexus-office#1244",
+      "task_id": "ariaxhan_nexus-office-1244"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "ee319f474c5f",
+      "repeat_index": 0,
+      "run_id": "R075",
+      "source_ref": "ariaxhan/nexus-office#1465",
+      "task_id": "ariaxhan_nexus-office-1465"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "89c334569f1b",
+      "repeat_index": 0,
+      "run_id": "R076",
+      "source_ref": "ariaxhan/nexus-office#1465",
+      "task_id": "ariaxhan_nexus-office-1465"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "c08b6f59a54c",
+      "repeat_index": 0,
+      "run_id": "R077",
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "527d8b05a4e2",
+      "repeat_index": 0,
+      "run_id": "R078",
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "f6d62db0ec74",
+      "repeat_index": 1,
+      "run_id": "R079",
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "41148398edbc",
+      "repeat_index": 1,
+      "run_id": "R080",
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "1b2d3e080334",
+      "repeat_index": 2,
+      "run_id": "R081",
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "1e435af01726",
+      "repeat_index": 2,
+      "run_id": "R082",
+      "source_ref": "ariaxhan/Vaults#890",
+      "task_id": "ariaxhan_Vaults-890"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "2662e1cff311",
+      "repeat_index": 0,
+      "run_id": "R083",
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "a215ea5fc4b3",
+      "repeat_index": 0,
+      "run_id": "R084",
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "3bf281dc4c2f",
+      "repeat_index": 0,
+      "run_id": "R085",
+      "source_ref": "ariaxhan/Vaults#896",
+      "task_id": "ariaxhan_Vaults-896"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "dc0dcc665f66",
+      "repeat_index": 0,
+      "run_id": "R086",
+      "source_ref": "ariaxhan/Vaults#896",
+      "task_id": "ariaxhan_Vaults-896"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "10d73b4906ab",
+      "repeat_index": 0,
+      "run_id": "R087",
+      "source_ref": "ariaxhan/Vaults#874",
+      "task_id": "ariaxhan_Vaults-874"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "a4bad6893642",
+      "repeat_index": 0,
+      "run_id": "R088",
+      "source_ref": "ariaxhan/Vaults#874",
+      "task_id": "ariaxhan_Vaults-874"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "acbc02b427e6",
+      "repeat_index": 0,
+      "run_id": "R089",
+      "source_ref": "ariaxhan/our4cuts#332",
+      "task_id": "ariaxhan_our4cuts-332"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "7052538d3865",
+      "repeat_index": 0,
+      "run_id": "R090",
+      "source_ref": "ariaxhan/our4cuts#332",
+      "task_id": "ariaxhan_our4cuts-332"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "2b76f5b1add0",
+      "repeat_index": 0,
+      "run_id": "R091",
+      "source_ref": "ariaxhan/nexus-office#1889",
+      "task_id": "ariaxhan_nexus-office-1889"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "eb2907633838",
+      "repeat_index": 0,
+      "run_id": "R092",
+      "source_ref": "ariaxhan/nexus-office#1889",
+      "task_id": "ariaxhan_nexus-office-1889"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "4a014ac42481",
+      "repeat_index": 0,
+      "run_id": "R093",
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "1d966d79a67d",
+      "repeat_index": 0,
+      "run_id": "R094",
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "69494183ca68",
+      "repeat_index": 0,
+      "run_id": "R095",
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "2a145c04b1da",
+      "repeat_index": 0,
+      "run_id": "R096",
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "645fdccb119c",
+      "repeat_index": 1,
+      "run_id": "R097",
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "7d023a504a88",
+      "repeat_index": 1,
+      "run_id": "R098",
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "1a62fdc3e319",
+      "repeat_index": 2,
+      "run_id": "R099",
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "442c8dd90ff9",
+      "repeat_index": 2,
+      "run_id": "R100",
+      "source_ref": "ariaxhan/nexus-office#1163",
+      "task_id": "ariaxhan_nexus-office-1163"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "043bae83cc11",
+      "repeat_index": 0,
+      "run_id": "R101",
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "320220123618",
+      "repeat_index": 0,
+      "run_id": "R102",
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "4ffb42a7af67",
+      "repeat_index": 1,
+      "run_id": "R103",
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "8cedce917f8c",
+      "repeat_index": 1,
+      "run_id": "R104",
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "7fa189d99a04",
+      "repeat_index": 2,
+      "run_id": "R105",
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "c76117db8e98",
+      "repeat_index": 2,
+      "run_id": "R106",
+      "source_ref": "ariaxhan/nexus-office#1259",
+      "task_id": "ariaxhan_nexus-office-1259"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "b5f47c165aa3",
+      "repeat_index": 0,
+      "run_id": "R107",
+      "source_ref": "ariaxhan/nexus-office#1524",
+      "task_id": "ariaxhan_nexus-office-1524"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "3a3ead583d68",
+      "repeat_index": 0,
+      "run_id": "R108",
+      "source_ref": "ariaxhan/nexus-office#1524",
+      "task_id": "ariaxhan_nexus-office-1524"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "21e2aa4b43bc",
+      "repeat_index": 0,
+      "run_id": "R109",
+      "source_ref": "ariaxhan/our4cuts#321",
+      "task_id": "ariaxhan_our4cuts-321"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "f5badea991a8",
+      "repeat_index": 0,
+      "run_id": "R110",
+      "source_ref": "ariaxhan/our4cuts#321",
+      "task_id": "ariaxhan_our4cuts-321"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "cfcd0bfc689f",
+      "repeat_index": 0,
+      "run_id": "R111",
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "c5119fc29f10",
+      "repeat_index": 0,
+      "run_id": "R112",
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "c44fe20c5a68",
+      "repeat_index": 1,
+      "run_id": "R113",
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "23e7f3add7ca",
+      "repeat_index": 1,
+      "run_id": "R114",
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "30ac220178f6",
+      "repeat_index": 2,
+      "run_id": "R115",
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "1e3ba79c6994",
+      "repeat_index": 2,
+      "run_id": "R116",
+      "source_ref": "ariaxhan/kernel-claude#286",
+      "task_id": "ariaxhan_kernel-claude-286"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "f48aa9ce1144",
+      "repeat_index": 0,
+      "run_id": "R117",
+      "source_ref": "ariaxhan/nexus-office#1178",
+      "task_id": "ariaxhan_nexus-office-1178"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "078f16c0734d",
+      "repeat_index": 0,
+      "run_id": "R118",
+      "source_ref": "ariaxhan/nexus-office#1178",
+      "task_id": "ariaxhan_nexus-office-1178"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "3b53ff1d0657",
+      "repeat_index": 0,
+      "run_id": "R119",
+      "source_ref": "ariaxhan/nexus-office#1213",
+      "task_id": "ariaxhan_nexus-office-1213"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "e105433c0581",
+      "repeat_index": 0,
+      "run_id": "R120",
+      "source_ref": "ariaxhan/nexus-office#1213",
+      "task_id": "ariaxhan_nexus-office-1213"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "947c70028077",
+      "repeat_index": 0,
+      "run_id": "R121",
+      "source_ref": "ariaxhan/nexus-office#1484",
+      "task_id": "ariaxhan_nexus-office-1484"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "eec1f5975b28",
+      "repeat_index": 0,
+      "run_id": "R122",
+      "source_ref": "ariaxhan/nexus-office#1484",
+      "task_id": "ariaxhan_nexus-office-1484"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "80cf41678a04",
+      "repeat_index": 0,
+      "run_id": "R123",
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "3e5f90d2f89e",
+      "repeat_index": 0,
+      "run_id": "R124",
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "8489001de9ef",
+      "repeat_index": 1,
+      "run_id": "R125",
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "bc3dbaae6a92",
+      "repeat_index": 1,
+      "run_id": "R126",
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "2b8831dcc508",
+      "repeat_index": 2,
+      "run_id": "R127",
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "7a9c6eb01511",
+      "repeat_index": 2,
+      "run_id": "R128",
+      "source_ref": "ariaxhan/kernel-claude#277",
+      "task_id": "ariaxhan_kernel-claude-277"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "fb34e3d37452",
+      "repeat_index": 0,
+      "run_id": "R129",
+      "source_ref": "ariaxhan/kernel-claude#296",
+      "task_id": "ariaxhan_kernel-claude-296"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "3db4160bfc16",
+      "repeat_index": 0,
+      "run_id": "R130",
+      "source_ref": "ariaxhan/kernel-claude#296",
+      "task_id": "ariaxhan_kernel-claude-296"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "1d6b22256ec4",
+      "repeat_index": 0,
+      "run_id": "R131",
+      "source_ref": "ariaxhan/nexus-office#1431",
+      "task_id": "ariaxhan_nexus-office-1431"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "9eac91cd740b",
+      "repeat_index": 0,
+      "run_id": "R132",
+      "source_ref": "ariaxhan/nexus-office#1431",
+      "task_id": "ariaxhan_nexus-office-1431"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "1a758ed64e2a",
+      "repeat_index": 0,
+      "run_id": "R133",
+      "source_ref": "ariaxhan/paper-rooms#41",
+      "task_id": "ariaxhan_paper-rooms-41"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "36d714ccb1e4",
+      "repeat_index": 0,
+      "run_id": "R134",
+      "source_ref": "ariaxhan/paper-rooms#41",
+      "task_id": "ariaxhan_paper-rooms-41"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "b74ff74e7170",
+      "repeat_index": 0,
+      "run_id": "R135",
+      "source_ref": "ariaxhan/kernel-claude#271",
+      "task_id": "ariaxhan_kernel-claude-271"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "e7030cccc6f1",
+      "repeat_index": 0,
+      "run_id": "R136",
+      "source_ref": "ariaxhan/kernel-claude#271",
+      "task_id": "ariaxhan_kernel-claude-271"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "44d4bc8f7057",
+      "repeat_index": 0,
+      "run_id": "R137",
+      "source_ref": "ariaxhan/kernel-claude#297",
+      "task_id": "ariaxhan_kernel-claude-297"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "a5f0ebc1f7eb",
+      "repeat_index": 0,
+      "run_id": "R138",
+      "source_ref": "ariaxhan/kernel-claude#297",
+      "task_id": "ariaxhan_kernel-claude-297"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "f537aa87de5e",
+      "repeat_index": 0,
+      "run_id": "R139",
+      "source_ref": "ariaxhan/Vaults#885",
+      "task_id": "ariaxhan_Vaults-885"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "67c1eee0687c",
+      "repeat_index": 0,
+      "run_id": "R140",
+      "source_ref": "ariaxhan/Vaults#885",
+      "task_id": "ariaxhan_Vaults-885"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "dbd6c1f01072",
+      "repeat_index": 0,
+      "run_id": "R141",
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "a8ef0abf725e",
+      "repeat_index": 0,
+      "run_id": "R142",
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "1e9afab8a2c0",
+      "repeat_index": 1,
+      "run_id": "R143",
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "2d84fc50eb67",
+      "repeat_index": 1,
+      "run_id": "R144",
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "ff8a45fb432d",
+      "repeat_index": 2,
+      "run_id": "R145",
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "80741548f1e6",
+      "repeat_index": 2,
+      "run_id": "R146",
+      "source_ref": "ariaxhan/nexus-office#1168",
+      "task_id": "ariaxhan_nexus-office-1168"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "8ba14b43c84b",
+      "repeat_index": 0,
+      "run_id": "R147",
+      "source_ref": "ariaxhan/nexus-office#1499",
+      "task_id": "ariaxhan_nexus-office-1499"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "f7729ff76739",
+      "repeat_index": 0,
+      "run_id": "R148",
+      "source_ref": "ariaxhan/nexus-office#1499",
+      "task_id": "ariaxhan_nexus-office-1499"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "7ba386d59be6",
+      "repeat_index": 0,
+      "run_id": "R149",
+      "source_ref": "ariaxhan/Vaults#912",
+      "task_id": "ariaxhan_Vaults-912"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "e3398b4f2eb0",
+      "repeat_index": 0,
+      "run_id": "R150",
+      "source_ref": "ariaxhan/Vaults#912",
+      "task_id": "ariaxhan_Vaults-912"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "e1f158180104",
+      "repeat_index": 0,
+      "run_id": "R151",
+      "source_ref": "ariaxhan/kernel-claude#272",
+      "task_id": "ariaxhan_kernel-claude-272"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "756c9d2217bf",
+      "repeat_index": 0,
+      "run_id": "R152",
+      "source_ref": "ariaxhan/kernel-claude#272",
+      "task_id": "ariaxhan_kernel-claude-272"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "3ba6badb0689",
+      "repeat_index": 0,
+      "run_id": "R153",
+      "source_ref": "ariaxhan/nexus-office#1508",
+      "task_id": "ariaxhan_nexus-office-1508"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "5902dc764b17",
+      "repeat_index": 0,
+      "run_id": "R154",
+      "source_ref": "ariaxhan/nexus-office#1508",
+      "task_id": "ariaxhan_nexus-office-1508"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": "058fbe45cf3a",
+      "repeat_index": 0,
+      "run_id": "R155",
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": "0c3350a5292a",
+      "repeat_index": 0,
+      "run_id": "R156",
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "298f9195d81b",
+      "repeat_index": 1,
+      "run_id": "R157",
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "f4ae3e5774c6",
+      "repeat_index": 1,
+      "run_id": "R158",
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    },
+    {
+      "active": false,
+      "arm": "without",
+      "legacy_hash_id": "369d8babcaf7",
+      "repeat_index": 2,
+      "run_id": "R159",
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    },
+    {
+      "active": false,
+      "arm": "with",
+      "legacy_hash_id": "0507c9c125ab",
+      "repeat_index": 2,
+      "run_id": "R160",
+      "source_ref": "ariaxhan/our4cuts#327",
+      "task_id": "ariaxhan_our4cuts-327"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R161",
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R162",
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R163",
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R164",
+      "source_ref": "ariaxhan/paper-rooms#69",
+      "task_id": "ariaxhan_paper-rooms-69"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R165",
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R166",
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R167",
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R168",
+      "source_ref": "ariaxhan/nexus-office#1498",
+      "task_id": "ariaxhan_nexus-office-1498"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R169",
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R170",
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R171",
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R172",
+      "source_ref": "ariaxhan/nexus-office#1172",
+      "task_id": "ariaxhan_nexus-office-1172"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R173",
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R174",
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R175",
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R176",
+      "source_ref": "ariaxhan/oss-contrib#7",
+      "task_id": "ariaxhan_oss-contrib-7"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R177",
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R178",
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R179",
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R180",
+      "source_ref": "ariaxhan/nexus-office#1883",
+      "task_id": "ariaxhan_nexus-office-1883"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R181",
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R182",
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R183",
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R184",
+      "source_ref": "ariaxhan/kernel-claude#299",
+      "task_id": "ariaxhan_kernel-claude-299"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R185",
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R186",
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R187",
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R188",
+      "source_ref": "ariaxhan/paper-rooms#71",
+      "task_id": "ariaxhan_paper-rooms-71"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R189",
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R190",
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R191",
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R192",
+      "source_ref": "ariaxhan/nexus-office#1601",
+      "task_id": "ariaxhan_nexus-office-1601"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R193",
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R194",
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R195",
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R196",
+      "source_ref": "ariaxhan/nexus-office#1727",
+      "task_id": "ariaxhan_nexus-office-1727"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R197",
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 1,
+      "run_id": "R198",
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    },
+    {
+      "active": true,
+      "arm": "without",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R199",
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    },
+    {
+      "active": true,
+      "arm": "with",
+      "legacy_hash_id": null,
+      "repeat_index": 2,
+      "run_id": "R200",
+      "source_ref": "ariaxhan/nexus-office#1510",
+      "task_id": "ariaxhan_nexus-office-1510"
+    }
+  ],
+  "schema": "fleet-mcp/run-id-mapping/v1"
+}

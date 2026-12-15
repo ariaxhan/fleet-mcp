@@ -1,5 +1,37 @@
 # Preregistration status, issue #33
 
+## Executable-input audit, 2026-12-15 UTC, issue #58
+
+Status: NOT FROZEN. G2 and issues #28, #29, and #32 are complete. The
+older observations below are retained as history, not current blockers.
+
+The executable task audit is `benchmark/tasks/source-recovery.json`, generated
+by `python3.12 benchmark/tasks/preflight.py --source-root
+/Users/slowember/VaultsInternal/CodingVault --output
+benchmark/tasks/source-recovery.json`. Its nonzero exit records incomplete
+inputs. One task has a recovered pre-task commit and semantic oracle validated
+against old and completed source states. The other 59 tasks are not executable.
+All 60 shared brief hashes are checked; outcome commits and their parents are
+recovery evidence, never independent correctness oracles by themselves.
+
+The remaining recovery and pre-freeze eligibility work is dispatched in
+[issue #59](https://github.com/ariaxhan/fleet-mcp/issues/59). It must preserve
+the original pool and briefs, recover safe fixtures and independent oracles,
+and obtain independent review of any deterministic eligibility amendment.
+Live login, disk offload, personal voice publication, and device acceptance
+cannot silently become code-only fixture tasks.
+
+Issue #58 also supplies a pinned isolated-store harness configuration,
+an immutable archive-ID mapping, executable statistical planning, and bounded
+synthetic numerical validation. These inputs do not establish a ready task
+pool or authorize registration. See
+`benchmark/verification/issue-58-readiness.md` for commands, limitations, and
+the fresh hash receipt. No benchmark arm or pilot was launched by this work;
+no `bench-prereg-v1` tag was created. Issue #33 retains registration and remote
+chronology ownership.
+
+## Historical observation, 2026-11-23
+
 Observed at 2026-11-23T01:12:11Z on main at `7d2744c`. Status: NOT FROZEN, gate prerequisites absent.
 This is a readiness record, not a preregistration. No `bench-prereg-v1` tag was created.
 

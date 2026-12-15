@@ -1,0 +1,207 @@
+{
+  "schema": "fleet-mcp/expected-run-dispositions/v1",
+  "effective": "pre-freeze, before any agent arm",
+  "policy": "Inactive legacy repeat slots are not scheduled and are not missing observations or data loss. Keep their original expected-run journal entries and IDs. Active confirmatory base pairs beyond selected N are not-selected-by-pilot-N; active repeats always lie in ranks1-30. Archive completeness must reconcile the frozen active schedule and these dispositions, retaining all original rows.",
+  "inactive": [
+    {
+      "run_id": "R025",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R026",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R027",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R028",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R041",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R042",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R043",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R044",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R067",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R068",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R069",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R070",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R079",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R080",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R081",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R082",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R097",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R098",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R099",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R100",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R103",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R104",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R105",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R106",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R113",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R114",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R115",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R116",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R125",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R126",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R127",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R128",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R143",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R144",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R145",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R146",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R157",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R158",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R159",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R160",
+      "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
+      "status": "never-run-inactive-prereg-input"
+    }
+  ]
+}
