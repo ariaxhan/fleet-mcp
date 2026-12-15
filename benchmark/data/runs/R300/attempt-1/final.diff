@@ -1,0 +1,345 @@
+diff --git a/_meta/context/DEBUG.md b/_meta/context/DEBUG.md
+index e8e3bb6..033a626 100644
+--- a/_meta/context/DEBUG.md
++++ b/_meta/context/DEBUG.md
+@@ -13,12 +13,12 @@ Admin uploads a custom frame PNG. Two failures, repeatedly "fixed" without stick
+ - Booth compositor (`public/v/assets/frames-v.js` compose):
+   draws photos into absolute slot rects, then `drawImage(framePNG, 0,0,1080,1920)`
+   on top. Photo shows through the transparent hole.
+-- Upload: admin-page → `/api/admin/venue-frames` (D1 /v venues) or `/api/admin/frames`
+-  (church, SVG). Server generates spec from layout preset. PNG goes to R2.
++- Upload: admin-page → `/api/admin/venue-frames` for all venues and events,
++  including church. Server generates spec from layout preset. PNG goes to R2.
+ 
+ ## Root cause (the CLASS)
+ The PNG is the ONLY variable in the alignment equation, and its dimensions are
+-NEVER validated — not client, not either server endpoint. `drawImage(png,0,0,1080,1920)`
++NEVER validated — neither client nor server at the time. `drawImage(png,0,0,1080,1920)`
+ SCALES any-size PNG to fill the canvas while photo slots stay at absolute px.
+ → Any export ≠ 1080×1920 (esp. Figma/Canva @2x = 2160×3840) → holes at wrong
+ scale/position → "nothing aligns" despite correct hole coords. Instructions give
+@@ -31,7 +31,7 @@ Second defect: uploaded frames get NO thumbnail. Picker requests `<id>-thumb.png
+ 
+ ## Fix (foolproof, single source of enforcement = server)
+ 1. NEW `functions/lib/png.js` — `readPngSize(bytes)` parses IHDR (w@16, h@20 BE).
+-2. Both upload endpoints (venue-frames.js + frames.js PNG branch): reject any PNG
++2. `functions/api/admin/venue-frames.js`: rejects any PNG
+    not exactly 1080×1920, error states the measured dims + "export at 1× not 2×".
+ 3. `admin.js`: client-side precheck (createImageBitmap) → instant specific error
+    before the upload round-trips. Mirrors the existing size-precheck pattern.
+@@ -42,4 +42,4 @@ Second defect: uploaded frames get NO thumbnail. Picker requests `<id>-thumb.png
+ - Upload a 2160×3840 PNG → rejected with "is 2160×3840, must be 1080×1920…".
+ - Upload a correct 1080×1920 PNG → appears in picker WITH a thumbnail, composes
+   with photos landing exactly inside the holes.
+-- Church SVG upload path untouched (validation only in the isPng branch).
++- Church uses the same D1/PNG pipeline at `/v/church/`.
+diff --git a/functions/api/admin/venue-frames.js b/functions/api/admin/venue-frames.js
+index df4411b..b38caea 100644
+--- a/functions/api/admin/venue-frames.js
++++ b/functions/api/admin/venue-frames.js
+@@ -3,8 +3,7 @@
+ //
+ // D1-backed per-venue (or per-event) frames for the /v booth engine. Admin-gated.
+ // The PNG overlay goes to R2 frames/<slug>/<id>.png; the zone spec is generated
+-// from the layout preset (lib/frame-spec.js). Church keeps its separate legacy
+-// customFrames flow (/api/admin/frames) — this is the converged venue engine.
++// from the layout preset (lib/frame-spec.js) for every venue and event.
+ 
+ import { json } from "../../lib/auth.js";
+ import { requireAdmin } from "../../lib/admin.js";
+@@ -15,7 +14,7 @@ import { validateFrameSize } from "../../lib/png.js";
+ const ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+ // 10 MB. A 1080×1920 transparent overlay is ~2–5 MB; 10 leaves headroom for
+ // detailed art while staying well under the Workers request-body / isolate-memory
+-// ceiling. Keep in sync with frames.js (church) and admin.js (client pre-check).
++// ceiling. Keep in sync with admin.js (client pre-check).
+ const MAX_PNG = 10 * 1024 * 1024;
+ const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+ function isPng(b) { if (!b || b.length < 8) return false; for (let i = 0; i < 8; i++) if (b[i] !== PNG_MAGIC[i]) return false; return true; }
+diff --git a/functions/api/frames/[id].js b/functions/api/frames/[id].js
+deleted file mode 100644
+index 75f7b9f..0000000
+--- a/functions/api/frames/[id].js
++++ /dev/null
+@@ -1,50 +0,0 @@
+-// GET /api/frames/<id>            → transparent PNG frame (new flow), if present
+-// GET /api/frames/<id>?layer=bg   → background SVG layer (legacy church flow)
+-// GET /api/frames/<id>?layer=fg   → foreground SVG layer (legacy church flow)
+-//
+-// Public, cached. PNG is preferred when it exists for the id; otherwise we
+-// fall back to the SVG layers. The SVG upload pipeline rejects unsafe markup,
+-// but we still send a strict CSP on SVG responses as defense in depth.
+-
+-const NO_STORE = { 'Cache-Control': 'no-store' };
+-const ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+-
+-export const onRequestGet = async ({ params, request, env }) => {
+-  const id = String(params.id || '').toLowerCase();
+-  if (!ID_RE.test(id)) {
+-    return new Response('bad id', { status: 400, headers: NO_STORE });
+-  }
+-  if (!env.MEDIA) return new Response('no storage', { status: 500, headers: NO_STORE });
+-
+-  const url = new URL(request.url);
+-  const layerParam = url.searchParams.get('layer');
+-
+-  // No explicit layer requested → prefer the PNG overlay when it exists.
+-  if (!layerParam) {
+-    const png = await env.MEDIA.get(`frames/${id}.png`);
+-    if (png) {
+-      const headers = new Headers();
+-      png.writeHttpMetadata(headers);
+-      if (!headers.get('content-type')) headers.set('content-type', 'image/png');
+-      headers.set('etag', png.httpEtag);
+-      headers.set('cache-control', 'public, max-age=60, must-revalidate');
+-      headers.set('x-content-type-options', 'nosniff');
+-      return new Response(png.body, { headers });
+-    }
+-  }
+-
+-  // SVG layer path (legacy). Defaults to bg when no/unknown layer requested.
+-  const layer = layerParam === 'fg' ? 'fg' : 'bg';
+-  const obj = await env.MEDIA.get(`frames/${id}-${layer}.svg`);
+-  if (!obj) return new Response('not found', { status: 404, headers: NO_STORE });
+-
+-  const headers = new Headers();
+-  obj.writeHttpMetadata(headers);
+-  if (!headers.get('content-type')) headers.set('content-type', 'image/svg+xml');
+-  headers.set('etag', obj.httpEtag);
+-  headers.set('cache-control', 'public, max-age=60, must-revalidate');
+-  headers.set('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; img-src data:");
+-  headers.set('x-content-type-options', 'nosniff');
+-
+-  return new Response(obj.body, { headers });
+-};
+diff --git a/functions/api/settings.js b/functions/api/settings.js
+index d150893..f162436 100644
+--- a/functions/api/settings.js
++++ b/functions/api/settings.js
+@@ -7,15 +7,7 @@
+ // ~2ms reads at the edge. Fall back to a single _settings.json object in
+ // the R2 MEDIA bucket so the endpoint works before any KV is provisioned.
+ //
+-// SettingsSchema:
+-//   {
+-//     defaultFrame:  string         // one of the frame ids
+-//     defaultTitle:  string         // empty string = use built-in default
+-//     hiddenFrames:  string[]       // frame ids to omit from the picker
+-//   }
+-
+ import { isAdmin } from '../lib/admin.js';
+-import { VENUE_RE, LEGACY_DEFAULT_VENUE } from '../lib/reserved-slugs.js';
+ import { createLogger, requestId } from '../lib/log.js';
+ 
+ const CORS = {
+@@ -27,16 +19,9 @@ const CORS = {
+ const R2_KEY = '_settings.json';
+ 
+ const DEFAULTS = {
+-  defaultFrame: 'classic',
+-  defaultTitle: '',
+-  hiddenFrames: [],
+   // Strip ids that are hidden from the public /board feed but not deleted
+   // from R2. Admin can unhide from /admin without losing the originals.
+   hiddenStrips: [],
+-  // Designer-uploaded SVG frames. Each entry references SVG blobs stored
+-  // in R2 under `frames/<id>-bg.svg` and optionally `frames/<id>-fg.svg`.
+-  // Bytes themselves never live in this JSON — only the metadata.
+-  customFrames: [],
+   // Restaurant / venue branding shown on the share page + 9:16 Stories export.
+   brandName: '',
+   brandHandle: '',              // social handle WITHOUT the leading @
+@@ -46,36 +31,7 @@ const DEFAULTS = {
+   brandLogoUrl: '',
+ };
+ 
+-const CUSTOM_ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+ const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+-// grid + strip are the original SVG layouts (kept for the church flow).
+-// hero + stagger are PNG-only preset layouts.
+-const LAYOUTS = new Set(['grid', 'strip', 'hero', 'stagger']);
+-
+-function sanitizeCustomFrame(f) {
+-  if (!f || typeof f !== 'object') return null;
+-  if (!CUSTOM_ID_RE.test(String(f.id || ''))) return null;
+-  if (!LAYOUTS.has(f.layout)) return null;
+-  const name = typeof f.name === 'string' ? f.name.trim().slice(0, 24) : '';
+-  if (!name) return null;
+-  const swatchBg = HEX_RE.test(f.swatchBg || '') ? f.swatchBg : '#0e0e0f';
+-  const swatchFg = HEX_RE.test(f.swatchFg || '') ? f.swatchFg : '#f7f5f0';
+-  // kind: 'svg' (legacy two-layer church frames) | 'png' (single transparent
+-  // overlay). Absent → 'svg' so existing entries keep rendering unchanged.
+-  const kind = f.kind === 'png' ? 'png' : 'svg';
+-  // Owning client. Absent → 'church' (all frames predating multi-tenancy).
+-  const venue = VENUE_RE.test(String(f.venue || '')) ? f.venue : LEGACY_DEFAULT_VENUE;
+-  return {
+-    id: f.id,
+-    name,
+-    layout: f.layout,
+-    swatchBg,
+-    swatchFg,
+-    kind,
+-    hasFg: kind === 'png' ? false : !!f.hasFg,
+-    venue,
+-  };
+-}
+ 
+ async function readSettings(env) {
+   // Prefer KV.
+@@ -117,11 +73,11 @@ async function writeSettings(env, next) {
+ 
+ // --- Race-safe read-modify-write of the shared _settings.json --------------
+ //
+-// Lost-update hazard: hide.js, frames.js, and PUT /api/settings all do
++// Lost-update hazard: hide.js and PUT /api/settings all do
+ // read → modify → write against the SAME _settings.json. Two concurrent admin
+ // actions each read the old blob, apply their own delta, and the second write
+ // overwrites the first with a stale full object — the first delta vanishes
+-// (e.g. hiding a strip while another tab uploads a frame drops one of them).
++// (e.g. hiding a strip while another tab saves branding drops the hide).
+ //
+ // mutateSettings serializes correctly per-store:
+ //   • R2 (env.MEDIA): real compare-and-set. We read the object + its etag,
+@@ -225,28 +181,11 @@ async function mutateSettings(env, mutator, log) {
+ 
+ function sanitize(input) {
+   const out = { ...DEFAULTS };
+-  if (input && typeof input.defaultFrame === 'string' && /^[a-z0-9_-]{1,32}$/.test(input.defaultFrame)) {
+-    out.defaultFrame = input.defaultFrame;
+-  }
+-  if (input && typeof input.defaultTitle === 'string') {
+-    out.defaultTitle = input.defaultTitle.slice(0, 24);
+-  }
+-  if (input && Array.isArray(input.hiddenFrames)) {
+-    out.hiddenFrames = input.hiddenFrames
+-      .filter((x) => typeof x === 'string' && /^[a-z0-9_-]{1,32}$/.test(x))
+-      .slice(0, 32);
+-  }
+   if (input && Array.isArray(input.hiddenStrips)) {
+     out.hiddenStrips = input.hiddenStrips
+       .filter((x) => typeof x === 'string' && /^[a-z0-9]{8,16}$/.test(x))
+       .slice(0, 5000);
+   }
+-  if (input && Array.isArray(input.customFrames)) {
+-    out.customFrames = input.customFrames
+-      .map(sanitizeCustomFrame)
+-      .filter(Boolean)
+-      .slice(0, 20);
+-  }
+   // Branding — all string, all length-bounded.
+   if (input && typeof input.brandName === 'string') {
+     out.brandName = input.brandName.trim().slice(0, 48);
+@@ -274,7 +213,7 @@ function sanitize(input) {
+   return out;
+ }
+ 
+-export { readSettings, writeSettings, mutateSettings, sanitizeCustomFrame, CUSTOM_ID_RE, HEX_RE, LAYOUTS };
++export { readSettings, writeSettings, mutateSettings };
+ 
+ export const onRequestGet = async ({ env }) => {
+   const settings = await readSettings(env);
+@@ -294,8 +233,8 @@ export const onRequestPut = async ({ request, env, data }) => {
+   catch { return text('bad json', 400); }
+ 
+   // sanitize() always fills EVERY field from DEFAULTS. Writing that whole object
+-  // would clobber fields this PUT doesn't manage — notably customFrames (owned
+-  // by /api/admin/frames) and hiddenStrips (owned by /api/admin/hide) — back to
++  // would clobber fields omitted by this PUT — notably hiddenStrips (managed
++  // by /api/admin/hide) — back to
+   // empty whenever an admin saves the settings form without re-sending them.
+   // So we build a delta: keep only the keys the request actually provided, and
+   // apply that delta to the freshest stored settings via the race-safe mutator.
+diff --git a/public/admin-page/admin.js b/public/admin-page/admin.js
+index c92987d..1ed7744 100644
+--- a/public/admin-page/admin.js
++++ b/public/admin-page/admin.js
+@@ -22,9 +22,9 @@
+  *   GET /api/board                → {items:[{id,strip,video,uploaded}],cursor,truncated}
+  *   POST /api/admin/hide?id=&action=hide|show → {ok}
+  *   POST /api/admin/delete?id=    → {ok}
+- *   GET /api/settings             → {customFrames:[{id,name,layout,swatchBg,swatchFg,kind}]}
+- *   POST /api/admin/frames        → multipart: id,name,layout,swatchBg,swatchFg,bg (file)
+- *   DELETE /api/admin/frames?id=  → {ok}
++ *   GET /api/frames?venue=<slug>   → {frames:[{id,name_en,name_ko,spec,png_url,thumb_url}]}
++ *   POST /api/admin/venue-frames  → multipart: venue,id,name,layout,bg (PNG file)
++ *   DELETE /api/admin/venue-frames?venue=<slug>&id=<frame_id> → {ok}
+  *   POST /api/admin/standby       → multipart: slug (hidden), image (file)
+  *   GET /api/admin/billing        → {subscriptions:[...],orders:[...]}
+  *   GET /api/admin/recap?venue=&lang= → HTML string
+@@ -619,8 +619,8 @@
+     }
+   }
+ 
+-  // Must match MAX_PNG in both upload endpoints (functions/api/admin/frames.js
+-  // and venue-frames.js). Catching it client-side gives an instant, specific
++  // Must match MAX_PNG in functions/api/admin/venue-frames.js.
++  // Catching it client-side gives an instant, specific
+   // reason instead of a non-JSON edge error that reads as a blank "failed".
+   const MAX_FRAME_BYTES = 10 * 1024 * 1024; // 10 MB
+ 
+@@ -887,9 +887,8 @@
+           detailLoaded["frames"] = false;
+           loadDetailFrames();
+         } else {
+-          // Surface the endpoint's real reason. The two endpoints disagree on
+-          // shape — venue-frames → JSON {error}, church → plain text — and a
+-          // platform-level failure (413 too-large, 500) is HTML. So try JSON,
++          // Surface the endpoint's JSON error. A platform-level failure
++          // (413 too-large, 500) may return text or HTML. So try JSON,
+           // fall back to raw text, then the status. Never a reasonless generic.
+           let msg = "";
+           try {
+diff --git a/scripts/check-archive-invariant.sh b/scripts/check-archive-invariant.sh
+index ca9e4d8..9ed5890 100755
+--- a/scripts/check-archive-invariant.sh
++++ b/scripts/check-archive-invariant.sh
+@@ -18,8 +18,8 @@
+ #
+ # ALLOWED locations (NOT guest media, or the sanctioned exception):
+ #   • functions/lib/archive.js          — the canonical archive-then-delete path.
+-#   • functions/api/admin/frames.js     — deletes FRAME OVERLAY assets (frames/*.png,
+-#   • functions/api/admin/venue-frames.js  *.svg), which are art, not guest photos
++#   • functions/api/admin/venue-frames.js — deletes FRAME OVERLAY PNG assets,
++#                                          which are art, not guest photos
+ #                                          (explicitly exempt per PRIV-2/PRIV-5).
+ #   • functions/api/cron/sweep.js, ONLY on the line carrying the
+ #     `INV-ARCHIVE EXCEPTION` marker — the minor 24h hard-purge.
+@@ -36,7 +36,6 @@ SCAN_DIR="$ROOT/functions"
+ # Files where a MEDIA.delete( call is sanctioned (relative to repo root).
+ ALLOWED_FILES=(
+   "functions/lib/archive.js"
+-  "functions/api/admin/frames.js"
+   "functions/api/admin/venue-frames.js"
+ )
+ 
+diff --git a/tests/settings-cas.spec.js b/tests/settings-cas.spec.js
+index cc6e965..024d1bb 100644
+--- a/tests/settings-cas.spec.js
++++ b/tests/settings-cas.spec.js
+@@ -1,6 +1,6 @@
+ import { test, expect } from '@playwright/test';
+ 
+-// Suite 2 — settings concurrency / CAS race-safety (SC0–SC3).
++// Suite 2 — settings concurrency / CAS race-safety (SC0, SC1, SC3).
+ // PROVES functions/api/settings.js mutateSettings() (R2 compare-and-set loop)
+ // keeps concurrent admin writers from losing each other's deltas. Locks the
+ // shipped fix in functions/api/settings.js + functions/api/admin/hide.js
+@@ -110,18 +110,6 @@ test('SC1b: a burst of N concurrent distinct hides ALL survive', async ({ reques
+   await Promise.all(ids.map((id) => request.post(`/api/admin/hide?id=${id}&action=show`, { headers: { cookie } })));
+ });
+ 
+-// ---------- SC2: frame cap (20) holds — structural invariant ----------
+-// The frames endpoint requires a real 1080x1920 PNG (validateFrameSize), too
+-// heavy to fabricate cheaply here, so the under-concurrency cap-push is PARTIAL
+-// (documented in report). We lock the OBSERVABLE invariant: stored customFrames
+-// never exceeds the cap of 20 — the cap the mutator authoritatively enforces.
+-
+-test('SC2: stored customFrames never exceeds the cap of 20', async ({ request }) => {
+-  const settings = await getSettings(request);
+-  expect(Array.isArray(settings.customFrames)).toBe(true);
+-  expect(settings.customFrames.length, 'customFrames cap is 20').toBeLessThanOrEqual(20);
+-});
+-
+ // ---------- SC3: a concurrent mutation never silently un-hides an existing id ----------
+ 
+ test('SC3: a concurrent unrelated hide never silently un-hides an existing id', async ({ request }) => {
