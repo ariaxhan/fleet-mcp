@@ -37,3 +37,21 @@ Scope boundary: personal-project corpus only. No TBS data, repos, issues, or MCP
 - Pilot: 10 pairs (R201-R220), pilot SD 0.4036, planning SD 0.4141 (max of all-pairs and excluding-R203), SD upper95 0.6813.
 - required_n (80% BCa power, normal shape) = 73. Registered rule `selected_n = min(50, max(30, required))` (benchmark/harness/power.py:115) freezes confirmatory N = 50 pairs (the pool cap).
 - Because 73 > 50, target_claim = UNPROVEN: the 50-pair confirmatory run is underpowered for H1 by this plan; proving it needs at least 73 pairs (a dated amendment enlarging the pool). Synthetic planning only, no "with" outcome.
+
+## Confirmatory execution record (2026-12-15 UTC)
+
+Status: EXECUTED. All 140 confirmatory runs (R221 to R360) have a terminal captured record under `benchmark/data/runs/`: 100 primary runs (50 tasks x 2 arms, the frozen N) plus 40 repeatability runs, per `benchmark/data/plan.json` (sha256 in `report/scored.json`). No stopping, expansion or exclusion on observed outcomes; run order and N followed the frozen plan. Retries and operator interruptions (all before any outcome was inspected) are in `benchmark/verification/confirmatory-deviation-R230-R232.md`.
+
+Analysis is intent-to-treat, arms as assigned (`python3.12 benchmark/harness/fleetbench.py score`, output `report/scored.json`):
+
+| Hypothesis | Result | Status |
+|---|---|---|
+| H1 total tokens | 47 scorable pairs: mean -13.7%, BCa 95% CI [-26.3%, -3.3%]; sensitivity with all 50 pairs: -13.2%, CI [-25.2%, -3.6%] | Bar (at least 20% reduction and CI excludes 0) NOT MET. Required N is 73 (pilot-planned), the cap is 50, so the preregistered effect is UNPROVEN at this N |
+| H2 wall clock | -11.6%, CI [-19.8%, -2.6%], n 50 | 15% bar NOT MET |
+| H3 state checks | +0.9%, exploratory | NOT MET |
+| H4 correctness non-inferiority | difference -6.0 pp, CI [-33.3, 22.0] | UNPROVEN (needs a larger N) |
+| H5 dead credential launches | no fault injection captured | UNPROVEN |
+| H6 recall adoption (with arm) | 22%, CI [11.5%, 36.0%] | NOT MET (adoption reported as a result) |
+| H7 sleep commands | 0 observed, upper 95% bound 5.8% | ZERO OBSERVED |
+
+Not independently verified yet: no result is published; verification by a party other than the producer is still required.

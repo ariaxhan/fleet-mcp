@@ -11,3 +11,10 @@ Root cause of every prelaunch "cache reset failed" record (R222, R224, R229, R23
 ## Addendum: relative --work path, R225 attempt-1 (2026-12-15 UTC)
 
 R225 attempt-1 failed before any agent launch: `--work` was left at its relative default, so `git worktree add` (run with cwd in the task repo) created the worktree inside the task repo instead of the checkout and the fixture overlay step raised "fixture and worktree roots must exist". No outcome was observed. The stray worktree in the task repo was removed. attempt-1 is preserved as prelaunch-failure evidence; R225 was rerun as attempt 2 with an absolute `--work`. Same class as R203 attempt-1; the sensitivity analysis excluding retried pairs covers it.
+
+## Addendum: resumed attempt, tags and interruptions (2026-12-15 UTC)
+
+- R311 and R313 (with arm) were first refused before launch because the new checkout lacked the bench-prereg-v1 and v2 tags; no agent launched, no attempt directory, no outcome. Tags fetched; both ran as attempt 1.
+- R314 attempt-1 (without arm) was killed by SIGTERM when the driver was restarted by the operator after the tag fix; no outcome was inspected. Preserved as interruption evidence; rerun as attempt 2.
+- R222 attempt-2 was killed by an operator `timeout 170` wrapper while the agent was running; no outcome was inspected. Preserved; rerun as attempt 3. R229 (attempt 2) and R231 (attempt 3) completed normally.
+- Consequence for scoring: the frozen scorer sums every attempt of a run and returns no total when any attempt has no usage events. Pairs R221/R222, R229/R230 and R231/R232 therefore appear as "missing or zero totals" in H1 (n 47 of 50 assigned). `benchmark/analysis/confirmatory/sensitivity_h1.py` reports H1 using the terminal successful attempt for all 50 pairs, labeled sensitivity. Neither changes the verdict.
