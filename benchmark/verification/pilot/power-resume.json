@@ -1,0 +1,18 @@
+{
+  "schema": "fleet-mcp.production-power-resume/v1",
+  "recorded_at": "2026-12-15T07:31:02.577254+00:00",
+  "coordinator_pid": 83152,
+  "reused_cells": 36,
+  "required_cells": 71,
+  "input_key": "dfbaa00d5d3de10faeead551d2e2c35b9d157e1545adbadf944de8f8b58f6248",
+  "durable_stdout": "/Users/slowember/Library/Application Support/fleet-mcp-archive/planning/pilot-v2/resumed-power.log",
+  "durable_output": "/Users/slowember/Library/Application Support/fleet-mcp-archive/planning/pilot-v2/power.json",
+  "unchanged_implementation_sha256": {
+    "power.py": "12096b4b65c7f7b24c0d64d9ee6c41efc598b089c855ec703f9f7f001227c023",
+    "stats.py": "6b14dc98e69e1915d3c0e245aa5e3f1fe2749ab630f36070414874134f94c0b2",
+    "parallel_power.py": "3ae6f386a2546acfb4099939bb70328871af055a6664cf0e3bdb7622f901b39e"
+  },
+  "prior_orphan_stopped_before_resume": true,
+  "benchmark_arms_launched": 0,
+  "resume_rule": "Same registered grid, seed, trials, bootstrap count and actual pilot input; output path changed only."
+}

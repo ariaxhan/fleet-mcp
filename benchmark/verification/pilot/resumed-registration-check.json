@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-15T07:42:46.380948+00:00",
+  "remote_tags": {
+    "bench-prereg-v1": {
+      "tag": "b7fe4ba6e670f3304e923841c9ff826fa20a7cd2",
+      "commit": "de040a1938d1040a07aa15f66ce880d89375721f"
+    },
+    "bench-prereg-v2": {
+      "tag": "e9b8bd9deda746ee73be3919bda4a134c95d06fa",
+      "commit": "f760eced45e66c9bcacd94003063fa1d1bfa036b"
+    }
+  },
+  "command": "git ls-remote --tags origin bench-prereg*",
+  "rfc3161_verify": {
+    "openssl": "/opt/homebrew/opt/openssl/bin/openssl",
+    "v1": "Verification: OK",
+    "v2": "Verification: OK"
+  },
+  "benchmark_arms_launched": 0
+}
