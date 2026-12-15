@@ -9,3 +9,4 @@
 {"run_id": "R212", "attempt": 1, "phase": "pilot", "record": "benchmark/data/runs/R212/attempt-1/record.json", "exit_code": 0, "ready_for_scoring": true, "captured_at": "2026-12-15T06:09:54Z"}
 {"run_id": "R213", "attempt": 1, "phase": "pilot", "record": "benchmark/data/runs/R213/attempt-1/record.json", "exit_code": 0, "ready_for_scoring": true, "captured_at": "2026-12-15T06:10:43Z"}
 {"run_id": "R214", "attempt": 1, "phase": "pilot", "record": "benchmark/data/runs/R214/attempt-1/record.json", "exit_code": 0, "ready_for_scoring": true, "captured_at": "2026-12-15T06:11:47Z"}
+{"run_id": "R209", "attempt": 1, "phase": "pilot", "record": "benchmark/data/runs/R209/attempt-1/record.json", "exit_code": 0, "ready_for_scoring": true, "captured_at": "2026-12-15T06:12:50Z"}
