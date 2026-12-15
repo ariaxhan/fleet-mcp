@@ -1,0 +1,21 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "migrations/0037_venue_order_notes.sql",
+   "sha256": "664494ba4ca456834d4eb56603d62ca5bd616be1c3910dddce363c7e37c85d4f",
+   "size": 122
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/venue-order.test.mjs",
+   "sha256": "85b4beeb02a02de22dafb42fa79b78cc4a24a46a515958fadc71fd303f7fd919",
+   "size": 3265
+  }
+ ]
+}
