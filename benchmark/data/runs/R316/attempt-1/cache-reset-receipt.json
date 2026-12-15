@@ -1,0 +1,31 @@
+{
+ "applicable": true,
+ "at": "2026-12-15T11:50:23.760336+00:00",
+ "kv_entries": 0,
+ "namespace": "isolated-local-R316",
+ "raw": {
+  "at": "2026-12-15T11:50:23.757Z",
+  "connection_file": "/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/benchmark/work/stores/R316/connection.json",
+  "d1_content_counts": {
+   "blobs": 0,
+   "cache_leases": 0,
+   "computed_results": 0,
+   "resources": 0,
+   "verification_runs": 0,
+   "versions": 0
+  },
+  "isolation": "dedicated Wrangler D1/KV/R2/DO persist directory per run",
+  "kv_entries": 0,
+  "kv_list": [],
+  "mcp_url": "http://127.0.0.1:8788/mcp",
+  "namespace": "isolated-local-R316",
+  "r2_storage_files": [],
+  "render_entries": 0,
+  "render_storage_files": [],
+  "run_id": "R316",
+  "schema": "fleet-mcp/cold-reset/v1",
+  "verify_entries": 0
+ },
+ "render_entries": 0,
+ "verify_entries": 0
+}
