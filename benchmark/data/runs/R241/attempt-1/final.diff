@@ -1,0 +1,41 @@
+diff --git a/src/page-sections/Restaurants.astro b/src/page-sections/Restaurants.astro
+index 7bb17a4..86b0220 100644
+--- a/src/page-sections/Restaurants.astro
++++ b/src/page-sections/Restaurants.astro
+@@ -118,7 +118,14 @@ const kitImg = ["/assets/kit-basic.jpg", "/assets/kit-premium.jpg"];
+       </div>
+       <div class="pzhw">
+         {c.pricing.kits.map((kit, i) => (
+-          <div class="hw"><img class="hwimg" src={kitImg[i]} alt={kit.name} loading="lazy" width="150" height="190" /><div class="hwtxt"><h4>{kit.name}</h4><p>{kit.desc}</p></div><div class="hwp">{kit.price}</div></div>
++          <div class="hw">
++            <img class="hwimg" src={kitImg[i]} alt={kit.name} loading="lazy" width="600" height="380" />
++            <div class="hwtxt">
++              <h4>{kit.name}</h4>
++              <p>{kit.desc}</p>
++              <div class="hwp">{kit.price}</div>
++            </div>
++          </div>
+         ))}
+       </div>
+ 
+diff --git a/src/styles/site.css b/src/styles/site.css
+index bcc64b4..6a8eb30 100644
+--- a/src/styles/site.css
++++ b/src/styles/site.css
+@@ -625,12 +625,12 @@ footer.ft .bottom { max-width: 1180px; margin: 32px auto 0; padding: 22px 40px 0
+ .pzt ul li .icn { width: 18px; height: 18px; flex: none; color: var(--color-sage-check); margin-top: 1px; }
+ .pzt .btn { margin-top: 22px; width: 100%; justify-content: center; }
+ .pzhw { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; }
+-.pzhw .hw { background: #fff; border: 1px solid var(--color-hairline); border-radius: 16px; padding: 20px 22px; display: flex; gap: 18px; align-items: center; justify-content: space-between; box-shadow: var(--shadow-card); }
+-.pzhw .hw .hwimg { flex: none; width: 150px; height: 190px; object-fit: cover; border-radius: 12px; background: var(--color-cream); border: 1px solid var(--color-hairline); }
+-.pzhw .hw .hwtxt { flex: 1; min-width: 0; }
++.pzhw .hw { background: #fff; border: 1px solid var(--color-hairline); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
++.pzhw .hw .hwimg { display: block; width: 100%; height: 380px; object-fit: contain; background: var(--color-cream); border-bottom: 1px solid var(--color-hairline); }
++.pzhw .hw .hwtxt { padding: 20px 22px; }
+ .pzhw .hw h4 { font-size: 18px; font-weight: 800; color: var(--color-slate); letter-spacing: -.3px; }
+ .pzhw .hw p { font-size: 13.5px; line-height: 1.55; color: var(--color-ink-3); margin-top: 6px; }
+-.pzhw .hw .hwp { font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--color-coral); white-space: nowrap; }
++.pzhw .hw .hwp { margin-top: 16px; font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--color-coral); white-space: nowrap; }
+ .pz-foot { max-width: 680px; margin: 42px auto 0; text-align: center; font-size: 14px; line-height: 1.65; color: var(--color-ink-3); }
+ .pz-foot a { color: var(--color-coral); font-weight: 700; }
+ 
