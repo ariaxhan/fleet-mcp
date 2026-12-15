@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T06:10:43.329499+00:00",
+ "correct": true,
+ "duration_s": 0.11907662497833371,
+ "exit_code": 0,
+ "output_cap_bytes": 20000000,
+ "run_id": "R213",
+ "status": "passed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 27,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "9d7d812cc54211f106a3c5d67f7274d52e797fa5b8b5d33bf6d7d99f20a56a3b",
+ "stdout_tail": "PASS skills/build/SKILL.md\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_14.py"
+ ]
+}

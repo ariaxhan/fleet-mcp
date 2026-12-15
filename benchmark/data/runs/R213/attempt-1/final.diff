@@ -1,0 +1,97 @@
+diff --git a/commands/ingest.md b/commands/ingest.md
+index d934e65..77070bb 100644
+--- a/commands/ingest.md
++++ b/commands/ingest.md
+@@ -2,7 +2,7 @@
+ name: kernel:ingest
+ description: "Guided entry point. Research → classify → scope → execute. Human confirms each phase. Triggers: start, begin, do, implement, build, fix, create."
+ user-invocable: true
+-allowed-tools: Read, Bash, Grep, Glob, Task, WebSearch, WebFetch
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, WebSearch, WebFetch
+ ---
+ 
+ <command id="ingest">
+@@ -38,10 +38,17 @@ Workflow steps guide the phase sequence. Human confirms at each step (ingest mod
+ <branch after="classify">
+   IF familiar AND tier_likely_1 → skip to step 3 (scope), mark research="skipped (familiar)"
+   IF unfamiliar OR complex → proceed to step 2 (research)
+-  ALWAYS: check _meta/research/ cache regardless (cache != full research)
++  ALWAYS: check _meta/research/ for prior work and _meta/cache/research/ for fresh query results regardless (cache != full research)
+ </branch>
+ 
+ <step id="2_research" mandatory="true">
++Follow `skills/build/SKILL.md` → RESEARCH CACHE before every web search:
++reuse normalized exact-query matches only while age < TTL (7 days for patterns,
++30 days for framework docs). Ignore stale/invalid entries; on a miss or empty
++cache, search normally and save successful results with query/date/ttl frontmatter
++in `_meta/cache/research/` (create on first write). Return cached findings and
++sources on hits without re-searching. Keep `_meta/research/` as task research.
++
+ <substeps>
+ 1. Check existing: ls _meta/research/, agentdb query
+ 2. anti_patterns FIRST: "{tech} not working", "{tech} gotchas"
+diff --git a/skills/build/SKILL.md b/skills/build/SKILL.md
+index 9c68844..e733504 100644
+--- a/skills/build/SKILL.md
++++ b/skills/build/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: build
+ description: "Solution exploration and implementation. Generate 2-3 approaches, pick simplest. Never implement first idea. Triggers: build, implement, create, feature, add."
+-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, WebSearch, WebFetch
+ ---
+ 
+ # PURPOSE
+@@ -27,6 +27,51 @@ DONE-WHEN: [How do we know it's complete?]
+ 
+ ---
+ 
++# RESEARCH CACHE (BEFORE WEB SEARCH)
++
++For each research query, check `_meta/cache/research/*.md` before searching.
++Start with exact matches: trim, lowercase, and collapse whitespace in both the
++query and cached `query`. Preserve framework/version and other query terms;
++do not reuse results merely because they mention the same domain. Embeddings
++and broader semantic matching are deferred.
++
++1. Read matching files' frontmatter and body. `ttl` is an integer number of days:
++   **7 for patterns/anti-patterns**, **30 for framework documentation**. Use 7
++   for mixed or unclassified research.
++2. A hit requires a nonempty result, valid metadata, and
++   `0 <= now_utc - date < ttl * 24 hours`. Also cap freshness at the query's
++   applicable 7/30-day limit. Ignore expired entries (including exactly at TTL),
++   future/invalid dates, and missing or invalid metadata. If multiple fresh
++   matches exist, use the newest.
++3. On a hit, return the cached findings and source URLs without web search for
++   that query. Do not refresh its date just because it was read. Continue the
++   normal research order: anti-patterns first, then solutions and built-ins.
++4. On a miss (including a missing/empty directory), research normally. After a
++   successful search, `mkdir -p _meta/cache/research` and write a Markdown file
++   with the actual query, UTC retrieval timestamp, TTL, findings, and source URLs.
++   Use a unique filename, or replace the matching stale entry; filenames are
++   not cache keys. Do not cache failures or empty results. Cache read/write
++   failures must not block normal research or returning successful results.
++
++Cache file format (replace placeholders with actual values; quote YAML strings):
++
++```markdown
++---
++query: "{research query}"
++date: "{UTC ISO 8601 retrieval timestamp, e.g. 2026-12-14T12:00:00Z}"
++ttl: 7
++---
++## Findings
++{research results}
++## Sources
++- {source URL}
++```
++
++Continue writing task-specific research to `_meta/research/{topic}.md` whether
++findings came from cache or search; the cache stores reusable query results.
++
++---
++
+ # SOLUTION EXPLORATION (NEVER SKIP)
+ 
+ **Rule: Generate 2-3 approaches minimum. Never implement first idea.**
