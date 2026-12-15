@@ -1,0 +1,25 @@
+{
+  "schema": "fleet-mcp.production-power-launch/v1",
+  "recorded_at": "2026-12-15T06:30:27.078286+00:00",
+  "command": [
+    "python3.12",
+    "benchmark/harness/parallel_power.py",
+    "--pilot",
+    "benchmark/analysis/pilot/token-log-ratios.json",
+    "--checkpoint-dir",
+    "/Users/slowember/Library/Application Support/fleet-mcp-archive/planning/pilot-v2",
+    "--output",
+    "benchmark/analysis/pilot/power.json",
+    "--workers",
+    "18",
+    "--planning-sd",
+    "0.41411422121445185",
+    "--planning-sd-source",
+    "benchmark/analysis/pilot/variance.json: max(tokens.all_pairs.sd,tokens.excluding_R203.sd); interpretation power-interpretation-2026-12-15.md"
+  ],
+  "input_key": "dfbaa00d5d3de10faeead551d2e2c35b9d157e1545adbadf944de8f8b58f6248",
+  "source_head": "b228634f0b84ad0e0d37a3c2396eb3689400e5db",
+  "execution_session": 49200,
+  "status": "running, no N claimed",
+  "resume": "Use the same command and implementation bytes. Completed per-N checkpoints are reused by exact input key. Never launch a duplicate coordinator while this one is running."
+}
