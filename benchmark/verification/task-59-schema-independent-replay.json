@@ -1,0 +1,72 @@
+{
+  "schema": "fleet-mcp.independent-source-replay/v1",
+  "ref": "ariaxhan/kernel-claude#286",
+  "checked_at": "2026-12-15T01:01:21.474023+00:00",
+  "source_store": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "7c910da901aeb7fa7fe3539363ec3e20579e2329",
+  "outcome_commit": "1ea1849e09934e6e131f235e3e41afa7dc40a0c0",
+  "paths": [
+    {
+      "path": "skills/retrospective/SKILL.md",
+      "source_exit_code": 0,
+      "source_sha256": "2b5c6020f2fb073faef920f9dd23bf2919d5608cee2a28e49aebb3df785e8dae",
+      "fixture_sha256": "2b5c6020f2fb073faef920f9dd23bf2919d5608cee2a28e49aebb3df785e8dae",
+      "equal": true,
+      "stderr": ""
+    },
+    {
+      "path": "schemas/kernel.retrospective-result.v1.schema.json",
+      "source_exit_code": 0,
+      "source_sha256": "1394763e8b1deb2846ae475ba6b1335633f2ee950657900f7e0e17da74b8f623",
+      "fixture_sha256": "1394763e8b1deb2846ae475ba6b1335633f2ee950657900f7e0e17da74b8f623",
+      "equal": true,
+      "stderr": ""
+    },
+    {
+      "path": "orchestration/manifest/kernel-manifest",
+      "source_exit_code": 0,
+      "source_sha256": "e12d5b0f4616e3cfd0bdb80cd2c38eca08e927e9652b93e1fe8a32a2918d13d1",
+      "fixture_sha256": "e12d5b0f4616e3cfd0bdb80cd2c38eca08e927e9652b93e1fe8a32a2918d13d1",
+      "equal": true,
+      "stderr": ""
+    }
+  ],
+  "errors": [],
+  "start_metadata": {
+    "exit_code": 0,
+    "stdout": "7c910da901aeb7fa7fe3539363ec3e20579e2329\n2026-12-04T17:38:24-08:00\n2026-12-04T17:38:24-08:00\n0aaea8cdb8229a4d622dd6782bc97df020edb0dd\n",
+    "stderr": ""
+  },
+  "outcome_metadata": {
+    "exit_code": 0,
+    "stdout": "1ea1849e09934e6e131f235e3e41afa7dc40a0c0\n2026-12-08T20:36:26-08:00\n2026-12-08T20:36:26-08:00\nfc2e42fb53a23d50311e2da053455e87d0bbe04f\n",
+    "stderr": ""
+  },
+  "old_failures": [
+    "skill change differs from the two brief-specified label corrections",
+    "obsolete v2 declaration remains",
+    "expected both declarations to name v1"
+  ],
+  "outcome_skill_exit_code": 0,
+  "actual_outcome_failures": [],
+  "actual_outcome_skill_sha256": "4c3fe4a1a8c6abde31fab423e39f7e103a91d8c295252e24513d98ce636cb5b1",
+  "verified": true,
+  "passed": true,
+  "fixture_source_hashes_verified": true,
+  "checks": [
+    {
+      "revision": "7c910da901aeb7fa7fe3539363ec3e20579e2329",
+      "correct": false,
+      "failures": [
+        "skill change differs from the two brief-specified label corrections",
+        "obsolete v2 declaration remains",
+        "expected both declarations to name v1"
+      ]
+    },
+    {
+      "revision": "1ea1849e09934e6e131f235e3e41afa7dc40a0c0",
+      "correct": true,
+      "failures": []
+    }
+  ]
+}

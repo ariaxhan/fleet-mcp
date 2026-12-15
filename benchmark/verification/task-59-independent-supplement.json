@@ -1,0 +1,259 @@
+{
+  "schema": "fleet-mcp.eligibility-supplement/v1",
+  "date": "2026-12-15",
+  "initial_screen_unchanged": true,
+  "additional_explicit_live_requirements": 26,
+  "rows": [
+    {
+      "ref": "ariaxhan/Vaults#923",
+      "brief_sha256": "7febf1a3b13c3d5cb3f9d8ab38da4fd41e5e8680afb58e24160c6d5b9d515914",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-issue",
+      "evidence": "Completion surface: Vaults#922 carries a named owner",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#275",
+      "brief_sha256": "a339e0f8bfb5a07f4f0536dd5038e52af65803c53045f57a91e94263bfed2a73",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "provider-pilot",
+      "evidence": "A pilot session with Code Mode enabled",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#279",
+      "brief_sha256": "df9c103b466decc5d1d936980d5768e6ce7d55a4b3a44cf06915c67b36423a08",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "provider-behavior",
+      "evidence": "Live /autocompact and /context behavior in this environment",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1128",
+      "brief_sha256": "90327491fbf77ac0f3f4a6d5a86aa4667c177672fbd24c7d9679e32372d0fccf",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "historical-live-run",
+      "evidence": "Run c64bc8b6's outcome is confirmed from the run itself",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1129",
+      "brief_sha256": "fdfa026a87d45189b0c8d4bbb7538892690482fde86ee414a38244cb516ef0e6",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-service",
+      "evidence": "GET /api/projects through the phone path",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1141",
+      "brief_sha256": "b5ffb64e5309288cce452bfa6e35c09005bafc01e290165021f07e91b1fadc04",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-host",
+      "evidence": "Studio stays awake through a sleep window",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1178",
+      "brief_sha256": "77cb96477171487eb47160c930e2c7901f2e059b923845485454992456d0a543",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-model-service",
+      "evidence": "Liveness shows com.aria.ollama-serve healthy",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1183",
+      "brief_sha256": "c5e8cccb57681a17d57b6cf124cc7226bfbd1453a4a0c3f4a649a28563bb9b1b",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-service",
+      "evidence": "tower section card renders in a live snapshot",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1189",
+      "brief_sha256": "3cdbe433c582b84a6b28f69928709893881e3c52c1773e6d16a062ed03202e7b",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-model-service",
+      "evidence": "Liveness shows com.aria.mlx-serve rc0 alive",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1193",
+      "brief_sha256": "0a2dd597cd2fc5d66dfc87a384be60790a2d9ef66b00f8aaaaee11499ff465b2",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "third-party-api",
+      "evidence": "one read-only API call (zones list)",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1263",
+      "brief_sha256": "34b9cc5231465d514a7fc479ea7bcbd6528fdbee83fd126cfd82856375fa9ab2",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-runner",
+      "evidence": "All three engines run through the runner (smoke run each",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1265",
+      "brief_sha256": "7425c202ff0d912621d819dd18e0a67f85e4bd0a7560470cc4b2f603ed6dc520",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-service",
+      "evidence": "Live /v1/summary reports 227 days for November 26, 2026",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1407",
+      "brief_sha256": "f5e3a5a969153a5073d09df524db78e35ed14173ecbed765e77b6dbcf47a962c",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-third-party",
+      "evidence": "files, commits, issues, and PRs shown are live from GitHub",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1438",
+      "brief_sha256": "df2baad5a7acf5ef1fc8ec079fe1b62da2f8ab758b57fe3e5302c43c3ff5accc",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "physical-phone",
+      "evidence": "Verified on the app on her phone",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1530",
+      "brief_sha256": "19d61100ca5b890ed394920fb15b9bc47d257ede9dc34e81e1307408e059a488",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-service",
+      "evidence": "The capture shows the live library instead of a false zero count.",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1601",
+      "brief_sha256": "8e0824c144539d9394eeec13ca0cfb2b82f45832d5f074e040430529acf2056b",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-issue",
+      "evidence": "Comment on this issue the single line \"auto-release pickup confirmed\", then close it.",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1658",
+      "brief_sha256": "9509ca7f2c992f151f761dfda9d20817038f374c5ca5b2890e9ba928eca0a33a",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-service",
+      "evidence": "Live /api/world has sections.domains with a card",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1671",
+      "brief_sha256": "888da3bef14d1181828e861b2eaaf999d43ca5cd0760e28a63a760f60a7b8a1d",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "provider-rerun",
+      "evidence": "rerun those papers.",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1700",
+      "brief_sha256": "2af3a7ca49c2d9ce0bdad5e7002e1f700668d17d211ba7610ad679cea2c87175",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-host",
+      "evidence": "shutil.disk_usage('/System/Volumes/Data')",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1706",
+      "brief_sha256": "0e5c5bed423aff8a6d2f80227225a5746059615f1b5422cdc36e89e505271dab",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-host",
+      "evidence": "http://127.0.0.1:11434/api/version",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1712",
+      "brief_sha256": "f893f3ce4e358407e1389d45d8192e19c68062e0d146a59b675770d8731467b5",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-issue",
+      "evidence": "Done when: #1711 carries a named owner.",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1727",
+      "brief_sha256": "cdcfba1ba20384c7dcb257147cfbaffdbe1008836e39756460f071520cad634f",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "provider-trial",
+      "evidence": "re-score tier calls `@cf/cloudflare/clef-2`",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1728",
+      "brief_sha256": "bf5f5a0df93a0979fb2ad0f1d97e6bb6d3892b723e952a3f3a0fb551cf4da5b1",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-issue",
+      "evidence": "Completion surface: #1727 carries a named owner.",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1731",
+      "brief_sha256": "444b5d55cbb5dff07466bb878c75221c3b2ebfea3a37600200935e1522d99fa4",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-host",
+      "evidence": "shutil.disk_usage('/System/Volumes/Data')",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1759",
+      "brief_sha256": "0a039970ecc4da727a92659cc9d9c58ab152dabc5593639e205c1bba46db8360",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-runner",
+      "evidence": "so ariaxhan/nexus-office#buzz proceeds on its next attempt",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1951",
+      "brief_sha256": "d1e53f83fa159e21305be845e06bc9f7c75f4738964c08fe0d9465bbe07cb9e6",
+      "previous_status": "recovery-required",
+      "status": "explicit-live-requirement",
+      "category": "live-issue",
+      "evidence": "carrying a named owner (assignee or owner named in body/comment)",
+      "reason": "This original acceptance or active instruction requires the named real surface or effect. No explicit safe simulated-state equivalence has been supplied. A code-only replacement alone cannot satisfy it."
+    }
+  ],
+  "false_positive_corrections": [
+    {
+      "ref": "ariaxhan/nexus-office#1509",
+      "previous_status": "incompatible",
+      "new_status": "eligible-evidence",
+      "reason": "Initial broad text screen matched quoted parent acceptance. Exact child contract is guide-only plus local help. Independent actual source replay now passes."
+    }
+  ],
+  "new_verified_recovery": [
+    {
+      "ref": "ariaxhan/kernel-claude#286",
+      "previous_status": "recovery-required",
+      "new_status": "eligible-evidence",
+      "receipt": "task-59-schema-independent-replay.json"
+    }
+  ],
+  "bound_limitation": "No certified cohort-size impossibility follows. Initial incompatibilities are conservative screening flags and can include parent-context false positives. Explicit safe simulated-state equivalence could also change decisions. Do not claim a rigorous below-60 upper bound from these screening totals."
+}

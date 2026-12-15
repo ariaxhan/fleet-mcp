@@ -1,0 +1,50 @@
+{
+  "schema": "fleet-mcp.eligibility-rule/v1",
+  "amendment_date": "2026-12-15",
+  "status": "pre-freeze-rule-only-not-registration",
+  "seed": 20261212,
+  "required_pool_size": 60,
+  "original_candidates_sha256": "d2b85df7b4d7a653f5c8f467c35e82696da4157b049013c93876729ee3d473a8",
+  "original_pool_sha256": "8117f1699cadaaca491ecb1b420848487bea91e12136a3f0d999e417ad862437",
+  "classification_path": "benchmark/verification/task-59-independent-finalized-classifications.json",
+  "classification_sha256": "3c822bca26668b54252c9598bb4528dd5c03ea2a1eb32344a2cfda852e08ef01",
+  "rule": [
+    "Exact original brief must remain fully satisfiable in isolated personal-project inputs.",
+    "Require immutable pre-task state provenance; outcome parent alone is insufficient.",
+    "Require hashed fixtures, explicitly new arm-shared clean memory, and treatment corpus containing only pre-task material.",
+    "Require independent semantic oracle with observed old-fails and actual completed outcome-passes; outcomes are candidate solutions, never expected bytes.",
+    "Exclude exact live effects unless safe simulated-state equivalence preserves every acceptance clause and is independently reviewed. Never replay destructive, identity-sensitive, physical-device or personal voice operations.",
+    "Exclude any corpus-boundary incompatible candidate from either arm; preserve original audit bytes without serving them.",
+    "Apply these criteria to every original candidate before using the unchanged stratified draw seed and allocation. No arm-effect data enters eligibility.",
+    "Refuse fewer than 60 qualified candidates. No replacement pool becomes active until independent review of its exact rows and hashes."
+  ],
+  "verified_recoveries": {
+    "ariaxhan/oss-contrib#7": {
+      "path": "benchmark/verification/task-59-records-independent-replay.json",
+      "sha256": "ae42811fb4855d38b32a8c5b1b309e347625f000b0b9f84779dcc9c0d8d9324f",
+      "reviewed_files": {
+        "benchmark/tasks/manifests/ariaxhan_oss-contrib-7.json": "07884e254429d18929ac8a6b35bef38a5f2c7d8b78a4421f56dd8fe6e0552dc6",
+        "benchmark/tasks/verifiers/records_index.py": "01453b1238316fb6019b7134cb41e418a3035dbc667e7e66fc240455978da228"
+      }
+    },
+    "ariaxhan/kernel-claude#286": {
+      "path": "benchmark/verification/task-59-schema-independent-replay.json",
+      "sha256": "200bd5eba917c4d2cef88ef94755ce2ff7332d8be0ba85022d9700e6fd8033d1",
+      "reviewed_files": {
+        "benchmark/tasks/manifests/ariaxhan_kernel-claude-286.json": "a475d8d09e33bf7b46636994f697e5d054bc2a76483f7d1e9ec8f506f3913098",
+        "benchmark/tasks/verifiers/retrospective_schema.py": "63cc3a93255ba33283f55e74f00e9958f7d00d2de02f71f61cb2c623a50148c8"
+      }
+    },
+    "ariaxhan/nexus-office#1509": {
+      "path": "benchmark/verification/task-59-docs-independent-replay.json",
+      "sha256": "2b95f0e2c5cce32fb04f1c8fe98395fadda05c9ab5b0229b8f80aa3381c89bea",
+      "reviewed_files": {
+        "benchmark/tasks/manifests/ariaxhan_nexus-office-1509.json": "ad80bdaa347ce35802442e01b8baa4c89f9bd23d6784980d7f80dd93d958bc5f",
+        "benchmark/tasks/verifiers/epic_planner_docs.py": "8a9ac4ae24427ed53311ced230258b6a3a14549293d15b7854d09b35ab2e2d5f"
+      }
+    }
+  },
+  "unreviewed_recoveries_are_ineligible": true,
+  "agent_arms_authorized": false,
+  "freeze_authorized": false
+}

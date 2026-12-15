@@ -1,0 +1,65 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "task": "ariaxhan/nexus-office#1509",
+  "date_utc": "2026-12-15",
+  "start_commit": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904",
+  "outcome_commit": "65783ea348b5e80d4489c12849e10df8e712fc10",
+  "old": {
+    "status": "fail",
+    "failures": [
+      "docs/epic-planner.md missing"
+    ]
+  },
+  "new": {
+    "status": "pass",
+    "failures": []
+  },
+  "validation_method": "Copy immutable fixture to temporary directory, insert completed guide solely as candidate output, run independent semantic oracle. No completed guide bytes used as expected output or included in input/corpus. Oracle derives command names from pinned epic.py AST and checks public schema, rubric, ownership, prerequisite, structural-validation distinction, fresh-execution distinction, publication preservation and recovery concepts. Exact required help command runs with fresh HOME and RUNNER_HOME, no user site and no bytecode writes.",
+  "agent_arms_started": 0,
+  "live_effects": false,
+  "limitation": "A semantic documentation check cannot prove all prose true. Independent pool review must inspect brief/oracle alignment before registration.",
+  "local_shadow": {
+    "eligible": false,
+    "reason": "No existing failing isolated documented acceptance test existed before recovery edits. Historical recovery requires immutable source provenance; comparison cannot replace it."
+  },
+  "hashes": {
+    "fixtures_sha256": "4e933543df234242f2e80832d9a58f021d38f3c54d546db01a5328d7ed09cd03",
+    "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+    "treatment_corpus_sha256": "bdda03acaf25ce4f2c55bdd857fd7868ccb4288acd17d186145867bb6c5c3de1",
+    "brief_sha256": "813c9c48e29f1800a878551109355969069b052176397517241d72cbf3ccbb52"
+  },
+  "provenance": {
+    "method": "Pinned mechanism commit immediately before coordinator delivery commit. Delivery record independently records execution of child issue #1509 and inclusion of generated guide; guide is absent from mechanism tree. Later outcome parent already includes original child result and is deliberately rejected.",
+    "outcome_commit": "65783ea348b5e80d4489c12849e10df8e712fc10",
+    "delivery_commit": "fd01d4511d234c11ce75b087438fe55f37fcf63c",
+    "delivery_parent": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904",
+    "delivery_record_blob_sha256": "866f245a4d91e272edd303ff891666d38a556bf883edf59779a63d788433cb54",
+    "requirements_blob_sha256": "9629956923bc779c4c56f2b5d165b2ca00baad092db9a90accfcd31c9a83af56",
+    "external_dependency": {
+      "repo": "ariaxhan/runner-sdk",
+      "commit": "7f5d4f0cbe3ec65768dabf4d1c7412e1c0aba4f4",
+      "source": "requirements-runtime.in immutable git pin",
+      "fixture": "runner_sdk Python files only from pinned GitHub archive"
+    },
+    "fixture_selection": "All non-test runner Python and JSON files plus requirements from start commit, all runner_sdk Python files from required pin. No outcome guide or delivery record in fixtures or corpus.",
+    "outcome_is_not_oracle": true
+  },
+  "command_mutation_regressions": {
+    "command": "python3 -m unittest discover -s benchmark/tasks -p test_epic_planner_docs.py",
+    "passed": true,
+    "valid_cases": [
+      "prompt with shell redirection",
+      "validate FILE",
+      "publish FILE"
+    ],
+    "rejected_cases": [
+      "unknown publish flag",
+      "missing validate positional argument",
+      "extra prompt positional argument",
+      "nonexistent resume flag",
+      "unknown command",
+      "unknown flag after shell redirection target"
+    ],
+    "mechanism": "Argparse declarations reconstructed from immutable source AST. Effect command functions are never called."
+  }
+}

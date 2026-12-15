@@ -52,8 +52,7 @@ def largest_remainder(total, weights, floor=0):
         alloc[k] += 1
     return alloc
 
-def main():
-    cand = json.loads((ROOT / "benchmark/tasks/candidates.json").read_text())
+def build(cand, candidates_sha256=None):
     cs = sorted(cand["candidates"], key=lambda c: c["ref"])
     for c in cs: c["waste_class"] = waste_class(c)
     rng = random.Random(SEED)
@@ -89,11 +88,19 @@ def main():
                          "brief_sha256": c["brief_sha256"], "verifiable_outcome": c["outcome_note"],
                          "attempt_outcomes": c["attempt_outcomes"]})
     out = {"schema": "fleet-mcp.task-pool/v1", "seed": SEED, "rng": "python random.Random (Mersenne Twister), Python 3.12",
-           "candidates_sha256": hashlib.sha256((ROOT / "benchmark/tasks/candidates.json").read_bytes()).hexdigest(),
+           "candidates_sha256": candidates_sha256 or hashlib.sha256((ROOT / "benchmark/tasks/candidates.json").read_bytes()).hexdigest(),
            "rule": __doc__, "pool_size": POOL, "pilot_size": PILOT, "confirmatory_size": POOL - PILOT,
            "population_by_class": sizes, "pool_by_class": alloc, "pilot_by_class": pilot_alloc,
            "n_candidates": len(cs), "tasks": rows}
-    (ROOT / "benchmark/tasks/pool.json").write_text(json.dumps(out, indent=1) + "\n")
-    print("population", sizes, "pool", alloc, "pilot", pilot_alloc)
+    return out
 
-main()
+
+def main():
+    cand = json.loads((ROOT / "benchmark/tasks/candidates.json").read_text())
+    out = build(cand)
+    (ROOT / "benchmark/tasks/pool.json").write_text(json.dumps(out, indent=1) + "\n")
+    print("population", out["population_by_class"], "pool", out["pool_by_class"], "pilot", out["pilot_by_class"])
+
+
+if __name__ == "__main__":
+    main()

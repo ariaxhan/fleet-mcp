@@ -36,11 +36,11 @@ def git(repo, *args):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def audit(root=ROOT, source_root=None):
+def audit(root=ROOT, source_root=None, tasks=None):
     pool_path = root / 'benchmark/tasks/pool.json'
     pool = json.loads(pool_path.read_text())
     rows = []
-    for task in pool['tasks']:
+    for task in pool['tasks'] if tasks is None else tasks:
         brief_path = root / task['brief_file']
         brief_ok = brief_path.is_file() and digest(brief_path) == task['brief_sha256']
         task_id = task['ref'].replace('/', '_').replace('#', '-')

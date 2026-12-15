@@ -1,0 +1,6 @@
+claude-agent-sdk==0.2.152
+mlx-audio==0.4.4
+soundfile==0.13.1
+mlx-whisper==0.4.3
+pillow==13.0.0
+runner-sdk @ git+https://github.com/ariaxhan/runner-sdk.git@7f5d4f0cbe3ec65768dabf4d1c7412e1c0aba4f4

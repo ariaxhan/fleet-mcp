@@ -1,0 +1,380 @@
+{
+  "schema": "fleet-mcp.independent-source-replay/v1",
+  "ref": "ariaxhan/nexus-office#1509",
+  "checked_at": "2026-12-15T01:02:33.749065+00:00",
+  "source_store": "/Users/slowember/Library/Application Support/runner/attempts/2549-1797296177/siblings/nexus-office/checkout",
+  "start_commit": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904",
+  "outcome_commit": "65783ea348b5e80d4489c12849e10df8e712fc10",
+  "fixture_paths": [
+    {
+      "path": "requirements-runtime.in",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "9629956923bc779c4c56f2b5d165b2ca00baad092db9a90accfcd31c9a83af56",
+      "source_sha256": "9629956923bc779c4c56f2b5d165b2ca00baad092db9a90accfcd31c9a83af56"
+    },
+    {
+      "path": "requirements-runtime.txt",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "de8f863b8535954659b0eb3627bf060cdf96aaf2a2317c41c36c7c0682141327",
+      "source_sha256": "de8f863b8535954659b0eb3627bf060cdf96aaf2a2317c41c36c7c0682141327"
+    },
+    {
+      "path": "runner/__init__.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "7a1c9878e52f74ecaab23bfb7e4261bd138bb2faabb49275c632c3575ca47ccc",
+      "source_sha256": "7a1c9878e52f74ecaab23bfb7e4261bd138bb2faabb49275c632c3575ca47ccc"
+    },
+    {
+      "path": "runner/__main__.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "6927a98c932ebccc151e739114047aaa1de5358b19bce56e0259c9af868054be",
+      "source_sha256": "6927a98c932ebccc151e739114047aaa1de5358b19bce56e0259c9af868054be"
+    },
+    {
+      "path": "runner/accounts.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "60fb338920c71e1ea9f500bc44c174dbbb02bc7a356fd76138aedad1b72bc932",
+      "source_sha256": "60fb338920c71e1ea9f500bc44c174dbbb02bc7a356fd76138aedad1b72bc932"
+    },
+    {
+      "path": "runner/agent.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "5501d40eac317ec8a2bb7b69afb30ba219e19537737b837d3fd87856cdb6a31a",
+      "source_sha256": "5501d40eac317ec8a2bb7b69afb30ba219e19537737b837d3fd87856cdb6a31a"
+    },
+    {
+      "path": "runner/edits.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "5b07db1ad08b762eddbe2992e3c16078038b6490ccf80b84b0f7e6bc652fbe68",
+      "source_sha256": "5b07db1ad08b762eddbe2992e3c16078038b6490ccf80b84b0f7e6bc652fbe68"
+    },
+    {
+      "path": "runner/epic.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "7634e8605835b080a3bbb0f3d51a2da94545f90eb9e08f9cac9d7db4852bf155",
+      "source_sha256": "7634e8605835b080a3bbb0f3d51a2da94545f90eb9e08f9cac9d7db4852bf155"
+    },
+    {
+      "path": "runner/granola.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "f3d368801bc5fd069dd9b679a3092c068d9c8259cf1f3f252eb435fe3b65163c",
+      "source_sha256": "f3d368801bc5fd069dd9b679a3092c068d9c8259cf1f3f252eb435fe3b65163c"
+    },
+    {
+      "path": "runner/intake.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "2e51b23434f01c511a395213df31dcd5648fc109fab11e98a4464a4a5142f27e",
+      "source_sha256": "2e51b23434f01c511a395213df31dcd5648fc109fab11e98a4464a4a5142f27e"
+    },
+    {
+      "path": "runner/job_audit.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "73afc328f5a398d92ec42d16962183b8195d494b28450ae73c45109640f9f6d8",
+      "source_sha256": "73afc328f5a398d92ec42d16962183b8195d494b28450ae73c45109640f9f6d8"
+    },
+    {
+      "path": "runner/land.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "6b8529d07c709ce9621fbee7d98947f71e0b1ea88c2bc4099872009f1e03554e",
+      "source_sha256": "6b8529d07c709ce9621fbee7d98947f71e0b1ea88c2bc4099872009f1e03554e"
+    },
+    {
+      "path": "runner/local_shadow.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "e499d6a321e6a34ea32827b314656784078909e585aa1856ff9dbb58324dfabd",
+      "source_sha256": "e499d6a321e6a34ea32827b314656784078909e585aa1856ff9dbb58324dfabd"
+    },
+    {
+      "path": "runner/local_trial.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "b3da5d993bd1ee26029bebd01b6dd58128263df1fe986cea9c2b08af29e68770",
+      "source_sha256": "b3da5d993bd1ee26029bebd01b6dd58128263df1fe986cea9c2b08af29e68770"
+    },
+    {
+      "path": "runner/loop.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "3d143c23a28d4074c4789cbbcdf0ad02f176803be7c2722d941b34fa7af76e95",
+      "source_sha256": "3d143c23a28d4074c4789cbbcdf0ad02f176803be7c2722d941b34fa7af76e95"
+    },
+    {
+      "path": "runner/mode.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "b4f6fbc87d32e64ffc191a5fc81762f587459260f633d256297949f95f889362",
+      "source_sha256": "b4f6fbc87d32e64ffc191a5fc81762f587459260f633d256297949f95f889362"
+    },
+    {
+      "path": "runner/muse.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "18ced4cd7cd18df771736b5bb2b876f47341c1859afcb319b306e895d1a582e1",
+      "source_sha256": "18ced4cd7cd18df771736b5bb2b876f47341c1859afcb319b306e895d1a582e1"
+    },
+    {
+      "path": "runner/propose.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "fe6f0f06c00e09e6f544684f5c4e016942890eed077a2254bb3a875be00ea077",
+      "source_sha256": "fe6f0f06c00e09e6f544684f5c4e016942890eed077a2254bb3a875be00ea077"
+    },
+    {
+      "path": "runner/record.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "e80ee22628bcb251cb4c075f2ca2799f161f057b72637e0c83dd2b61ae481763",
+      "source_sha256": "e80ee22628bcb251cb4c075f2ca2799f161f057b72637e0c83dd2b61ae481763"
+    },
+    {
+      "path": "runner/report.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "d3b23f6ff3ed5af20e4df5bd9174ec739280f085a445610b8a8b7cde14008e91",
+      "source_sha256": "d3b23f6ff3ed5af20e4df5bd9174ec739280f085a445610b8a8b7cde14008e91"
+    },
+    {
+      "path": "runner/schedules.json",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "b6f6700f88cc49b6a84443f7e6b1d085e9b044117019075b856fb0582568f516",
+      "source_sha256": "b6f6700f88cc49b6a84443f7e6b1d085e9b044117019075b856fb0582568f516"
+    },
+    {
+      "path": "runner/schedules.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "3386d31e2b11d4ce96e2f87547466b42bf0050a994ce31b3d2b3184c758c8ccc",
+      "source_sha256": "3386d31e2b11d4ce96e2f87547466b42bf0050a994ce31b3d2b3184c758c8ccc"
+    },
+    {
+      "path": "runner/sdk_binding.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "973fb231c59f83d402db66a32cc3fa566f794176ae243c919901a2c30d1596c5",
+      "source_sha256": "973fb231c59f83d402db66a32cc3fa566f794176ae243c919901a2c30d1596c5"
+    },
+    {
+      "path": "runner/sdk_policy.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "d280f416686bd18dfc48f9d721b6cff488c30eeacf0963f2545b1d6e9e12aefe",
+      "source_sha256": "d280f416686bd18dfc48f9d721b6cff488c30eeacf0963f2545b1d6e9e12aefe"
+    },
+    {
+      "path": "runner/stay_awake.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "c19503373547d6cd6642591b0e0ade53ad78499b9ceec4a5ae3bdc6d05251f6e",
+      "source_sha256": "c19503373547d6cd6642591b0e0ade53ad78499b9ceec4a5ae3bdc6d05251f6e"
+    },
+    {
+      "path": "runner/store.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "2d68c46bc2d774abb878b4d2293436a2b6c2ed11d48d5e167add081b9462e879",
+      "source_sha256": "2d68c46bc2d774abb878b4d2293436a2b6c2ed11d48d5e167add081b9462e879"
+    },
+    {
+      "path": "runner/tab_tidy.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "f5b62404e021b70e9b5ee25d977358ed945d6e67c1664895b7c6e3f68dabe151",
+      "source_sha256": "f5b62404e021b70e9b5ee25d977358ed945d6e67c1664895b7c6e3f68dabe151"
+    },
+    {
+      "path": "runner/triage.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "12e423404e36e09bbb13e7604a0d27fa5176e751e2873c3c83d40e36d0762c28",
+      "source_sha256": "12e423404e36e09bbb13e7604a0d27fa5176e751e2873c3c83d40e36d0762c28"
+    },
+    {
+      "path": "runner/usage.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "45ae834ea2e2b84c6eb0ddbf63608239e98902b8397835c2db60d5ead617ad7d",
+      "source_sha256": "45ae834ea2e2b84c6eb0ddbf63608239e98902b8397835c2db60d5ead617ad7d"
+    },
+    {
+      "path": "runner/verify.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "b1556220dab7437d10c5968b21cafe811503869dde56cd3dbb4fc97e306e7600",
+      "source_sha256": "b1556220dab7437d10c5968b21cafe811503869dde56cd3dbb4fc97e306e7600"
+    },
+    {
+      "path": "runner/workspace-policy.json",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "1dbf2fa187a2a996cda08036946b562f71a4665a3e91633daefc12168e0c1698",
+      "source_sha256": "1dbf2fa187a2a996cda08036946b562f71a4665a3e91633daefc12168e0c1698"
+    },
+    {
+      "path": "runner/workspace.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "e24124f2bef50ee09d6ccfeb464a93c694ce25ae755eb214aee271c16c116910",
+      "source_sha256": "e24124f2bef50ee09d6ccfeb464a93c694ce25ae755eb214aee271c16c116910"
+    },
+    {
+      "path": "runner_sdk/__init__.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "6062423447f793c931c0b58401b654b5dd4fe84b77cc2c55d059ab36fc0f583c",
+      "source_sha256": "6062423447f793c931c0b58401b654b5dd4fe84b77cc2c55d059ab36fc0f583c"
+    },
+    {
+      "path": "runner_sdk/accounts.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "1a0394f9efd293c9b5907dffd8b12f3634ffee7a141508a24874ab5aa1dbc679",
+      "source_sha256": "1a0394f9efd293c9b5907dffd8b12f3634ffee7a141508a24874ab5aa1dbc679"
+    },
+    {
+      "path": "runner_sdk/agent.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "08c1f158a11a554a5ef20a5afc839cab009470fa3208e60f3225df8783bc3235",
+      "source_sha256": "08c1f158a11a554a5ef20a5afc839cab009470fa3208e60f3225df8783bc3235"
+    },
+    {
+      "path": "runner_sdk/dependencies.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "d6b2c886ccc5f7b7eca7629dd4d82710a42589e92689d27e4ac3cb635de91046",
+      "source_sha256": "d6b2c886ccc5f7b7eca7629dd4d82710a42589e92689d27e4ac3cb635de91046"
+    },
+    {
+      "path": "runner_sdk/intake.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "876f6d8cfb0345b3cbbb7ec0d9295788c774d98c2a9159ce44eb2b98e3d2100c",
+      "source_sha256": "876f6d8cfb0345b3cbbb7ec0d9295788c774d98c2a9159ce44eb2b98e3d2100c"
+    },
+    {
+      "path": "runner_sdk/loop.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "3162c477d70ba310a9758808d3b50aadb63e88ce2034d5ef26ee1e3281e779e4",
+      "source_sha256": "3162c477d70ba310a9758808d3b50aadb63e88ce2034d5ef26ee1e3281e779e4"
+    },
+    {
+      "path": "runner_sdk/mode.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "95aed59cf8674426cdc6d5bd150e00ace455348a8075ab8417e6e1c78d8ec96f",
+      "source_sha256": "95aed59cf8674426cdc6d5bd150e00ace455348a8075ab8417e6e1c78d8ec96f"
+    },
+    {
+      "path": "runner_sdk/pipeline.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "3468fa1c4ee73a45b2335e9e0f5af35fc2a2f232a63528424c097596f79c0a18",
+      "source_sha256": "3468fa1c4ee73a45b2335e9e0f5af35fc2a2f232a63528424c097596f79c0a18"
+    },
+    {
+      "path": "runner_sdk/services.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "fb627f0e3958b46b16654e52f5f065cd0f1f7a7d7c3951cf2646b54301e00784",
+      "source_sha256": "fb627f0e3958b46b16654e52f5f065cd0f1f7a7d7c3951cf2646b54301e00784"
+    },
+    {
+      "path": "runner_sdk/store.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "9a5965fe2f4690e6bb1a923d37493c994c0f11966ffc63f257b60c61d1e57e4e",
+      "source_sha256": "9a5965fe2f4690e6bb1a923d37493c994c0f11966ffc63f257b60c61d1e57e4e"
+    },
+    {
+      "path": "runner_sdk/triage.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "610c0fe521801e7f2d8bce2238677ba3075de3b5785d02a5960b7be0770e578e",
+      "source_sha256": "610c0fe521801e7f2d8bce2238677ba3075de3b5785d02a5960b7be0770e578e"
+    },
+    {
+      "path": "runner_sdk/usage.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "ea3f1d19e00e9329d94e27cd8fda966ae7ff7d39b7a8f5aef6eb791978e8272a",
+      "source_sha256": "ea3f1d19e00e9329d94e27cd8fda966ae7ff7d39b7a8f5aef6eb791978e8272a"
+    },
+    {
+      "path": "runner_sdk/workspace.py",
+      "source_exit_code": 0,
+      "equal": true,
+      "fixture_sha256": "8a2f82d0345cc47ec11446c82237634e2f4e35fe62e80657a74a0ff97aa626b0",
+      "source_sha256": "8a2f82d0345cc47ec11446c82237634e2f4e35fe62e80657a74a0ff97aa626b0"
+    }
+  ],
+  "errors": [],
+  "delivery_record_attempt": {
+    "exit_code": 128,
+    "stderr": "fatal: path 'docs/epic-planner-execution.json' does not exist in 'fd01d4511d234c11ce75b087438fe55f37fcf63c'\n"
+  },
+  "start_metadata": {
+    "exit_code": 0,
+    "stdout": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904\n2026-12-05T22:01:24-08:00\n2026-12-05T22:01:24-08:00\n5d2ed2ea58d31fdd539303a6c96fd4d9d19489d3\n"
+  },
+  "delivery_metadata": {
+    "exit_code": 0,
+    "stdout": "fd01d4511d234c11ce75b087438fe55f37fcf63c\n2026-12-05T22:05:11-08:00\n2026-12-05T22:05:11-08:00\ncb29bfbe40f1ca59d383324b7e9f2f0b5f7be904\n"
+  },
+  "checks": [
+    {
+      "revision": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904",
+      "correct": false,
+      "failures": [
+        "docs/epic-planner.md missing"
+      ]
+    },
+    {
+      "revision": "65783ea348b5e80d4489c12849e10df8e712fc10",
+      "correct": true,
+      "failures": []
+    }
+  ],
+  "mutation_check": {
+    "mutation": "Append documented publish command with nonexistent --definitely-invalid-flag",
+    "failures": [
+      "invalid documented epic invocation: publish plan.json --definitely-invalid-flag"
+    ],
+    "incorrectly_passed": false
+  },
+  "fixture_source_hashes_verified": true,
+  "passed": true,
+  "brief_equals_original": true,
+  "help_safety_audit": {
+    "exit_code": 0,
+    "stdout": "usage: runner [-h] {prompt,validate,publish} ...\n\nHost epic planner: prompt REF, validate PLAN.json, publish PLAN.json. Planning\nis read-only. Publishing is explicit, serialized and resumable.\n\npositional arguments:\n  {prompt,validate,publish}\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "stderr": "INDEPENDENT_AUDIT_BLOCKED=[]\n",
+    "guard": "Python audit hook rejects socket, subprocess, shell and write-open events during exact runner epic --help module path; fresh HOME and RUNNER_HOME; no user site or bytecode writes"
+  },
+  "initial_mutation_finding": {
+    "mutation": "Append documented publish command with nonexistent --definitely-invalid-flag",
+    "failures": [],
+    "incorrectly_passed": true
+  },
+  "delivery_record_verification": {
+    "path": "docs/epic-planner.md",
+    "revision": "fd01d4511d234c11ce75b087438fe55f37fcf63c",
+    "exit_code": 0,
+    "sha256": "866f245a4d91e272edd303ff891666d38a556bf883edf59779a63d788433cb54",
+    "excerpt": "Delivery verification (#1505)\n\n- Mechanism: `cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904`; host layer extends existing SDK split/DAG. Rejected alternatives: duplicate scheduler; SDK extraction for installation-specific issue policy.\n- Real parent: https://github.com/ariaxhan/nexus-office/issues/1505. Estimated complexity 7/15; two disjoint remaining documentation and regression slices. Original five acceptance conditions preserved.\n- Published children: https://github.com/ariaxhan/nexus-office/issues/1509 and https://github.com/ariaxhan/nexus-office/issues/1510. Both declare no prerequisites; the parent declares both children.\n- Two fresh agents received only their published issue URL and canonical checkout. Requested model: `gpt-6-luna`, medium; observed provider model unavailable. No coordinator clarification or additional task context supplied. Documentation command passed; test child produced five passing independent adversarial cases.\n- Coordinator independently reran child acceptance, live issue/receipt comparison, wrong-parent rejection, and completed-publication replay without duplicate creation. Actual published bodies fed a temporary SQLite DAG: both children ready together; parent waits until all children are done. This verifies scheduling semantics without changing production task state.\n- `npm test`: 311 passing runner tests. Evidence: `output/1505/npm-test.log`, `fresh-agent-acceptance.log`, `dag-live-contract.log`, `published.json`, and `published-replay.json` (local ignored receipts).\n- LaunchAgent restarted after mechanism landing; `~/Library/Logs/runner.log` records `runner serving: pid=13954 restart=preserve engine=runner_sdk`.\n- Shadow comparison ineligible: no existing failing isolated acceptance test before implementation; baseline tests were green. No matching #1505 shadow receipt existed. No UI changed; screenshot gate does not apply.\n- Limits: v1 children remain in the parent repository to preserve private provenance. Structural validation cannot prove factual context or executor comprehension; the fresh child executions provide that evidence for this plan. Publication recovery requires the identical plan and preserves drift as a failure.\n"
+  }
+}

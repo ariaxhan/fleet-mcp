@@ -4,7 +4,8 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 
-const manifest = 'benchmark/tasks/manifests/ariaxhan_oss-contrib-7.json';
+const manifest = process.argv[2] || 'benchmark/tasks/manifests/ariaxhan_oss-contrib-7.json';
+const output = process.argv[3] || 'benchmark/verification/issue-58-task-surface.json';
 const task = JSON.parse(readFileSync(manifest, 'utf8'));
 const empty = reset('task-readiness-58', undefined, 18759);
 const connection = JSON.parse(readFileSync(empty.connection_file, 'utf8'));
@@ -17,12 +18,12 @@ try {
   const listed = await response.json();
   assert.ok(JSON.stringify(listed).includes('brief.md'));
   assert.equal(seeded.corpus_sha256, task.treatment_corpus_sha256);
-  writeFileSync('benchmark/verification/issue-58-task-surface.json', JSON.stringify({
+  writeFileSync(output, JSON.stringify({
     purpose: 'committed task corpus preflight only, no agent arm or pilot',
     at: new Date().toISOString(), pass: true, task_id: task.task_id,
     empty_store_receipt: empty, corpus_receipt: seeded, resource_list: listed,
   }, null, 2) + '\n');
-  console.log('benchmark/verification/issue-58-task-surface.json');
+  console.log(output);
 } finally {
   if (server && server.exitCode === null) {
     const ended = new Promise(resolve => server.once('exit', resolve));

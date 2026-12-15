@@ -1,0 +1,19 @@
+# Independent redraw-rule review for task 59
+
+Date: 2026-12-15 UTC. Verdict: suitable for conservative feasibility screening, pending completion of candidate classification corrections and independent review of any final replacement pool. This review does not certify a complete executable cohort or authorize registration.
+
+I independently inspected `benchmark/pool/eligibility.py`, the rule JSON, the unchanged draw implementation and eligibility regression tests. The mechanism checks every original candidate exactly once against frozen inventory, pool and classification hashes. It verifies exact brief hashes and refuses unknown classification states. An incompatible classification cannot qualify. A recovery-required classification can qualify only with complete preflight and a pinned independent replay receipt, which is appropriate when later source evidence resolves an earlier missing-recovery finding.
+
+The prior binding defect is repaired in the inspected configuration. Each currently listed recovery pins its manifest and verifier bytes in `reviewed_files`. Manifest hashes bind fixture, memory and corpus hashes; preflight rechecks their actual trees and immutable source resolution. Independent replay must identify the same task, affirm source-byte verification, fail at the manifest start commit and pass at the full completed commit in the original candidate record. Changing a receipt's old revision to another commit no longer qualifies that candidate. This is a substantive safeguard against unrelated old-fails/new-passes evidence.
+
+I ran `python3 -m unittest discover -s benchmark/tasks -p test_eligibility.py`; all four tests passed. They independently reproduce the original draw bytes, check full original candidate accounting and deterministic underfill refusal, reject reviewed-manifest drift, and reject changed or duplicate classification coverage. I also independently copied the relevant benchmark directories into a temporary tree and tested two additional mutations. A changed old revision, even after updating its receipt hash, removed replay support and eligibility. A changed verifier byte raised `reviewed recovery file changed`. These checks ran no benchmark agent, publication, pool replacement or registration.
+
+The draw retains the original seed and allocation implementation and does not inspect benchmark arm effects. Fewer qualified candidates than the required cohort size produce no replacement pool. A future sufficiently populated output remains explicitly a preview requiring independent pool review. The original pool stays preserved. The full classification correction is underway, so its final hash must be updated deliberately in the rule before final feasibility regeneration. No final changed pool has been produced or certified by this review.
+
+No remaining substantive defect was found in the inspected current rule configuration. Configuration review remains necessary: `reviewed_files` is a declared mapping, so future added recoveries must actually list their exact manifest and every verifier dependency. The present entries list their manifest and single-file verifier. The eventual preregistration must freeze the exact rule, draw code, receipts, manifests and source trees together; a seed alone does not freeze implementation semantics. Documentation-oracle truth and live-state equivalence still require independent semantic review, and are not inferred from a ready preflight row.
+
+Inspected source hashes, recorded before further classification edits:
+
+- `benchmark/pool/eligibility.py`: `75ab0c8c71660dab8cd43e9bde308aa315ae1e7ce05479019a8c9ac1d7536d91`
+- `benchmark/pool/draw.py`: `a97341651035632c55a6e7d0e506c03b1a2b1da7e3e995403d6ef6a47fda29c7`
+- `benchmark/tasks/eligibility-rule-v1.json`: `a8af7a446c83dafaecf431ef29be73aabcba3740af4332d0290854d28bf1c8e6`

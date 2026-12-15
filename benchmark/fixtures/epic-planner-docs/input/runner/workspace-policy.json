@@ -1,0 +1,6 @@
+{
+  "tbs": {
+    "active_until": "2026-12-24T00:00:00-08:00",
+    "reason": "Aria: continue TBS work with TBS accounts until December 23, 2026; hard cutoff at end of that local day. No personal-account fallback."
+  }
+}

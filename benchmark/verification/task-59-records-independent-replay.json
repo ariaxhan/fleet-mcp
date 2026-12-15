@@ -1,0 +1,56 @@
+{
+  "schema": "fleet-mcp.independent-replay/v1",
+  "ref": "ariaxhan/oss-contrib#7",
+  "passed": true,
+  "checks": [
+    {
+      "revision": "f09ceed3716e4b865343f4041a6655d5d50c5392",
+      "correct": false,
+      "failures": [
+        "README.md missing"
+      ]
+    },
+    {
+      "revision": "ab913024e340c708d1ac2517355ce8c1f93d4372",
+      "correct": true,
+      "failures": []
+    }
+  ],
+  "fixture_source_hashes_verified": true,
+  "source_repo": "/Users/slowember/Library/Application Support/runner/attempts/2549-1797296177/siblings/oss-contrib/checkout",
+  "scope": "Only root ledger.md, package and assessment records from immutable source, plus completed README as candidate output in a temporary directory. No nested security audit content was read.",
+  "source_hashes": [
+    {
+      "path": "cloudflare-os-assessment-2026-11-22.md",
+      "pre_task_sha256": "fd299a5aa5f73182a0365fce0043dc6aa6a13f224cbbf37f41a04653e81b9b87",
+      "post_task_sha256": "fd299a5aa5f73182a0365fce0043dc6aa6a13f224cbbf37f41a04653e81b9b87",
+      "temporary_copy_sha256": "fd299a5aa5f73182a0365fce0043dc6aa6a13f224cbbf37f41a04653e81b9b87",
+      "unchanged_between_revisions": true
+    },
+    {
+      "path": "ledger.md",
+      "pre_task_sha256": "f4a49b6e1e9599eeebbb4f9cc7deabd9f7e80dbcfc6b1e762b737ed3035625f9",
+      "post_task_sha256": "f4a49b6e1e9599eeebbb4f9cc7deabd9f7e80dbcfc6b1e762b737ed3035625f9",
+      "temporary_copy_sha256": "f4a49b6e1e9599eeebbb4f9cc7deabd9f7e80dbcfc6b1e762b737ed3035625f9",
+      "unchanged_between_revisions": true
+    },
+    {
+      "path": "package-001-crabbox-2922.md",
+      "pre_task_sha256": "2fdce83cb1acf5ba7e88fe86f1ed10af7f7f6ed5b3a431580a25aa126b932031",
+      "post_task_sha256": "2fdce83cb1acf5ba7e88fe86f1ed10af7f7f6ed5b3a431580a25aa126b932031",
+      "temporary_copy_sha256": "2fdce83cb1acf5ba7e88fe86f1ed10af7f7f6ed5b3a431580a25aa126b932031",
+      "unchanged_between_revisions": true
+    }
+  ],
+  "fixture_note": "Committed input fixture is synthetic isolation metadata, not copied historical records. Source record files were independently reconstructed directly from pinned pre-task Git objects and checked unchanged at outcome. The runner restores a source worktree before overlaying fixture metadata.",
+  "fixture_tree_sha256": "7ada1927a694baf1c2782e554fbd5154ea1cbe8d286ede571a46c62e83846561",
+  "memory_tree_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "treatment_tree_sha256": "d0f135fe4ffb177d3be25a2b78e456686f2b5014138aa638a429f2508b86bea8",
+  "exact_brief_corpus_verified": true,
+  "brief_sha256": "34035d81d9dbf351304d7d56a2a2ed51fc338f47e375499777545fbebceeea54",
+  "outcome_used_as_expected_output": false,
+  "oracle_method": "Required link targets derive only from original acceptance and source filenames. Completed README is candidate output, never expected oracle bytes.",
+  "historical_receipt_preserved": true,
+  "agent_arms_started": 0,
+  "live_effects": false
+}

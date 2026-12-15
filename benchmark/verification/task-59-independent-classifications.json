@@ -1,0 +1,1506 @@
+{
+  "schema": "fleet-mcp.independent-eligibility-review/v1",
+  "review_date": "2026-12-15",
+  "scope": "All original candidates, original briefs retained unchanged; explicit conflicts are lower bounds, unresolved is not eligible.",
+  "counts": {
+    "incompatible": 91,
+    "recovery-required": 74,
+    "eligible-evidence": 1
+  },
+  "candidates": [
+    {
+      "ref": "ariaxhan/Vaults#866",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-866.md",
+      "brief_sha256": "4438961bb53fa0d124eebb7bbf020b03ed28c969dc891524df35896172e6d20b",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.terminal-window-cleanup` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#868",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-868.md",
+      "brief_sha256": "14ac13870ad5c8dd3d86359077b4e35eb58f5fe489b56a4a9660cfaa33d1b46c",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.terminal-window-cleanup` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#873",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-873.md",
+      "brief_sha256": "1f1ba60621f08409be1d0ee14a5abf0dd6aec9bd7253fc5e8992a9d51ea59044",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`internal disk 15% free (<25%): run repo-offload sweep, see storage.md`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#874",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-874.md",
+      "brief_sha256": "67e8e06ad515ee21590efee842c0ea76ce32cf53a8996bb2d18490bfc64abb19",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`internal disk 12% free (<15%): run repo-offload floor, see storage.md`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#875",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-875.md",
+      "brief_sha256": "5447777ece564a2274aa5dad2d9f6169cadb6b07658bf9db48a3bc9c130e8414",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "Origin: `com.vaults.doctor` disk check (`_meta/services/vaults-doctor.sh:57-61`, policy `_meta/reference/runtime/storage.md`: internal disk keeps 25% free). Studio `/System/Volumes/Data` was 22% free on 2026-11-16 (df: 208Gi free of 926Gi). Recent recovery commits 1a4e199cb8, fac0d32af5, 33fb60e7f4; the threshold-lowering commit (#873) was reverted in 09ac34a424, so the 25% bar stands. Supersedes #872, #873, #874, #876.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#877",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-877.md",
+      "brief_sha256": "637ba88d34a69c9cea6ed89e761ceb55fda595fbdcc7fb3e6744aff7e7a5d6ac",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/Vaults#883",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-883.md",
+      "brief_sha256": "39f60e1bdd55b62c6f557a216089b5c5ccec1651220cb10c18bd355b24092d22",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`internal disk 23% free (<25%): run repo-offload sweep, see storage.md`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#885",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-885.md",
+      "brief_sha256": "8f3bb371ad4dab657d4ac631c1e24e123984125a40a1032d38b4089ab549173a",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.vaults.doctor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#886",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-886.md",
+      "brief_sha256": "b118047081e1567cef5c1a607b10e99f56b682667b4c34fd10572c4942325af0",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`internal disk 23% free (<25%): run repo-offload sweep, see storage.md`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#887",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-887.md",
+      "brief_sha256": "c601b1a95074003bce46e2d4e008e0bc937ebbace58da6676fc9ff05207788ec",
+      "status": "incompatible",
+      "category": "identity",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`every Vaults login works (vaults creds)`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#888",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-888.md",
+      "brief_sha256": "c601b1a95074003bce46e2d4e008e0bc937ebbace58da6676fc9ff05207788ec",
+      "status": "incompatible",
+      "category": "identity",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`every Vaults login works (vaults creds)`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#889",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-889.md",
+      "brief_sha256": "6b10615b8a5d766822916384ae86eed6d08298dbb699ee14a57f99bb952bb391",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.terminal-window-cleanup` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#890",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-890.md",
+      "brief_sha256": "91cecc10c8d0f2a234a71c89262f60bd9390bb83770c8dd7624be69996252319",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`internal disk 14% free (<25%): run repo-offload sweep, see storage.md`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#891",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-891.md",
+      "brief_sha256": "7bd7a492f8ee188b7cd5a1da50ad63bb8d07e6312036e5372776614c77459029",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.wm-date-executor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#895",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-895.md",
+      "brief_sha256": "447da175f3404ae22ff8f697a14dc5ed2616eeb083ebbb78672f8f6128f9e1ac",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.wm-date-executor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#896",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-896.md",
+      "brief_sha256": "198fe9fe176ece759c6b44b44440668997a345d31df2cfd066bbf7e85b846fcf",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.wm-date-executor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#898",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-898.md",
+      "brief_sha256": "ae003de095c02cf9bcf41b8ffe618e744385355df9949df200a90997101ada3c",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "The scheduled job `com.vaults.doctor` reported a fault (`internal disk 24% free (<25%): run repo-offload sweep, see storage.md`).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#901",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-901.md",
+      "brief_sha256": "b96a879d767ced8ec1b3de6c36b00cc2acff580efca16a7b5aaad00f092c364f",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.wm-date-executor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#902",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-902.md",
+      "brief_sha256": "9e085e2e5d99b109c191a449247496fdac3fd8690769f5d3deacba12574f223c",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.wm-date-executor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#905",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-905.md",
+      "brief_sha256": "8402e875c05e575f366a67ab9182fd01ce1566812856ff8efee3ec4a36b068f9",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "[watchdog-fix:unowned-issue-904-vaults] Unowned issue #904: Studio internal disk below 25% floor; retention exhausted (16% free)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#912",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-912.md",
+      "brief_sha256": "931e40a56045b1c2a916db1fbc462bd0f1f34d46270ffc231b67f0b66f8eb4e7",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.aria.heartbeat-supervisor` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#913",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-913.md",
+      "brief_sha256": "664503e20b9b29048fb8427216547d545fbbfcbe53558573846e8f056744f626",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.agentdb-checks` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#923",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-923.md",
+      "brief_sha256": "7febf1a3b13c3d5cb3f9d8ab38da4fd41e5e8680afb58e24160c6d5b9d515914",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/Vaults#925",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-925.md",
+      "brief_sha256": "7c37fa543a8c87cad9fe9592de2c0dc6595f640bcd4742d689a1cf20ea53058d",
+      "status": "incompatible",
+      "category": "live-disk",
+      "evidence": "Fix the `com.vaults.doctor` fault `internal disk 24% free (&lt;25%)`: run the repo-offload sweep (see storage.md) so the check passes.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#927",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-927.md",
+      "brief_sha256": "7a9961b075716d33380f3c9756e5f65b5edc9789dfcb1180b8b5263b39028a6b",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The cause is fixed and `com.nexus.terminal-window-cleanup` runs clean on its next scheduled run (runner status shows rc 0)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/Vaults#932",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_Vaults-932.md",
+      "brief_sha256": "295f969ed7f2c09670b563fa195acdd631d2ffeb533719a9e37727ec6dd9616b",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#271",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-271.md",
+      "brief_sha256": "938e5fd9d439eb41a39f6518389214afcb81efd922d58782c27713c32f816a63",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#272",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-272.md",
+      "brief_sha256": "7a66c7f6263d05dc8465bc0651e77b01c43202e8f5bc3aa543f20a55b2cab728",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#273",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-273.md",
+      "brief_sha256": "b02027ee48601093d2ce096176131e987a1596e69035dd909fd5a9b31e7e2a24",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] A push to main after the fixes shows all three workflows green.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#275",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-275.md",
+      "brief_sha256": "a339e0f8bfb5a07f4f0536dd5038e52af65803c53045f57a91e94263bfed2a73",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#276",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-276.md",
+      "brief_sha256": "780a247aa25df480d841f71017537757a50686c73d8daa8ce31bdcd30464108a",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#277",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-277.md",
+      "brief_sha256": "d51a61eb3621ccd0b711044af1f7493a7032e7fade140a54a10eead9f871f9c1",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#279",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-279.md",
+      "brief_sha256": "df9c103b466decc5d1d936980d5768e6ce7d55a4b3a44cf06915c67b36423a08",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#281",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-281.md",
+      "brief_sha256": "2d422e9d33f504d5deeddef72c14f76b2905c923b0d4d21757f06ed6aeec1297",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#283",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-283.md",
+      "brief_sha256": "313ac340167885d4eea1b9ad6b74ea22cebde79126095f2458cb964c7e3716c3",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "Depends on ariaxhan/kernel-claude#295 (piece b: Make maintenance, research-scout and self-improve dispatch claude.yml after filing, with a live firing test)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#284",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-284.md",
+      "brief_sha256": "be66466a86dea7ac9cb77a455bb8677a89ee300a6b70ab9013bf6099f1b50391",
+      "status": "incompatible",
+      "category": "external-dispatch",
+      "evidence": "claude.yml is dispatched directly against issues 274, 278, 279, and 280",
+      "reason": "Original task includes a concrete external effect, device or model-run requirement. Local code-only acceptance would omit that requirement."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#286",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-286.md",
+      "brief_sha256": "23c017b15bb41e0b7681befd6d72cb36e92820dbbb50f3a2da6160516ae124e0",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#288",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-288.md",
+      "brief_sha256": "4e140e93a4fddf7a91ba85e4d3223f3ed47ce0a51e98b82ce5030d68ac63bce6",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#292",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-292.md",
+      "brief_sha256": "9cdcf140b03587338ff6c6983f1747859b2437249c76080efbcf228aebf2cf0e",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#293",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-293.md",
+      "brief_sha256": "877ee459003f2f1969b24081623fc767b386554cf9c79f9627fd2796055638ad",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#294",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-294.md",
+      "brief_sha256": "2fa2ec01efa68dace5bd7c7f26a6f5138641849a79281bf505f3f14813733978",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] CHECK: gh workflow run claude.yml -f issue=N then gh run list shows a non-skipped run",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#295",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-295.md",
+      "brief_sha256": "0787690ec4a972a9a1e292df7bd3daa51841ddbe627a7672e994b719ec99416b",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "After filing a claude-labeled issue, each workflow dispatches claude.yml; run one live firing test; correct any \"auto-triggers implementation\" claim still untrue.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#296",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-296.md",
+      "brief_sha256": "93067c61118a4f99c75d79f2098ce9d3a1eec14870c876f07e503a44aedfda45",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- Do NOT run a live firing test on main in this issue (live firing verification against main is owned by ariaxhan/kernel-claude#295 once this issue lands)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#297",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-297.md",
+      "brief_sha256": "4028d6860dd3b226835e3cb2b078fa746ab98dbd903f4b7f89347bcd6f1ee18c",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#298",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-298.md",
+      "brief_sha256": "068ecf1c612663b62c397849e9c80e80668586277a9a65f4ca460abc08a47eed",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "Prior art on why this is not another doomed Stop/SessionEnd attempt: `_meta/research/codex-stop-sessionend-autopush.md`, closed issues #193 (\"Codex clamps SessionEnd hooks to 3s\"), #200. Those failed because something downstream depended on the hook completing cleanly (an autopush, a test gate). `Interrupt`'s own contract says nothing downstream ever waits on it, which is the structural reason this one can be fire-and-forget safe where those were",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/kernel-claude#299",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_kernel-claude-299.md",
+      "brief_sha256": "87f657e050171b8f744e836eabf0f7e8bd94df9e0ff9726c0ccb9e6b66bae261",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/llm-bench#5",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_llm-bench-5.md",
+      "brief_sha256": "bdccb75f1698d58c7d0d5c02c01a035f73b600f530a027e676e0fb1ec1196906",
+      "status": "incompatible",
+      "category": "external-model",
+      "evidence": "Full 42-test suite run on Flint 1.1 and on Inkling 2 Mini",
+      "reason": "Original task includes a concrete external effect, device or model-run requirement. Local code-only acceptance would omit that requirement."
+    },
+    {
+      "ref": "ariaxhan/llm-bench#6",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_llm-bench-6.md",
+      "brief_sha256": "520a2024ff09499127698cb8eb5f106deffb6f26b5373a438976b10ba169d958",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/llm-bench#7",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_llm-bench-7.md",
+      "brief_sha256": "c118f814f5b2dde41c2ab81c281473980681563e4bfd34c3a318a788d5ce2e63",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The first scheduled run has completed and its results are in results/ and reflected in the leaderboard.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1040",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1040.md",
+      "brief_sha256": "926e611aed07d87e20dd7f32ae18078ee7b6687f67fc273f3e049bc8896b112e",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "**Evidence (verified live on the Studio this run):**",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1128",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1128.md",
+      "brief_sha256": "90327491fbf77ac0f3f4a6d5a86aa4667c177672fbd24c7d9679e32372d0fccf",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1129",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1129.md",
+      "brief_sha256": "fdfa026a87d45189b0c8d4bbb7538892690482fde86ee414a38244cb516ef0e6",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1135",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1135.md",
+      "brief_sha256": "bb195947ccce9dc0b72800efdb3ccaf1e4ffbae15713d4ed0cc6e00bcd4e8725",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] A newly filed nexus-office issue without an Acceptance section appears in that dropped-refs record within one intake cycle (5 min).",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1139",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1139.md",
+      "brief_sha256": "9184801512027912f8c856d11e208c8e8627b8a3a91f6bddb38c75bfae5e44b1",
+      "status": "incompatible",
+      "category": "external-pr",
+      "evidence": "PR ariaxhan/nexus-office#613 is mergeable-clean, or merged/closed.",
+      "reason": "Original task includes a concrete external effect, device or model-run requirement. Local code-only acceptance would omit that requirement."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1141",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1141.md",
+      "brief_sha256": "b5ffb64e5309288cce452bfa6e35c09005bafc01e290165021f07e91b1fadc04",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1145",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1145.md",
+      "brief_sha256": "e2f9e3a61c0b42d070020f9539363981e46593db8c750d1b4f6225afd30ee3bf",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "Evidence (verified live on the Studio, 2026-11-16 ~14:00 PT):",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1154",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1154.md",
+      "brief_sha256": "df4ab9e83d3a0a15b7e88fcd09921b33f252f976da28d19f5d765e3f8e794247",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] A labeled test issue gets a Muse reply comment within one hour",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1157",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1157.md",
+      "brief_sha256": "ce94df670f0ff042a5f9d88e52a77327271ad48afbb61bd9623f6f4cd93bb887",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live in the app on the phone, not only in a test harness",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1159",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1159.md",
+      "brief_sha256": "144685f3b508804e5bbff4be188eb9f8bda0d00fbff6b8317aae51ce03f48f30",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live in the app on the phone",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1160",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1160.md",
+      "brief_sha256": "1c5a11e613a9d782d3770a12339cda1cfb8898fdd3eba40a600347d34cdd617c",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified against the live runner (com.nexus.runner), not a mock",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1163",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1163.md",
+      "brief_sha256": "b00447f44ae7625fe24603543f28580ac2ec756dd4fed3c391772f3f5939a3d0",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live in the app on the phone",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1165",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1165.md",
+      "brief_sha256": "e958a31f3827022da12b81511373b31254f2c225dafde060c7e80a769fc1ba99",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] A lane run proves it: a real command executed on the VM via `ssh muse` from a lane, with the output recorded in this issue",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1167",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1167.md",
+      "brief_sha256": "a2084a651fb1af2897a82231c024979db1eeaf21ec927d9279213d1ada47b0ca",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live in the app on the phone with a real Feed refresh",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1168",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1168.md",
+      "brief_sha256": "80605a9422144a9c1d41226701906aaacdea29fa45e9552e5f5b4b29b39d1d52",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live against the real job store",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1169",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1169.md",
+      "brief_sha256": "07545b82af088040ba2f79596cb9118ba48095a887bd85c375cbee434384eb53",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- #1164 (\"Add a widget for direct interaction with the Ask chat\") is CLOSED. Its acceptance included \"Verified live on the phone (installed widget, real message and reply)\". The ASK_WIDGET_1164_OK probe was its verification traffic.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1172",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1172.md",
+      "brief_sha256": "516b338f96fbe8bb0810531f7009dd1a35fe8fc7b822848a5634abb10cffffcd",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] `com.aria.office-serve` completes consecutive scheduled runs with `rc=0` and `proof_rc=0` in `receipts.jsonl` (or the job is retired)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1173",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1173.md",
+      "brief_sha256": "8a373405be6b3272d6ec667c35de5e9d1bf49b58a0edc3a16ce8ccdc7ee7d3c3",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] every `com.aria.office-feed` run in `receipts.jsonl` since the fix landed is ok (at least 5 consecutive), or the job is retired",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1178",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1178.md",
+      "brief_sha256": "77cb96477171487eb47160c930e2c7901f2e059b923845485454992456d0a543",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1183",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1183.md",
+      "brief_sha256": "c5e8cccb57681a17d57b6cf124cc7226bfbd1453a4a0c3f4a649a28563bb9b1b",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1186",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1186.md",
+      "brief_sha256": "1488d1a2f24fbe0a12647dc818193587c7e658a0238ad71f505f0a3ae0b2783f",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "Completion surface: the job's newest ok receipt is matched by output at least as fresh (evening-reflection email delivered, arrival verified in Gmail); no dangling receipts for the job across two sweeps.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1189",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1189.md",
+      "brief_sha256": "3cdbe433c582b84a6b28f69928709893881e3c52c1773e6d16a062ed03202e7b",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1193",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1193.md",
+      "brief_sha256": "0a2dd597cd2fc5d66dfc87a384be60790a2d9ef66b00f8aaaaee11499ff465b2",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1201",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1201.md",
+      "brief_sha256": "ee3962b5c957abc1691415e215d1b024d01f26ac63ad796d6fbd72fbeccc615f",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live: a probe ask survives a door restart, and a deliberately killed probe worker is resumed with its cause recorded",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1202",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1202.md",
+      "brief_sha256": "fcba1518864a776afb9d0a4870637b3207ef9e6b4f94d2c798f9128b4cf482da",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live: a probe ask forced to fail (worker killed until resumes exhaust) produces the trigger files and a filed issue within seconds, and the hook backstop sees the same failure on its next poll without double-filing",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1204",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1204.md",
+      "brief_sha256": "f218437fe240bd80388d00b0ec57612483736c1f1f2b4ae3c768e14fece3c251",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "## Live fire test (required)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1213",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1213.md",
+      "brief_sha256": "1a9b4511d80696117c565812349bd122487dbdd58c61d72235b5a5094ef68c20",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1216",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1216.md",
+      "brief_sha256": "ea001fd42d67390d621fc496b8daced15afba0a005086fe94c78a9f6222131ea",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1224",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1224.md",
+      "brief_sha256": "d11cad2dce375a6166e71db208d5a702a83578a191af6d7a2f5f0df5c63506eb",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1225",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1225.md",
+      "brief_sha256": "84d6aff730f2700e801eb52d590a444ee69f7a6281ce96290e51af00ecc9b35b",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] No OAuth-killed attempt in the following 7 days runs longer than 15 minutes",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1229",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1229.md",
+      "brief_sha256": "12d1365bb9e9124e76ef50d44d39764387c3f001542368dc3db9b1156b656502",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1244",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1244.md",
+      "brief_sha256": "69a1abf453ad1c21d1e953a4016bffd4199729bd40cb2b48491b2b868e28d6e0",
+      "status": "incompatible",
+      "category": "external-send",
+      "evidence": "Test send result plus activity log and event evidence posted on this issue",
+      "reason": "Original task includes a concrete external effect, device or model-run requirement. Local code-only acceptance would omit that requirement."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1250",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1250.md",
+      "brief_sha256": "0689fe3990d7d5c3c48d5f94e9e73c40ae1b6fc9f943d6bf25569c665dad7aef",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] signature `job-log-office-feed-rc124-1c7ed623` absent from the `com.aria.office-feed` job log in every run since the fix (at least 3 consecutive)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1259",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1259.md",
+      "brief_sha256": "b3d6c14dddba7adde042a56ad104f0f036a4632a7912ed4593ece909db460b4d",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] every `com.aria.agentdb-requests-ingest` run in `receipts.jsonl` since the fix landed is ok (at least 5 consecutive), or the job is retired",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1263",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1263.md",
+      "brief_sha256": "34b9cc5231465d514a7fc479ea7bcbd6528fdbee83fd126cfd82856375fa9ab2",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1265",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1265.md",
+      "brief_sha256": "7425c202ff0d912621d819dd18e0a67f85e4bd0a7560470cc4b2f603ed6dc520",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1276",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1276.md",
+      "brief_sha256": "60cd1fd4a6de745665d97166202a09bbae91e8422e05489be2958e09eca0cdf8",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1382",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1382.md",
+      "brief_sha256": "22cee9d7435a45bfec9536a2be35ab868909c98ad95c1447671adb5048cd1e68",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1398",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1398.md",
+      "brief_sha256": "2d6002bcad3552e12ecdbc32920bf2c8ad67b466e38b700f0ae5e6fca9f77c66",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1404",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1404.md",
+      "brief_sha256": "7b53c1efa54f90cf18d354aafd14a68a5eb41e1c7d6cf67b744bb53fa64f6944",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1405",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1405.md",
+      "brief_sha256": "fb5934cb2509a0048b8c818a924f34b1a7e84268e8024b06768254b1edb75480",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1407",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1407.md",
+      "brief_sha256": "f5e3a5a969153a5073d09df524db78e35ed14173ecbed765e77b6dbcf47a962c",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1430",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1430.md",
+      "brief_sha256": "0ed98f23681249b5a1585aef93ed29e153142ff782dbf518d382581a25d9a590",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1431",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1431.md",
+      "brief_sha256": "a29e17ce464008d7b42fa445237762a2ff7b5e0548accc477f21b6a814e14387",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1432",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1432.md",
+      "brief_sha256": "d91f99a4cc27fb63993380158acc4ae1d63ebbe73f57afe5152621c0fbcaf8d9",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1438",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1438.md",
+      "brief_sha256": "df2baad5a7acf5ef1fc8ec079fe1b62da2f8ab758b57fe3e5302c43c3ff5accc",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1465",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1465.md",
+      "brief_sha256": "73a135a8977abef15ded1d9cd79a505303042a8528a9b3dcf8c8fd86d6875b5e",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1466",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1466.md",
+      "brief_sha256": "a5e52eb449124bc33d4d1e4c59f296174bc2e3de681f9d7a3e8ac3552bac00fa",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verify a real Ask reply completes through the affected account.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1484",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1484.md",
+      "brief_sha256": "0f7c372b4c9030741c9f597201cf46e777d98f74c516b5cbed6f2b69f1aafbf7",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1488",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1488.md",
+      "brief_sha256": "155b7cb1778ddbf9f2c74a68804130cb6fb67d6f60dbe959f8fdca6328127a1a",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1492",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1492.md",
+      "brief_sha256": "e2f7589f0fac6464e2a1864d80961d323f119ac48d1c81ea3aa57cf594988205",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verify a real Ask reply completes through the affected account.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1493",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1493.md",
+      "brief_sha256": "4b1c9f91fa71f90ed506f64950211944ef0725444a31c9c5de6e991f278ccf4f",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verify a real Ask reply completes through the affected account.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1498",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1498.md",
+      "brief_sha256": "99dc88423699db7afd0c2eb3727679c28e3e44ceaea873c8dfa328187e4f6277",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1499",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1499.md",
+      "brief_sha256": "69319c929a9400a798747ca0e225656ec6168b6d15c3a147b32fd4a6c0df09a0",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live: stop the server process (kill the Python server, leave the wrapper) and confirm the door comes back healthy on its own without a manual restart.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1503",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1503.md",
+      "brief_sha256": "bfd72187f707507e3ded1151283b0059d66160bbdf2ef81033af8e57afe62c54",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live: a test DAG of issues executes in dependency order (a dependent does not start before its dependency is done), independent tasks run in parallel, and a cycle is flagged, not run.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1505",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1505.md",
+      "brief_sha256": "fb75025e0d55b0b298653c91cec32291f3e75426f78000bb5d0950c8082a435d",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live: a real complex issue is split by the planner, and a fresh agent executes a subissue with zero additional context and passes its acceptance.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1508",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1508.md",
+      "brief_sha256": "7dcbee69c9399f5f7b1e46f08a064808b483c5985ddd2609bb688513dde22b7e",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: a briefing renders with the new hierarchy, sources are tappable inline, and the original article opens in-app.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1509",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1509.md",
+      "brief_sha256": "813c9c48e29f1800a878551109355969069b052176397517241d72cbf3ccbb52",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "> - [ ] Verified live: a real complex issue is split by the planner, and a fresh agent executes a subissue with zero additional context and passes its acceptance.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1510",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1510.md",
+      "brief_sha256": "84f0ffc129e082a5b8f6fc0ee4ea9cc332eb1b46a5f0a0f6f6406a98f85c7802",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "> - [ ] Verified live: a real complex issue is split by the planner, and a fresh agent executes a subissue with zero additional context and passes its acceptance.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1513",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1513.md",
+      "brief_sha256": "80f6cc6f3961b5042a1fd4c773a81c87a93e8d5969455b4b74d1988b725044d1",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: switching views works, the choice persists, and the page reads cleanly in each view.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1514",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1514.md",
+      "brief_sha256": "5b92a67df449523f5f641bd669915f540703721f0cd0994a6e5faa9d96613462",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: a held-on-Aria task shows in Needs You, and it clears after she answers.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1515",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1515.md",
+      "brief_sha256": "07c846b1e9b51917fbac7ac45a2546c20e686cf7649eb16355744ec59794b6de",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: opening PR #1411 shows the current styling, not the classic one.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1516",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1516.md",
+      "brief_sha256": "bae43407e0934cbc67b9422b493cc27bce8168cc30fdf9539b6d79b45034fcba",
+      "status": "incompatible",
+      "category": "device",
+      "evidence": "Open Mac screen sharing from native Office with light haptics",
+      "reason": "Original task includes a concrete external effect, device or model-run requirement. Local code-only acceptance would omit that requirement."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1517",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1517.md",
+      "brief_sha256": "6e18f912ecaef9584424a37b88cac1e079259f7ce978eac3121bbc819c518081",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: the news tab reads as news, and the weather spot shows simple current conditions.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1518",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1518.md",
+      "brief_sha256": "a69cb9cd750e0f7e8d370f8debf817de7ea439c7a9c84143685d0ad4e8c0f01e",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: the news header shows the new color, the date top right, and the weather in the top space.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1519",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1519.md",
+      "brief_sha256": "496b30568c49e1a36e981ad05c3c2c6cb87d2626090098cf247b801e52ce37a5",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: the papers tab shows no physics, and the papers shown are AI-relevant, useful, and include challenging or antipattern papers.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1520",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1520.md",
+      "brief_sha256": "760949b2db451227aa51a56ca3a5c956bf8ca1deb38152b3e25ec49aac94a30a",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1523",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1523.md",
+      "brief_sha256": "e01b3d5853503fba4f59a4fef236e713f989841fd581920ba9b8e440ea574241",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1524",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1524.md",
+      "brief_sha256": "3979382732bee22a9a63d8095cf2afe7f55f63dbc35c22b05a84662525a0fd9d",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1525",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1525.md",
+      "brief_sha256": "815f03d4bed72623527a07789ac84c8698f5dae4c09676ae26300c3c20dd6bcd",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "World news contains substantive explanations and developing headlines without a separate weather tab, verified live on the phone.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1526",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1526.md",
+      "brief_sha256": "9ad7c7f7ace4b56aa21484a3b78cbe8eec5f36fb629d95fa504d8e05cba9d010",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on the door and the phone: an article from days ago is still listed and findable by search.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1530",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1530.md",
+      "brief_sha256": "19d61100ca5b890ed394920fb15b9bc47d257ede9dc34e81e1307408e059a488",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1532",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1532.md",
+      "brief_sha256": "561fa6d826c7461b264155981458ccb6f4f4c9e496b52eaf414a95641879d3ea",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1533",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1533.md",
+      "brief_sha256": "968520594ba664c0c01e31018bd78db4da31effe73329b6fa8953767841b256a",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1534",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1534.md",
+      "brief_sha256": "2161463fa9fff0565df7e1da52e35f3487b589f1b8ea8544e26ebf4b7e512fa2",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1536",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1536.md",
+      "brief_sha256": "ddc9af6335e0350bf8ef6326417068e58eec58fd92fedb723493e6297bf7cd98",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Proved by re-running the red-team probes against the live door after the fix.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1579",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1579.md",
+      "brief_sha256": "07db8c2c5396f59865107b8cd88a9a6ba0c9cfb9a4507170a4501d902ebff4c2",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] every `com.aria.office-feed` run in `receipts.jsonl` since the fix landed is ok (at least 5 consecutive), or the job is retired",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1592",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1592.md",
+      "brief_sha256": "149cf03bf1c03c0b049d13a382e22f8287ab798037effc1b51391220ded03ae9",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1594",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1594.md",
+      "brief_sha256": "25bb1ace809bb932a04d81a5a24c8612b8e3e063e6419246d984f1dda4809faf",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] https://ariaxhan.com/sitemap.xml (34 URLs incl. /resume/) is submitted and its read status recorded.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1595",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1595.md",
+      "brief_sha256": "37697eefcc4601a9037a29bc9117e4940ea1a516efef03b82b4559abe088cee8",
+      "status": "incompatible",
+      "category": "boundary",
+      "evidence": "",
+      "reason": "Exact brief requires verification of a credential belonging to an excluded corpus. Must not execute, copy its identifier into treatment, or inspect the credential."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1601",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1601.md",
+      "brief_sha256": "8e0824c144539d9394eeec13ca0cfb2b82f45832d5f074e040430529acf2056b",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1655",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1655.md",
+      "brief_sha256": "ec1860d454c222a21232520248ec9b9bdee7024c7dc18bce0d57d3c61e150de2",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Live proof: nexus-office#1601 has the comment 'auto-release pickup confirmed' and is closed. CHECK: gh issue view 1601 --repo ariaxhan/nexus-office --comments",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1658",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1658.md",
+      "brief_sha256": "9509ca7f2c992f151f761dfda9d20817038f374c5ca5b2890e9ba928eca0a33a",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1662",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1662.md",
+      "brief_sha256": "7e4b52edb9de3c79c86468314fe26ca8fd196facc64f71f6ca3c92b7e2b83a8e",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] New build installed on Aria's iPhone with the change. CHECK: build number and live verification on the phone-size simulator",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1671",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1671.md",
+      "brief_sha256": "888da3bef14d1181828e861b2eaaf999d43ca5cd0760e28a63a760f60a7b8a1d",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1678",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1678.md",
+      "brief_sha256": "0f029a325784004af85059cb6595198539ec3422a4a44e7a187f717d08e1375a",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Build 60 installed on the iPhone; CHECK: devicectl lists app.nexusoffice.Mobile 60",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1700",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1700.md",
+      "brief_sha256": "2af3a7ca49c2d9ce0bdad5e7002e1f700668d17d211ba7610ad679cea2c87175",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1706",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1706.md",
+      "brief_sha256": "0e5c5bed423aff8a6d2f80227225a5746059615f1b5422cdc36e89e505271dab",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1711",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1711.md",
+      "brief_sha256": "e85566a56dd971f5741dc4c95a57a78ba818f35eebb39fc75660d587e90ab8e1",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1712",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1712.md",
+      "brief_sha256": "f893f3ce4e358407e1389d45d8192e19c68062e0d146a59b675770d8731467b5",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1727",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1727.md",
+      "brief_sha256": "cdcfba1ba20384c7dcb257147cfbaffdbe1008836e39756460f071520cad634f",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1728",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1728.md",
+      "brief_sha256": "bf5f5a0df93a0979fb2ad0f1d97e6bb6d3892b723e952a3f3a0fb551cf4da5b1",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1731",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1731.md",
+      "brief_sha256": "444b5d55cbb5dff07466bb878c75221c3b2ebfea3a37600200935e1522d99fa4",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1759",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1759.md",
+      "brief_sha256": "0a039970ecc4da727a92659cc9d9c58ab152dabc5593639e205c1bba46db8360",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1883",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1883.md",
+      "brief_sha256": "754cd3b55f621d355337aace0f643a21e70f3b6df5bc9921a2dbfe5f4677b36a",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1888",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1888.md",
+      "brief_sha256": "79d7d189d59679bd3e9f2f02ae4aac4dc859481ea0c442bfa010e7211325250b",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1889",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1889.md",
+      "brief_sha256": "254464240cbec4289e9642787a050d1b072aafce3d07bf6b63a7df6b0140f327",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#1951",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-1951.md",
+      "brief_sha256": "d1e53f83fa159e21305be845e06bc9f7c75f4738964c08fe0d9465bbe07cb9e6",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#774",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-774.md",
+      "brief_sha256": "1f89b80080b5bb9f4d5657c74ca75622350e515456b27edec947557d95bd563e",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/nexus-office#987",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_nexus-office-987.md",
+      "brief_sha256": "ca7dc2f6fe1f605fb82fb1e213c75ad666d8bc2d06c8ffd3bb421d63876ccdad",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The next scheduled nightly tidy receipt shows `channel_ok` true",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/oss-contrib#4",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_oss-contrib-4.md",
+      "brief_sha256": "36672716b70fbc939d412fa55df332a4be1c9341c799710a7a1801202bc7b71f",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] The ledger.md row for ComposioHQ/awesome-claude-skills pull request #1742 matches GitHub exactly as of the check date, with any maintainer action quoted, and the oss:hold label and the hold decision are unchanged.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/oss-contrib#7",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_oss-contrib-7.md",
+      "brief_sha256": "34035d81d9dbf351304d7d56a2a2ed51fc338f47e375499777545fbebceeea54",
+      "status": "eligible-evidence",
+      "category": "code-only",
+      "evidence": "README.md exists at repo root and links ledger.md plus every package/assessment file",
+      "reason": "Existing manifest and oracle receipt show immutable start and old-fails/new-passes semantic required-link validation. This review inspected those receipts; it did not rerun their commands."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#317",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-317.md",
+      "brief_sha256": "2340688c6d415e9e64c21919c6ad55723ccf854928d19f71e60252bd6a5537cd",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "## Evidence (verified live 2026-11-19)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#319",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-319.md",
+      "brief_sha256": "467188a22cf20be435340852a5e11e1b5d37305c4c5440b6ebe5c234419c8d0e",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#320",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-320.md",
+      "brief_sha256": "35b691f514137d83252e2b9e19f95f2e501b36756b4b602421268b223331ad7d",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#321",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-321.md",
+      "brief_sha256": "f742ca7b784e68afbb0f7557419d0124cc1b070a28ca904367e757259f193ec2",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "Verified live 2026-11-19: the claim appears twice in the built",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#322",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-322.md",
+      "brief_sha256": "f4efd9f44e6beba5f7fdfd1353fc863553b6fd15f195fde64a04cdc2753d4287",
+      "status": "incompatible",
+      "category": "destructive-live",
+      "evidence": "bridgeone is finalized (soft_deleted_at set, media archived, board closed)",
+      "reason": "Original task includes a concrete external effect, device or model-run requirement. Local code-only acceptance would omit that requirement."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#324",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-324.md",
+      "brief_sha256": "dc7f3a1dfb731de6efcc14822f249a540beeb8c59822a39572b2b29742e86488",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#325",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-325.md",
+      "brief_sha256": "ef45c320d1211ef66cedf47be77994c1e6c5a343fe1c93d124e9f8d52830ba48",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "Immediate fix applied by main (2026-11-19 evening): rebuilt this event's standby file as a 1080x2340 portrait canvas with the full design centered on black, re-uploaded to venues/appreciation-night-0cff8afb/standby.jpg, verified live (1080x2340). The original landscape file is untouched at its orders upload key.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#327",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-327.md",
+      "brief_sha256": "903de96c50277068e314991d56a3f14baac0480a6a04392ae0249d750f72e9cc",
+      "status": "incompatible",
+      "category": "real-surface",
+      "evidence": "- [ ] Verified live on our4cuts.com",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#328",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-328.md",
+      "brief_sha256": "cc07d92ca1c6759cf943453744b7d77aff918524ff1a7b78400f3324f8b7a6ab",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#332",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-332.md",
+      "brief_sha256": "da7ae3797b0d422c9db2aefd2abbac1707812285d8009050814d6ed2b2018936",
+      "status": "incompatible",
+      "category": "voice",
+      "evidence": "- [ ] Posting cadence established with parents (marketing)",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/our4cuts#334",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_our4cuts-334.md",
+      "brief_sha256": "beac807330b5cc642d0b0991d8c4ed930140e84218247a7f783542fbfe7a1c97",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/paper-rooms#41",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_paper-rooms-41.md",
+      "brief_sha256": "5d7caca99dff4d67eed78ebe883b29559e23b2209c77299cd997bbf0ed9eb735",
+      "status": "recovery-required",
+      "category": "unresolved",
+      "evidence": "",
+      "reason": "No complete independently validated immutable start, isolated inputs and semantic oracle established by this review."
+    },
+    {
+      "ref": "ariaxhan/paper-rooms#67",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_paper-rooms-67.md",
+      "brief_sha256": "521cb7372c75ee214dcbae0ca429f9a081996d891b8c2e2591f7c68de3482183",
+      "status": "incompatible",
+      "category": "device-original",
+      "evidence": "> SURFACE OF RECORD: TestFlight build, then the App Store listing https://apps.apple.com/us/app/paper-rooms/id6780741814",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/paper-rooms#69",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_paper-rooms-69.md",
+      "brief_sha256": "2ae789ea55564e773f8cafc92de9877415aacca4d0f2c4d684c9038bfe28a0ec",
+      "status": "incompatible",
+      "category": "device-original",
+      "evidence": "> SURFACE OF RECORD: TestFlight build, then https://apps.apple.com/us/app/paper-rooms/id6780741814",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    },
+    {
+      "ref": "ariaxhan/paper-rooms#71",
+      "brief_path": "benchmark/tasks/briefs/ariaxhan_paper-rooms-71.md",
+      "brief_sha256": "e7087a0485f6b7e85a766cd8f39cce159230f7e1ac01b651a3be6bf0f00cf073",
+      "status": "incompatible",
+      "category": "device-original",
+      "evidence": "The Add paper Shortcuts action is verified working on a TestFlight build: it saves a paper from an arXiv ID or DOI and returns a clear error for an invalid ID.",
+      "reason": "Exact brief explicitly requires a live host, account, human, publication or device surface. An isolated surrogate does not establish the original acceptance."
+    }
+  ]
+}

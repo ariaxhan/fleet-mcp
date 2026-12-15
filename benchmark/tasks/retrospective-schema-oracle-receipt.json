@@ -1,0 +1,17 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#286",
+  "old_failures": [
+    "skill change differs from the two brief-specified label corrections",
+    "obsolete v2 declaration remains",
+    "expected both declarations to name v1"
+  ],
+  "new_failures": [],
+  "validation_method": "Copy immutable pre-finding fixture, replace only the two brief-specified labels, execute independent semantic oracle. No agent or outcome implementation read.",
+  "synthetic_report": "Schema-required minimum v1 report with zero learnings and no mutations, created independently from schema requirements.",
+  "local_shadow": {
+    "eligible": false,
+    "reason": "No existing documented isolated failing acceptance test before editing; historical source recovery also requires canonical source history."
+  },
+  "agent_arms_started": 0
+}
