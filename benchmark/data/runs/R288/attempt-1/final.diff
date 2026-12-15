@@ -1,0 +1,210 @@
+diff --git a/.claude/hooks/block-local-browsers.sh b/.claude/hooks/block-local-browsers.sh
+index 4863b5e..ac8cfb4 100755
+--- a/.claude/hooks/block-local-browsers.sh
++++ b/.claude/hooks/block-local-browsers.sh
+@@ -1,16 +1,4 @@
+ #!/usr/bin/env bash
+-# PreToolUse (Bash) — browser automation is CI-only for this repo.
+-# Local Playwright/Chrome launches caused resource pressure on 2026-07-10.
++# PreToolUse (Bash): inspect execution shape, not quoted file/issue contents.
+ set -euo pipefail
+-
+-INPUT="$(cat)"
+-COMMAND="$(printf '%s' "$INPUT" | python3 -c "import json,sys
+-try: print(json.load(sys.stdin).get('tool_input',{}).get('command',''))
+-except Exception: print('')" 2>/dev/null)"
+-
+-if printf '%s' "$COMMAND" | grep -Eiq 'playwright|chrome-headless-shell|tests/e2e/smoke\.mjs'; then
+-  echo 'BLOCKED: Paper Rooms browser automation runs in GitHub CI only. Local Playwright/Chrome launches are forbidden after the 2026-07-10 resource-pressure incident.' >&2
+-  exit 2
+-fi
+-
+-exit 0
++exec python3 "$(dirname "${BASH_SOURCE[0]}")/block-local-browsers.py"
+diff --git a/_meta/commissions/active/2026-08-07-merge-train-to-testflight.md b/_meta/commissions/active/2026-08-07-merge-train-to-testflight.md
+index 46fbb7d..97a3a8a 100644
+--- a/_meta/commissions/active/2026-08-07-merge-train-to-testflight.md
++++ b/_meta/commissions/active/2026-08-07-merge-train-to-testflight.md
+@@ -155,3 +155,4 @@ TestFlight build in Aria's hands so she can approve it before App Store submissi
+   train; findings filed as issues #19-#26 (labels: merge-train, blind-review, tier-3). Each
+   fix PR-branch commit references its issue; verdicts land as issue comments. AgentDB and the
+   commission stay the source of truth; GitHub is the visibility layer, never blocking.
++- 2026-12-15: PR 11 M2 local fix: execution-shaped browser hook, all 12 e2e guards enforced by `npm test`. Recorded hook runs: `_meta/reports/browser-policy/hook-runs.txt`. Code gate stops at `sh: esbuild: command not found` (127); PR publication pending. Chronicle: `2026-12-15-browser-policy`.
+diff --git a/package.json b/package.json
+index 0e8c21c..fb7e45a 100644
+--- a/package.json
++++ b/package.json
+@@ -7,7 +7,7 @@
+     "dev": "vite",
+     "build": "tsc --noEmit && vite build",
+     "preview": "vite preview",
+-    "test": "esbuild tests/units.test.ts tests/parser.test.ts tests/semantic.test.ts tests/web.test.ts tests/pdf.test.ts tests/github.test.ts tests/archive.test.ts tests/ontology.test.ts tests/living-architecture.test.ts tests/living-architecture-stability.test.ts tests/manual-map-artifact.test.ts tests/manual-map.test.ts tests/source-ingest.test.ts tests/source-contract.test.ts --bundle --format=esm --platform=node --packages=external --loader:.json=json --outdir=node_modules/.cache/paper-rooms-tests && node node_modules/.cache/paper-rooms-tests/units.test.js && node node_modules/.cache/paper-rooms-tests/parser.test.js && node node_modules/.cache/paper-rooms-tests/semantic.test.js && node node_modules/.cache/paper-rooms-tests/web.test.js && node node_modules/.cache/paper-rooms-tests/pdf.test.js && node node_modules/.cache/paper-rooms-tests/github.test.js && node node_modules/.cache/paper-rooms-tests/archive.test.js && node node_modules/.cache/paper-rooms-tests/ontology.test.js && node node_modules/.cache/paper-rooms-tests/living-architecture.test.js && node node_modules/.cache/paper-rooms-tests/living-architecture-stability.test.js && node node_modules/.cache/paper-rooms-tests/manual-map-artifact.test.js && node node_modules/.cache/paper-rooms-tests/manual-map.test.js && node node_modules/.cache/paper-rooms-tests/source-ingest.test.js && node node_modules/.cache/paper-rooms-tests/source-contract.test.js",
++    "test": "python3 tests/browser-policy.test.py && esbuild tests/units.test.ts tests/parser.test.ts tests/semantic.test.ts tests/web.test.ts tests/pdf.test.ts tests/github.test.ts tests/archive.test.ts tests/ontology.test.ts tests/living-architecture.test.ts tests/living-architecture-stability.test.ts tests/manual-map-artifact.test.ts tests/manual-map.test.ts tests/source-ingest.test.ts tests/source-contract.test.ts --bundle --format=esm --platform=node --packages=external --loader:.json=json --outdir=node_modules/.cache/paper-rooms-tests && node node_modules/.cache/paper-rooms-tests/units.test.js && node node_modules/.cache/paper-rooms-tests/parser.test.js && node node_modules/.cache/paper-rooms-tests/semantic.test.js && node node_modules/.cache/paper-rooms-tests/web.test.js && node node_modules/.cache/paper-rooms-tests/pdf.test.js && node node_modules/.cache/paper-rooms-tests/github.test.js && node node_modules/.cache/paper-rooms-tests/archive.test.js && node node_modules/.cache/paper-rooms-tests/ontology.test.js && node node_modules/.cache/paper-rooms-tests/living-architecture.test.js && node node_modules/.cache/paper-rooms-tests/living-architecture-stability.test.js && node node_modules/.cache/paper-rooms-tests/manual-map-artifact.test.js && node node_modules/.cache/paper-rooms-tests/manual-map.test.js && node node_modules/.cache/paper-rooms-tests/source-ingest.test.js && node node_modules/.cache/paper-rooms-tests/source-contract.test.js",
+     "test:live": "esbuild tests/github.live.test.ts --bundle --format=esm --platform=node --packages=external --outdir=node_modules/.cache/paper-rooms-live-tests && node node_modules/.cache/paper-rooms-live-tests/github.live.test.js",
+     "test:sources:live": "esbuild tests/sources.live.test.ts --bundle --format=esm --platform=node --packages=external --outdir=node_modules/.cache/paper-rooms-source-live-tests && node node_modules/.cache/paper-rooms-source-live-tests/sources.live.test.js"
+   },
+diff --git a/tests/browser-policy.test.py b/tests/browser-policy.test.py
+new file mode 100644
+index 0000000..dc19c6a
+--- /dev/null
++++ b/tests/browser-policy.test.py
+@@ -0,0 +1,55 @@
++"""Policy regressions; sends launch text to the hook, never launches browsers."""
++import json
++from pathlib import Path
++import re
++import subprocess
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class BrowserPolicy(unittest.TestCase):
++    def test_hook(self):
++        cases = {
++            'cat tests/e2e/smoke.mjs': 0,
++            'rg playwright tests/e2e': 0,
++            'gh issue create --body "playwright chrome-headless-shell tests/e2e/smoke.mjs"': 0,
++            'printf "%s" "node tests/e2e/smoke.mjs"': 0,
++            'node tests/units.test.js': 0,
++            'node helper.mjs tests/e2e/smoke.mjs': 0,
++            "node -e 'tests/e2e/smoke.mjs'": 0,
++            'node tests/e2e/reader-selection.mjs': 2,
++            'npx node ./tests/e2e/export-roundtrip.mjs': 2,
++            'CI=true node --trace-warnings tests/e2e/smoke.mjs': 2,
++            'cat README.md && node tests/e2e/living-lab.mjs': 2,
++            'bash -c "node tests/e2e/smoke.mjs"': 2,
++            'npx playwright test': 2,
++            '/opt/browser/chrome-headless-shell --headless': 2,
++            'chromium --headless': 2,
++            '"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless': 2,
++        }
++        for command, expected in cases.items():
++            with self.subTest(command=command):
++                result = subprocess.run(['bash', '.claude/hooks/block-local-browsers.sh'],
++                                        input=json.dumps({'tool_input': {'command': command}}),
++                                        text=True, capture_output=True, cwd=ROOT)
++                print(f'hook exit={result.returncode}: {command}', flush=True)
++                self.assertEqual(result.returncode, expected, result.stderr)
++
++    def test_every_e2e_has_guard_before_browser_import(self):
++        scripts = sorted((ROOT / 'tests/e2e').rglob('*.mjs'))
++        self.assertTrue(scripts)
++        for script in scripts:
++            with self.subTest(script=script.name):
++                source = script.read_text()
++                guard = re.search(r"if \(process\.env\.CI !== 'true'\) \{\s*console\.error\([^\n]+\);\s*process\.exit\(2\);\s*\}", source)
++                self.assertIsNotNone(guard, f'{script}: missing CI exit-2 guard')
++                self.assertNotRegex(source, r"import\s+[^;]+from\s+['\"]playwright['\"]",
++                                    'static browser imports run before the guard')
++                browser_import = source.index("import('playwright')")
++                self.assertLess(guard.end(), browser_import)
++                print(f'guard PASS: {script.relative_to(ROOT)}', flush=True)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/e2e/export-roundtrip.mjs b/tests/e2e/export-roundtrip.mjs
+index 63fb15e..f3ec2b8 100644
+--- a/tests/e2e/export-roundtrip.mjs
++++ b/tests/e2e/export-roundtrip.mjs
+@@ -1,3 +1,8 @@
++if (process.env.CI !== 'true') {
++  console.error('BLOCKED: browser journeys are GitHub CI-only.');
++  process.exit(2);
++}
++
+ /* Export/import round-trip E2E (issue E2): proves notes, marked passages (incl. math
+  * symbols), and collections survive import -> export through the REAL UI + IndexedDB +
+  * importStudy/exportStudy paths — no network (arxiv egress is blocked in CI). The iOS
+@@ -5,7 +10,7 @@
+  * this gate covers data correctness, which is the critical "don't lose the library" risk.
+  *
+  * Run: npm run build && npm run preview -- --port 5199 &  then  node tests/e2e/export-roundtrip.mjs */
+-import { chromium } from 'playwright';
++const { chromium } = await import('playwright');
+ import { readFileSync } from 'node:fs';
+ 
+ const BASE = process.env.BASE || 'http://localhost:5199/';
+diff --git a/tests/e2e/passages-scrolltop.mjs b/tests/e2e/passages-scrolltop.mjs
+index 9fbc506..cbad960 100644
+--- a/tests/e2e/passages-scrolltop.mjs
++++ b/tests/e2e/passages-scrolltop.mjs
+@@ -1,10 +1,15 @@
++if (process.env.CI !== 'true') {
++  console.error('BLOCKED: browser journeys are GitHub CI-only.');
++  process.exit(2);
++}
++
+ /* H2 + I1 regression E2E (found in Codex verification):
+  *  H2 (issue 21): a long marked passage must be FULLY readable on the passages page,
+  *    not clipped — verify the quote element isn't overflow-clipped.
+  *  I1 (issue 25): the scroll-to-top arrow must be actually CLICKABLE (not just visible)
+  *    and return the reader to the top.
+  *  Uses a synthetic tall paper with a long highlight (no network). */
+-import { chromium } from 'playwright';
++const { chromium } = await import('playwright');
+ import { writeFileSync, rmSync } from 'node:fs';
+ 
+ const BASE = process.env.BASE || 'http://localhost:5199/';
+diff --git a/tests/e2e/reader-marking-scroll.mjs b/tests/e2e/reader-marking-scroll.mjs
+index 3f1adad..b713f21 100644
+--- a/tests/e2e/reader-marking-scroll.mjs
++++ b/tests/e2e/reader-marking-scroll.mjs
+@@ -1,3 +1,8 @@
++if (process.env.CI !== 'true') {
++  console.error('BLOCKED: browser journeys are GitHub CI-only.');
++  process.exit(2);
++}
++
+ /* Reader marking scroll-jump regression — the highlighting-hardening commission
+  * (_meta/commissions/active/2026-06-28-highlighting-hardening.md). webkit only
+  * (Chromium segfaults the picker — doctrine D-verify-1). Rebuild dist first.
+@@ -17,7 +22,7 @@
+  *
+  * This guard fails on the bug (nodes torn down) and passes after (nodes survive).
+  */
+-import { webkit } from 'playwright';
++const { webkit } = await import('playwright');
+ import { writeFileSync, rmSync } from 'node:fs';
+ 
+ const BASE = process.env.BASE || 'http://localhost:5199/';
+diff --git a/tests/e2e/reader-marking.mjs b/tests/e2e/reader-marking.mjs
+index c60c34e..1e93074 100644
+--- a/tests/e2e/reader-marking.mjs
++++ b/tests/e2e/reader-marking.mjs
+@@ -1,10 +1,15 @@
++if (process.env.CI !== 'true') {
++  console.error('BLOCKED: browser journeys are GitHub CI-only.');
++  process.exit(2);
++}
++
+ /* Reader marking E2E (H1/H3/H4/H5 — the browser-verifiable parts; native drag-select
+  * is touch-only and verified on TestFlight). Imports a fixture with full-text papers,
+  * opens one, and exercises: tap a sentence -> picker opens with NO scroll jump; pick a
+  * colour -> sentence repaints AND the picker stays open with a note field (H1); the
+  * marked passage shows in the study with formatting (H5) and clicking it returns to the
+  * reader (H4). Run after: npm run build && npm run preview -- --port 5199 & */
+-import { chromium } from 'playwright';
++const { chromium } = await import('playwright');
+ 
+ const BASE = process.env.BASE || 'http://localhost:5199/';
+ const FIXTURE = 'tests/fixtures/study-export.json';
+diff --git a/tests/e2e/reader-selection.mjs b/tests/e2e/reader-selection.mjs
+index 7cc1241..01777cb 100644
+--- a/tests/e2e/reader-selection.mjs
++++ b/tests/e2e/reader-selection.mjs
+@@ -1,7 +1,12 @@
++if (process.env.CI !== 'true') {
++  console.error('BLOCKED: browser journeys are GitHub CI-only.');
++  process.exit(2);
++}
++
+ /** CI-only WebKit: native range ownership, exact paint, batch clear and storage. */
+ import assert from 'node:assert/strict';
+ import { mkdirSync } from 'node:fs';
+-import { webkit } from 'playwright';
++const { webkit } = await import('playwright');
+ const base = process.env.BASE || 'http://localhost:5199/';
+ const pid = 'arxiv:9999.12345';
+ const fixture = { app: 'paper-rooms', version: 3, exportedAt: '2026-09-06T00:00:00Z',
