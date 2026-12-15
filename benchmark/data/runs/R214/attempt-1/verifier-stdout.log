@@ -1,0 +1,3 @@
+FAIL: no skill/command file documents a complete research cache protocol
+closest: commands/ingest.md
+ - no cache frontmatter with query, date, ttl
