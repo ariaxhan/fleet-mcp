@@ -1,0 +1,14 @@
+diff --git a/runner/tests/test_lane_siblings.py b/runner/tests/test_lane_siblings.py
+index ae4c7e33..5ee2af73 100644
+--- a/runner/tests/test_lane_siblings.py
++++ b/runner/tests/test_lane_siblings.py
+@@ -31,6 +31,9 @@ class LaneSiblings(unittest.TestCase):
+             sh(seed, 'commit', '-qm', 'seed')
+             sh(seed, 'push', '-q', str(bare), 'main')
+             sh(self.vault, 'clone', '-q', str(bare), name)
++            # Trusted replay reads canonical config, not sh()'s per-command identity.
++            sh(self.vault / name, 'config', '--local', 'user.name', 'Lane Siblings Test')
++            sh(self.vault / name, 'config', '--local', 'user.email', 'lane-siblings@example.invalid')
+         self.work = root / 'attempt'
+         self.work.mkdir()
+ 
