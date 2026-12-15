@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/admin.test.js",
+   "sha256": "d76e0e9f8de5d36c5ab99d7afd3e20c50c23df2208a295173f5596c81b75ca15",
+   "size": 3111
+  }
+ ]
+}

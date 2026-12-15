@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T06:09:53.462949+00:00",
+ "correct": false,
+ "duration_s": 0.17240624997066334,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R212",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 343,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "ee7a2b02c034b86d3d0bfe9f3a0c23c3c884f13bd54bec58cd2a19bc499ef3a9",
+ "stdout_tail": "delete.js POST: logged-in non-admin expected 403, got 401\ndelete.js DELETE: logged-in non-admin expected 403, got 401\nhide.js POST: logged-in non-admin expected 403, got 401\nmove.js POST: logged-in non-admin expected 403, got 401\nrecap.js GET: logged-in non-admin expected 403, got 401\nrecap.js POST: logged-in non-admin expected 403, got 401\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_21.py"
+ ]
+}

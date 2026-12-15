@@ -1,0 +1,6 @@
+delete.js POST: logged-in non-admin expected 403, got 401
+delete.js DELETE: logged-in non-admin expected 403, got 401
+hide.js POST: logged-in non-admin expected 403, got 401
+move.js POST: logged-in non-admin expected 403, got 401
+recap.js GET: logged-in non-admin expected 403, got 401
+recap.js POST: logged-in non-admin expected 403, got 401
