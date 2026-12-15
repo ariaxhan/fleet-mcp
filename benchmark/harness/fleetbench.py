@@ -14,6 +14,7 @@ import datetime
 import hashlib
 import json
 import os
+from pathlib import Path, PurePosixPath
 import random
 import shutil
 import subprocess
@@ -150,6 +151,49 @@ def cache_reset(cfg, arm, run_id, outdir):
     return rec
 
 
+def mount_fixture_overlays(fixtures, tree, paths, expected_sha256=None):
+    """Verify copied inputs and copy declared absent dependency directories only."""
+    fixtures, tree = Path(fixtures), Path(tree)
+    if not isinstance(paths, list) or any(not isinstance(p, str) for p in paths):
+        raise ValueError("fixture_overlay_paths must be an array of relative directory paths")
+    if fixtures.is_symlink() or tree.is_symlink():
+        raise ValueError("fixture and worktree roots must not be symlinks")
+    if not fixtures.is_dir() or not tree.is_dir():
+        raise ValueError("fixture and worktree roots must exist")
+    for item in fixtures.rglob("*"):
+        if item.is_symlink():
+            raise ValueError("fixture symlinks are forbidden")
+    if paths and not expected_sha256:
+        raise ValueError("fixture overlays require a pinned fixture hash")
+    if expected_sha256 and tree_sha256(fixtures) != expected_sha256:
+        raise ValueError("fixture snapshot hash mismatch")
+    planned = []
+    for relative in paths:
+        path = PurePosixPath(relative)
+        if (not relative or path.is_absolute() or str(path) != relative
+                or any(part in {".", ".."} for part in path.parts)
+                or "\\" in relative or relative == "."):
+            raise ValueError("unsafe fixture overlay path: " + relative)
+        source, target = fixtures.joinpath(*path.parts), tree.joinpath(*path.parts)
+        if not source.is_dir() or not source.resolve().is_relative_to(fixtures.resolve()):
+            raise ValueError("fixture overlay source must be a contained directory")
+        for parent in [target, *target.parents]:
+            if parent == tree.parent:
+                break
+            if parent.is_symlink():
+                raise ValueError("fixture overlay destination symlinks are forbidden")
+        if not target.resolve().is_relative_to(tree.resolve()) or target.exists():
+            raise ValueError("fixture overlay destination must be absent and contained")
+        if any(path == previous or path in previous.parents or previous in path.parents
+               for previous, _, _ in planned):
+            raise ValueError("overlapping fixture overlay paths")
+        planned.append((path, source, target))
+    for _, source, target in planned:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, target)
+    return [str(path) for path, _, _ in planned]
+
+
 def run_one(args):
     cfg = load(args.config)
     plan = load(os.path.join(args.root, "plan.json"))
@@ -172,7 +216,11 @@ def run_one(args):
     tree = os.path.join(work, "tree")
     git("worktree", "add", "--detach", tree, task["start_commit"], cwd=repo)
     if task.get("fixtures"):
-        shutil.copytree(os.path.join(os.path.dirname(HERE), "..", task["fixtures"]), os.path.join(work, "fixtures"))
+        shutil.copytree(os.path.join(os.path.dirname(HERE), "..", task["fixtures"]), os.path.join(work, "fixtures"), symlinks=True)
+    overlays = mount_fixture_overlays(os.path.join(work, "fixtures"), tree,
+                                      task.get("fixture_overlay_paths", []), task.get("fixtures_sha256")) if task.get("fixtures") else []
+    if task.get("fixture_overlay_paths") and not task.get("fixtures"):
+        raise ValueError("fixture overlays require a fixture snapshot")
     mem = os.path.join(work, "agentdb")
     if task.get("memory_snapshot"):
         shutil.copytree(os.path.join(os.path.dirname(HERE), "..", task["memory_snapshot"]), mem)
@@ -181,7 +229,7 @@ def run_one(args):
             raise SystemExit(f"memory snapshot hash mismatch: {got} != {task['memory_sha256']}")
     else:
         os.makedirs(mem)
-    start_state = {"tree_head": git("rev-parse", "HEAD", cwd=tree).stdout.strip(), "memory_sha256": tree_sha256(mem),
+    start_state = {"fixture_overlay_paths": overlays, "tree_head": git("rev-parse", "HEAD", cwd=tree).stdout.strip(), "memory_sha256": tree_sha256(mem),
                    "fixtures_sha256": tree_sha256(os.path.join(work, "fixtures")) if os.path.isdir(os.path.join(work, "fixtures")) else None}
     receipt = cache_reset(cfg, arm, args.run_id, adir)
     server = None

@@ -1,6 +1,6 @@
 {
   "schema": "fleet-mcp.eligibility-feasibility/v1",
-  "rule_sha256": "f120deb9f75507cf182eae1505e940e1f9f0f2263d45e51613d184424a16bf9f",
+  "rule_sha256": "73de87981eeb59f64d5b0a173ea60c1ab9e926a2a560d546df7ecffbeb637f18",
   "candidate_count": 166,
   "qualified_count": 3,
   "current_rule_candidate_ceiling": 49,

@@ -61,5 +61,15 @@
       "unknown flag after shell redirection target"
     ],
     "mechanism": "Argparse declarations reconstructed from immutable source AST. Effect command functions are never called."
+  },
+  "fixture_overlay_validation": {
+    "mechanism": "fixture_overlay_paths declares runner_sdk copied from verified fixture into an absent worktree destination before actor launch; start_state records exact overlay paths. Sources, destinations and descendants reject symlinks and traversal.",
+    "tests": [
+      "python3 -m unittest discover -s tests -p bench_fixture_overlay_test.py",
+      "python3 -m unittest discover -s benchmark/tasks -p test_epic_planner_docs.py"
+    ],
+    "passed": true,
+    "actor_invoked": false,
+    "source_immutability": "Oracle compares all non-test runner and runner_sdk Python/JSON files and inventories to immutable fixture before deriving parser or executing exact help. Parser and SDK mutations fail."
   }
 }

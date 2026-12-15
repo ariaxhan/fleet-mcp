@@ -1,0 +1,63 @@
+{
+  "purpose": "committed task corpus preflight only, no agent arm or pilot",
+  "at": "2026-12-15T01:09:55.973Z",
+  "pass": true,
+  "task_id": "ariaxhan_kernel-claude-286",
+  "empty_store_receipt": {
+    "schema": "fleet-mcp/cold-reset/v1",
+    "run_id": "task-readiness-58",
+    "namespace": "isolated-local-task-readiness-58",
+    "isolation": "dedicated Wrangler D1/KV/R2/DO persist directory per run",
+    "connection_file": "/Users/slowember/Library/Application Support/runner/attempts/2549-1797296177/checkout/benchmark/work/stores/task-readiness-58/connection.json",
+    "kv_entries": 0,
+    "verify_entries": 0,
+    "render_entries": 0,
+    "d1_content_counts": {
+      "computed_results": 0,
+      "verification_runs": 0,
+      "resources": 0,
+      "versions": 0,
+      "blobs": 0,
+      "cache_leases": 0
+    },
+    "kv_list": [],
+    "r2_storage_files": [],
+    "render_storage_files": [],
+    "mcp_url": "http://127.0.0.1:18759/mcp",
+    "at": "2026-12-15T01:09:54.991Z"
+  },
+  "corpus_receipt": {
+    "corpus_sha256": "bd3e238b3b7a55d7e1b67d4d69dc378c70d342982bbb550702c2f0e45dc9d265",
+    "source_commit": "c7831b0606418c2c490690ddadf388030b288028",
+    "resources": [
+      {
+        "path": "benchmark/fixtures/retrospective-schema/corpus/brief.md",
+        "status": 201,
+        "body": {
+          "name": "ariaxhan/fleet-mcp/benchmark/fixtures/retrospective-schema/corpus/brief.md",
+          "version": 1,
+          "content_hash": "23c017b15bb41e0b7681befd6d72cb36e92820dbbb50f3a2da6160516ae124e0",
+          "change_feed_seq": 1,
+          "correlation_id": "4fe09f94-1996-4a2a-9df5-c58c50f9f9e4"
+        }
+      }
+    ]
+  },
+  "resource_list": {
+    "resources": [
+      {
+        "name": "ariaxhan/fleet-mcp/benchmark/fixtures/retrospective-schema/corpus/brief.md",
+        "version": 1,
+        "content_hash": "23c017b15bb41e0b7681befd6d72cb36e92820dbbb50f3a2da6160516ae124e0",
+        "size": 10226,
+        "updated_at": "2026-12-15T01:09:55.900Z"
+      }
+    ],
+    "meta": {
+      "served_at": "2026-12-15T01:09:55.963Z",
+      "source": "d1",
+      "cache_status": "bypass"
+    },
+    "correlation_id": "3ace701c-e15a-4c66-9699-6844a80ec0a6"
+  }
+}

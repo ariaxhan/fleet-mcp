@@ -44,3 +44,55 @@ The receipt preserves all 60 original rows, verifies shared brief hashes, and di
 The remaining manifests are absent rather than fabricated. Original live account, storage, device and voice tasks require safe equivalence evidence or an explicit independently reviewed pre-freeze eligibility amendment. No fixture-only code task can silently claim those original live outcomes. `source-recovery.json` records the per-row missing fields and full source object identities so recovery can continue without changing the draw.
 
 Validation: `python3 -m unittest discover -s benchmark/tasks -p 'test_*.py'`. Local-model shadow collection was ineligible at the implementation contract stage: no existing isolated failing acceptance test covered historical source recovery, and the object checks require canonical source checkouts outside a credential-free copied tree.
+
+## Pre-freeze eligibility amendment (#59, 2026-12-15 UTC)
+
+The original artifacts above are preserved. See
+`eligibility-amendment-2026-12-15.md`, `eligibility-rule-v1.json` and
+`eligibility-feasibility.json`. The finalized independent full-context screen
+covers every original candidate, corrects quoted-parent false positives, and
+has a current-rule upper bound of 49 candidates (source:
+`../verification/task-59-independent-finalized-classifications.json`). This
+bound is conditional on the supplied safe-equivalence evidence, not permanent
+impossibility. The required pool size remains 60, a design decision inherited
+from the original pool. Issue #60 owns the necessary new population amendment.
+
+Reproduce the full-set qualification and unchanged seeded draw preview with:
+
+```
+python3.12 benchmark/pool/eligibility.py --output /tmp/eligibility-feasibility.json
+```
+
+Exit 1 means insufficient qualified candidates. The command never rewrites the
+original pool or starts an agent, and it refuses underfill. Any eventual
+changed pool requires independent review before #33 registration.
+`candidate-source-recovery.json` records all original candidate outcome and
+parent object identities from real personal-project stores without reading
+source blobs. `task-59-source-recovery.json` is the later selected-pool audit;
+the original `source-recovery.json` remains intact.
+
+Two additional code-only recoveries have isolated fixtures and independent
+old-fails/actual-outcome-passes checks: the retrospective schema-label task and
+the epic-planner guide. Each manifest declares its recovered baseline and
+shares the documented fresh zero-row memory across arms. Neither claims the
+historical agent checkout or historical memory was recovered. The guide's
+pinned runtime dependency is pre-task input, never completed guide content.
+Its manifest declares `fixture_overlay_paths: ["runner_sdk"]`; the harness
+verifies the copied snapshot and mounts that absent dependency before either
+arm. The oracle rejects changes to pinned runner and SDK code before checking
+the guide or running help, preventing host-SDK substitution or parser tampering.
+The independent replay receipts preserve an initially missed invalid flag and
+its repaired command-syntax oracle. These are source validation checks, not
+benchmark effects.
+
+Serve a committed manifest's exact brief corpus through the isolated real
+Worker, without an agent, preserving earlier proof receipts:
+
+```
+node benchmark/harness/task_surface_proof.mjs benchmark/tasks/manifests/ariaxhan_nexus-office-1509.json benchmark/verification/task-59-docs-task-surface.json
+node benchmark/harness/task_surface_proof.mjs benchmark/tasks/manifests/ariaxhan_kernel-claude-286.json benchmark/verification/task-59-schema-task-surface.json
+```
+
+Run these serially since the proof owns one isolated namespace and port. Both
+checks passed this attempt. They do not reset production stores or establish
+latency effects. No UI changed, so PNG evidence is not applicable.

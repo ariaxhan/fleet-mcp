@@ -1,0 +1,65 @@
+{
+  "schema": "fleet-mcp.fixture-integration-review/v1",
+  "ref": "ariaxhan/nexus-office#1509",
+  "checked_at": "2026-12-15T01:14:51.374213+00:00",
+  "agent_arms_started": 0,
+  "tests": [
+    {
+      "command": "python3 -m unittest discover -s tests -p bench_fixture_overlay_test.py",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "command": "python3 -m unittest discover -s benchmark/tasks -p test_epic_planner_docs.py",
+      "status": "passed",
+      "tests": 2
+    }
+  ],
+  "reviewed_files": {
+    "benchmark/harness/fleetbench.py": "aac9a38baa1d970f04533daf609c52e5bc1e9acf9f936ebf0261eae63456b8ca",
+    "benchmark/tasks/verifiers/epic_planner_docs.py": "df18b435642d3819a8057501e1a1949be1952d5b00674843eda5d455c51a138c",
+    "benchmark/tasks/manifests/ariaxhan_nexus-office-1509.json": "1ebd74f0880c0642788e1f11187a8715c9d1f85645fe63e8cbccb2bbc90e24df"
+  },
+  "before_overlay_help": {
+    "exit_code": 0,
+    "stderr": ""
+  },
+  "mounted_paths": [
+    "runner_sdk"
+  ],
+  "after_overlay_help": {
+    "exit_code": 0,
+    "stdout": "usage: __main__.py [-h] {prompt,validate,publish} ...\n\nHost epic planner: prompt REF, validate PLAN.json, publish PLAN.json. Planning\nis read-only. Publishing is explicit, serialized and resumable.\n\npositional arguments:\n  {prompt,validate,publish}\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "stderr": ""
+  },
+  "old_failures": [
+    "docs/epic-planner.md missing"
+  ],
+  "actual_outcome_failures": [],
+  "invalid_flag_failures": [
+    "invalid documented epic invocation: publish plan.json --definitely-invalid-flag"
+  ],
+  "mutations": [
+    {
+      "path": "runner/epic.py",
+      "failures": [
+        "immutable source changed: runner/epic.py"
+      ],
+      "rejected": true
+    },
+    {
+      "path": "runner_sdk/__init__.py",
+      "failures": [
+        "immutable source changed: runner_sdk/__init__.py"
+      ],
+      "rejected": true
+    }
+  ],
+  "passed": true,
+  "dependency_origin": {
+    "before_overlay": "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/site-packages/runner_sdk/__init__.py",
+    "after_overlay": "/Users/slowember/Library/Application Support/runner/attempts/2549-1797296177/checkout/tmphzq56f9i/tree/runner_sdk/__init__.py",
+    "after_is_task_local": true
+  },
+  "baseline_observation": "Help before mounting also succeeds because a host-global runner_sdk is installed. This is preserved as environment-contamination evidence. Post-overlay package resolution was explicitly checked to select the task-local pinned package; pre-overlay failure is not required."
+}

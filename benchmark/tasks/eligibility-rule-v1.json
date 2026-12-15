@@ -37,10 +37,12 @@
     },
     "ariaxhan/nexus-office#1509": {
       "path": "benchmark/verification/task-59-docs-independent-replay.json",
-      "sha256": "2b95f0e2c5cce32fb04f1c8fe98395fadda05c9ab5b0229b8f80aa3381c89bea",
+      "sha256": "b1603626c0dd6c4fa6254627f071997569bfc219229dccb01ca42aa08d8c803b",
       "reviewed_files": {
-        "benchmark/tasks/manifests/ariaxhan_nexus-office-1509.json": "ad80bdaa347ce35802442e01b8baa4c89f9bd23d6784980d7f80dd93d958bc5f",
-        "benchmark/tasks/verifiers/epic_planner_docs.py": "8a9ac4ae24427ed53311ced230258b6a3a14549293d15b7854d09b35ab2e2d5f"
+        "benchmark/tasks/manifests/ariaxhan_nexus-office-1509.json": "1ebd74f0880c0642788e1f11187a8715c9d1f85645fe63e8cbccb2bbc90e24df",
+        "benchmark/tasks/verifiers/epic_planner_docs.py": "df18b435642d3819a8057501e1a1949be1952d5b00674843eda5d455c51a138c",
+        "benchmark/harness/fleetbench.py": "aac9a38baa1d970f04533daf609c52e5bc1e9acf9f936ebf0261eae63456b8ca",
+        "benchmark/verification/task-59-fixture-integration-review.json": "ba2f52e528d60e20679ea3cc8c81ab52446b344350092eea7bac4e5a1e167b78"
       }
     }
   },

@@ -103,7 +103,12 @@ its immutable runtime dependency pin. The original completed outcome's parent
 already contained the guide, so that parent was rejected as an uncontaminated
 starting state. Its pinned source fixture and SDK are recovered without copying
 the completed guide into agent inputs. Its oracle checks required guide
-semantics and command syntax without executing publish operations. Review and
+semantics and command syntax without executing publish operations. The harness
+mounts only the explicitly declared absent pinned SDK directory from the hashed
+fixture into either arm's worktree. Traversal, symlinks, overlapping targets,
+existing targets and unpinned inputs are rejected. The oracle first verifies
+immutable runner and SDK bytes, so a candidate cannot redefine its parser or
+fall back to a different host SDK. Review and
 mutation failures remain disclosed in the independent replay receipt.
 
 All recovered tasks use the documented fresh zero-row AgentDB export snapshot
@@ -134,5 +139,7 @@ Fleet goal has no cron bodies to repair. No new access path was created.
 Repository regression checks and replay receipts are validation evidence only.
 They cannot replace the remaining executable manifests or independent review
 of a final changed cohort. Issue 59 remains incomplete until those acceptance
-items are satisfied. No bench-prereg-v1 tag, run, registration or publication
+items are satisfied. The population input prerequisite is dispatched in
+`ariaxhan/fleet-mcp#60`; neither #58 nor #33 gates this source-recovery work.
+No bench-prereg-v1 tag, run, registration or publication
 was performed.

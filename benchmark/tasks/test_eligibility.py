@@ -41,7 +41,7 @@ class EligibilityTests(unittest.TestCase):
         eligibility = module('eligibility_manifest_drift', 'benchmark/pool/eligibility.py')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for relative in ('benchmark/tasks', 'benchmark/verification'):
+            for relative in ('benchmark/tasks', 'benchmark/verification', 'benchmark/harness'):
                 shutil.copytree(ROOT / relative, root / relative, ignore=shutil.ignore_patterns('__pycache__'))
             path = root / 'benchmark/tasks/manifests/ariaxhan_oss-contrib-7.json'
             manifest = json.loads(path.read_text())

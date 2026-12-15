@@ -47,5 +47,8 @@
   ],
   "role": "pilot",
   "max_attempts": 1,
-  "memory_format": "agentdb-export-json/v1"
+  "memory_format": "agentdb-export-json/v1",
+  "fixture_overlay_paths": [
+    "runner_sdk"
+  ]
 }

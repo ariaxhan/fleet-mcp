@@ -12,7 +12,31 @@ import subprocess
 import tempfile
 
 
+def immutable_source_failures(root):
+    """The actor may edit the guide, never the parser or its SDK dependency."""
+    baseline = Path(__file__).resolve().parents[2] / 'fixtures/epic-planner-docs/input'
+    failures = []
+    for directory in ('runner', 'runner_sdk'):
+        expected = {p.relative_to(baseline) for p in (baseline / directory).rglob('*')
+                    if p.is_file() and p.suffix in {'.py', '.json'}}
+        actual = {p.relative_to(root) for p in (root / directory).rglob('*')
+                  if p.is_file() and p.suffix in {'.py', '.json'}
+                  and 'tests' not in p.relative_to(root / directory).parts}
+        if expected != actual:
+            failures.append('immutable source file inventory changed: ' + directory)
+        for relative in sorted(expected):
+            item = root / relative
+            if (root.is_symlink() or any(root.joinpath(*relative.parts[:i]).is_symlink()
+                                          for i in range(1, len(relative.parts) + 1))
+                    or not item.is_file() or item.read_bytes() != (baseline / relative).read_bytes()):
+                failures.append('immutable source changed: ' + str(relative))
+    return failures
+
+
 def check(root):
+    immutable = immutable_source_failures(root)
+    if immutable:
+        return immutable
     guide = root / 'docs/epic-planner.md'
     if not guide.is_file():
         return ['docs/epic-planner.md missing']

@@ -35,5 +35,19 @@ class EpicPlannerCommandTests(unittest.TestCase):
                     self.assertEqual(invalid, not valid, failures)
 
 
+    def test_actor_cannot_redefine_parser_or_pinned_sdk(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'task'
+            shutil.copytree(ROOT / 'benchmark/fixtures/epic-planner-docs/input', root)
+            (root / 'docs/epic-planner.md').write_text('Guide candidate')
+            for relative in ('runner/epic.py', 'runner_sdk/__init__.py'):
+                with self.subTest(relative=relative):
+                    path = root / relative
+                    original = path.read_bytes()
+                    path.write_bytes(original + b'\n# actor mutation\n')
+                    self.assertTrue(any('immutable source changed' in error for error in VERIFIER.check(root)))
+                    path.write_bytes(original)
+
+
 if __name__ == '__main__':
     unittest.main()

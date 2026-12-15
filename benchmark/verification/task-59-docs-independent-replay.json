@@ -376,5 +376,12 @@
     "exit_code": 0,
     "sha256": "866f245a4d91e272edd303ff891666d38a556bf883edf59779a63d788433cb54",
     "excerpt": "Delivery verification (#1505)\n\n- Mechanism: `cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904`; host layer extends existing SDK split/DAG. Rejected alternatives: duplicate scheduler; SDK extraction for installation-specific issue policy.\n- Real parent: https://github.com/ariaxhan/nexus-office/issues/1505. Estimated complexity 7/15; two disjoint remaining documentation and regression slices. Original five acceptance conditions preserved.\n- Published children: https://github.com/ariaxhan/nexus-office/issues/1509 and https://github.com/ariaxhan/nexus-office/issues/1510. Both declare no prerequisites; the parent declares both children.\n- Two fresh agents received only their published issue URL and canonical checkout. Requested model: `gpt-6-luna`, medium; observed provider model unavailable. No coordinator clarification or additional task context supplied. Documentation command passed; test child produced five passing independent adversarial cases.\n- Coordinator independently reran child acceptance, live issue/receipt comparison, wrong-parent rejection, and completed-publication replay without duplicate creation. Actual published bodies fed a temporary SQLite DAG: both children ready together; parent waits until all children are done. This verifies scheduling semantics without changing production task state.\n- `npm test`: 311 passing runner tests. Evidence: `output/1505/npm-test.log`, `fresh-agent-acceptance.log`, `dag-live-contract.log`, `published.json`, and `published-replay.json` (local ignored receipts).\n- LaunchAgent restarted after mechanism landing; `~/Library/Logs/runner.log` records `runner serving: pid=13954 restart=preserve engine=runner_sdk`.\n- Shadow comparison ineligible: no existing failing isolated acceptance test before implementation; baseline tests were green. No matching #1505 shadow receipt existed. No UI changed; screenshot gate does not apply.\n- Limits: v1 children remain in the parent repository to preserve private provenance. Structural validation cannot prove factual context or executor comprehension; the fresh child executions provide that evidence for this plan. Publication recovery requires the identical plan and preserves drift as a failure.\n"
-  }
+  },
+  "fixture_integration_review": {
+    "path": "benchmark/verification/task-59-fixture-integration-review.json",
+    "sha256": "ba2f52e528d60e20679ea3cc8c81ab52446b344350092eea7bac4e5a1e167b78",
+    "passed": true
+  },
+  "reviewed_manifest_sha256": "1ebd74f0880c0642788e1f11187a8715c9d1f85645fe63e8cbccb2bbc90e24df",
+  "reviewed_verifier_sha256": "df18b435642d3819a8057501e1a1949be1952d5b00674843eda5d455c51a138c"
 }

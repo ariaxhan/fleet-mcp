@@ -1,5 +1,33 @@
 # Preregistration status, issue #33
 
+## Current source-frame amendment, 2026-12-15 UTC, issue #59
+
+NOT FROZEN. The original candidate inventory, ranked pool, briefs and earlier
+receipts are preserved. The full-context independent eligibility review covers
+166 original candidates: 117 incompatible under the currently supplied safe
+equivalence evidence, 46 requiring recovery, and three supported code-task
+recoveries. Its conditional upper bound is 49, below the required 60 even if
+all unresolved candidates recover. Source:
+`benchmark/verification/task-59-independent-finalized-classifications.json`.
+This does not prove that future safe live equivalence is impossible.
+
+The dated rule and feasibility receipt are under `benchmark/tasks/eligibility-*`.
+The unchanged seed is 20261212. Underfill produces no replacement pool. No
+changed pool is certified and no agent arm, pilot, registration or publication
+is authorized. Source objects resolve for every original candidate, but outcome
+parents alone do not establish original starting states. The three code tasks
+have independent old-fails/actual-outcome-passes receipts and brief-only corpora.
+
+The required new population input is dispatched in
+[issue #60](https://github.com/ariaxhan/fleet-mcp/issues/60), which owns an explicit
+independently reviewed source-frame expansion or safe equivalence evidence.
+Issue #59 resumes recovery and the deterministic redraw using that input;
+issue #58 consumes #59 and is not its prerequisite. Issue #33 must retain the
+full original audit history and require a complete independently reviewed
+executable cohort before registration. A passing repository test suite does
+not resolve the source-frame shortfall. The older status below remains history.
+
+
 ## Executable-input audit, 2026-12-15 UTC, issue #58
 
 Status: NOT FROZEN. G2 and issues #28, #29, and #32 are complete. The
