@@ -1,0 +1,471 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 68037ee..6dac257 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
+-     source-sha256: 614420884ccc34513de1a0602c4f0231adae68d261ee13ab68f961bd5ba56b29; adapter: codex -->
++     source-sha256: b4dfd3e2e1f3d2ef2c1d7200e1eb8359b116f9a7af0e3b8f299d7edaa8f4b72d; adapter: codex -->
+ <kernel version="9.11.0">
+ 
+ 
+@@ -364,6 +364,8 @@ them only after verifying the landed diff against acceptance criteria and citing
+     Invoke $kernel:handoff, write state + next action, then /clear before continuing.
+     Self-detection is unreliable, accept external triggers (user signal, supervising agent
+     intervention, gate failure) as canonical.
++    Interrupt capture: hooks/scripts/capture-interrupt.sh records user/session stops in
++    _meta/logs/interrupts.jsonl; session-start.sh surfaces the last five as external signals.
+   </invariant>
+ 
+   <invariant id="I0.14" name="worktrees-opt-in-not-default">
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 7713bca..b2e9671 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,5 +1,5 @@
+ <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
+-     source-sha256: 614420884ccc34513de1a0602c4f0231adae68d261ee13ab68f961bd5ba56b29; adapter: claude -->
++     source-sha256: b4dfd3e2e1f3d2ef2c1d7200e1eb8359b116f9a7af0e3b8f299d7edaa8f4b72d; adapter: claude -->
+ <kernel version="9.11.0">
+ 
+ 
+@@ -364,6 +364,8 @@ them only after verifying the landed diff against acceptance criteria and citing
+     Invoke /kernel:handoff, write state + next action, then /clear before continuing.
+     Self-detection is unreliable, accept external triggers (user signal, supervising agent
+     intervention, gate failure) as canonical.
++    Interrupt capture: hooks/scripts/capture-interrupt.sh records user/session stops in
++    _meta/logs/interrupts.jsonl; session-start.sh surfaces the last five as external signals.
+   </invariant>
+ 
+   <invariant id="I0.14" name="worktrees-opt-in-not-default">
+diff --git a/_meta/ledgers/errors.jsonl b/_meta/ledgers/errors.jsonl
+index 15f9743..71c916f 100644
+--- a/_meta/ledgers/errors.jsonl
++++ b/_meta/ledgers/errors.jsonl
+@@ -1,2 +1,3 @@
+ {"event": "open", "ts": "2026-12-09T05:36:01.799938+00:00", "id": "ff38a0cfe87aa2c5", "gate": "tests/run-tests.sh all", "evidence": "22 failing tests; see test output"}
+ {"event": "waive", "ts": "2026-12-09T05:46:21.244350+00:00", "id": "ff38a0cfe87aa2c5", "reason": "Scope waiver for #287: final focused firing tests and independent review pass. Full runs returned 25/22 then 42/5. Remaining results include denied temp/Perl access, system Python Path.stat incompatibility, two AgentDB recall assertions, and the early hook test corrected by explicit hook selection. See _meta/reviews/287-validation.md. Full suite is not green; trusted runner must verify in its supported host environment."}
++{"event": "open", "ts": "2026-12-15T11:24:43.412480+00:00", "id": "2539543a6767419f", "gate": "tests/run-tests.sh hooks", "evidence": "1 failing tests; see test output"}
+diff --git a/_meta/reports/codex-parity-audit-2026-08-27.md b/_meta/reports/codex-parity-audit-2026-08-27.md
+index 2381517..b01b7cc 100644
+--- a/_meta/reports/codex-parity-audit-2026-08-27.md
++++ b/_meta/reports/codex-parity-audit-2026-08-27.md
+@@ -300,3 +300,12 @@ it is written down here rather than done in passing. **The budgets were not rais
+ 3. Make the ambient measurement deterministic, then set the ratchet from the new number.
+ 4. Ship a release so the finding 1 fix reaches the installed plugin. Until then the caches at
+    `~/.codex/plugins` and `~/.codex-cli/plugins` still carry the broken parse.
++
++## Follow-up: Interrupt binding (2026-12-15)
++
++Interrupt is now registered in hooks/hooks.json with user|session matching and a 2s
++local capture script; SessionStart surfaces the last five project-local breadcrumbs.
++The historical four-unbound row above describes the audit date, not current state.
++Claude now documents source (rather than interrupt_source); capture accepts both.
++Codex enum support alone does not verify payload parity or live dispatch. Live firing
++on both hosts remains unverified; see _meta/research/interrupt-capture.md.
+diff --git a/_meta/research/interrupt-capture.md b/_meta/research/interrupt-capture.md
+new file mode 100644
+index 0000000..2ec2ac7
+--- /dev/null
++++ b/_meta/research/interrupt-capture.md
+@@ -0,0 +1,43 @@
++---
++query: Interrupt lifecycle local capture source resume I0.13
++date: 2026-12-15
++ttl: 30
++status: implementation-tested-live-dispatch-unverified
++---
++# Interrupt capture
++
++Official reference: https://code.claude.com/docs/en/hooks#interrupt (checked 2026-12-15).
++Current Claude documentation requires >=2.1.335 and names the matcher/payload field
++`source`, with user/session/system values. Capture accepts legacy `interrupt_source`
++as a fallback, but Codex's payload and matcher parity have not been live verified.
++Source categorizes the interrupter; it does not identify a named person/session.
++A user source can also mean an unattributed SDK interrupt. No inference of drift is made.
++
++`hooks/hooks.json` registers user|session with a 2s timeout. The script validates
++metadata with jq and appends one JSON line to `<project>/_meta/logs/interrupts.jsonl`.
++Project means CLAUDE_PROJECT_DIR if set, otherwise payload cwd (hosts should supply
++project-root cwd). No transcript, prompt, network, git, database, or shared helper
++initialization is involved. Missing jq, malformed input and write failures silently
++return success. System interrupts are intentionally skipped.
++
++SessionStart invokes the same script's --recall mode immediately after project
++resolution, before network sync; it prints the latest five records, including source,
++session ID and timestamp. History is retained, not consumed or cleared by another
++session. Runtime logs are already ignored by git. There is no log rotation in this
++change, consistent with other local logs; only startup output is bounded.
++
++Unlike the Stop/SessionEnd autopush failure documented in
++`codex-stop-sessionend-autopush.md`, this hook starts no network descendants and
++nothing depends on its status. Claude ignores output and exit code except
++terminalSequence, and allows the next prompt while the hook runs. That is a
++Claude contract, not proof of identical Codex behavior or an absolute no-hang claim.
++
++Verification: isolated tests execute the registered command and actual SessionStart
++prefix, including malformed input, missing jq, write failure and parallel appends.
++Installed versions: Claude Code 2.1.346, codex-cli 0.163.0.
++Live-fire acceptance remains OPEN: no real model turn was interrupted in this task.
++To close it, load this plugin in a disposable project, start a turn, press Esc while
++it responds, confirm a new record (not a synthetic payload), then start/resume a
++session in that project and confirm the External turn stops section contains it.
++Repeat on Codex before claiming host dispatch/payload parity. Ctrl+Enter queued
++messages and process exit are not documented Claude Interrupt triggers.
+diff --git a/_meta/reviews/interrupt-teardown.md b/_meta/reviews/interrupt-teardown.md
+new file mode 100644
+index 0000000..179f687
+--- /dev/null
++++ b/_meta/reviews/interrupt-teardown.md
+@@ -0,0 +1,13 @@
++# Interrupt pre-implementation review
++Tier 2. Verdict: PROCEED.
++
++Goal: record validated user/session stop metadata locally and surface it at SessionStart.
++Alternatives: AgentDB learn adds initialization/locking work; checkpoint mutation couples to
++manifest schemas. Choose JSONL under the already ignored _meta/logs directory.
++Input validation: require Interrupt, a bounded printable session ID, an allowed source,
++and an absolute project directory. Serialize with jq, never evaluate payload text.
++Edge cases: malformed/empty input, missing jq, system source and unwritable storage silently skip.
++Architecture: share capture script's read mode with SessionStart; update adapter generator too.
++Tests: registered command, both source spellings, validation, concurrent append, recall and failure paths.
++Limits: source identifies a category, not a person's identity or an anchor-drift diagnosis.
++Live host firing must be distinguished from synthetic script coverage.
+diff --git a/docs/kernel-9/HOST-CAPABILITIES.md b/docs/kernel-9/HOST-CAPABILITIES.md
+index f535a0a..53f7db0 100644
+--- a/docs/kernel-9/HOST-CAPABILITIES.md
++++ b/docs/kernel-9/HOST-CAPABILITIES.md
+@@ -14,6 +14,7 @@ What each host actually supports. Kernel does not claim parity it does not have.
+ | UserPromptSubmit | yes | yes |
+ | PreCompact | yes | yes |
+ | PermissionRequest | yes | yes |
++| Interrupt | yes | yes |
+ 
+ ## Host-enforced timeout ceilings
+ 
+@@ -53,7 +54,7 @@ codex-cli 0.147.0 hard-clamps SessionEnd hook timeouts and says so on every sess
+ - manifest declaration: Do NOT add "hooks": "./hooks.json" to .codex-plugin/plugin.json. The plugin-json spec shipped inside the codex binary says path values are supplemented on top of default discovery, but the measured behaviour on 0.150.1 is the opposite and worse: with the key declared, a PostToolUse hook that fires without it stopped firing entirely (log-write rows per apply_patch went 1 -> 0, repeated twice, and back to 1 on removal). Fixing the split needs ONE manifest at hooks/hooks.json, not a declaration.
+ - hooks feature flag: Codex runs no hooks at all unless config.toml carries [features] hooks = true. It is off by default and fails silently: no error, no warning, every guard simply absent. Kernel's install path does not check for it.
+ - project hook trust: Project-level .codex/hooks.json hooks are trusted individually in config.toml under [hooks.state."<path>:<snake_case_event>:<group_index>:<hook_index>"] with a trusted_hash. Editing a hook command or inserting one invalidates its hash and the hook silently stops running until a human re-approves it in an interactive session. A headless codex exec cannot grant that approval. Plugin-shipped hooks need no such entry.
+-- lifecycle evidence: Full enum extracted from the codex-cli 0.150.1 binary, contiguous in one string: PreToolUse PermissionRequest PostToolUse PreCompact PostCompact SessionStart SessionEnd UserPromptSubmit SubagentStart SubagentStop Stop Interrupt. PostCompact, SubagentStart and Interrupt were absent from this list until 2026-08-27 and are still unbound by Kernel; PostCompact is the notable one, the Vaults host config already uses it.
++- lifecycle evidence: Full enum extracted from the codex-cli 0.150.1 binary, contiguous in one string: PreToolUse PermissionRequest PostToolUse PreCompact PostCompact SessionStart SessionEnd UserPromptSubmit SubagentStart SubagentStop Stop Interrupt. PostCompact, SubagentStart and Interrupt were absent from this list until 2026-08-27; PostCompact and SubagentStart remain unbound by Kernel. Interrupt is now registered in the shared hooks manifest (user|session); payload/matcher behavior and live firing on Codex remain unverified; PostCompact is the notable one, the Vaults host config already uses it.
+ - agents: Kernel's ten agents/*.md are a Claude Code plugin surface with no Codex equivalent. In a Codex plugin, agents/ means agents/openai.yaml, per-skill UI metadata and invocation policy, confirmed in the 0.150.1 binary alongside .codex-plugin/plugin.json in the same component-discovery string. Codex has native multi-agent spawn (spawn_agent, wait_agent, close_agent, assign_agent_task) but no plugin-level agent definitions to point it at. So surgeon, adversary, blind-evaluator, deep-diver, reviewer, researcher, scout, dreamer, lane-worker and transcript-archaeologist do not exist on this host, and the tier-3 contract -> surgeon -> adversary flow has no Codex implementation. Independent verification on Codex is a human or a second CLI, not a Kernel agent.
+ - verified by: codex-cli 0.150.1, re-verified 2026-08-27 by live payload capture and controlled A/B runs, superseding the 0.146.0 static reading; symbol and doc extraction from the shipped binary; native manifest shape read from installed OpenAI plugins
+ - verified on: 2026-08-27
+diff --git a/governance/hosts.json b/governance/hosts.json
+index c45f7c4..7287704 100644
+--- a/governance/hosts.json
++++ b/governance/hosts.json
+@@ -27,7 +27,8 @@
+     "PostToolUseFailure",
+     "UserPromptSubmit",
+     "PreCompact",
+-    "PermissionRequest"
++    "PermissionRequest",
++    "Interrupt"
+   ],
+   "shared_plugin_root_var": "CLAUDE_PLUGIN_ROOT",
+   "shared_plugin_root_var_evidence": "The hooks manifest is shared, so its commands must name a variable BOTH hosts substitute. Codex's hook command_runner substitutes exactly PLUGIN_ROOT, CLAUDE_PLUGIN_ROOT, PLUGIN_DATA and CLAUDE_PLUGIN_DATA; an unknown name expands to the empty string, so every hook runs an absolute path off / and exits 127, which is what CODEX_PLUGIN_ROOT did to every Codex session until #191. CLAUDE_PLUGIN_ROOT is the one both accept, and it is the spelling Codex has been running here in practice: on 2026-08-27 a Codex session on the shipped file had its apply_patch refused by detect-secrets.sh, which cannot happen unless the path resolved. Per-host plugin_root_var still governs anything NOT in the shared file.",
+@@ -52,13 +53,15 @@
+         "PermissionRequest",
+         "Stop",
+         "SubagentStop",
+-        "Notification"
++        "Notification",
++        "Interrupt"
+       ],
+       "verified_by": "Claude Code 2.1.220 plugin runtime; bindings exercised by tests/run-tests.sh lifecycle suite",
+       "verified_on": "2026-07-29",
+       "agents_support": "agents/*.md at plugin root are discovered automatically and invoked through the Task tool.",
+       "honors_pretooluse_updated_input": true,
+-      "honors_pretooluse_updated_input_evidence": "code.claude.com/docs/en/hooks: a PreToolUse hook may return hookSpecificOutput.updatedInput to rewrite tool arguments before execution; when several hooks return one, the last to finish wins."
++      "honors_pretooluse_updated_input_evidence": "code.claude.com/docs/en/hooks: a PreToolUse hook may return hookSpecificOutput.updatedInput to rewrite tool arguments before execution; when several hooks return one, the last to finish wins.",
++      "interrupt_evidence": "https://code.claude.com/docs/en/hooks#interrupt checked 2026-12-15: Claude Code >=2.1.335, matcher on source (user/session/system), output and exit ignored. Kernel binds user|session to capture-interrupt.sh; live firing not yet verified."
+     },
+     "codex": {
+       "display_name": "Codex",
+@@ -94,7 +97,7 @@
+       "verified_on": "2026-08-27",
+       "hooks_file_note": "Shared with Claude Code, deliberately. Codex reads hooks/hooks.json and says so twice: its startup warning names that path when it clamps a timeout, and its own trust store keys our hooks as kernel@kernel-marketplace:hooks/hooks.json:<event>:<group>:<index>. A separate Codex-tuned manifest lived at the repo root from the codex adapter's first release until 2026-08-27 and was never loaded once, so the SessionEnd timeout fix in #199 never took effect and the warning it targeted kept firing every session. The root file is now deleted. The two differences it existed to express are both handled at runtime by the host: Codex ignores PostToolUseFailure, which it has read here all along, and clamps SessionEnd to 3s with a warning while Claude Code uses the full 210s it needs for the session-end batch commit.",
+       "hooks_declaration_note": "Do NOT add \"hooks\": \"./hooks.json\" to .codex-plugin/plugin.json. The plugin-json spec shipped inside the codex binary says path values are supplemented on top of default discovery, but the measured behaviour on 0.150.1 is the opposite and worse: with the key declared, a PostToolUse hook that fires without it stopped firing entirely (log-write rows per apply_patch went 1 -> 0, repeated twice, and back to 1 on removal). Fixing the split needs ONE manifest at hooks/hooks.json, not a declaration.",
+-      "lifecycle_events_evidence": "Full enum extracted from the codex-cli 0.150.1 binary, contiguous in one string: PreToolUse PermissionRequest PostToolUse PreCompact PostCompact SessionStart SessionEnd UserPromptSubmit SubagentStart SubagentStop Stop Interrupt. PostCompact, SubagentStart and Interrupt were absent from this list until 2026-08-27 and are still unbound by Kernel; PostCompact is the notable one, the Vaults host config already uses it.",
++      "lifecycle_events_evidence": "Full enum extracted from the codex-cli 0.150.1 binary, contiguous in one string: PreToolUse PermissionRequest PostToolUse PreCompact PostCompact SessionStart SessionEnd UserPromptSubmit SubagentStart SubagentStop Stop Interrupt. PostCompact, SubagentStart and Interrupt were absent from this list until 2026-08-27; PostCompact and SubagentStart remain unbound by Kernel. Interrupt is now registered in the shared hooks manifest (user|session); payload/matcher behavior and live firing on Codex remain unverified; PostCompact is the notable one, the Vaults host config already uses it.",
+       "hooks_feature_flag": "Codex runs no hooks at all unless config.toml carries [features] hooks = true. It is off by default and fails silently: no error, no warning, every guard simply absent. Kernel's install path does not check for it.",
+       "project_hook_trust": "Project-level .codex/hooks.json hooks are trusted individually in config.toml under [hooks.state.\"<path>:<snake_case_event>:<group_index>:<hook_index>\"] with a trusted_hash. Editing a hook command or inserting one invalidates its hash and the hook silently stops running until a human re-approves it in an interactive session. A headless codex exec cannot grant that approval. Plugin-shipped hooks need no such entry.",
+       "agents_support": "Kernel's ten agents/*.md are a Claude Code plugin surface with no Codex equivalent. In a Codex plugin, agents/ means agents/openai.yaml, per-skill UI metadata and invocation policy, confirmed in the 0.150.1 binary alongside .codex-plugin/plugin.json in the same component-discovery string. Codex has native multi-agent spawn (spawn_agent, wait_agent, close_agent, assign_agent_task) but no plugin-level agent definitions to point it at. So surgeon, adversary, blind-evaluator, deep-diver, reviewer, researcher, scout, dreamer, lane-worker and transcript-archaeologist do not exist on this host, and the tier-3 contract -> surgeon -> adversary flow has no Codex implementation. Independent verification on Codex is a human or a second CLI, not a Kernel agent.",
+diff --git a/governance/kernel.md.tmpl b/governance/kernel.md.tmpl
+index e251040..5b96e68 100644
+--- a/governance/kernel.md.tmpl
++++ b/governance/kernel.md.tmpl
+@@ -399,6 +399,8 @@ them only after verifying the landed diff against acceptance criteria and citing
+     Invoke {{INVOKE_PREFIX}}handoff, write state + next action, then /clear before continuing.
+     Self-detection is unreliable, accept external triggers (user signal, supervising agent
+     intervention, gate failure) as canonical.
++    Interrupt capture: hooks/scripts/capture-interrupt.sh records user/session stops in
++    _meta/logs/interrupts.jsonl; session-start.sh surfaces the last five as external signals.
+   </invariant>
+ 
+   <invariant id="I0.14" name="worktrees-opt-in-not-default">
+diff --git a/hooks/gates.json b/hooks/gates.json
+index a36e5d0..6ba747e 100644
+--- a/hooks/gates.json
++++ b/hooks/gates.json
+@@ -12,7 +12,8 @@
+     "not-applicable": "No external dependency whose absence changes the verdict.",
+     "fail-closed-when-armed": "Inert when its trigger state is absent (allow, quietly), and fail-closed once armed. Correct for gates that only govern an opted-in mode; requires a corpus case that arms the gate, or the armed path is never proven.",
+     "fail-abstain": "If the check cannot run, emit NO decision, falling through to normal handling. Correct where the gate's dangerous direction is YES (auto-approval): uncertainty must never become consent.",
+-    "fail-open-silent-by-design": "If the check cannot run, pass the input through untouched and say nothing. Valid ONLY for normalizers, which cannot refuse: their failure returns the pre-existing behavior, not an unguarded action."
++    "fail-open-silent-by-design": "If the check cannot run, pass the input through untouched and say nothing. Valid ONLY for normalizers, which cannot refuse: their failure returns the pre-existing behavior, not an unguarded action.",
++    "fail-open-silent-telemetry": "Best-effort Interrupt telemetry only: output and exit status are ignored by the host. Missing dependencies or invalid input silently skip capture; never valid for a gate."
+   },
+   "hooks": [
+     {
+@@ -149,6 +150,20 @@
+         "python3"
+       ],
+       "degraded_mode": "fail-closed"
++    },
++    {
++      "id": "capture-interrupt",
++      "script": "hooks/scripts/capture-interrupt.sh",
++      "class": "advisory",
++      "events": [
++        "Interrupt"
++      ],
++      "matcher": "user|session",
++      "external_deps": [
++        "jq"
++      ],
++      "degraded_mode": "fail-open-silent-telemetry",
++      "rationale": "Local external-stop metadata; SessionStart surfaces recent records. This cannot refuse an action."
+     }
+   ],
+   "$host_shapes_note": "Every hook bound to a tool event receives a DIFFERENT payload shape per host: Claude sends tool_input.content / new_string / command, Codex sends tool_input.command carrying an apply_patch body. host_shapes lists the shapes the hook has been PROVEN against with a corpus case. A hook written against one shape and shipped to both hosts is the #230 defect: detect-secrets read tool_input.patch, Codex sends tool_input.command, and the scanner waved every Codex write through while the suite stayed green."
+diff --git a/hooks/hooks.json b/hooks/hooks.json
+index 83d54b0..d0e25c8 100644
+--- a/hooks/hooks.json
++++ b/hooks/hooks.json
+@@ -1,5 +1,17 @@
+ {
+   "hooks": {
++    "Interrupt": [
++      {
++        "matcher": "user|session",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/capture-interrupt.sh",
++            "timeout": 2
++          }
++        ]
++      }
++    ],
+     "SessionStart": [
+       {
+         "matcher": "",
+diff --git a/hooks/scripts/capture-interrupt.sh b/hooks/scripts/capture-interrupt.sh
+new file mode 100755
+index 0000000..a1ee59f
+--- /dev/null
++++ b/hooks/scripts/capture-interrupt.sh
+@@ -0,0 +1,34 @@
++#!/bin/bash
++# Local best-effort telemetry, never a gate. Do not source common.sh (git/DB work).
++exec 2>/dev/null
++umask 077
++
++# SessionStart calls this before any network sync; retain history across resumes.
++if [ "${1:-}" = "--recall" ]; then
++    log="${2:-}/_meta/logs/interrupts.jsonl"
++    if [ -s "$log" ]; then
++        printf '\n## External turn stops (I0.13)\n'
++        printf 'Recent stop signals, not automatic anchor-drift diagnoses; consider them before resuming.\n'
++        tail -n 5 "$log" || true
++    fi
++    exit 0
++fi
++
++command -v jq >/dev/null 2>&1 || exit 0
++# Bound retained metadata and reject control characters; no transcript or prompt text.
++input=$(jq -cse '
++    select(length == 1) | .[0] |
++    select(type == "object" and .hook_event_name == "Interrupt") |
++    (.source // .interrupt_source) as $source |
++    select($source == "user" or $source == "session") |
++    select(.session_id | type == "string") |
++    select(.session_id | length > 0 and length <= 200) |
++    select(.session_id | test("^[A-Za-z0-9_.:-]+$")) |
++    {session_id, hook_event_name, interrupt_source: $source, cwd}
++' 2>/dev/null) || exit 0
++project="${CLAUDE_PROJECT_DIR:-$(printf '%s' "$input" | jq -er '.cwd | select(type == "string" and startswith("/"))')}"
++case "$project" in /*) ;; *) exit 0 ;; esac
++record=$(printf '%s' "$input" | jq -c '. + {timestamp: (now | todateiso8601)} | del(.cwd)') || exit 0
++mkdir -p "$project/_meta/logs" || exit 0
++printf '%s\n' "$record" >> "$project/_meta/logs/interrupts.jsonl" || true
++exit 0
+diff --git a/hooks/scripts/session-start.sh b/hooks/scripts/session-start.sh
+index 4b96ddf..d75b5fc 100755
+--- a/hooks/scripts/session-start.sh
++++ b/hooks/scripts/session-start.sh
+@@ -17,6 +17,8 @@ VAULTS=$(detect_vaults)
+ export AGENTDB_ROOT="$VAULTS"
+ AGENTDB=$(get_agentdb "$VAULTS")
+ PROJECT_ROOT=$(get_project_root)
++# Surface external stop signals even when later startup work fails.
++"$(dirname "$0")/capture-interrupt.sh" --recall "$PROJECT_ROOT" || true
+ VAULTS_CONTINUITY_ACTIVE=0
+ kernel_vaults_continuity_active "$VAULTS" "$PROJECT_ROOT" && VAULTS_CONTINUITY_ACTIVE=1
+ 
+diff --git a/scripts/generate-adapters.py b/scripts/generate-adapters.py
+index d4ee7ad..bcfceab 100644
+--- a/scripts/generate-adapters.py
++++ b/scripts/generate-adapters.py
+@@ -42,6 +42,7 @@ GENERATED_BANNER = "GENERATED by scripts/generate-adapters.py from governance/ho
+ # --------------------------------------------------------------------------
+ 
+ HOOK_BINDINGS = [
++    {"event": "Interrupt", "matcher": "user|session", "script": "capture-interrupt.sh", "timeout": 2},
+     {"event": "SessionStart", "matcher": "", "script": "session-start.sh", "timeout": 30,
+      "statusMessage": "Loading KERNEL context..."},
+     {"event": "PreToolUse", "matcher": "Write|Edit|Bash", "script": "guard-contract-scope.sh", "timeout": 5},
+diff --git a/tests/run-tests.sh b/tests/run-tests.sh
+index 301bd6e..e5b624e 100755
+--- a/tests/run-tests.sh
++++ b/tests/run-tests.sh
+@@ -32,7 +32,7 @@ SUITE_PATHS=(
+   "security_hooks:hooks/scripts/detect-secrets hooks/scripts/auto-approve hooks/scripts/common.sh"
+   "circuit_breaker:hooks/scripts/circuit-breaker hooks/scripts/detect-secrets hooks/scripts/auto-approve"
+   "corpus:hooks/ tests/corpus/"
+-  "hooks:tests/test_contract_scope.py hooks/scripts/guard-contract-scope hooks/hooks.json hooks/scripts/session-start hooks/scripts/common.sh .claude-plugin/"
++  "hooks:tests/test_interrupt.py hooks/scripts/capture-interrupt hooks/gates.json tests/test_contract_scope.py hooks/scripts/guard-contract-scope hooks/hooks.json hooks/scripts/session-start hooks/scripts/common.sh .claude-plugin/"
+   "runtime_upgrade:hooks/scripts/common.sh scripts/select-runtime"
+   "agentdb:orchestration/agentdb/ tests/test_agentdb_cost.py"
+   "migrations:orchestration/agentdb/"
+@@ -682,6 +682,10 @@ test_error_loop() {
+   python3 -m unittest discover -s tests -p test_error_loop.py
+ }
+ 
++test_interrupt_capture() {
++  python3 -m unittest discover -s "$PLUGIN_ROOT/tests" -p test_interrupt.py
++}
++
+ test_contract_scope() {
+   python3 -m unittest discover -s "$PLUGIN_ROOT/tests" -p test_contract_scope.py
+ }
+@@ -717,6 +721,7 @@ run_test_suite() {
+       run_test "violation corpus: gates still refuse, and fail as declared" test_violation_corpus
+       ;;
+     hooks)
++      run_test "interrupt capture and resume" test_interrupt_capture
+       run_test "active contract scope live denial" test_contract_scope
+       run_test "plugin manifests parse as JSON" test_plugin_manifests_parse
+       run_test "hooks.json supports Claude and Codex loaders" test_hooks_json_cross_loader_schema
+diff --git a/tests/test_interrupt.py b/tests/test_interrupt.py
+new file mode 100644
+index 0000000..b0d6b6d
+--- /dev/null
++++ b/tests/test_interrupt.py
+@@ -0,0 +1,103 @@
++"""Interrupt capture and the SessionStart reader, using isolated local storage."""
++import concurrent.futures
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++SCRIPT = ROOT / 'hooks/scripts/capture-interrupt.sh'
++
++
++class InterruptCapture(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.project = Path(self.tmp.name)
++        self.env = {**os.environ, 'CLAUDE_PROJECT_DIR': str(self.project)}
++        self.log = self.project / '_meta/logs/interrupts.jsonl'
++
++    def call(self, data, env=None):
++        config = json.loads((ROOT / 'hooks/hooks.json').read_text())
++        binding = config['hooks']['Interrupt'][0]
++        self.assertEqual(binding['matcher'], 'user|session')
++        command = binding['hooks'][0]['command'].replace('${CLAUDE_PLUGIN_ROOT}', str(ROOT))
++        result = subprocess.run([command], input=data, text=True, capture_output=True,
++                                env=env or self.env, timeout=2)
++        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, '', ''))
++
++    def payload(self, **extra):
++        return json.dumps(dict(session_id='session-123', hook_event_name='Interrupt',
++                               source='user', cwd=str(self.project), **extra))
++
++    def test_capture_and_resume(self):
++        self.call(self.payload())
++        record = json.loads(self.log.read_text())
++        self.assertEqual(record['session_id'], 'session-123')
++        self.assertEqual(record['interrupt_source'], 'user')
++        self.assertEqual(record['hook_event_name'], 'Interrupt')
++        self.assertRegex(record['timestamp'], r'^\d{4}-\d\d-\d\dT')
++        result = subprocess.run([str(SCRIPT), '--recall', str(self.project)],
++                                capture_output=True, text=True, timeout=2)
++        self.assertIn('session-123', result.stdout)
++        self.assertIn('I0.13', result.stdout)
++        startup = (ROOT / 'hooks/scripts/session-start.sh').read_text()
++        self.assertIn('capture-interrupt.sh" --recall "$PROJECT_ROOT"', startup)
++
++    def test_actual_session_start_surfaces_capture(self):
++        self.call(self.payload())
++        # Stop after the production startup prefix, before unrelated git/network work.
++        import shutil
++        scripts = self.project / 'scripts'
++        scripts.mkdir()
++        for name in ('session-start.sh', 'capture-interrupt.sh'):
++            shutil.copy2(ROOT / 'hooks/scripts' / name, scripts / name)
++        (scripts / 'common.sh').write_text("""
++_kernel_hook_start() { :; }
++detect_vaults() { printf '%s' "$CLAUDE_PROJECT_DIR"; }
++get_agentdb() { printf /unused; }
++get_project_root() { printf '%s' "$CLAUDE_PROJECT_DIR"; }
++kernel_vaults_continuity_active() { exit 0; }
++""")
++        result = subprocess.run([str(scripts / 'session-start.sh')],
++                                env=self.env, input='{}', text=True,
++                                capture_output=True, timeout=2)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertIn('External turn stops (I0.13)', result.stdout)
++        self.assertIn('session-123', result.stdout)
++
++    def test_legacy_source_and_payload_directory(self):
++        data = json.loads(self.payload())
++        data.pop('source')
++        data['interrupt_source'] = 'session'
++        self.call(json.dumps(data), {k: v for k, v in self.env.items() if k != 'CLAUDE_PROJECT_DIR'})
++        self.assertEqual(json.loads(self.log.read_text())['interrupt_source'], 'session')
++
++    def test_invalid_inputs_skip(self):
++        for data in ('', '{', 'null', '[]', '{}', self.payload().replace('"user"', '"system"'),
++                     self.payload().replace('"Interrupt"', '"Stop"'),
++                     self.payload().replace('"session-123"', 'null')):
++            with self.subTest(data=data):
++                self.call(data)
++                self.assertFalse(self.log.exists())
++
++    def test_missing_jq_and_unwritable_directory(self):
++        self.call(self.payload(), {**self.env, 'PATH': str(self.project)})
++        self.assertFalse(self.log.exists())
++        (self.project / '_meta').write_text('not a directory')
++        self.call(self.payload())
++
++    def test_concurrent_append_and_bounded_recall(self):
++        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
++            list(pool.map(self.call, [self.payload()] * 12))
++        records = [json.loads(line) for line in self.log.read_text().splitlines()]
++        self.assertEqual(len(records), 12)
++        result = subprocess.run([str(SCRIPT), '--recall', str(self.project)],
++                                capture_output=True, text=True, timeout=2)
++        self.assertEqual(result.stdout.count('session-123'), 5)
++
++
++if __name__ == '__main__':
++    unittest.main()
