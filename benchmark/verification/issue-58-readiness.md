@@ -45,6 +45,7 @@ and resource templates. The real operational check is:
 
 ```
 node benchmark/harness/isolated_store_proof.mjs
+node benchmark/harness/task_surface_proof.mjs
 python3.12 benchmark/harness/freeze_plan.py --check
 ```
 
@@ -57,6 +58,11 @@ and Durable Object stores on the personal host. It is not a remote Cloudflare
 production-reset demonstration. #33 must explicitly register the treatment
 topology and its limits; local workerd timing cannot silently establish the
 effect of hosted production latency.
+
+The task surface command verifies the recovered manifest's committed corpus
+hash, imports those exact committed bytes into a separate isolated Worker,
+and reads the resulting resource listing. Its receipt is
+`issue-58-task-surface.json`. It launches no agent and requires no freeze tag.
 
 The first independent rerun collided with a concurrent check using the same
 proof namespace. It returned HTTP 503 and is preserved in
@@ -109,7 +115,7 @@ python3 tests/archive.py
 
 The repo test command passed 195 Node tests, forward migrations, and seven
 archive tests, as recorded by its terminal output. Typecheck passed. The
-Python checks validate numerical boundaries, seeded identity mapping, strict
+The 27 Python checks passed. They validate numerical boundaries, seeded identity mapping, strict
 correctness reporting, manifest integrity, and synthetic harness regression.
 The initial repo test command lacked installed `tsx` and `tsc`; `npm ci` fixed
 that before the passing runs.

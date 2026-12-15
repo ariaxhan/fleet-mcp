@@ -41,6 +41,7 @@
     "benchmark/tasks/test_preflight.py": "b83ead715792175f6f61278976a1d702a3158f1c3be13124c528b0a3c538ef9b",
     "benchmark/tasks/verifiers/records_index.py": "01453b1238316fb6019b7134cb41e418a3035dbc667e7e66fc240455978da228",
     "benchmark/verification/issue-58-cold-reset.json": "30f3062496a9cbcc1e9cfec114ece60b2081738be402a08a102dc3ccc1421701",
+    "benchmark/verification/issue-58-task-surface.json": "40c6008f8364e3e1532d020532a201208cffdeba02edd1abfa4ea4e6835339ef",
     "package-lock.json": "14040d1fbbaffae12b20cfc018f8eda669ea98b7a5200125458ee7aa33cdf87a",
     "wrangler.toml": "b4ae2ec1e23a673855ca37e4c2404ced5ff30a45f1dd0a2726b8d62c0097982f"
   },
@@ -105,10 +106,10 @@
     "ariaxhan_nexus-office-1508",
     "ariaxhan_our4cuts-327"
   ],
-  "observed_at": "2026-12-15T00:47:24.682367+00:00",
+  "observed_at": "2026-12-15T00:48:52.657922+00:00",
   "schema": "fleet-mcp.freeze-input-readiness/v1",
   "scope": "personal-project corpus only",
-  "source_head": "2bb9d3c7e9dad577e500ea6fcecce146d545adf4",
+  "source_head": "a8cac7083dbadb8b628417c27f42cb5a4e0a8f4f",
   "status": "not-ready",
   "task_count": 60
 }
