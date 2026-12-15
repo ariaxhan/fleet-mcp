@@ -1,3 +1,26 @@
+# Pilot capture complete, N planning in progress
+
+All 20 expected pilot assignments R201 through R220 have terminal records.
+The frozen scheduling sequence was resumed at R204, preserving R203 attempt-2.
+Execution receipts: `benchmark/verification/pilot/completed-runs.jsonl`.
+Raw capture, verdicts and outcome artifacts are under `benchmark/data/runs/`
+and `benchmark/data/verdicts/`. Each finished assignment was checkpointed before
+the next one launched. No confirmatory or repeatability arm was launched.
+
+Pilot-only variance and provenance are in `benchmark/analysis/pilot/variance.json`.
+The actual full registered power computation is running with durable per-N
+checkpoints outside the throwaway checkout. No numeric N is claimed or frozen
+until that command exits, independent verification passes and its receipt is
+committed. Pilot data is never pooled with confirmatory data.
+
+R203 remains flagged for discarded server logs and unverified v1 isolation,
+as registered in amendment v2. Its outcome is preserved and never replaced.
+The larger raw SD from all ten pairs and the R203-excluded sensitivity is
+passed to the original ten-pair power rule. The dated interpretation and
+independent implementation review are in `benchmark/verification/pilot/`.
+
+The historical checkpoints below are retained as provenance, not current waits.
+
 # Pilot resume audit, issue #34
 
 Observed 2026-12-15 UTC at `aaf86d3ef49f7bc01b66046952ed6e04e94ab3ea`.
