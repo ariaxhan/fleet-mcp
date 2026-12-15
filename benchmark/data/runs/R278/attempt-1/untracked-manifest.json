@@ -1,0 +1,21 @@
+{
+ "ignored_count": 6,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "runner/__pycache__/__init__.cpython-312.pyc",
+  "runner/__pycache__/checkout_copy.cpython-312.pyc",
+  "runner/__pycache__/disk_reserve.cpython-312.pyc",
+  "runner/__pycache__/lane_boundary.cpython-312.pyc",
+  "runner/__pycache__/sdk_binding.cpython-312.pyc",
+  "runner/__pycache__/sdk_policy.cpython-312.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "docs/runner-repair-approval.md",
+   "sha256": "edd21d14edb61a0aff8650a3cce5320d67ac35559dd495bfa7519fdf45c0b278",
+   "size": 9949
+  }
+ ]
+}
