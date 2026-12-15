@@ -1,0 +1,130 @@
+{
+ "ignored_count": 24,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "runner/__pycache__/__init__.cpython-312.pyc",
+  "runner/__pycache__/__main__.cpython-312.pyc",
+  "runner/__pycache__/accounts.cpython-312.pyc",
+  "runner/__pycache__/epic.cpython-312.pyc",
+  "runner/__pycache__/intake.cpython-312.pyc",
+  "runner/__pycache__/land.cpython-312.pyc",
+  "runner/__pycache__/loop.cpython-312.pyc",
+  "runner/__pycache__/schedules.cpython-312.pyc",
+  "runner/__pycache__/sdk_binding.cpython-312.pyc",
+  "runner/__pycache__/sdk_policy.cpython-312.pyc",
+  "runner/__pycache__/store.cpython-312.pyc",
+  "runner/__pycache__/workspace.cpython-312.pyc",
+  "runner_sdk/__pycache__/__init__.cpython-312.pyc",
+  "runner_sdk/__pycache__/accounts.cpython-312.pyc",
+  "runner_sdk/__pycache__/agent.cpython-312.pyc",
+  "runner_sdk/__pycache__/dependencies.cpython-312.pyc",
+  "runner_sdk/__pycache__/intake.cpython-312.pyc",
+  "runner_sdk/__pycache__/loop.cpython-312.pyc",
+  "runner_sdk/__pycache__/mode.cpython-312.pyc",
+  "runner_sdk/__pycache__/services.cpython-312.pyc",
+  "runner_sdk/__pycache__/store.cpython-312.pyc",
+  "runner_sdk/__pycache__/triage.cpython-312.pyc",
+  "runner_sdk/__pycache__/usage.cpython-312.pyc",
+  "runner_sdk/__pycache__/workspace.cpython-312.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "docs/epic-planner.md",
+   "sha256": "3c79e810ee326e683acfb3508dc01ea068fd41b1ce4d86949ddee25a4b33e2ad",
+   "size": 10567
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/__init__.py",
+   "sha256": "6062423447f793c931c0b58401b654b5dd4fe84b77cc2c55d059ab36fc0f583c",
+   "size": 74
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/accounts.py",
+   "sha256": "1a0394f9efd293c9b5907dffd8b12f3634ffee7a141508a24874ab5aa1dbc679",
+   "size": 12553
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/agent.py",
+   "sha256": "08c1f158a11a554a5ef20a5afc839cab009470fa3208e60f3225df8783bc3235",
+   "size": 8974
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/dependencies.py",
+   "sha256": "d6b2c886ccc5f7b7eca7629dd4d82710a42589e92689d27e4ac3cb635de91046",
+   "size": 5104
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/intake.py",
+   "sha256": "876f6d8cfb0345b3cbbb7ec0d9295788c774d98c2a9159ce44eb2b98e3d2100c",
+   "size": 12210
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/loop.py",
+   "sha256": "3162c477d70ba310a9758808d3b50aadb63e88ce2034d5ef26ee1e3281e779e4",
+   "size": 50372
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/mode.py",
+   "sha256": "95aed59cf8674426cdc6d5bd150e00ace455348a8075ab8417e6e1c78d8ec96f",
+   "size": 12561
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/pipeline.py",
+   "sha256": "3468fa1c4ee73a45b2335e9e0f5af35fc2a2f232a63528424c097596f79c0a18",
+   "size": 7609
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/services.py",
+   "sha256": "fb627f0e3958b46b16654e52f5f065cd0f1f7a7d7c3951cf2646b54301e00784",
+   "size": 620
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/store.py",
+   "sha256": "9a5965fe2f4690e6bb1a923d37493c994c0f11966ffc63f257b60c61d1e57e4e",
+   "size": 8501
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/triage.py",
+   "sha256": "610c0fe521801e7f2d8bce2238677ba3075de3b5785d02a5960b7be0770e578e",
+   "size": 5440
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/usage.py",
+   "sha256": "ea3f1d19e00e9329d94e27cd8fda966ae7ff7d39b7a8f5aef6eb791978e8272a",
+   "size": 12587
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner_sdk/workspace.py",
+   "sha256": "8a2f82d0345cc47ec11446c82237634e2f4e35fe62e80657a74a0ff97aa626b0",
+   "size": 8111
+  }
+ ]
+}

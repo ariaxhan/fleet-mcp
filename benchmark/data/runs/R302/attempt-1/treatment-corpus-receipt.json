@@ -1,0 +1,17 @@
+{
+ "corpus_sha256": "bdda03acaf25ce4f2c55bdd857fd7868ccb4288acd17d186145867bb6c5c3de1",
+ "resources": [
+  {
+   "body": {
+    "change_feed_seq": 1,
+    "content_hash": "813c9c48e29f1800a878551109355969069b052176397517241d72cbf3ccbb52",
+    "correlation_id": "288acf0d-232f-4d49-875d-a68cfc2620d6",
+    "name": "ariaxhan/fleet-mcp/benchmark/fixtures/epic-planner-docs/corpus/brief.md",
+    "version": 1
+   },
+   "path": "benchmark/fixtures/epic-planner-docs/corpus/brief.md",
+   "status": 201
+  }
+ ],
+ "source_commit": "4fa71d4bace4227a9d488f51a538691b9338447d"
+}
