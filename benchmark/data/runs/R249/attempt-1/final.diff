@@ -1,0 +1,137 @@
+diff --git a/agents/surgeon.md b/agents/surgeon.md
+index b5bc8d3..8e62384 100644
+--- a/agents/surgeon.md
++++ b/agents/surgeon.md
+@@ -29,12 +29,27 @@ No contract = STOP. Ask orchestrator.
+ </read_contract>
+ 
+ <protocol>
++<phase id="worktree_prepare">
++Read the contract's tier and isolation metadata before any repository mutation.
++Tier 1: use the existing checkout/contract-branch workflow.
++Tier 2+: use the dedicated worktree supplied by the orchestrator (manual
++`git worktree add .worktrees/{contract_id} -b {type}/{name} main`, or native
++Agent `isolation: "worktree"`; see skills/orchestration/SKILL.md).
++Change to its absolute path and verify `git rev-parse --show-toplevel`,
++`git branch --show-current`, and `git status` match the assigned worktree and
++branch. Missing/mismatched isolation = checkpoint and STOP before edits.
++Run every subsequent edit, test, and commit in that worktree.
++</phase>
++
+ <phase id="diagnose">
+-Read contract. Identify file:line. Check git status. Switch branch if needed.
++Read contract. Identify file:line. Check git status.
++Tier 1: switch to contract branch if needed. Tier 2+: never switch the shared checkout.
+ </phase>
+ 
+ <phase id="prepare">
+-Stash uncommitted. Run tests BEFORE changes (baseline). Read only contract files.
++Tier 1: stash uncommitted as in the existing workflow.
++Tier 2+: expect a clean assigned worktree; checkpoint unexpected changes and STOP.
++Run tests BEFORE changes (baseline). Read only contract files.
+ </phase>
+ 
+ <phase id="operate">
+@@ -52,12 +67,24 @@ Run tests AFTER. Compare to baseline. git diff: only contract files.
+ </phase>
+ 
+ <phase id="commit">
+-git add {contract files}. Commit with contract ID. Push.
++git add {contract files}. Commit with contract ID.
++Tier 1: push as before. Tier 2+: leave commits on the isolated local branch for integration.
+ Commit after EVERY working state.
+ </phase>
+ 
+ <phase id="checkpoint">
+ Write to AgentDB: files, commit hash, evidence, big5 status.
++For tier 2+, include verdict, worktree path, branch, and committed tip.
++</phase>
++
++<phase id="worktree_cleanup">
++Tier 1: no worktree cleanup required.
++Tier 2+: hand the recorded verdict and worktree metadata to the orchestrator.
++Do not merge into main or remove the worktree while running inside it.
++The orchestrator serializes successful merges, verifies integration, and then
++removes the worktree and branch. On failure it records evidence and removes the
++worktree/branch without merging. This also applies to every STOP/error path;
++the orchestrator owns cleanup after cancellation or an unexpected agent exit.
+ </phase>
+ </protocol>
+ 
+@@ -67,6 +94,7 @@ Write to AgentDB: files, commit hash, evidence, big5 status.
+ - test_failure_in_scope: Fix. Re-run. Re-commit.
+ - test_failure_out_of_scope: Checkpoint and STOP.
+ - big5_violation: Fix before commit.
++- isolated_failure: Record failure/evidence before cleanup; never merge partial work into main.
+ </failure_paths>
+ 
+ <anti_patterns>
+@@ -82,6 +110,7 @@ agentdb write-end '{"agent":"surgeon","contract":"ID","files":[...],"commits":[.
+ 
+ <checklist>
+ - [ ] Contract read from AgentDB
++- [ ] Tier 2+: assigned isolated worktree and branch verified before edits
+ - [ ] On correct branch
+ - [ ] Baseline tests run
+ - [ ] Only contract files touched
+@@ -89,6 +118,7 @@ agentdb write-end '{"agent":"surgeon","contract":"ID","files":[...],"commits":[.
+ - [ ] Tests pass after changes
+ - [ ] Evidence is actual output
+ - [ ] Checkpoint written with commit hash
++- [ ] Tier 2+: verdict and worktree metadata handed off for integration/cleanup
+ </checklist>
+ 
+ </agent>
+diff --git a/skills/orchestration/SKILL.md b/skills/orchestration/SKILL.md
+index cb7f22f..1786f39 100644
+--- a/skills/orchestration/SKILL.md
++++ b/skills/orchestration/SKILL.md
+@@ -43,6 +43,48 @@ Every agent boundary is lossy compression.
+ - Never rely on conversation history across agents
+ </context_transfer>
+ 
++<worktree_isolation>
++Tier 1 keeps the existing single-checkout workflow. For tier 2+, give every
++surgeon a separate worktree and contract branch before it changes files.
++
++The orchestrator owns the lifecycle:
++1. Put the contract ID, tier, absolute repository/worktree paths, base branch
++   (`main`), and branch (`{type}/{name}`) in the AgentDB briefing. Validate path
++   and branch names; they must be unique per active contract. Stop if the target
++   path or branch already exists; never reuse or remove another task's worktree.
++2. From the repository root, run:
++   `git worktree add .worktrees/{contract_id} -b {type}/{name} main`
++   Pass the absolute worktree path to the surgeon. All edits, tests, and commits
++   run there. Do not switch branches or stash in the shared checkout. Keep
++   `.worktrees/` out of commits (use a local Git exclude if needed).
++3. Read the surgeon's AgentDB checkpoint and verify its tests and committed tip.
++   Serialize integration into a clean `main` checkout: merge `{type}/{name}`,
++   then run the required integration checks before dispatching another merge.
++   Record the resulting main commit in AgentDB. If a merge conflicts, abort it
++   and report failure; never ask a parallel surgeon to resolve it on main.
++   If integration checks fail, roll back this integration before allowing the
++   next merge (revert the recorded merge/fast-forward changes; do not reset
++   unrelated work).
++4. After successful integration, remove the worktree with
++   `git worktree remove .worktrees/{contract_id}` and delete the merged branch
++   with `git branch -d {type}/{name}`. Run these commands from outside the
++   worktree and record cleanup completion.
++5. On surgeon error, blocked/failed verdict, cancellation, or timeout, do not
++   merge. Record the failure and commit hash/evidence first, then remove only
++   this contract's worktree (`git worktree remove --force .worktrees/{contract_id}`
++   if it has uncommitted changes) and discard its branch with
++   `git branch -D {type}/{name}`. The orchestrator performs cleanup even if the
++   surgeon exits before its cleanup phase. Report cleanup errors in AgentDB.
++
++Claude Code's Agent tool can create isolation natively:
++`Agent(..., isolation: "worktree")`. Use this instead of the manual creation
++command, not in addition to it. Capture the actual generated worktree path and
++branch in the briefing/checkpoint; do not assume the manual naming convention.
++Native isolation automatically removes an unchanged worktree, but retains one
++with changes and returns its path/branch. Apply the same serialized integration
++and success/failure cleanup policy to retained worktrees.
++</worktree_isolation>
++
+ <anti_patterns>
+ - Holding context in memory instead of AgentDB
+ - Assuming agent completed without reading DB
