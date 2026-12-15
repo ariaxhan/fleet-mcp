@@ -1,0 +1,73 @@
+diff --git a/functions/lib/email-templates.js b/functions/lib/email-templates.js
+index c9075e6..02937a2 100644
+--- a/functions/lib/email-templates.js
++++ b/functions/lib/email-templates.js
+@@ -138,8 +138,8 @@ const WELCOME_COPY = {
+     stepsHead: 'How it works',
+     steps: (kind) => [
+       kind === 'venue'
+-        ? ['1', 'Open the link on a tablet', 'In Safari, use Share then Add to Home Screen so it runs full-screen with no address bar.']
+-        : ['1', 'Open the link on your phone', 'In Safari, use Share then Add to Home Screen so it runs full-screen with no address bar.'],
++        ? ['1', 'Open the link on a tablet', 'Keep the booth open in a Safari tab throughout your session.']
++        : ['1', 'Open the link on your phone', 'Keep the booth open in a Safari tab throughout your session.'],
+       ['2', 'Guests touch the screen', 'Four photos, then they pick a frame and a filter.'],
+       ['3', 'They scan the QR to keep them', 'Photos land on their phone. No app, no account.'],
+     ],
+@@ -159,8 +159,8 @@ const WELCOME_COPY = {
+     stepsHead: '사용법',
+     steps: (kind) => [
+       kind === 'venue'
+-        ? ['1', '태블릿에서 링크를 엽니다', '사파리에서 열고 홈 화면에 추가를 하면 주소창 없이 전체 화면으로 실행됩니다.']
+-        : ['1', '휴대폰에서 링크를 엽니다', '사파리에서 열고 홈 화면에 추가를 하면 주소창 없이 전체 화면으로 실행됩니다.'],
++        ? ['1', '태블릿에서 링크를 엽니다', '사용하는 동안 사파리 탭에서 부스를 계속 열어 두세요.']
++        : ['1', '휴대폰에서 링크를 엽니다', '사용하는 동안 사파리 탭에서 부스를 계속 열어 두세요.'],
+       ['2', '손님이 화면을 터치합니다', '네 컷을 찍고, 프레임과 필터를 고릅니다.'],
+       ['3', 'QR을 스캔해 사진을 가져갑니다', '손님 폰에 바로 저장됩니다. 앱도 가입도 필요 없습니다.'],
+     ],
+@@ -180,8 +180,8 @@ const WELCOME_COPY = {
+     stepsHead: 'Cómo funciona',
+     steps: (kind) => [
+       kind === 'venue'
+-        ? ['1', 'Abre el enlace en una tableta', 'En Safari, usa Compartir y luego Añadir a pantalla de inicio para que funcione a pantalla completa.']
+-        : ['1', 'Abre el enlace en tu teléfono', 'En Safari, usa Compartir y luego Añadir a pantalla de inicio para que funcione a pantalla completa.'],
++        ? ['1', 'Abre el enlace en una tableta', 'Mantén la cabina abierta en una pestaña de Safari durante toda la sesión.']
++        : ['1', 'Abre el enlace en tu teléfono', 'Mantén la cabina abierta en una pestaña de Safari durante toda la sesión.'],
+       ['2', 'Los invitados tocan la pantalla', 'Cuatro fotos, y luego eligen marco y filtro.'],
+       ['3', 'Escanean el QR para guardarlas', 'Las fotos llegan a su teléfono. Sin app, sin cuenta.'],
+     ],
+diff --git a/tests/purchase-welcome.test.mjs b/tests/purchase-welcome.test.mjs
+new file mode 100644
+index 0000000..f123939
+--- /dev/null
++++ b/tests/purchase-welcome.test.mjs
+@@ -0,0 +1,30 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { purchaseWelcome } from '../functions/lib/email-templates.js';
++
++const safariTabCopy = {
++  en: 'Keep the booth open in a Safari tab throughout your session.',
++  ko: '사용하는 동안 사파리 탭에서 부스를 계속 열어 두세요.',
++  es: 'Mantén la cabina abierta en una pestaña de Safari durante toda la sesión.',
++};
++
++for (const lang of ['en', 'ko', 'es']) {
++  for (const kind of ['event', 'venue']) {
++    test(`purchaseWelcome ${lang}/${kind} keeps operators in a Safari tab`, () => {
++      const { subject, html } = purchaseWelcome({
++        lang,
++        kind,
++        boothName: 'Test booth',
++        url: 'https://example.com/v/test/',
++        slug: 'test',
++        origin: 'https://example.com',
++        galleryHrs: 24,
++      });
++
++      assert.ok(html.includes(safariTabCopy[lang]));
++      const message = `${subject}\n${html}`;
++      assert.doesNotMatch(message, /add to home screen|홈\s*화면에\s*추가|(?:añadir|agregar)\s+a\s+(?:la\s+)?pantalla de inicio/i);
++      assert.doesNotMatch(message, /full[\s-]*screen|no address bar|전체\s*화면|주소창\s*없이|pantalla completa|sin barra de direcciones/i);
++    });
++  }
++}
