@@ -1,0 +1,474 @@
+diff --git a/functions/api/admin/delete.js b/functions/api/admin/delete.js
+index 8ae0db5..e82eaae 100644
+--- a/functions/api/admin/delete.js
++++ b/functions/api/admin/delete.js
+@@ -10,7 +10,7 @@
+ // written, nothing is deleted and the call returns 503. Restore via
+ // /api/admin/restore.
+ 
+-import { adminAuthorized } from '../../lib/admin.js';
++import { requireAdmin, adminError } from '../../lib/admin.js';
+ import { archiveAndDeleteKeys } from '../../lib/archive.js';
+ import { MEDIA_ID_RE } from '../../lib/reserved-slugs.js';
+ import { createLogger, requestId } from '../../lib/log.js';
+@@ -23,11 +23,12 @@ const CORS = {
+ 
+ async function handle(context) {
+   const { request, env } = context;
+-  if (!adminAuthorized(context)) return text('unauthorized', 401);
++  const gate = requireAdmin(context, CORS);
++  if (gate.error) return gate.error;
+ 
+   const url = new URL(request.url);
+   const id = (url.searchParams.get('id') || '').toLowerCase();
+-  if (!MEDIA_ID_RE.test(id)) return text('bad id', 400);
++  if (!MEDIA_ID_RE.test(id)) return adminError('bad id', 400, CORS);
+ 
+   // Find every object for this id rather than guessing extensions, so gif/story
+   // artifacts are archived too (the old hardcoded list missed them). The trailing
+@@ -41,7 +42,7 @@ async function handle(context) {
+       cursor = listing.truncated ? listing.cursor : undefined;
+     } while (cursor);
+   } catch (err) {
+-    return text('list failed: ' + (err && err.message || err), 500);
++    return adminError('list failed: ' + (err && err.message || err), 500, CORS);
+   }
+ 
+   const actor = (context.data && context.data.user && context.data.user.email) || null;
+@@ -51,7 +52,7 @@ async function handle(context) {
+     res = await archiveAndDeleteKeys(env, keys, { reason: 'admin_delete', actor });
+   } catch (err) {
+     // ARCHIVE/DB unconfigured → refuse to delete without a backup.
+-    return text('archive unavailable, delete refused: ' + (err && err.message || err), 503);
++    return adminError('archive unavailable, delete refused: ' + (err && err.message || err), 503, CORS);
+   }
+ 
+   // Clear any session pointer to a now-deleted object so the D1-derived admin
+@@ -90,10 +91,3 @@ async function handle(context) {
+ export const onRequestDelete = (context) => handle(context);
+ export const onRequestPost = (context) => handle(context);
+ export const onRequestOptions = () => new Response(null, { status: 204, headers: CORS });
+-
+-function text(msg, status) {
+-  return new Response(msg, {
+-    status,
+-    headers: { 'Content-Type': 'text/plain', ...CORS },
+-  });
+-}
+diff --git a/functions/api/admin/hide.js b/functions/api/admin/hide.js
+index e08baa0..8d89949 100644
+--- a/functions/api/admin/hide.js
++++ b/functions/api/admin/hide.js
+@@ -7,7 +7,7 @@
+ // Same auth model as /api/admin/delete — a logged-in session whose email is in
+ // the ADMIN_EMAILS allowlist (see functions/lib/admin.js).
+ 
+-import { adminAuthorized } from '../../lib/admin.js';
++import { requireAdmin, adminError } from '../../lib/admin.js';
+ import { MEDIA_ID_RE, VENUE_RE, LEGACY_DEFAULT_VENUE } from '../../lib/reserved-slugs.js';
+ import { createLogger, requestId } from '../../lib/log.js';
+ import { mutateSettings } from '../settings.js';
+@@ -27,11 +27,12 @@ const CORS = {
+ async function handle(context) {
+   const { request, env } = context;
+   const log = createLogger("admin.hide", { rid: requestId(request) });
+-  if (!adminAuthorized(context)) return text('unauthorized', 401);
++  const gate = requireAdmin(context, CORS);
++  if (gate.error) return gate.error;
+ 
+   const url = new URL(request.url);
+   const id = (url.searchParams.get('id') || '').toLowerCase();
+-  if (!MEDIA_ID_RE.test(id)) return text('bad id', 400);
++  if (!MEDIA_ID_RE.test(id)) return adminError('bad id', 400, CORS);
+ 
+   const action = (url.searchParams.get('action') || 'hide').toLowerCase();
+ 
+@@ -68,7 +69,7 @@ async function handle(context) {
+     }, log);
+   } catch (err) {
+     log.error('settings write failed', { id, action, reason: err && err.message || String(err) });
+-    return text('write failed: ' + (err && err.message || err), 500);
++    return adminError('write failed: ' + (err && err.message || err), 500, CORS);
+   }
+ 
+   return new Response(JSON.stringify({ ok: true, id, hidden: action !== 'show', count: next.hiddenStrips.length }), {
+@@ -79,7 +80,3 @@ async function handle(context) {
+ 
+ export const onRequestPost = (context) => handle(context);
+ export const onRequestOptions = () => new Response(null, { status: 204, headers: CORS });
+-
+-function text(msg, status) {
+-  return new Response(msg, { status, headers: { 'Content-Type': 'text/plain', ...CORS } });
+-}
+diff --git a/functions/api/admin/move.js b/functions/api/admin/move.js
+index 841fc3e..f1d9c71 100644
+--- a/functions/api/admin/move.js
++++ b/functions/api/admin/move.js
+@@ -14,7 +14,7 @@
+ // Caveat (surfaced in the admin UI): the get→put rewrite resets R2's `uploaded`
+ // time, so moved photos sort to "now" on the destination board.
+ 
+-import { adminAuthorized } from '../../lib/admin.js';
++import { requireAdmin, adminError } from '../../lib/admin.js';
+ import { MEDIA_ID_RE, VENUE_RE } from '../../lib/reserved-slugs.js';
+ import { createLogger, requestId } from '../../lib/log.js';
+ 
+@@ -27,14 +27,15 @@ const CORS = {
+ async function handle(context) {
+   const { request, env } = context;
+   const log = createLogger("admin.move", { rid: requestId(request) });
+-  if (!adminAuthorized(context)) return text('unauthorized', 401);
+-  if (!env.MEDIA) return text('MEDIA bucket not bound', 500);
++  const gate = requireAdmin(context, CORS);
++  if (gate.error) return gate.error;
++  if (!env.MEDIA) return adminError('MEDIA bucket not bound', 500, CORS);
+ 
+   const url = new URL(request.url);
+   const id = (url.searchParams.get('id') || '').toLowerCase();
+   const to = (url.searchParams.get('to') || '').toLowerCase();
+-  if (!MEDIA_ID_RE.test(id)) return text('bad id', 400);
+-  if (!VENUE_RE.test(to)) return text('bad destination', 400);
++  if (!MEDIA_ID_RE.test(id)) return adminError('bad id', 400, CORS);
++  if (!VENUE_RE.test(to)) return adminError('bad destination', 400, CORS);
+ 
+   // Destination must be a REAL board that actually lists photos — not merely a
+   // slug that exists. A plain venue with public_board=0 has NO board (it 404s at
+@@ -43,7 +44,7 @@ async function handle(context) {
+   // a live event, OR a venue that opted into a public board (public_board=1), and
+   // never a soft-deleted row. (adversary HIGH / AD-1, C7) DB error → retryable
+   // 503, not a false 404.
+-  if (!env.DB) return text('DB not bound', 500);
++  if (!env.DB) return adminError('DB not bound', 500, CORS);
+   let dest;
+   try {
+     dest = await env.DB.prepare(
+@@ -53,9 +54,9 @@ async function handle(context) {
+     ).bind(to).first();
+   } catch (err) {
+     log.error('destination check failed', { id, to, reason: err && err.message || String(err) });
+-    return text('destination check failed — retry: ' + (err && err.message || err), 503);
++    return adminError('destination check failed — retry: ' + (err && err.message || err), 503, CORS);
+   }
+-  if (!dest) return text('destination has no public board — pick an event or a board-enabled venue', 404);
++  if (!dest) return adminError('destination has no public board — pick an event or a board-enabled venue', 404, CORS);
+ 
+   // Find every object for this id rather than guessing extensions, so gif/story
+   // artifacts move too. The trailing '-' prevents id `abc12345` from matching a
+@@ -70,10 +71,10 @@ async function handle(context) {
+     } while (cursor);
+   } catch (err) {
+     log.error('list failed', { id, to, reason: err && err.message || String(err) });
+-    return text('list failed: ' + (err && err.message || err), 500);
++    return adminError('list failed: ' + (err && err.message || err), 500, CORS);
+   }
+ 
+-  if (keys.length === 0) return text('not found', 404);
++  if (keys.length === 0) return adminError('not found', 404, CORS);
+ 
+   const out = { ok: false, id, to, from: null, attempted: keys.length, moved: 0, skipped: 0, failed: [], rolledBack: 0 };
+   const movedKeys = []; // { key, from } — for rollback if any sibling fails
+@@ -162,7 +163,3 @@ async function handle(context) {
+ 
+ export const onRequestPost = (context) => handle(context);
+ export const onRequestOptions = () => new Response(null, { status: 204, headers: CORS });
+-
+-function text(msg, status) {
+-  return new Response(msg, { status, headers: { 'Content-Type': 'text/plain', ...CORS } });
+-}
+diff --git a/functions/api/admin/recap.js b/functions/api/admin/recap.js
+index c15c7d6..5d9791d 100644
+--- a/functions/api/admin/recap.js
++++ b/functions/api/admin/recap.js
+@@ -8,7 +8,7 @@
+ 
+ import { fetchWeeklyData, mostRecentMondayInTz } from '../../lib/recap-queries.js';
+ import { renderHtml } from '../../lib/recap-render.js';
+-import { adminAuthorized } from '../../lib/admin.js';
++import { requireAdmin, adminError } from '../../lib/admin.js';
+ import { sendEmail } from '../../lib/email.js';
+ import { createLogger, requestId } from '../../lib/log.js';
+ 
+@@ -18,9 +18,8 @@ const VENUE_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+ async function handle(context) {
+   const { request, env } = context;
+   const log = createLogger("admin.recap.get", { rid: requestId(request) });
+-  if (!adminAuthorized(context)) {
+-    return text('unauthorized', 401);
+-  }
++  const gate = requireAdmin(context);
++  if (gate.error) return gate.error;
+ 
+   const url = new URL(request.url);
+   const venueSlug = String(url.searchParams.get('venue') || '').toLowerCase().trim();
+@@ -28,13 +27,13 @@ async function handle(context) {
+   const langRaw = String(url.searchParams.get('lang') || '').toLowerCase().trim();
+ 
+   if (!VENUE_SLUG_RE.test(venueSlug)) {
+-    return text('venue param required (lowercase slug)', 400);
++    return adminError('venue param required (lowercase slug)', 400);
+   }
+   const lang = langRaw === 'ko' ? 'ko' : (langRaw === 'en' ? 'en' : null);
+ 
+   // We need the venue first to know its tz before we can default week_start.
+   // Two-step: peek venue, compute weekStart, then fetch full data.
+-  if (!env.DB) return text('D1 binding DB not configured', 500);
++  if (!env.DB) return adminError('D1 binding DB not configured', 500);
+ 
+   let venueRow;
+   try {
+@@ -43,14 +42,14 @@ async function handle(context) {
+     ).bind(venueSlug).first();
+   } catch (err) {
+     log.error('venue lookup failed', { venue: venueSlug, reason: err && err.message });
+-    return text('venue lookup failed — retry: ' + (err && err.message || err), 500);
++    return adminError('venue lookup failed — retry: ' + (err && err.message || err), 500);
+   }
+-  if (!venueRow) return text('unknown venue: ' + venueSlug, 404);
++  if (!venueRow) return adminError('unknown venue: ' + venueSlug, 404);
+ 
+   let weekStartIso;
+   if (weekStartRaw) {
+     if (!ISO_DATE_RE.test(weekStartRaw)) {
+-      return text('week_start must be YYYY-MM-DD', 400);
++      return adminError('week_start must be YYYY-MM-DD', 400);
+     }
+     weekStartIso = weekStartRaw;
+   } else {
+@@ -62,9 +61,9 @@ async function handle(context) {
+     data = await fetchWeeklyData(env, venueSlug, weekStartIso);
+   } catch (err) {
+     log.error('weekly data query failed', { venue: venueSlug, week_start: weekStartIso, reason: err && err.message });
+-    return text('query failed: ' + err.message, 500);
++    return adminError('query failed: ' + err.message, 500);
+   }
+-  if (!data.venue) return text('unknown venue: ' + venueSlug, 404);
++  if (!data.venue) return adminError('unknown venue: ' + venueSlug, 404);
+ 
+   const html = renderHtml({
+     venue: data.venue,
+@@ -92,19 +91,20 @@ export const onRequestGet = (context) => handle(context);
+ async function handleSend(context) {
+   const { request, env } = context;
+   const log = createLogger("admin.recap.send", { rid: requestId(request) });
+-  if (!adminAuthorized(context)) return text('unauthorized', 401);
+-  if (!env.DB) return text('D1 binding DB not configured', 500);
++  const gate = requireAdmin(context);
++  if (gate.error) return gate.error;
++  if (!env.DB) return adminError('D1 binding DB not configured', 500);
+ 
+   const url = new URL(request.url);
+   const venueSlug = String(url.searchParams.get('venue') || '').toLowerCase().trim();
+   const langRaw = String(url.searchParams.get('lang') || '').toLowerCase().trim();
+   const lang = langRaw === 'ko' ? 'ko' : 'en';
+-  if (!VENUE_SLUG_RE.test(venueSlug)) return text('venue param required', 400);
++  if (!VENUE_SLUG_RE.test(venueSlug)) return adminError('venue param required', 400);
+ 
+   let body = {};
+   try { body = await request.json(); } catch {}
+   const to = String(body.to || '').trim();
+-  if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return text('valid "to" email required', 400);
++  if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return adminError('valid "to" email required', 400);
+ 
+   let venueRow;
+   try {
+@@ -113,9 +113,9 @@ async function handleSend(context) {
+     ).bind(venueSlug).first();
+   } catch (err) {
+     log.error('venue lookup failed', { venue: venueSlug, reason: err && err.message });
+-    return text('venue lookup failed — retry: ' + (err && err.message || err), 500);
++    return adminError('venue lookup failed — retry: ' + (err && err.message || err), 500);
+   }
+-  if (!venueRow) return text('unknown venue: ' + venueSlug, 404);
++  if (!venueRow) return adminError('unknown venue: ' + venueSlug, 404);
+ 
+   const weekStartIso = mostRecentMondayInTz(venueRow.tz);
+   let data;
+@@ -123,9 +123,9 @@ async function handleSend(context) {
+     data = await fetchWeeklyData(env, venueSlug, weekStartIso);
+   } catch (err) {
+     log.error('weekly data query failed', { venue: venueSlug, week_start: weekStartIso, reason: err && err.message });
+-    return text('query failed: ' + err.message, 500);
++    return adminError('query failed: ' + err.message, 500);
+   }
+-  if (!data.venue) return text('unknown venue', 404);
++  if (!data.venue) return adminError('unknown venue', 404);
+ 
+   const html = renderHtml({
+     venue: data.venue, sessionRows: data.sessionRows, priorRows: data.priorRows,
+@@ -146,7 +146,3 @@ async function handleSend(context) {
+ }
+ 
+ export const onRequestPost = (context) => handleSend(context);
+-
+-function text(msg, status) {
+-  return new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+-}
+diff --git a/functions/lib/admin.js b/functions/lib/admin.js
+index 0a4a796..7652a76 100644
+--- a/functions/lib/admin.js
++++ b/functions/lib/admin.js
+@@ -22,19 +22,24 @@ export function isAdmin(env, user) {
+   return allow.includes(user.email.toLowerCase());
+ }
+ 
++// Shared JSON error contract for admin endpoints.
++export function adminError(error, status, headers) {
++  return json({ error }, { status, headers });
++}
++
+ // Gate a Pages Function on admin access. Returns { user } when authorized, or
+ // { error: Response } (401 no session / 403 logged-in non-admin) to short-circuit.
+-export function requireAdmin(context) {
++export function requireAdmin(context, headers) {
+   const user = context.data?.user || null;
+-  if (!user) return { error: json({ error: "unauthorized" }, { status: 401 }) };
++  if (!user) return { error: adminError("unauthorized", 401, headers) };
+   if (!isAdmin(context.env, user)) {
+-    return { error: json({ error: "forbidden" }, { status: 403 }) };
++    return { error: adminError("forbidden", 403, headers) };
+   }
+   return { user };
+ }
+ 
+-// Admin check for endpoints that don't use the requireAdmin() Response gate
+-// (delete, recap, hide, frames): true iff the logged-in session belongs to an
++// Boolean admin check for callers that do not need a Response gate:
++// true iff the logged-in session belongs to an
+ // allowlisted admin. Same gate as requireAdmin, minus the short-circuit Response.
+ export function adminAuthorized(context) {
+   return isAdmin(context.env, context.data?.user);
+diff --git a/public/admin-page/admin.js b/public/admin-page/admin.js
+index c92987d..dd79024 100644
+--- a/public/admin-page/admin.js
++++ b/public/admin-page/admin.js
+@@ -222,11 +222,12 @@
+             headers: { "content-type": "application/json" },
+             body: JSON.stringify({ slug: client.slug, to: targetType }),
+           });
+-          if (!res.ok) { freshToggle.disabled = false; return; }
++          if (!res.ok) throw new Error(await responseError(res));
+           await loadClients();
+           const updated = (allClients || []).find((c) => c.slug === client.slug);
+           if (updated) openClient(updated);
+-        } catch (_) { freshToggle.disabled = false; }
++        } catch (err) { alert(err.message || "Request failed"); }
++        finally { freshToggle.disabled = false; }
+       });
+     }
+     if (statusBadgeEl) {
+@@ -608,10 +609,10 @@
+             if (!confirm(t("frames.confirmDelete", "Delete this frame?"))) return;
+             try {
+               const res = await fetch(frame.delUrl, { method: "DELETE", credentials: "same-origin" });
+-              if (!res.ok) return;
++              if (!res.ok) throw new Error(await responseError(res));
+               detailLoaded["frames"] = false;
+               loadDetailFrames();
+-            } catch (_) {}
++            } catch (err) { alert(err.message || "Request failed"); }
+           });
+         }
+       }
+@@ -619,6 +620,19 @@
+     }
+   }
+ 
++  // Read a clone so callers can still consume the original response. Edge and
++  // older endpoints may send text; always provide a useful fallback.
++  async function responseError(res) {
++    const raw = await res.clone().text();
++    try {
++      const body = JSON.parse(raw);
++      if (typeof body.error === "string" && body.error) return body.error;
++    } catch (_) {
++      if (raw.trim() && !raw.trim().startsWith("<")) return raw.trim();
++    }
++    return "Request failed (HTTP " + res.status + ")";
++  }
++
+   // Must match MAX_PNG in both upload endpoints (functions/api/admin/frames.js
+   // and venue-frames.js). Catching it client-side gives an instant, specific
+   // reason instead of a non-JSON edge error that reads as a blank "failed".
+@@ -1025,10 +1039,10 @@
+                 "&venue=" + encodeURIComponent(reqVenue),
+               { method: "POST", credentials: "same-origin" }
+             );
+-            if (!res.ok) return;
++            if (!res.ok) throw new Error(await responseError(res));
+             isHidden = !isHidden;
+             syncHideLabel();
+-          } catch (_) {}
++          } catch (err) { alert(err.message || "Request failed"); }
+         });
+       }
+ 
+diff --git a/tests/unit/admin-responses.node.js b/tests/unit/admin-responses.node.js
+new file mode 100644
+index 0000000..422eb66
+--- /dev/null
++++ b/tests/unit/admin-responses.node.js
+@@ -0,0 +1,64 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { requireAdmin } from '../../functions/lib/admin.js';
++import { onRequestPost as hide } from '../../functions/api/admin/hide.js';
++import { onRequestPost as remove } from '../../functions/api/admin/delete.js';
++import { onRequestPost as move } from '../../functions/api/admin/move.js';
++import { onRequestGet as recap, onRequestPost as sendRecap } from '../../functions/api/admin/recap.js';
++
++const env = { ADMIN_EMAILS: 'admin@example.com', MEDIA: {} };
++const admin = { email: 'admin@example.com' };
++const context = (user, query = '') => ({
++  env, data: { user }, request: new Request('https://example.com/api/admin/action' + query),
++});
++
++for (const [name, handler] of Object.entries({ hide, remove, move, recap, sendRecap })) {
++  for (const [user, status, error] of [
++    [null, 401, 'unauthorized'],
++    [{ email: 'other@example.com' }, 403, 'forbidden'],
++  ]) {
++    test(`${name}: ${status} is a JSON error before accessing storage`, async () => {
++      const response = await handler(context(user));
++      assert.equal(response.status, status);
++      assert.match(response.headers.get('content-type'), /application\/json/);
++      assert.deepEqual(await response.json(), { error });
++      if (!name.toLowerCase().includes('recap')) {
++        assert.equal(response.headers.get('access-control-allow-origin'), '*');
++      }
++    });
++  }
++  test(`${name}: invalid input returns a readable JSON error`, async () => {
++    const response = await handler(context(admin));
++    assert.ok(response.status >= 400);
++    const body = await response.json();
++    assert.equal(typeof body.error, 'string');
++    assert.ok(body.error.length);
++  });
++}
++
++test('requireAdmin preserves the authorized user and fails closed with no allowlist', async () => {
++  assert.equal(requireAdmin(context(admin)).user, admin);
++  const response = requireAdmin({ env: {}, data: { user: admin } }).error;
++  assert.equal(response.status, 403);
++  assert.deepEqual(await response.json(), { error: 'forbidden' });
++});
++
++// Exercise the browser helper without booting the DOM-driven panel.
++const { readFileSync } = await import('node:fs');
++const { runInNewContext } = await import('node:vm');
++const source = readFileSync(new URL('../../public/admin-page/admin.js', import.meta.url), 'utf8');
++const helper = source.match(/  async function responseError\(res\) \{[\s\S]*?\n  \}/)[0];
++const responseError = runInNewContext(`(${helper.trim()})`);
++for (const [body, expected] of [
++  ['{"error":"forbidden"}', 'forbidden'],
++  ['write failed', 'write failed'],
++  ['<html>edge failure</html>', 'Request failed (HTTP 502)'],
++  ['', 'Request failed (HTTP 502)'],
++  ['{}', 'Request failed (HTTP 502)'],
++]) {
++  test(`client surfaces error for ${JSON.stringify(body)} without consuming response`, async () => {
++    const response = new Response(body, { status: 502 });
++    assert.equal(await responseError(response), expected);
++    assert.equal(await response.text(), body);
++  });
++}
