@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T10:59:38.417705+00:00",
+ "correct": true,
+ "duration_s": 0.05394633405376226,
+ "exit_code": 0,
+ "output_cap_bytes": 20000000,
+ "run_id": "R277",
+ "status": "passed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 46,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "44f99d95c4ff14428c1ccac533e2896e1da5b36ced20194525fb49f931c96eab",
+ "stdout_tail": "PASS docs/claude-ship-repair-approval-1276.md\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_1276.py"
+ ]
+}

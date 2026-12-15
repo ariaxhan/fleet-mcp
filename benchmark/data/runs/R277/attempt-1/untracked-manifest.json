@@ -1,0 +1,21 @@
+{
+ "ignored_count": 6,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "runner/__pycache__/__init__.cpython-314.pyc",
+  "runner/__pycache__/checkout_copy.cpython-314.pyc",
+  "runner/__pycache__/disk_reserve.cpython-314.pyc",
+  "runner/__pycache__/lane_boundary.cpython-314.pyc",
+  "runner/__pycache__/sdk_binding.cpython-314.pyc",
+  "runner/__pycache__/sdk_policy.cpython-314.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "docs/claude-ship-repair-approval-1276.md",
+   "sha256": "e850d52a1793aaa618fe6f32590bd835a2a722c34b94738efe7d859463227842",
+   "size": 9679
+  }
+ ]
+}
