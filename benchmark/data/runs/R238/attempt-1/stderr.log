@@ -1,0 +1,2 @@
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/Users/slowember/Library/Application Support/runner/attempts/738-1797324293/checkout" (codex_home: AbsolutePathBuf("/Users/slowember/Library/Application Support/runner/attempts/738-1797324293/checkout/benchmark/work/R238/attempt-1/codex-home"))
+2026-12-15T08:56:00.133132Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
