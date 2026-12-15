@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T11:35:42.273414+00:00",
+ "correct": false,
+ "duration_s": 0.20512666599825025,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R284",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 116,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "076a3d5118b54f355095c941a5de96d09b1d5d30d36e0200fe58bd8f08d49b48",
+ "stdout_tail": "FAIL\n - second interrupt did not append to the breadcrumb\n - audit note still says Interrupt unbound without update\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_298.py"
+ ]
+}
