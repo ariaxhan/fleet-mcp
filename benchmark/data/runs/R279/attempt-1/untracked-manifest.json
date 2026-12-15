@@ -1,0 +1,38 @@
+{
+ "ignored_count": 2,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "_meta/agentdb/agent.db",
+  "tests/__pycache__/test_capture_interrupt.cpython-314.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/research/interrupt-capture.md",
+   "sha256": "6b28597448fde8539873e7044d46e79fbfd3630fe3ec2a5b52e10c02d246aae7",
+   "size": 1399
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/reviews/interrupt-capture-teardown.md",
+   "sha256": "9af3d6fda1c162fb2898c53320fd5672aec7d2469629fca2303b125daf3088c8",
+   "size": 643
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "hooks/scripts/capture-interrupt.sh",
+   "sha256": "870190f2b18a419914663a3e475ec4372d94fd238f8c4a9a83327a14dcafeb63",
+   "size": 1144
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/test_capture_interrupt.py",
+   "sha256": "40f8b2188dd1cbef04bb04b38f0c0d37f07bcde6ad05cf79e2b831ced858c53d",
+   "size": 2703
+  }
+ ]
+}

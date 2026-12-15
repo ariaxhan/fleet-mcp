@@ -1,0 +1,5 @@
+FAIL
+ - script must not use network or git
+ - second interrupt did not append to the breadcrumb
+ - nothing in hooks/skills/commands reads interrupts.jsonl on resume
+ - audit note still says Interrupt unbound without update
