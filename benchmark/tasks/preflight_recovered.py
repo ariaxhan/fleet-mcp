@@ -15,10 +15,9 @@ pf = importlib.util.module_from_spec(spec); spec.loader.exec_module(pf)
 
 
 def build(source_root=None):
-    safe = json.loads((ROOT / 'benchmark/population/reviewed-safe-set-v1.json').read_text())['rows']
-    tasks = [{'ref': r['ref'], 'repo': r['repo'], 'title': r['title'], 'role': 'confirmatory', 'rank': 0,
-              'brief_file': r['brief_file'], 'brief_sha256': r['brief_sha256'],
-              'verifiable_outcome': 'commit ' + r['outcome_commit']} for r in safe]
+    # Amendment C: audit the 60 drawn tasks of the amended pool (fleet-mcp#61), not the v1 frame.
+    pool = json.loads((ROOT / 'benchmark/tasks/pool-v2-amended.json').read_text())['tasks']
+    tasks = [dict(t) for t in pool]
     receipt = pf.audit(ROOT, source_root, tasks=tasks)
     for row in receipt['tasks']:
         name = row['task_id']
@@ -33,7 +32,7 @@ def build(source_root=None):
             row['dropped_reason'] = json.loads(drop.read_text())['reason']
         row.pop('rank', None); row.pop('role', None)
     receipt['schema'] = 'fleet-mcp.task-preflight-recovered/v1'
-    receipt['frame'] = 'benchmark/population/reviewed-safe-set-v1.json'
+    receipt['frame'] = 'benchmark/tasks/pool-v2-amended.json'
     receipt['required'] = 60
     receipt['qualified'] = sum(1 for r in receipt['tasks'] if r['ready'] and r.get('oracle_old_fails_new_passes') not in (False, None))
     receipt['shortfall'] = max(0, 60 - receipt['qualified'])
