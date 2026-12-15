@@ -1,0 +1,21 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "functions/lib/slug-aliases.js",
+   "sha256": "f95fc62bac287397fcd901c9085077b1f6e3691daf13e4dca1d92bd0ce39f259",
+   "size": 571
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/slug-aliases.test.mjs",
+   "sha256": "f73c336f2d643ef9e76f25cf29dc5e438c2449c3add5bfe6845bcf91cf8d4890",
+   "size": 1368
+  }
+ ]
+}
