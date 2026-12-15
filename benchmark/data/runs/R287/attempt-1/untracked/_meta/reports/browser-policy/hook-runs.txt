@@ -1,0 +1,41 @@
+guard PASS: tests/e2e/connection-recovery.mjs
+guard PASS: tests/e2e/export-roundtrip.mjs
+guard PASS: tests/e2e/keep-on-device.mjs
+guard PASS: tests/e2e/living-lab.mjs
+guard PASS: tests/e2e/manual-map-artifact.mjs
+guard PASS: tests/e2e/manual-map-storage-upgrade.mjs
+guard PASS: tests/e2e/passages-scrolltop.mjs
+guard PASS: tests/e2e/pdf-fallback.mjs
+guard PASS: tests/e2e/reader-marking-scroll.mjs
+guard PASS: tests/e2e/reader-marking.mjs
+guard PASS: tests/e2e/reader-selection.mjs
+guard PASS: tests/e2e/smoke.mjs
+.hook exit=0 expected=0: 'cat tests/e2e/smoke.mjs'
+hook exit=0 expected=0: "rg 'playwright|chrome-headless-shell|tests/e2e/smoke.mjs' tests"
+hook exit=0 expected=0: "gh issue create --body 'node tests/e2e/smoke.mjs; playwright; chrome-headless-shell'"
+hook exit=0 expected=0: "printf '%s' 'node tests/e2e/reader-selection.mjs'"
+hook exit=0 expected=0: 'node tools/report.mjs tests/e2e/smoke.mjs'
+hook exit=0 expected=0: 'node --check tests/e2e/smoke.mjs'
+hook exit=2 expected=2: 'node tests/e2e/reader-selection.mjs'
+hook exit=2 expected=2: 'CI=true PW_BROWSER=webkit node ./tests/e2e/pdf-fallback.mjs'
+hook exit=2 expected=2: '/usr/bin/node /repo/tests/e2e/future-script.mjs'
+hook exit=2 expected=2: 'node --no-warnings tests/e2e/smoke.mjs'
+hook exit=2 expected=2: 'node --import ./setup.mjs tests/e2e/smoke.mjs'
+hook exit=2 expected=2: 'npx --yes node tests/e2e/export-roundtrip.mjs'
+hook exit=2 expected=2: 'npx tests/e2e/future-script.mjs'
+hook exit=2 expected=2: 'npx tests/e2e/future-script.mjs --project webkit'
+hook exit=0 expected=0: "gh issue create --body 'playwright\nnode tests/e2e/smoke.mjs'"
+hook exit=2 expected=2: 'npx --package node node tests/e2e/smoke.mjs'
+hook exit=2 expected=2: 'cat README.md && node tests/e2e/smoke.mjs'
+hook exit=2 expected=2: 'cat README.md\nnode tests/e2e/smoke.mjs'
+hook exit=2 expected=2: 'env CI=true node tests/e2e/smoke.mjs'
+hook exit=2 expected=2: "bash -c 'node tests/e2e/smoke.mjs'"
+hook exit=2 expected=2: 'npx playwright test'
+hook exit=2 expected=2: '/Applications/Chromium.app/Contents/MacOS/Chromium --headless'
+hook exit=2 expected=2: 'chrome-headless-shell --no-sandbox'
+hook exit=2 expected=2: 'webkit'
+.
+----------------------------------------------------------------------
+Ran 2 tests in 0.459s
+
+OK

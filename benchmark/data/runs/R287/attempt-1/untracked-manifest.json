@@ -1,0 +1,42 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".claude/hooks/block-local-browsers.py",
+   "sha256": "2225ebbc77ade8f4f138e515cc07b7ed31d82d1bde682a11c7bd8788505c0720",
+   "size": 2548
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/chronicles/2026/2026-12-15-browser-policy-hook.md",
+   "sha256": "9a1af413b4b7fa177233f13f1063d202e3fa2ee1ad91fac7e19cef1dec6721da",
+   "size": 1028
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/reports/browser-policy/README.md",
+   "sha256": "c81fe5e4f61657168060f08f9d4b086d0a1cd78515e72295ad1bd35a9e81f778",
+   "size": 1269
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/reports/browser-policy/hook-runs.txt",
+   "sha256": "33c835294c9b838fb434ca89506218ef4b6e0e0ffd326a993896e58e640fa68a",
+   "size": 2276
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/browser-policy.test.py",
+   "sha256": "0d8408b81aad836c47f844a07fd43b238e6100453c6cf51f6fb2ade9788d9c2a",
+   "size": 3389
+  }
+ ]
+}
