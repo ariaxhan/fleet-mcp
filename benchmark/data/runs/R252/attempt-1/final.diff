@@ -1,0 +1,218 @@
+diff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml
+index fcb1b6f..d915fca 100644
+--- a/.github/workflows/claude.yml
++++ b/.github/workflows/claude.yml
+@@ -24,11 +24,11 @@ concurrency:
+ 
+ jobs:
+   claude:
+-    # Manual implementation remains owner-only; do not broaden action actor defaults.
++    # Dispatch accepts the repository owner and the workflow bot only.
+     # Public comments are untrusted input. Require a trusted author before granting
+     # the agent repository write access, even when the comment mentions @claude.
+     if: |
+-      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
++      (github.event_name == 'workflow_dispatch' && (github.actor == github.repository_owner || github.actor == 'github-actions[bot]')) ||
+       github.event_name == 'issue_comment' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && contains(github.event.comment.body, '@claude') ||
+       github.event_name == 'pull_request_review_comment' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && contains(github.event.comment.body, '@claude') ||
+       github.event_name == 'pull_request_review' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association) && contains(github.event.review.body, '@claude') ||
+@@ -58,7 +58,9 @@ jobs:
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           # Empty on existing events so their normal tag-mode behavior is preserved.
+-          prompt: ${{ github.event_name == 'workflow_dispatch' && format('Implement issue #{0} in {1}. Read the issue and its comments using GitHub, follow repository instructions, implement the requested change, run the relevant tests, and open a pull request referencing the issue.', inputs.issue, github.repository) || '' }}
++          allowed_bots: ${{ github.event_name == 'workflow_dispatch' && 'github-actions[bot]' || '' }}
++          prompt: >-
++            ${{ github.event_name == 'workflow_dispatch' && format('Implement issue #{0} in {1}. Read the issue and its comments using GitHub, follow repository instructions, implement the requested change, run the relevant tests, and open a pull request referencing the issue.', inputs.issue, github.repository) || '' }}
+           claude_args: >-
+             --max-turns 40
+             --append-system-prompt "When committing an issue fix directly to main, include a separate Refs #NNN line in the commit body for each issue actually resolved. Verify the diff against the issue acceptance criteria before claiming it is fixed. Never invent issue references for unrelated commits. Direct self-repair commits remain permitted. Keep the existing PR flow and its Closes references unchanged."
+diff --git a/.github/workflows/maintenance.yml b/.github/workflows/maintenance.yml
+index f1ab2f4..0cd2c32 100644
+--- a/.github/workflows/maintenance.yml
++++ b/.github/workflows/maintenance.yml
+@@ -9,6 +9,7 @@ on:
+   workflow_dispatch:
+ 
+ permissions:
++  actions: write
+   contents: write
+   pull-requests: write
+   issues: write
+@@ -57,6 +58,21 @@ jobs:
+                - If all healthy: no action needed, exit silently
+                - If issues found: create ONE issue titled "maintenance: [date] health check"
+                  with findings and suggested fixes
+-               - Label: 'maintenance', 'claude' (auto-triggers fix)
++               - Label: 'maintenance', 'claude'
+ 
+             Keep KERNEL clean. Don't create noise for passing checks.
++
++            After each successful issue creation with label 'claude':
++            - Keep all gh issue create arguments for the issue above unchanged.
++            - Capture its URL with ISSUE_URL=$(gh issue create ...) using those arguments.
++              If creation fails, report the error and fail the run without dispatching.
++            - Extract ISSUE_NUMBER=${ISSUE_URL##*/}, then run this shell block:
++
++              if ! gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"; then
++                echo "Failed to dispatch claude.yml for issue $ISSUE_URL; issue already exists. Do not recreate it." >&2
++                exit 1
++              fi
++
++            Explicit workflow_dispatch requests implementation; the label alone does not
++            trigger it for issues created with GITHUB_TOKEN. On dispatch failure, report
++            the existing issue URL and fail the run. Never recreate the issue to retry.
+diff --git a/.github/workflows/research-scout.yml b/.github/workflows/research-scout.yml
+index 28ec066..8c6851d 100644
+--- a/.github/workflows/research-scout.yml
++++ b/.github/workflows/research-scout.yml
+@@ -13,6 +13,7 @@ on:
+         required: false
+ 
+ permissions:
++  actions: write
+   contents: write
+   pull-requests: write
+   issues: write
+@@ -62,10 +63,25 @@ jobs:
+             4. CREATE issues for actionable findings (max 3):
+                - Use the Feature or Task template format
+                - Include: what to change, which files, why it matters
+-               - Label: 'research', 'claude' (auto-triggers implementation)
++               - Label: 'research', 'claude'
+                - Be specific — these become work orders
+ 
+             5. If nothing actionable found, create no issues. Don't create noise.
+ 
+             PHILOSOPHY: We're building the best Claude Code plugin.
+             Every improvement should make KERNEL more autonomous and more correct.
++
++            After each successful issue creation with label 'claude':
++            - Keep all gh issue create arguments for the issue above unchanged.
++            - Capture its URL with ISSUE_URL=$(gh issue create ...) using those arguments.
++              If creation fails, report the error and fail the run without dispatching.
++            - Extract ISSUE_NUMBER=${ISSUE_URL##*/}, then run this shell block:
++
++              if ! gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"; then
++                echo "Failed to dispatch claude.yml for issue $ISSUE_URL; issue already exists. Do not recreate it." >&2
++                exit 1
++              fi
++
++            Explicit workflow_dispatch requests implementation; the label alone does not
++            trigger it for issues created with GITHUB_TOKEN. On dispatch failure, report
++            the existing issue URL and fail the run. Never recreate the issue to retry.
+diff --git a/.github/workflows/self-improve.yml b/.github/workflows/self-improve.yml
+index 09b421f..897d4c8 100644
+--- a/.github/workflows/self-improve.yml
++++ b/.github/workflows/self-improve.yml
+@@ -12,6 +12,7 @@ on:
+     - cron: '0 9 * * 1'
+ 
+ permissions:
++  actions: write
+   contents: write
+   pull-requests: write
+   issues: write
+@@ -99,5 +100,19 @@ jobs:
+                - Proposed changes with file paths
+                - Label: 'self-improvement', 'claude'
+ 
+-            This issue will auto-trigger implementation via the claude workflow.
+             The system improves itself.
++
++            After each successful issue creation with label 'claude':
++            - Keep all gh issue create arguments for the issue above unchanged.
++            - Capture its URL with ISSUE_URL=$(gh issue create ...) using those arguments.
++              If creation fails, report the error and fail the run without dispatching.
++            - Extract ISSUE_NUMBER=${ISSUE_URL##*/}, then run this shell block:
++
++              if ! gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"; then
++                echo "Failed to dispatch claude.yml for issue $ISSUE_URL; issue already exists. Do not recreate it." >&2
++                exit 1
++              fi
++
++            Explicit workflow_dispatch requests implementation; the label alone does not
++            trigger it for issues created with GITHUB_TOKEN. On dispatch failure, report
++            the existing issue URL and fail the run. Never recreate the issue to retry.
+diff --git a/_meta/ledgers/errors.jsonl b/_meta/ledgers/errors.jsonl
+index 15f9743..33eef43 100644
+--- a/_meta/ledgers/errors.jsonl
++++ b/_meta/ledgers/errors.jsonl
+@@ -1,2 +1,3 @@
+ {"event": "open", "ts": "2026-12-09T05:36:01.799938+00:00", "id": "ff38a0cfe87aa2c5", "gate": "tests/run-tests.sh all", "evidence": "22 failing tests; see test output"}
+ {"event": "waive", "ts": "2026-12-09T05:46:21.244350+00:00", "id": "ff38a0cfe87aa2c5", "reason": "Scope waiver for #287: final focused firing tests and independent review pass. Full runs returned 25/22 then 42/5. Remaining results include denied temp/Perl access, system Python Path.stat incompatibility, two AgentDB recall assertions, and the early hook test corrected by explicit hook selection. See _meta/reviews/287-validation.md. Full suite is not green; trusted runner must verify in its supported host environment."}
++{"event": "open", "ts": "2026-12-15T09:23:55.600664+00:00", "id": "ff38a0cfe87aa2c5", "gate": "tests/run-tests.sh all", "evidence": "11 failing tests; see test output"}
+diff --git a/tests/test_claude_dispatch.py b/tests/test_claude_dispatch.py
+index 74c7029..19bcee5 100644
+--- a/tests/test_claude_dispatch.py
++++ b/tests/test_claude_dispatch.py
+@@ -3,6 +3,8 @@ from pathlib import Path
+ import os
+ import subprocess
+ import unittest
++import yaml
++import re
+ 
+ WORKFLOW = (Path(__file__).resolve().parents[1] / '.github/workflows/claude.yml').read_text()
+ 
+@@ -12,9 +14,14 @@ class DispatchSafety(unittest.TestCase):
+         self.assertIn('  workflow_dispatch:\n    inputs:\n      issue:', WORKFLOW)
+         self.assertIn('        required: true\n        type: string', WORKFLOW)
+ 
+-    def test_dispatch_is_owner_only(self):
+-        self.assertIn("(github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||", WORKFLOW)
+-        self.assertNotIn('allowed_bots:', WORKFLOW)
++    def test_dispatch_allows_only_owner_or_workflow_bot(self):
++        workflow = yaml.safe_load(WORKFLOW)
++        gate = workflow['jobs']['claude']['if']
++        self.assertIn("(github.event_name == 'workflow_dispatch' && (github.actor == github.repository_owner || github.actor == 'github-actions[bot]')) ||", gate)
++        action = workflow['jobs']['claude']['steps'][-1]['with']
++        self.assertEqual(action['allowed_bots'], "${{ github.event_name == 'workflow_dispatch' && 'github-actions[bot]' || '' }}")
++        for event, author in [('issue_comment', 'comment'), ('pull_request_review_comment', 'comment'), ('pull_request_review', 'review')]:
++            self.assertIn(f"github.event_name == '{event}' && contains(fromJSON('[\"OWNER\", \"MEMBER\", \"COLLABORATOR\"]'), github.event.{author}.author_association)", gate)
+         self.assertNotIn('allowed_non_write_users:', WORKFLOW)
+ 
+     def test_issue_validation_rejects_shell_and_prompt_injection(self):
+@@ -30,10 +37,41 @@ class DispatchSafety(unittest.TestCase):
+                 self.assertEqual(result.returncode, 0)
+ 
+     def test_prompt_only_changes_dispatch(self):
+-        self.assertIn("prompt: ${{ github.event_name == 'workflow_dispatch' && format(", WORKFLOW)
++        prompt = yaml.safe_load(WORKFLOW)['jobs']['claude']['steps'][-1]['with']['prompt']
++        self.assertTrue(prompt.startswith("${{ github.event_name == 'workflow_dispatch' && format("))
++        self.assertIn('Implement issue #{0}', prompt)
++        self.assertTrue(prompt.endswith("inputs.issue, github.repository) || '' }}"))
++        self.assertIn('prompt: >-', WORKFLOW)
+         self.assertIn("inputs.issue, github.repository) || '' }}", WORKFLOW)
+         self.assertIn('inputs.issue || github.event.issue.number', WORKFLOW)
+ 
++    def test_filing_workflows_dispatch_and_fail_without_recreating(self):
++        root = Path(__file__).resolve().parents[1]
++        for name, job in [('maintenance', 'health-check'), ('research-scout', 'research-sweep'), ('self-improve', 'weekly-retrospective')]:
++            with self.subTest(workflow=name):
++                workflow = yaml.safe_load((root / f'.github/workflows/{name}.yml').read_text())
++                self.assertEqual(workflow['permissions']['actions'], 'write')
++                prompt = workflow['jobs'][job]['steps'][-1]['with']['prompt']
++                self.assertNotIn('auto-trigger', prompt)
++                self.assertIn('ISSUE_URL=$(gh issue create ...)', prompt)
++                self.assertIn('ISSUE_NUMBER=${ISSUE_URL##*/}', prompt)
++                self.assertIn('If creation fails, report the error and fail the run without dispatching.', prompt)
++                command = 'gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"'
++                self.assertIn(command, prompt)
++                block = re.search(r'if ! gh workflow run.*?\n.*?\n.*?\n\s*fi', prompt).group()
++                for status in [0, 1]:
++                    script = '''gh() { printf '%s\\n' "$*"; return "$DISPATCH_STATUS"; }
++ISSUE_URL=https://github.com/example/repo/issues/295
++ISSUE_NUMBER=${ISSUE_URL##*/}
++''' + block
++                    result = subprocess.run(['bash', '-c', script], env={**os.environ, 'GITHUB_REPOSITORY': 'example/repo', 'DISPATCH_STATUS': str(status)}, capture_output=True, text=True)
++                    self.assertEqual(result.returncode, status)
++                    self.assertEqual(result.stdout.strip(), 'workflow run claude.yml --repo example/repo --ref main -f issue=295')
++                    if status:
++                        self.assertIn('Failed to dispatch', result.stderr)
++                        self.assertIn('https://github.com/example/repo/issues/295', result.stderr)
++                        self.assertIn('Do not recreate it', result.stderr)
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
