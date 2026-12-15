@@ -1,0 +1,211 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index f61bcfa..79b2182 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -151,9 +151,10 @@ Setup: _meta/reference/lsp-setup.md
+   <rule>Commands must load relevant skills and reference research before executing.</rule>
+ 
+   <workflows>
+-    Declarative workflow definitions in workflows/ directory.
+-    Load workflow matching task type. Steps define agent sequence.
+-    Each step has: agent, output, skip_if, retry, on_failure.
++    Standalone Markdown definitions in workflows/: Trigger, Steps, On Failure.
++    commands/ingest.md reads feature → feature.md, bug → bugfix.md, refactor → refactor.md.
++    Resolve paths from the plugin root. Triggers are selection metadata, not event subscriptions.
++    Steps define agent, output, skip_if, retry; On Failure defines recovery by step number.
+     See: workflows/feature.md, workflows/bugfix.md, workflows/refactor.md
+   </workflows>
+ </commands>
+@@ -223,4 +224,4 @@ Setup: _meta/reference/lsp-setup.md
+   <block action="new_dependency_without_justification">Built-in beats library. Prove you need it.</block>
+ </anti_patterns>
+ 
+-</kernel>
+\ No newline at end of file
++</kernel>
+diff --git a/commands/ingest.md b/commands/ingest.md
+index d934e65..5d41374 100644
+--- a/commands/ingest.md
++++ b/commands/ingest.md
+@@ -31,8 +31,18 @@ familiar: yes|no
+ 
+ Search before asking: Glob, Grep, common paths.
+ 
+-After classify: load matching workflow from workflows/{type}.md if it exists.
+-Workflow steps guide the phase sequence. Human confirms at each step (ingest mode).
++After classify: select and Read the workflow before proceeding:
++- feature → workflows/feature.md
++- bug → workflows/bugfix.md
++- refactor → workflows/refactor.md
++Resolve these paths relative to this plugin's root (parent of commands/), not the project cwd.
++For question|verify|handoff|review, use the existing command flow without a workflow.
++If a selected file is missing or lacks Trigger, Steps, or On Failure, report the path and STOP.
++Workflow triggers are selection metadata, not automatic issue listeners or new slash commands.
++Workflow steps supply the agent sequence within the phases below; do not execute both sequences.
++Apply skip_if and retry fields; On Failure defines recovery. Human confirms each step.
++Keep scope, success criteria, tier contracts, pre-implementation review, and learning mandatory.
++Tier 1: execute applicable steps directly. Tier 2+: delegate to each listed agent.
+ </step>
+ 
+ <branch after="classify">
+diff --git a/workflows/bugfix.md b/workflows/bugfix.md
+new file mode 100644
+index 0000000..8ab1b20
+--- /dev/null
++++ b/workflows/bugfix.md
+@@ -0,0 +1,48 @@
++# Bugfix
++
++## Trigger
++- task_type: bug
++- issue_labeled: "bug"
++- command: /kernel:ingest (bug report)
++
++## Steps
++Run in order after AgentDB read-start. Paths are relative to the plugin root.
++Define scope, tier, acceptance criteria, and evals before implementation; create a
++contract and run /kernel:tearitapart for tier 2+. Tier 1 executes directly;
++tier 2+ delegates to the named agents. Ingest confirms each step with the human.
++`retry` is the maximum additional attempts per step across all failure routes.
++
++1. Scout — Locate the failing path and reproduction conditions.
++   - agent: agents/scout.md
++   - output: Reproduction steps, affected files, and proposed scope/tier.
++   - skip_if: A verified reproduction and current affected-area map already exist.
++   - retry: 1
++2. Researcher — Investigate root cause using skills/debug/SKILL.md.
++   - agent: agents/researcher.md
++   - output: Evidence-backed cause, known failure patterns, and proposed fix.
++   - skip_if: Root cause is already proven and supported by cached research.
++   - retry: 1
++3. Surgeon — Add a failing regression test, then fix the root cause.
++   - agent: agents/surgeon.md
++   - output: Regression test passing after the fix, minimal diff, and AgentDB checkpoint.
++   - skip_if: Never.
++   - retry: 3
++4. Adversary — Reproduce the original bug and probe adjacent cases.
++   - agent: agents/adversary.md
++   - output: Evidence that the regression test fails before the fix and passes after; AgentDB verdict.
++   - skip_if: Never.
++   - retry: 3
++5. Validator — Run pre-commit quality checks and existing regression tests.
++   - agent: agents/validator.md
++   - output: Build, types, lint, tests, and security results where applicable.
++   - skip_if: Never; record unavailable checks explicitly.
++   - retry: 3
++
++## On Failure
++- Step 1 fails: Narrow reproduction conditions and retry; stop if the bug remains unreproducible.
++- Step 2 fails: Revisit reproduction evidence and retry the root-cause investigation.
++- Step 3 fails: Recheck the hypothesis and regression test, then retry within scope.
++- Step 4 fails: Return to step 3 with reproduction evidence, then rerun steps 4–5.
++- Step 5 fails: Return to step 3 with failed checks, then rerun steps 4–5.
++- Any retry limit exhausted, scope change required, or blocker: Checkpoint and stop; report to the human.
++- On success: Record learnings and run AgentDB write-end before reporting completion.
+diff --git a/workflows/feature.md b/workflows/feature.md
+new file mode 100644
+index 0000000..964b7e8
+--- /dev/null
++++ b/workflows/feature.md
+@@ -0,0 +1,47 @@
++# Feature Implementation
++
++## Trigger
++- task_type: feature
++- issue_labeled: "feature"
++- command: /kernel:ingest (feature request)
++
++## Steps
++Run in order after AgentDB read-start. Paths are relative to the plugin root.
++Define scope, tier, acceptance criteria, and evals before implementation; create a
++contract and run /kernel:tearitapart for tier 2+. Tier 1 executes directly;
++tier 2+ delegates to the named agents. Ingest confirms each step with the human.
++`retry` is the maximum additional attempts per step across all failure routes.
++
++1. Scout — Map affected areas and identify dependencies.
++   - agent: agents/scout.md
++   - output: Affected files, risk areas, and proposed scope/tier.
++   - skip_if: A current codebase map already covers the affected areas.
++   - retry: 1
++2. Researcher — Find anti-patterns and compare proven approaches.
++   - agent: agents/researcher.md
++   - output: Research evidence and the simplest approach meeting acceptance criteria.
++   - skip_if: Familiar tier 1 task with sufficient cached research.
++   - retry: 1
++3. Surgeon — Implement the scoped feature and relevant tests.
++   - agent: agents/surgeon.md
++   - output: Minimal diff, passing evals, and an AgentDB checkpoint.
++   - skip_if: Never.
++   - retry: 3
++4. Adversary — Verify acceptance criteria and edge cases.
++   - agent: agents/adversary.md
++   - output: Evidence-backed pass/fail verdict in AgentDB.
++   - skip_if: Never.
++   - retry: 3
++5. Validator — Run pre-commit quality checks.
++   - agent: agents/validator.md
++   - output: Build, types, lint, tests, and security results where applicable.
++   - skip_if: Never; record unavailable checks explicitly.
++   - retry: 3
++
++## On Failure
++- Step 1 or 2 fails: Narrow the discovery question and retry that step.
++- Step 3 fails: Diagnose the failure, narrow scope within the contract, and retry.
++- Step 4 fails: Return to step 3 with verdict evidence, then rerun steps 4–5.
++- Step 5 fails: Return to step 3 with failed checks, then rerun steps 4–5.
++- Any retry limit exhausted, scope change required, or blocker: Checkpoint and stop; report to the human.
++- On success: Record learnings and run AgentDB write-end before reporting completion.
+diff --git a/workflows/refactor.md b/workflows/refactor.md
+new file mode 100644
+index 0000000..30c5fd5
+--- /dev/null
++++ b/workflows/refactor.md
+@@ -0,0 +1,48 @@
++# Refactor
++
++## Trigger
++- task_type: refactor
++- issue_labeled: "refactor"
++- command: /kernel:ingest (refactor request)
++
++## Steps
++Run in order after AgentDB read-start. Paths are relative to the plugin root.
++Define scope, tier, acceptance criteria, and evals before implementation; create a
++contract and run /kernel:tearitapart for tier 2+. Tier 1 executes directly;
++tier 2+ delegates to the named agents. Ingest confirms each step with the human.
++`retry` is the maximum additional attempts per step across all failure routes.
++
++1. Scout — Map callers, interfaces, and behavior that must remain stable.
++   - agent: agents/scout.md
++   - output: Dependency map, behavior invariants, and proposed scope/tier.
++   - skip_if: A current map already covers callers and behavior invariants.
++   - retry: 1
++2. Researcher — Compare behavior-preserving transformations.
++   - agent: agents/researcher.md
++   - output: Simplest transformation and risks using skills/refactor/SKILL.md.
++   - skip_if: Familiar tier 1 transformation with sufficient cached research.
++   - retry: 1
++3. Surgeon — Establish green baseline tests, then refactor incrementally.
++   - agent: agents/surgeon.md
++   - output: Behavior-preserving diff, green tests before and after, and AgentDB checkpoint.
++   - skip_if: Never.
++   - retry: 3
++4. Adversary — Verify behavior and interface compatibility.
++   - agent: agents/adversary.md
++   - output: Evidence-backed verdict covering invariants and affected callers in AgentDB.
++   - skip_if: Never.
++   - retry: 3
++5. Validator — Run pre-commit quality checks.
++   - agent: agents/validator.md
++   - output: Build, types, lint, tests, and security results where applicable.
++   - skip_if: Never; record unavailable checks explicitly.
++   - retry: 3
++
++## On Failure
++- Step 1 or 2 fails: Narrow the dependency or transformation question and retry.
++- Step 3 baseline fails: Stop and report existing failures before changing behavior.
++- Step 3 transformation fails: Restore the last working checkpoint and retry a smaller transformation.
++- Step 4 fails: Return to step 3 with invariant violations, then rerun steps 4–5.
++- Step 5 fails: Return to step 3 with failed checks, then rerun steps 4–5.
++- Any retry limit exhausted, scope change required, or blocker: Checkpoint and stop; report to the human.
++- On success: Record learnings and run AgentDB write-end before reporting completion.
