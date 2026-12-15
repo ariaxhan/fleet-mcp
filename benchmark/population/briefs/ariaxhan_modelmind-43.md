@@ -1,0 +1,1 @@
+From audit: zero ErrorBoundary components. Single component error crashes entire app. Add ErrorBoundary wrapper at root layout + per-screen boundaries with retry button.

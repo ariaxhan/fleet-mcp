@@ -1,0 +1,1 @@
+Required for both stores. Create a hosted privacy policy page explaining: local-only MMKV storage, no data shared, no third-party services, how to delete data. Link from Settings screen and app.config.ts. Also: add NSPrivacyAccessedAPITypes, set encryption flag to NO, add required metadata fields.

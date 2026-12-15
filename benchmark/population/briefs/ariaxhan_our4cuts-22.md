@@ -1,0 +1,1 @@
+Frame cards show swatch only. Add overlay URL to API + img in admin-page/index.astro frame-card template. Ref: MASTER-FIX-PLAN A2.

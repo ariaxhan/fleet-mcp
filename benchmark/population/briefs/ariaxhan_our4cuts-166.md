@@ -1,0 +1,3 @@
+STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET are set on the Pages project and the live webhook endpoint (we_1ToXxHBU3SAXxA4OqgDsOFzH) is registered. Pages binds secrets at BUILD time, so functions cannot see them until a fresh deploy. This issue tracks the rebind redeploy + live verification.
+
+Test-mode e2e already passed locally: checkout session creation (payment + subscription modes) and signed webhook -> D1 provisioning.

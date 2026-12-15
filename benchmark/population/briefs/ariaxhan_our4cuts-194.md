@@ -1,0 +1,1 @@
+Add real kit photos to the Setup kit cards on /restaurants/#plans: Basic kit and Premium kit. Photos auto-rotated, portrait-cropped and web-optimized to public/assets/kit-basic.jpg and kit-premium.jpg; shown as a rounded thumbnail beside each kit's name/price.

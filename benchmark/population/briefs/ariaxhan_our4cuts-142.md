@@ -1,0 +1,1 @@
+Restaurants page + footer polish: remove phone from the hardware/setup plan foot; swap the two success-story images to suitable celebration photos; change the final-section right button from 'View plans' to a consultation CTA linking to Contact; add a line break before 'Made by Design ELF' in the footer blurb (en/ko/es).

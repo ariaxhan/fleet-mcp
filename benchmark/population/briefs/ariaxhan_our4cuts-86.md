@@ -1,0 +1,1 @@
+Capture the ~10-min human verification checklist for June 14 (on-iPad capture, real-phone save + both-speakers audio, KakaoTalk save hint, board/projector, ops notes) as a durable _meta reference so it's not just in chat.

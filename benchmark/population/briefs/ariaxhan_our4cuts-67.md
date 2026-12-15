@@ -1,0 +1,1 @@
+The two-step save-then-deep-link flow (#51) is confusing in practice — guests don't realize the photo was saved and the IG story camera opens empty. Remove the button and its handlers; keep the one-tap save photo + video and the platform save paths from the same PR.

@@ -1,0 +1,1 @@
+Switch Holdaak4 from the 2x2 grid to the same staggered two-column portrait layout as Holdaak3, and move the checker strips / drumsticks into the resulting notches. Re-provisioned live.

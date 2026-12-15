@@ -1,0 +1,1 @@
+English version of the Don Melt customer POP: real logo, scannable QR to /v/donmelt/, English copy (Free 4-cut photos; 3 steps; post to Instagram for 10% off). scripts/gen-donmelt-pop-en.mjs -> _meta/print/donmelt-pop-en.png (1080x1620).

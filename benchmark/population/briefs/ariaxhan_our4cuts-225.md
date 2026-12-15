@@ -1,0 +1,1 @@
+Holdaak2 (deep red) and Holdaak4 (kraft brown) backgrounds were too dark. Lightened to soft peach / latte gradients while keeping the confetti, drumsticks, scallops and checker band. Re-provisioned live.

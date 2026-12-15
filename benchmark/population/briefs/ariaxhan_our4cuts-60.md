@@ -1,0 +1,1 @@
+The `public/manifest.json` ships but is never linked in `<head>`, so the site isn't installable and has no home-screen icon. Port the heycontext PWA setup: link the manifest, add theme-color (from the site.css surface token), apple-touch-icon + favicon-96, apple/mobile-web-app-capable meta, and generate maskable 192/512 PNG icons wired into the manifest.

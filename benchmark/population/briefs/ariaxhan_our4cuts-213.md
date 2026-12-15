@@ -1,0 +1,1 @@
+Ambient mode (PR #212) shipped 2026-07-24 but venues only get the ambient screen if an admin uploads a standby image. Write the operator guide covering upload/replace, formats/dimensions, tap-to-wake + 90s idle return, no-image fallback, and iPad setup (Guided Access + PR #212's untested Low Power Mode / wake-lock caveat).

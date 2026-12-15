@@ -1,0 +1,1 @@
+The initial Holdaak1-4 frames (#216) were too plain. Redesign referencing the site's decorated frames (hearts/clouds defaults, BridgeOne): gradient backgrounds, scalloped edges, drumstick/sparkle/confetti motifs, logo on a white card, double (white+brand) hole borders. Re-provisioned live.

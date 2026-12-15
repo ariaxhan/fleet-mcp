@@ -1,0 +1,1 @@
+The newly added 5th PAVA frame carried the stale name 'Forest Friends'. Renamed to 'Black' (live in D1; syncing the pava.sql archive).

@@ -1,0 +1,1 @@
+Register the Joanne Happy Birthday frame (1080x1920, 4 portrait windows) on soccer2 (event). Frame-only insert — soccer2 event row (public_board=0) untouched. R2 + D1 applied, verified live.

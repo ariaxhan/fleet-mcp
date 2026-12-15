@@ -1,0 +1,3 @@
+Production dependency audit reports ten advisories, including one critical in Astro and high-severity transitive packages. The current lockfile pins Astro 5.18.2 and Pages to Node 20.18.0. Upgrade the lockfile and Astro to the patched major, move the non-collection `src/content/config.ts` constants out of Astro's reserved content-config path, and validate the built site in both browser engines. Supersede the individual stale Dependabot PRs once the consolidated fix ships.
+
+Acceptance: `npm audit` reports zero vulnerabilities; build and check pass on the pinned Pages Node version; EN/KO/ES marketing and SEO browser checks pass; production deploy verified.

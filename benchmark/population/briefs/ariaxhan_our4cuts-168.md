@@ -1,0 +1,3 @@
+Adversarial review finding (HIGH). `functions/api/stripe/checkout.js` has no throttle, and the same-origin guard is bypass-by-omission (no Origin header = no check, per the comment at :69). A script sending Origin-less POSTs can spam live Stripe Checkout Session creation: junk in the dashboard, burned API quota, potential DoS on session creation for real buyers. No theft (card still required), but it's the live revenue endpoint with no brake.
+
+Fix: reuse the existing `functions/lib/ratelimit.js` (fail-open, SESSIONS KV) with an IP-scoped limit, matching the chat.js pattern. WAF edge rule remains the real first line (_meta/reference/cloudflare-waf-rules.md).

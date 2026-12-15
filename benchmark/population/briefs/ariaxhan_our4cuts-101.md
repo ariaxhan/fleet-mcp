@@ -1,0 +1,1 @@
+New event booth for the Korea World Cup match (June 18, 2026). 4 frames (Korea-themed: 힘내라 대한민국, Korea grunge, Fighting Korea, Korea vs Mexico). Provisioned live at https://our4cuts.com/v/worldcup/ — text overlays off (date/text baked into art), expires in 7 days, brand red #cd2e3a.

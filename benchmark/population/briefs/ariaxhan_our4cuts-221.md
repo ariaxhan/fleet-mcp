@@ -1,0 +1,1 @@
+Branded 1080x1920 standby image for the Holdaak booth's ambient/attract mode, matching the Holdaak1 Golden Crunch frame art (gradient, scallops, drumsticks, logo card, Korean CTA). Uploaded to R2 venues/holdaak/standby.png; served live via /api/standby?slug=holdaak.

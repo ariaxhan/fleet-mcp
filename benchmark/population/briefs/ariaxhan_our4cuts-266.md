@@ -1,0 +1,5 @@
+An Event Starter buyer gets their booth link immediately, but the link is dead: checkout creates the event 'pending', and session/start rejects anything that is not 'active' with 409 event_not_active. The only activation path is POST /api/admin/start, which is admin-gated. So the booth loads, refuses to shoot, and stays that way until a human notices. One customer waited, then took a refund.
+
+The confirmation email made it worse: it reused linkDelivery, whose copy is written for a guest collecting photos ('Your photos are ready! / Download photos / valid for 48 hours'). A buyer who had taken no photos could not tell that was their booth link.
+
+Fix: let the host's first capture BE the activation (promote pending to active and stamp started_at + expires_at in one statement, which the CHECK constraint requires), and send a real welcome email with the link, permission to use it now, and how to run it. Keeps 'pending' at purchase so buying a week early does not burn the paid gallery window.

@@ -1,0 +1,1 @@
+Add a 5th frame to the PAVA 25th-anniversary event (June 14, 2026): black background, gold title, gold/green balloons, 4 portrait windows. Provisioned live (R2 frames/pava/05.png, D1 spec applied, pava-05 reactivated). Booth now serves 5 frames at https://our4cuts.com/v/pava/

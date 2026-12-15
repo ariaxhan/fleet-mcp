@@ -1,0 +1,1 @@
+Add a small note under the Setup-kit foot line (Hardware and setup are included...): photos may differ from the actual product and the setup style can vary by venue. Localized en/ko/es.

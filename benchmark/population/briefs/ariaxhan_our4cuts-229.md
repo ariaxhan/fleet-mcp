@@ -1,0 +1,1 @@
+Branded 1080x1920 standby image for the Don Melt booth's ambient/attract mode, matching the Don Melt frame art (soft pink gradient, pink scallops, sprinkles, soft-serve cones) with the logo on a white card and English copy. Uploaded to R2 venues/donmelt/standby.png; served live via /api/standby?slug=donmelt.

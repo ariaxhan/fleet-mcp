@@ -1,0 +1,1 @@
+Replace the Party tile image in the home Sample strips gallery with the ELF INC GALA 25th-anniversary strip.

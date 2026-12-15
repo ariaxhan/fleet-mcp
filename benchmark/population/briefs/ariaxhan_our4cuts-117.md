@@ -1,0 +1,3 @@
+Sample strip images are cropped on the homepage 'Sample strips' cards, /events/ 'Any occasion' cards, and the /restaurants/ hero. Cause: fixed-height `object-fit: cover` on the strip containers (.scard .simg, .pcard .pimg, .stcard .stimg, .rhero .art img) clips the 9:16 strips.
+
+The strips are standardized 1080×1920. Fix: lock every strip container to `aspect-ratio: 1080/1920` so a full strip always shows, never cropped, at any width. Verified all 5 strip assets are exactly 9:16.

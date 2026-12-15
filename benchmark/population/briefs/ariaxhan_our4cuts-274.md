@@ -1,0 +1,1 @@
+The Spanish strings were written without accents to avoid an encoding risk that is not real: the email declares UTF-8 and Korean already renders fine. Restore proper orthography.

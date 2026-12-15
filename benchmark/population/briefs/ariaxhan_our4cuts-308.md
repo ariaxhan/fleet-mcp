@@ -1,0 +1,1 @@
+The full Playwright suite needs local admin bindings before Wrangler starts. Configure test-only defaults when no .dev.vars exists, preserve developer secrets, and verify a fresh-state full run.

@@ -1,0 +1,1 @@
+The board countdown clips in the cramped mobile header (nowrap+ellipsis). Move it to its own full-width strip below the header so the full 'Closing in … · save your photos before then' is never truncated.

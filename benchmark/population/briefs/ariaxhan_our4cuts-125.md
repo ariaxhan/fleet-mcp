@@ -1,0 +1,1 @@
+Track all the sudden fixes/features from the 2026-06-17 live-driven session (frames, board, pricing, strips, countdown, wedding, camera re-prompt) + infra fixes (strict-mode merge dance, stranded-branch audit) + the in-progress coupon/chatbot recovery.

@@ -1,0 +1,1 @@
+Three more branded frame variants for the donmelt venue: 02 soft-pink, 03 staggered with sprinkles, 04 warm-cream/gold border. Generated from the logo via scripts/gen-donmelt-frames-more.mjs. Applied via provision --update (venue consent_required=1 / public_board=0 preserved). Live + verified (4 frames).

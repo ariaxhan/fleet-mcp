@@ -1,0 +1,3 @@
+Adversarial review finding (HIGH, latent). `functions/api/stripe/webhook.js` provisions on `checkout.session.completed` without checking `session.payment_status`, and has no `checkout.session.async_payment_succeeded` handler. Card-only today = always paid, so safe NOW. But enabling any delayed-notification method (ACH/SEPA/Bacs) in the Stripe dashboard makes the session complete UNPAID → free booth/venue provisioned + booth link emailed, with no revocation path.
+
+Fix: only provision when `payment_status` is `paid` or `no_payment_required`; add an `async_payment_succeeded` case routing to the same handler; register that event on the live endpoint.

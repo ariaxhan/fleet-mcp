@@ -1,0 +1,1 @@
+Guests miss the framing because nothing marks where to stand. Add a square 300x300 mm floor decal to the print kit generator for all four venues: brand border, footprints, STAND HERE, and look at the screen. Also put every venue logo on a white rounded card across the kit - some logos ship with a baked-in white background that read as a stray white box on the tinted pages.

@@ -1,0 +1,1 @@
+Replace the text wordmark in the admin topbar with the full our4cuts logo (logo1a.svg), top-left, linking home. Consistent with the marketing nav/footer brand mark.

@@ -1,0 +1,1 @@
+Swap About hero image to download.webp (service diagram) and the Origins image to download-1.webp (Design elf card). Remove the (\) price from the 'Custom Event Frame' contact inquiry-type option (en/ko/es).

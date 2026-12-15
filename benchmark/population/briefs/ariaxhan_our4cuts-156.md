@@ -1,0 +1,1 @@
+Events hardcode a public board. Add a per-event public_board flag (default 1 = unchanged) so a private gathering can run as a real event (start/countdown/auto-expire) with photos kept admin-only — the mirror of venues opting in. Enables giving soccer2 an event time-limit while staying board-private.

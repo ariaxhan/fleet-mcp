@@ -1,0 +1,1 @@
+Full Letter is oversized for a counter sign and for a card that sits by the register. Move the POP to half Letter portrait (5.5x8.5 in) and the staff card to half Letter landscape (8.5x5.5 in, still KO front / EN back). Both layouts are re-laid out for the smaller canvas rather than scaled. The standee stays Letter portrait and the floor decal stays 12x12 in.

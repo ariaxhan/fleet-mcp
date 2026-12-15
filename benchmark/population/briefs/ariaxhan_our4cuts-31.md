@@ -1,0 +1,1 @@
+Push main, npm run verify-deploy green, booth ?v= matches SHA. Ref: MASTER-FIX-PLAN G1.

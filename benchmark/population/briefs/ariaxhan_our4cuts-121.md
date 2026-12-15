@@ -1,0 +1,1 @@
+Use the dedicated wedding sample strip (Oliver & Sophia, floral/gold) for the wedding-labeled sample-strip slots: homepage 'Sample strips' Wedding tile + /events/ 'Weddings & Bridal Showers' card.

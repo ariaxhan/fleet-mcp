@@ -1,0 +1,1 @@
+The venues are US stores, so A4/A5 was the wrong paper. Move the whole kit to US Letter (floor decal to 12x12 in), and split the staff card into a single double-sided sheet - Korean front, English back - so either language works at the counter. Also drop the venue name from the staff card subtitle: the logo in the same header already says it, so it printed twice.

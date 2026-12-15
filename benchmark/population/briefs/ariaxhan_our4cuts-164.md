@@ -1,0 +1,1 @@
+Add 5 Korea/World Cup frames (힘내라 대한민국, Korea, Korea vs South Africa x2, 대한민국 화이팅) to soccer2 as soccer2-02..06. Frame-only — soccer2 event row (status, public_board=0) untouched. All 1080x1920 with 4 portrait windows; R2 + D1 applied, verified live.

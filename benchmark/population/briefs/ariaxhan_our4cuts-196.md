@@ -1,0 +1,1 @@
+Replace the Basic/Premium kit photos on /restaurants/#plans with background-removed versions on a clean cream (#f4f0eb) solid background, so they read as product shots instead of living-room snapshots.

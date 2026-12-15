@@ -1,0 +1,3 @@
+Someone deciding whether to put a booth in their shop has no way to see it working without a site visit. Add one permanent demo venue (slug 'test') and a public /try/ page in all three locales that opens the real booth on the real domain, so what they try is what their guests would use. Surface the same booth from a Test section on the admin list view. Reserves the 'try' slug so no client can collide with the new page.
+
+Supersedes the earlier two-booth tablet/TV split (#262): the booth is portrait-only and there is just one setup, so the comparison was noise.

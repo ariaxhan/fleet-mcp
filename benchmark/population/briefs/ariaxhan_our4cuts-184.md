@@ -1,0 +1,1 @@
+On the order flows (restaurants/order, events/order, clubs) the Payment step listed Card, ACH, Venmo, Zelle. Keep only Credit / Debit Card; remove the rest. Reduce payOptions to the single card option in eventsOrder/brandedOrder/clubs across en/ko/es.

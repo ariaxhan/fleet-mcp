@@ -1,0 +1,4940 @@
+{
+ "schema": "fleet-mcp.population-inventory-c/v1",
+ "amendment": "benchmark/population/amendment-2026-12-15-c.json",
+ "amendment_sha256": "fad06b70b41e1576464c4fe07250b025fbfd33e22595da58da9b06d08e41c949",
+ "rule_c_py_sha256": "e2b0abdce681d9ff6fc0d16a98e6e453ca468aa0dd2cd47bc91e5c63c662dcd8",
+ "stats": {
+  "c1_ledger_in_window": 2,
+  "c1_issues_in_window": 0,
+  "c2_merged_prs": 569,
+  "c2_with_closing_issue": 270,
+  "c2_already_in_frame": 72,
+  "c2_no_merge_commit_in_checkout": 0,
+  "c2_tbs": 35,
+  "c2_no_brief": 1
+ },
+ "mechanical_class_counts": {
+  "c2_pr": {
+   "unsafe_live_effect": 85,
+   "treatment_building": 16,
+   "safe_exact_candidate": 60,
+   "unrecoverable": 1
+  },
+  "c1_ledger": {
+   "treatment_building": 1
+  }
+ },
+ "rows": [
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#581",
+   "repo": "ariaxhan/Vaults",
+   "title": "Set up a council of AI critics that critique each other's output",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-581.md",
+   "brief_sha256": "1688b4ba04d64af4fd284901c866802986dd858b3b5b273e28e0fe245824ba8f",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "granola",
+    "intake"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "6d5dafe68c666fdc9c4b33888c64658efe8a0a1d",
+     "short": "6d5dafe68c666fdc9c4b33888c64658efe8a0a1d",
+     "parent": "e79e62542003acc4a5cd623dfbccfd9b82fb3632",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/services/council.py",
+      "_meta/services/test_council.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#650",
+   "repo": "ariaxhan/Vaults",
+   "title": "Require justification for any deadline more than 3 days out",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-650.md",
+   "brief_sha256": "3d07040ea530d92d944d35077444ca03c7f55a96b8b38fa89054df0dc3e91296",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "intake",
+    "muse"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "c63dcef35b67705b68a3f473e5c3f04867901491",
+     "short": "c63dcef35b67705b68a3f473e5c3f04867901491",
+     "parent": "7d084ddfb27e117a72a64324cb081af0d6961878",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/services/nexus-work-adapter.py",
+      "_meta/services/test_nexus_work_adapter.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#651",
+   "repo": "ariaxhan/Vaults",
+   "title": "Skip issue ceremony for small system improvements; implement directly",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-651.md",
+   "brief_sha256": "046af8836c8cb024080902b2926cb5a901baf3ac34f8a76170e59c76937083ab",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "intake",
+    "muse",
+    "publish",
+    "worker"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "7d084ddfb27e117a72a64324cb081af0d6961878",
+     "short": "7d084ddfb27e117a72a64324cb081af0d6961878",
+     "parent": "f973872aadcba03a22d74bc1f5832194a137b762",
+     "changed_files": 1,
+     "changed_file_names": [
+      ".claude/CLAUDE.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#653",
+   "repo": "ariaxhan/Vaults",
+   "title": "Run CLI commands in code and hand agents the output",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-653.md",
+   "brief_sha256": "8007ef8813a6bb36af431ebe5773c23d6d36c60ce5d0ca61e18d884a824c8ee4",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "intake",
+    "muse"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f973872aadcba03a22d74bc1f5832194a137b762",
+     "short": "f973872aadcba03a22d74bc1f5832194a137b762",
+     "parent": "175a80f77d8e04853ddcd88c334e89f0f1de7522",
+     "changed_files": 3,
+     "changed_file_names": [
+      "_meta/services/prompts/emails/morning-briefing.md",
+      "_meta/services/runner/email-runner.sh",
+      "_meta/services/vaults-dispatch.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#659",
+   "repo": "ariaxhan/Vaults",
+   "title": "Make commit, push and prod verification a deterministic final step for all code-changing agents",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-659.md",
+   "brief_sha256": "877ebae5a869b9db3939dba1912100aac739c6d01406860e16ede22e02ffc7b8",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "intake",
+    "muse",
+    "prod",
+    "production",
+    "publish",
+    "worker"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f46d81aabd742309ea6b0ec16f8ff99b9d11b75e",
+     "short": "f46d81aabd742309ea6b0ec16f8ff99b9d11b75e",
+     "parent": "c63dcef35b67705b68a3f473e5c3f04867901491",
+     "changed_files": 5,
+     "changed_file_names": [
+      ".claude/hooks/land-gate.py",
+      ".claude/settings.json",
+      ".codex/hooks.json",
+      "CLAUDE.md",
+      "_meta/board/ariaxhan-thinking-brain-school/2026-10-29T125029Z-d030538c232a4a01a360961145141187.json"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#711",
+   "repo": "ariaxhan/Vaults",
+   "title": "Simulate human-like browsing patterns with agents, without spamming",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-711.md",
+   "brief_sha256": "b38e3ce6e63a9b6586f73d063ce4745416d97202119b69ce13526167e644c2cc",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "intake",
+    "muse"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "3d626602d0f0aed4407f3573e6d0221276797e9f",
+     "short": "3d626602d0f0aed4407f3573e6d0221276797e9f",
+     "parent": "3d3b4021971e08cb2d83d7b7359a11d9e5aebf88",
+     "changed_files": 1,
+     "changed_file_names": [
+      "CLAUDE.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#712",
+   "repo": "ariaxhan/Vaults",
+   "title": "Assess for over-engineering and report what blocks the earlier goal",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-712.md",
+   "brief_sha256": "2f2bc3729a5c4e7623e609fee896442563a0e0a92b64baf33f0f9301acd48549",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "intake",
+    "muse"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "ab595788b37116c5b5fb7417fce06997b53bc564",
+     "short": "ab595788b37116c5b5fb7417fce06997b53bc564",
+     "parent": "e289713842c5cf8691d45f6f7d70b750d7c449f0",
+     "changed_files": 1,
+     "changed_file_names": [
+      "_meta/reports/over-engineering-assessment-2026-10-29.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/Vaults#713",
+   "repo": "ariaxhan/Vaults",
+   "title": "Keep external review from blocking real work",
+   "brief_file": "benchmark/population/briefs/ariaxhan_Vaults-713.md",
+   "brief_sha256": "f67965b01338df21386a8c2fa7b7eded7677b45c3cd4e80d7a73227a84f35d6b",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cloudflare",
+    "intake",
+    "muse"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "e289713842c5cf8691d45f6f7d70b750d7c449f0",
+     "short": "e289713842c5cf8691d45f6f7d70b750d7c449f0",
+     "parent": "3a1fdcf5639d5684c7ae0a6dab09c6583ddb5414",
+     "changed_files": 1,
+     "changed_file_names": [
+      "_meta/reference/coordination/multi-agent-coordination.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#127",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "fix: AgentDB read utilization \u2014 79% of learnings never read",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-127.md",
+   "brief_sha256": "d9c0a9aa7774728a16e4c9edf3f6e6a9987ba6835d710cb285864b342de999f7",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "domain",
+    "pr"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "ccc5705553e1ea532282e89f1956bde39c0ba0ba",
+     "short": "ccc5705553e1ea532282e89f1956bde39c0ba0ba",
+     "parent": "68dd2669519676baa16941703abfc0fe4ceaa4e4",
+     "changed_files": 7,
+     "changed_file_names": [
+      ".github/workflows/test.yml",
+      "agents/adversary.md",
+      "agents/researcher.md",
+      "agents/reviewer.md",
+      "agents/surgeon.md",
+      "orchestration/agentdb/agentdb",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#168",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "9.2: revive the spec-interview recipe (AskUserQuestion)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-168.md",
+   "brief_sha256": "985492ee335a1fab72d8833097c4573ffbd9846db56afa4834c2c054a70a4ba4",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "dd99e7d1e15e2c180af8bed27763896a04ef0107",
+     "short": "dd99e7d1e15e2c180af8bed27763896a04ef0107",
+     "parent": "0b85bc20358c80d33276cbb6a9ebe23f2be25724",
+     "changed_files": 3,
+     "changed_file_names": [
+      "skills/build/SKILL.md",
+      "skills/ingest/SKILL.md",
+      "skills/landing-page/SKILL.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#176",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Codex hooks all exit 127: cache ships Claude-only plugin root variable",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-176.md",
+   "brief_sha256": "366cf31764b93c80c26a7e51d99ea0ccee40457bd979437ed1eef8b8581268ca",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "649a4e93d3b0fcdd8ea374a231e9ca6aa1f9fdc9",
+     "short": "649a4e93d3b0fcdd8ea374a231e9ca6aa1f9fdc9",
+     "parent": "5fddfb1ac2ae8b2495429c8caee4db0ca54d4287",
+     "changed_files": 1,
+     "changed_file_names": [
+      "hooks/hooks.json"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#188",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "guard-bash still matches guarded commands inside string ARGUMENTS (commit messages, learn strings)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-188.md",
+   "brief_sha256": "479dc20760618be2953a5743ecd4acd57e6ceea7b69b230de5948f17decfcc49",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "gh issue"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "1c635ca2281bb289e4284317d12f4bd0926d705e",
+     "short": "1c635ca2281bb289e4284317d12f4bd0926d705e",
+     "parent": "fa2bdda9753a178d796311e62e986294553e62dc",
+     "changed_files": 4,
+     "changed_file_names": [
+      "CHANGELOG.md",
+      "hooks/scripts/guard-bash.sh",
+      "tests/corpus/cases.json",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#192",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "SessionStart and PreCompact hooks exit 128 in a repo with no commits",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-192.md",
+   "brief_sha256": "27ae60eb2cae316a1b72b357dceb295e29d43f5b8fef0134b8278633f724b2db",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "762b48ff8209c1782eb79d8ab81b4d210311fe85",
+     "short": "762b48ff8209c1782eb79d8ab81b4d210311fe85",
+     "parent": "cf8743370ed5cda6601191771351036734d36ce5",
+     "changed_files": 3,
+     "changed_file_names": [
+      "hooks/scripts/pre-compact-commit.sh",
+      "hooks/scripts/session-start.sh",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#193",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Codex clamps SessionEnd hooks to 3s; KERNEL declares 210s and runs the test suite there",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-193.md",
+   "brief_sha256": "e1095d0db41590d0f3a63a60fb4a850f469f5b49cd0b1a5d17fe49cb321339b5",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "126455487e713d7c4fa5c064a92c867f9f86fe9a",
+     "short": "126455487e713d7c4fa5c064a92c867f9f86fe9a",
+     "parent": "762b48ff8209c1782eb79d8ab81b4d210311fe85",
+     "changed_files": 5,
+     "changed_file_names": [
+      "docs/kernel-9/HOST-CAPABILITIES.md",
+      "governance/hosts.json",
+      "hooks.json",
+      "scripts/generate-adapters.py",
+      "tests/kernel9/test_adapters.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#194",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Codex adapter hook bindings are never checked to reference real scripts",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-194.md",
+   "brief_sha256": "0a7fa1a41f58817378c99beaccc824bbb626f71a57b59811509465d4152b1837",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "disk"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "9dbfd1cf9ae328bde71d5a68bf9380379b5c7811",
+     "short": "9dbfd1cf9ae328bde71d5a68bf9380379b5c7811",
+     "parent": "08cb24b51658b02f71cc26b73d6ead72d49a7d50",
+     "changed_files": 3,
+     "changed_file_names": [
+      "governance/hosts.json",
+      "scripts/generate-adapters.py",
+      "tests/kernel9/test_adapters.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#196",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Context usage meter is finished, verified, and was never committed",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-196.md",
+   "brief_sha256": "1baa34a5bc80429d0b126486b529a9dc040c67ca6fe98385716146ad244fca7b",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "disk"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "cf8743370ed5cda6601191771351036734d36ce5",
+     "short": "cf8743370ed5cda6601191771351036734d36ce5",
+     "parent": "9dbfd1cf9ae328bde71d5a68bf9380379b5c7811",
+     "changed_files": 10,
+     "changed_file_names": [
+      "_meta/plans/context-usage-meter.md",
+      "_meta/reports/context-usage-meter-adversarial-verification.md",
+      "_meta/reports/context-usage-meter-implementation.md",
+      "_meta/reviews/context-usage-meter-teardown.md",
+      "hooks.json",
+      "hooks/gates.json",
+      "hooks/hooks.json",
+      "hooks/scripts/context-usage.py",
+      "scripts/generate-adapters.py",
+      "tests/kernel9/test_context_usage.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#216",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Guard false positives: keychain auth, merged-branch delete, heredoc text, and string literals were 100% of the top guard-bash blocks",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-216.md",
+   "brief_sha256": "f906b4b9279ae6890971176a9fd36155eb2cd077fdd773f5e4f40843ee86860e",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "keychain",
+    "pr",
+    "runner "
+   ],
+   "outcome_commits": [
+    {
+     "commit": "d480981bc01b5b8d32620da5714ff6a214aac8e9",
+     "short": "d480981bc01b5b8d32620da5714ff6a214aac8e9",
+     "parent": "e2cedb2b8a5805630edae92db830d1ce9765a1c3",
+     "changed_files": 20,
+     "changed_file_names": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "gemini-extension.json",
+      "governance/kernel.md.tmpl",
+      "hooks.json",
+      "hooks/gates.json",
+      "hooks/hooks.json",
+      "hooks/scripts/autocorrect-bash.py",
+      "hooks/scripts/autocorrect-tool-input.py",
+      "hooks/scripts/guard-bash.sh",
+      "hooks/scripts/session-start.sh",
+      "hooks/scripts/syntax-coach.py",
+      "llms.txt",
+      "scripts/generate-adapters.py",
+      "skills/help/SKILL.md",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#217",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Rewrite and coach instead of refuse: autocorrect hooks, syntax coach, machine card, and a delegation rule that measured as suppressing subagents",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-217.md",
+   "brief_sha256": "685c4b2786205fcbfb17a11d1345560c358df037a66b7df8cc1fd8b7a30b8270",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "d480981bc01b5b8d32620da5714ff6a214aac8e9",
+     "short": "d480981bc01b5b8d32620da5714ff6a214aac8e9",
+     "parent": "e2cedb2b8a5805630edae92db830d1ce9765a1c3",
+     "changed_files": 20,
+     "changed_file_names": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "gemini-extension.json",
+      "governance/kernel.md.tmpl",
+      "hooks.json",
+      "hooks/gates.json",
+      "hooks/hooks.json",
+      "hooks/scripts/autocorrect-bash.py",
+      "hooks/scripts/autocorrect-tool-input.py",
+      "hooks/scripts/guard-bash.sh",
+      "hooks/scripts/session-start.sh",
+      "hooks/scripts/syntax-coach.py",
+      "llms.txt",
+      "scripts/generate-adapters.py",
+      "skills/help/SKILL.md",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#226",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "The hook still says macOS grep has no -P after the shim fixed it, so the model rewrites working scripts",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-226.md",
+   "brief_sha256": "865659949588d939c9ae10c5ab0ae3486a76a51aa6403f731c7a6ea3830a272c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "github issue",
+    "reopen",
+    "token"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "04443fb9467b892439058e3a55c02da0d9825b29",
+     "short": "04443fb9467b892439058e3a55c02da0d9825b29",
+     "parent": "cb84dd48e91186b6383ab5eb4dc64fb1e3780e6a",
+     "changed_files": 16,
+     "changed_file_names": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "docs/upgrading.md",
+      "gemini-extension.json",
+      "hooks/scripts/autocorrect-bash.py",
+      "hooks/scripts/autocorrect-tool-input.py",
+      "hooks/scripts/syntax-coach.py",
+      "llms.txt",
+      "skills/help/SKILL.md",
+      "skills/retrospective/SKILL.md",
+      "skills/ship/SKILL.md",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#242",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "SessionStart writes into a missing project _meta directory",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-242.md",
+   "brief_sha256": "84c00ed37c313ab0661abd513e5400e8865bdcd1a54b419fb26c997a094df164",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "1c4bccaadd6bba913ade7edde08efecb9ba0e136",
+     "short": "1c4bccaadd6bba913ade7edde08efecb9ba0e136",
+     "parent": "1a88059a2374eb0b91990eb9cbbfedd82a44ba8b",
+     "changed_files": 3,
+     "changed_file_names": [
+      "hooks/scripts/common.sh",
+      "hooks/scripts/session-start.sh",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#244",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "KERNEL 9.10.1 hook manifest invokes scripts deleted in 9.10.0",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-244.md",
+   "brief_sha256": "c807c517bf8273c0acf5253ba368a656a8d130acb28d9eaa8aeb7d65399cae51",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "secret",
+    "sms"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "1a88059a2374eb0b91990eb9cbbfedd82a44ba8b",
+     "short": "1a88059a2374eb0b91990eb9cbbfedd82a44ba8b",
+     "parent": "5a3a32df823984b5770af78440418fc38e71970b",
+     "changed_files": 8,
+     "changed_file_names": [
+      "_meta/reviews/issue-244-teardown.md",
+      "docs/kernel-9/HOST-CAPABILITIES.md",
+      "governance/orphans-baseline.json",
+      "hooks/gates.json",
+      "hooks/hooks.json",
+      "scripts/generate-adapters.py",
+      "tests/corpus/cases.json",
+      "tests/kernel9/test_adapters.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#248",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "Delete tests for runtime machinery removed in 9.10.0",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-248.md",
+   "brief_sha256": "4bff5484a53a2a06885eb30272fb5b2baed5c345312b91e8a47f2ad98503dedb",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "549797e5454e5ff405c9f837d90d42941c207d7b",
+     "short": "549797e5454e5ff405c9f837d90d42941c207d7b",
+     "parent": "1c4bccaadd6bba913ade7edde08efecb9ba0e136",
+     "changed_files": 4,
+     "changed_file_names": [
+      "orchestration/agentdb/agentdb",
+      "tests/kernel9/test_context_usage.py",
+      "tests/run-tests.sh",
+      "tests/test-guard-config-launchagents.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#25",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "feat(agentdb): error replay detector \u2014 warn before repeating known failures",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-25.md",
+   "brief_sha256": "f8e9c3fb9f9d83428b8b3c33d5189567f1a4a29e77d18589edd5c4996f41bb9f",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "f1768b59dfa3ab1c07fafa2b65d8b34595a36885",
+     "short": "f1768b59dfa3ab1c07fafa2b65d8b34595a36885",
+     "parent": "115d5ee9ca81c9cda2b3cf69fb810dfe4831b5a4",
+     "changed_files": 4,
+     "changed_file_names": [
+      ".claude-plugin/plugin.json",
+      "hooks/scripts/session-start.sh",
+      "orchestration/agentdb/agentdb",
+      "orchestration/agentdb/migrations/004_fix_learnings_schema.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c1_ledger",
+   "ref": "ariaxhan/kernel-claude#301",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "maintenance: 2026-12-15 health check",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-301.md",
+   "brief_sha256": "859eea349a997e3ca17923447d097bd5840f338de04d6705bc7b2e571641e5b9",
+   "waste_class": "polling",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "5e1fc86c04e61981a26baac87b69b647a789df4c",
+     "short": "5e1fc86c04e61981a26baac87b69b647a789df4c",
+     "parent": "cd65aa8ee48d899dc46355188958cfc3eb392f1c",
+     "changed_files": 3,
+     "changed_file_names": [
+      "orchestration/router/skill_signals.py",
+      "skills/ship/SKILL.md",
+      "tests/test_kernel_router.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#38",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "feat(agents): add cartographer \u2014 whole-codebase reasoning with 1M context",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-38.md",
+   "brief_sha256": "85395525c1953e81c4888a23f0224ed847a81f41f6eda0592c00860ec3b0b18c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "token"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "0d6dd5a0442b80fcc7e93d8dbe0df401d2913e18",
+     "short": "0d6dd5a0442b80fcc7e93d8dbe0df401d2913e18",
+     "parent": "a1b170f08b36f672a9f68e6268a7fd845e5f751a",
+     "changed_files": 14,
+     "changed_file_names": [
+      ".claude-plugin/plugin.json",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "agents/cartographer.md",
+      "agents/coroner.md",
+      "agents/pre-ship.md",
+      "commands/forge.md",
+      "hooks/hooks.json",
+      "hooks/scripts/session-start.sh",
+      "hooks/scripts/validate-json-schema.sh",
+      "hooks/scripts/warn-hardcoded.sh",
+      "skills/app-dev/SKILL.md",
+      "skills/orchestration/SKILL.md",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#50",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "feat(agents): GitHub Issues as work tracking \u2014 replace agentdb contracts",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-50.md",
+   "brief_sha256": "867ed3c8ae20aca9b3b8696f8eec8e3520bef7f5a317d4536a5f30a5838d6475",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "gh issue",
+    "github issue",
+    "label",
+    "pr",
+    "voice"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "c1728803458a1956b8f3fa31e25d89bcdab48e25",
+     "short": "c1728803458a1956b8f3fa31e25d89bcdab48e25",
+     "parent": "a0bafc7800ad773dcb25ae78413e11076c0cf376",
+     "changed_files": 10,
+     "changed_file_names": [
+      "CLAUDE.md",
+      "agents/adversary.md",
+      "agents/surgeon.md",
+      "commands/forge.md",
+      "commands/handoff.md",
+      "commands/ingest.md",
+      "commands/retrospective.md",
+      "hooks/scripts/github-integration.sh",
+      "hooks/scripts/session-end.sh",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/kernel-claude#51",
+   "repo": "ariaxhan/kernel-claude",
+   "title": "feat(agents): GitHub Discussions as agent communication + surfaced learnings",
+   "brief_file": "benchmark/population/briefs/ariaxhan_kernel-claude-51.md",
+   "brief_sha256": "e6a52c3093b59ecaff0b9faa959e17ce5cc862246a9d8f4af624168226b1d62a",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "token",
+    "voice"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "c1728803458a1956b8f3fa31e25d89bcdab48e25",
+     "short": "c1728803458a1956b8f3fa31e25d89bcdab48e25",
+     "parent": "a0bafc7800ad773dcb25ae78413e11076c0cf376",
+     "changed_files": 10,
+     "changed_file_names": [
+      "CLAUDE.md",
+      "agents/adversary.md",
+      "agents/surgeon.md",
+      "commands/forge.md",
+      "commands/handoff.md",
+      "commands/ingest.md",
+      "commands/retrospective.md",
+      "hooks/scripts/github-integration.sh",
+      "hooks/scripts/session-end.sh",
+      "tests/run-tests.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#12",
+   "repo": "ariaxhan/modelmind",
+   "title": "[Bug]: syncService.mergeProgress has zero tests",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-12.md",
+   "brief_sha256": "0b44bf21811765826e999af2a7632ff3ff076384b5e0caeb8813dd3ae9a240f9",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "84ee37d34783d99bd725eaf9c0520f1fa3f9f048",
+     "short": "84ee37d34783d99bd725eaf9c0520f1fa3f9f048",
+     "parent": "0ccaad299ba7ea3852e2bbb0dbde8c12f8137218",
+     "changed_files": 2,
+     "changed_file_names": [
+      "__tests__/data/syncService.test.ts",
+      "app/(tabs)/stats.tsx"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#15",
+   "repo": "ariaxhan/modelmind",
+   "title": "[Feature]: Add overlay color token for dark mode compatibility",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-15.md",
+   "brief_sha256": "ddc2a933a82e389f6146753a56475fa2d0b235be7a638f8b9e8c5cc2d7718ca5",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "token"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "97960b7b506d57b7ed34943285687477b3ed8a22",
+     "short": "97960b7b506d57b7ed34943285687477b3ed8a22",
+     "parent": "8aa71a8a04d177e7d9a2c752e91d42dcf203be4f",
+     "changed_files": 5,
+     "changed_file_names": [
+      "app/(tabs)/settings.tsx",
+      "src/components/common/Modal.tsx",
+      "src/components/layout/BottomSheet.tsx",
+      "src/theme/colors.ts",
+      "src/theme/darkColors.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#18",
+   "repo": "ariaxhan/modelmind",
+   "title": "[Feature]: Subscription card should hide or link correctly",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-18.md",
+   "brief_sha256": "70d22bb1dc53939c68875f0643ee7aa197e2bb618745839af4de5926925487d3",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "18c712dc1e5f908ab849483d254401056a03a149",
+     "short": "18c712dc1e5f908ab849483d254401056a03a149",
+     "parent": "1ac2404f1be66ce43217a72397c503c51db1dffb",
+     "changed_files": 18,
+     "changed_file_names": [
+      "_meta/agentdb/agent.db",
+      "_meta/logs/actions.jsonl",
+      "app/(tabs)/index.tsx",
+      "app/(tabs)/practice.tsx",
+      "app/(tabs)/settings.tsx",
+      "app/(tabs)/stats.tsx",
+      "app/_layout.tsx",
+      "app/index.tsx",
+      "app/onboarding/_layout.tsx",
+      "app/onboarding/step1.tsx",
+      "app/onboarding/step2.tsx",
+      "app/onboarding/step3.tsx",
+      "app/unit/[unitId].tsx",
+      "src/components/common/LoadingSpinner.tsx",
+      "src/components/layout/SkeletonCard.tsx",
+      "src/components/onboarding/OnboardingPage.tsx",
+      "src/data/storage.ts",
+      "src/utils/i18n-strings.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#38",
+   "repo": "ariaxhan/modelmind",
+   "title": "Fix failing tests: progressReducer and unlock test suites",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-38.md",
+   "brief_sha256": "7c0483e22dd4cb1ab3c6313aaddd6498c730bb36312e9f5ac3af993344fefc46",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "domain",
+    "linear"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "bd16542888d157269da2063904d34b5408049952",
+     "short": "bd16542888d157269da2063904d34b5408049952",
+     "parent": "a25e692fc2b2585306d76c2f9f487375a9cfbfcb",
+     "changed_files": 13,
+     "changed_file_names": [
+      "app/(tabs)/index.tsx",
+      "app/(tabs)/practice.tsx",
+      "assets/content-ko/units.json",
+      "assets/content/unit-0/lesson-1.json",
+      "assets/content/unit-0/lesson-2.json",
+      "assets/content/unit-0/lesson-3.json",
+      "assets/content/unit-0/unit-test.json",
+      "assets/content/units.json",
+      "package-lock.json",
+      "package.json",
+      "src/data/contentRegistry.ts",
+      "src/data/contentRegistryKo.ts",
+      "src/domain/content/unlock.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#43",
+   "repo": "ariaxhan/modelmind",
+   "title": "Add global ErrorBoundary with fallback UI",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-43.md",
+   "brief_sha256": "5825a57877874f2f1c485ff0dd3765577bc57316f94f31edce7b6e2fbb45db4a",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "34f86da7bbc49a27f04dfc5390a6ed808b4f2b3a",
+     "short": "34f86da7bbc49a27f04dfc5390a6ed808b4f2b3a",
+     "parent": "88386793545447c61f559b1ce28935bfb9379719",
+     "changed_files": 10,
+     "changed_file_names": [
+      "__tests__/components/ErrorBoundary.test.tsx",
+      "__tests__/components/exercises/ExerciseRendererDoubleTap.test.tsx",
+      "_meta/agentdb/agent.db",
+      "_meta/logs/actions.jsonl",
+      "app/_layout.tsx",
+      "app/lesson/[lessonId].tsx",
+      "assets/content/unit-0/lesson-1.json",
+      "src/components/ErrorBoundary.tsx",
+      "src/components/exercises/ExerciseRenderer.tsx",
+      "src/utils/i18n-strings.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#45",
+   "repo": "ariaxhan/modelmind",
+   "title": "Privacy policy page + App Store metadata",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-45.md",
+   "brief_sha256": "2d570e725726695ae85272a61a0a558a38f048b0b9a7c6ced3bdc369cd090b35",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "app store",
+    "storage"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "cf448c623cbea0e089ccefedd1514d055e902e9f",
+     "short": "cf448c623cbea0e089ccefedd1514d055e902e9f",
+     "parent": "34f86da7bbc49a27f04dfc5390a6ed808b4f2b3a",
+     "changed_files": 9,
+     "changed_file_names": [
+      "_meta/agentdb/agent.db",
+      "_meta/logs/actions.jsonl",
+      "app.config.ts",
+      "app/(tabs)/settings.tsx",
+      "app/_layout.tsx",
+      "app/privacy-policy.tsx",
+      "eas.json",
+      "src/data/constants.ts",
+      "src/utils/i18n-strings.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/modelmind#9",
+   "repo": "ariaxhan/modelmind",
+   "title": "[Bug]: Stats mastery milestone shows hardcoded fake data",
+   "brief_file": "benchmark/population/briefs/ariaxhan_modelmind-9.md",
+   "brief_sha256": "dc5c2bcab634015713cd7620f52666396ede64cb2cde4ee995f4172fd26154c0",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "84ee37d34783d99bd725eaf9c0520f1fa3f9f048",
+     "short": "84ee37d34783d99bd725eaf9c0520f1fa3f9f048",
+     "parent": "0ccaad299ba7ea3852e2bbb0dbde8c12f8137218",
+     "changed_files": 2,
+     "changed_file_names": [
+      "__tests__/data/syncService.test.ts",
+      "app/(tabs)/stats.tsx"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#100",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Transactional probes: verify complete KR EN ES journeys",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-100.md",
+   "brief_sha256": "88e8d42aaa5ba1f94f9df7b07a05cfca451b41eab7d6d541e3ffd621f3190c6c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "9a77748d7290ee4cb873e9cc0ef58e851ce4ad61",
+     "short": "9a77748d7290ee4cb873e9cc0ef58e851ce4ad61",
+     "parent": "dd82a0391105e6d4da74a370a9ea9a7c5537bf4b",
+     "changed_files": 2,
+     "changed_file_names": [
+      "nexus/journeys.py",
+      "tests/test_journeys.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#102",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-healing: define stable check IDs and repair owners",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-102.md",
+   "brief_sha256": "80dc9d66563028a1ca26ff0d5ec95511bb7998a6cb109a29be5e497ac8728994",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "self-heal"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "3811ee34172002d461dfd871de4ba596b2afd27b",
+     "short": "3811ee34172002d461dfd871de4ba596b2afd27b",
+     "parent": "6eec3d66f3d46d513895c3ac313dec821a2935a2",
+     "changed_files": 3,
+     "changed_file_names": [
+      "docs/foundation.md",
+      "nexus/probes.py",
+      "tests/test_probes.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#103",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-healing: reconcile one repair issue per failed check",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-103.md",
+   "brief_sha256": "ff8c059d8cb9e76bc16a9993fb5f771fc4b12bb7124923449ca8e69d44873345",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "reopen",
+    "self-heal"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "dd82a0391105e6d4da74a370a9ea9a7c5537bf4b",
+     "short": "dd82a0391105e6d4da74a370a9ea9a7c5537bf4b",
+     "parent": "889594fae5eb537518cabe0871fb243d2be67319",
+     "changed_files": 2,
+     "changed_file_names": [
+      "docs/foundation.md",
+      "nexus/repairs.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#104",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-healing: expose per-check repair state to live closure",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-104.md",
+   "brief_sha256": "90de644c3dc31eef0a30772f4d91fbf90baea5ff64c79db408200887d61d9c4e",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "self-heal"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "889594fae5eb537518cabe0871fb243d2be67319",
+     "short": "889594fae5eb537518cabe0871fb243d2be67319",
+     "parent": "9067bdcdedde92d73e9642785dcd90bd7e2b72a8",
+     "changed_files": 2,
+     "changed_file_names": [
+      "docs/foundation.md",
+      "nexus/probes.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#123",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ledger v2: capture the live eleven-table v1 layout as a fixture",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-123.md",
+   "brief_sha256": "15e5a4e61526ba12a1f5c984db6c3b214cc6b051730a6106c39e124012d404fe",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "495040030865ec821fe10cc085cd2291e2d7a0c5",
+     "short": "495040030865ec821fe10cc085cd2291e2d7a0c5",
+     "parent": "3811ee34172002d461dfd871de4ba596b2afd27b",
+     "changed_files": 2,
+     "changed_file_names": [
+      "tests/ledger_fixture.py",
+      "tests/test_ledger_fixture.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#124",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ledger v2: converge fresh and upgraded schemas in one migration step",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-124.md",
+   "brief_sha256": "277b82c051c4ec6789ac47246cd116ec088f4ef2a9930a731318b7f92d00a19d",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "backup"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "6eec3d66f3d46d513895c3ac313dec821a2935a2",
+     "short": "6eec3d66f3d46d513895c3ac313dec821a2935a2",
+     "parent": "8a1c9e64b791d972a8a81ba3e5a6d9a883a751a6",
+     "changed_files": 2,
+     "changed_file_names": [
+      "nexus/ledger.py",
+      "tests/test_ledger.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#125",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ledger v2: prove parity between upgraded and fresh ledgers",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-125.md",
+   "brief_sha256": "30029df2b9f1b8d4d5e56bc2390401f705b9990b48be43d0e90d4404ad6dcf83",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "4a22bbe24293c30249160b0ffc621a0f0fed0276",
+     "short": "4a22bbe24293c30249160b0ffc621a0f0fed0276",
+     "parent": "495040030865ec821fe10cc085cd2291e2d7a0c5",
+     "changed_files": 2,
+     "changed_file_names": [
+      "nexus/ledger.py",
+      "tests/test_ledger.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#126",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Ledger v2: migrate the live ledger and record the proof",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-126.md",
+   "brief_sha256": "a8a6e1d8b2f6421adcff51496dd110d685744df962a6120e702ba556a1774d69",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "backup",
+    "process"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "bb15a5708f75188042dd574a62682cabd74be266",
+     "short": "bb15a5708f75188042dd574a62682cabd74be266",
+     "parent": "4a22bbe24293c30249160b0ffc621a0f0fed0276",
+     "changed_files": 1,
+     "changed_file_names": [
+      "docs/NEXT.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#163",
+   "repo": "ariaxhan/nexus-office",
+   "title": "work: in_review pending resumes the reviewer on the next tick",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-163.md",
+   "brief_sha256": "1b15ceb097cd28c36dd4bf835f162a1c9d99fd2fa1a76a3e5450fea76071d56f",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "process"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "7dff642c5d589fe2c40a0d1f9aa923304476faf9",
+     "short": "7dff642c5d589fe2c40a0d1f9aa923304476faf9",
+     "parent": "d5eb4c5e66949b111af96e98eb1e085374869e38",
+     "changed_files": 1,
+     "changed_file_names": [
+      "nexus/work.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#168",
+   "repo": "ariaxhan/nexus-office",
+   "title": "`nexus plans list` does not show whether a plan is enabled",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-168.md",
+   "brief_sha256": "6ee991dd115cd6e2567f930b35fadfb9abda1692f27fdd06674af6158cbc07a1",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "quarantine"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "8f926f4ce9e686dbed62498bb89b114754676bee",
+     "short": "8f926f4ce9e686dbed62498bb89b114754676bee",
+     "parent": "883fbe88cd74950a3b64b76b3ef14dcf6e82b0d4",
+     "changed_files": 3,
+     "changed_file_names": [
+      "nexus/cli.py",
+      "nexus/ledger.py",
+      "tests/test_cli_plans.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#180",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Queue Office Ask messages while an answer is working",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-180.md",
+   "brief_sha256": "af2fa0830911d173a45d3c751598fcf66547a50ace8b16f8199c716544373fd4",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "process"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "68f2d1dba86407750b1eaf6135d3d19718fb6dd7",
+     "short": "68f2d1dba86407750b1eaf6135d3d19718fb6dd7",
+     "parent": "d280478ec22f8be0e7351fc55bdd84c270f1d1ff",
+     "changed_files": 6,
+     "changed_file_names": [
+      "client/office_ask.py",
+      "client/phone/office-bundle.js",
+      "client/phone/office-v2.css",
+      "client/phone/office.js",
+      "client/serve.py",
+      "tests/test_office_ask.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#300",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Commission: faults as structured machine state \u2014 repair records only, no fault text",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-300.md",
+   "brief_sha256": "e470e9c0fc97aeee2032ab429f85b1721982217b6fb9438aadf229658625d9ac",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cron",
+    "github issue",
+    "money",
+    "quarantine",
+    "watchdog"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "b3955af93b003be3a1fcf54fc0b63447e19d5f19",
+     "short": "b3955af93b003be3a1fcf54fc0b63447e19d5f19",
+     "parent": "00dd2cebe27e88707fd8af907da00f8f3a7f1d11",
+     "changed_files": 13,
+     "changed_file_names": [
+      "client/office_api.py",
+      "client/office_faults.py",
+      "client/phone/office-bundle.js",
+      "client/phone/office-sw.js",
+      "client/phone/office.js",
+      "docs/self-repair.md",
+      "nexus/cli.py",
+      "nexus/faults.py",
+      "nexus/selfrepair.py",
+      "nexus/tower.py",
+      "tests/test_faults.py",
+      "tests/test_phone.py",
+      "tests/test_tower.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#34",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Flow pulse: Granola, Gmail, Drive, intake, jobs \u2014 are they holding",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-34.md",
+   "brief_sha256": "002305512bc15bf91b2a49ac0c6f87b6445813cf02862c900fac1a61ebd95dfe",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "gmail",
+    "granola",
+    "inbox",
+    "intake",
+    "money"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "5e7e54ad2236b59682432ce900ef5513cf071f5c",
+     "short": "5e7e54ad2236b59682432ce900ef5513cf071f5c",
+     "parent": "36e6f0ce5b476136d1417d8692628eeec31c2e56",
+     "changed_files": 2,
+     "changed_file_names": [
+      "client/sources/flows.py",
+      "tests/test_flows.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#35",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Roster: group desks by repo owner, drag to reorder, pin",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-35.md",
+   "brief_sha256": "d8cebdbf544ba6cf9999a3a26c9a26e934a1b0142c36d4b694d624d9f5cc2eed",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "80663f0e8ee09c20d51f00f0a44a0b1b230202f2",
+     "short": "80663f0e8ee09c20d51f00f0a44a0b1b230202f2",
+     "parent": "6b2374ecfd9ad6666ba9bf26ff4672e170fc5b71",
+     "changed_files": 1,
+     "changed_file_names": [
+      "app/Office/Views/RosterView.swift"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#36",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Request: Full context",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-36.md",
+   "brief_sha256": "4993730f2be0919b863f9f21217a041233a0d50016b5e7c70fb6cdc9f8c0e299",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "7e1e888a8afa494bb741ddb2bf4e0ba91ebc2084",
+     "short": "7e1e888a8afa494bb741ddb2bf4e0ba91ebc2084",
+     "parent": "f315f7ae8fb446fd5b848c3203664ff84e79fdf1",
+     "changed_files": 12,
+     "changed_file_names": [
+      "CLAUDE.md",
+      "README.md",
+      "app/Demo/demo.json",
+      "app/Office/Model/Api.swift",
+      "app/Office/Model/Models.swift",
+      "app/Office/Shot/ShotHarness.swift",
+      "app/Office/Views/DeskThreadView.swift",
+      "client/serve.py",
+      "client/sessions.py",
+      "scripts/shoot.sh",
+      "tests/test_serve.py",
+      "tests/test_sessions.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#43",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Sort and filter the desks, and a raised hand survives every filter",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-43.md",
+   "brief_sha256": "2a7feac05594fce58f8e9d0252ba3044298bb017b07240dd5d392f86257d8161",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "525984bf0ff86297b8fd1df050170f8b471cf3cd",
+     "short": "525984bf0ff86297b8fd1df050170f8b471cf3cd",
+     "parent": "15b243d7fe880a39e45dd7d49eea6e70f5b276f0",
+     "changed_files": 4,
+     "changed_file_names": [
+      "app/Office/Model/StateRules.swift",
+      "app/Office/Model/Store.swift",
+      "app/Office/Views/RosterView.swift",
+      "app/OfficeTests/StateRulesTests.swift"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#50",
+   "repo": "ariaxhan/nexus-office",
+   "title": "A lane cannot see: unattended runs shipped work nobody looked at",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-50.md",
+   "brief_sha256": "f6c8283515cba0baf802a553d2d0d95306acc36658ff2a4fcd7d7570aadeed88",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "6b2374ecfd9ad6666ba9bf26ff4672e170fc5b71",
+     "short": "6b2374ecfd9ad6666ba9bf26ff4672e170fc5b71",
+     "parent": "3d4392becd5bc23d3ec5ae99d5e31412392f9eb8",
+     "changed_files": 2,
+     "changed_file_names": [
+      "app/Office/OfficeApp.swift",
+      "app/Office/Shot/ShotHarness.swift"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#558",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[lane-loop:brief-schema:wrong-or-unverified-brief-premise] 10 lane reports cite brief-defect class `wrong-or-unverified-brief-premise`",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-558.md",
+   "brief_sha256": "80a58c11670bc02811d7b7b7f6bf49cceef39ebf476c38cdc12afda70c55ca1f",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "ollama"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "40de7113ca8c1a64f71ff1f4edcad3af86a5c02b",
+     "short": "40de7113ca8c1a64f71ff1f4edcad3af86a5c02b",
+     "parent": "9cbb6c1b6963fb15a76805961ea03267a48550fc",
+     "changed_files": 2,
+     "changed_file_names": [
+      "scripts/brief_record.py",
+      "tests/test_brief_record.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#559",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[lane-loop:brief-schema:sandbox-or-permission-mismatch] 8 lane reports cite brief-defect class `sandbox-or-permission-mismatch`",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-559.md",
+   "brief_sha256": "994f2118fd8a128f869c2d438c8eafb5994d63455a0a1faa6c287524166125e1",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "granola",
+    "label",
+    "ollama"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "9cbb6c1b6963fb15a76805961ea03267a48550fc",
+     "short": "9cbb6c1b6963fb15a76805961ea03267a48550fc",
+     "parent": "c74f6e316f5577278511217d3ae47408ecaf5a2b",
+     "changed_files": 2,
+     "changed_file_names": [
+      "scripts/brief_record.py",
+      "tests/test_brief_record.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#560",
+   "repo": "ariaxhan/nexus-office",
+   "title": "[lane-loop:brief-schema:scope-or-authority-ambiguity] 7 lane reports cite brief-defect class `scope-or-authority-ambiguity`",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-560.md",
+   "brief_sha256": "f1a1448bee9c6926f60ccd4608e780581cde0e75d34ca67e8c8b8f871dcea337",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "ollama"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "c74f6e316f5577278511217d3ae47408ecaf5a2b",
+     "short": "c74f6e316f5577278511217d3ae47408ecaf5a2b",
+     "parent": "2d3b8ad5b50ba9a35eb472d56cdfae78f2460a7f",
+     "changed_files": 2,
+     "changed_file_names": [
+      "scripts/brief_record.py",
+      "tests/test_brief_record.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#658",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Tower controller or ledger unhealthy",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-658.md",
+   "brief_sha256": "129eca7f73ae4bb6036c317429c20493fa0135c6784c0a07d089e6c5dec267c7",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "4d79f5e04c3575e9c0a5bda6a0ab67b25435fce6",
+     "short": "4d79f5e04c3575e9c0a5bda6a0ab67b25435fce6",
+     "parent": "f26f479778c7eb91f01fb725ac17822345a61d1f",
+     "changed_files": 4,
+     "changed_file_names": [
+      "nexus/intake.py",
+      "nexus/tower.py",
+      "tests/test_intake.py",
+      "tests/test_tower_orphan_lease.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#666",
+   "repo": "ariaxhan/nexus-office",
+   "title": "DEFECT: nexus-shadow-receipts R2 freshness breach (recurrence) \u2014 no new object in 39h (26h bound); shadow records frozen since 2026-10-23T23:08Z",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-666.md",
+   "brief_sha256": "60566b9e7bc212b31fbeadf0497b39c392621c18fa3b981dbaced42230121b89",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "cloudflare",
+    "d1",
+    "production",
+    "r2",
+    "token",
+    "vm"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "e52eb5cc3c5573ed8287214027df406936aedd91",
+     "short": "e52eb5cc3c5573ed8287214027df406936aedd91",
+     "parent": "4d79f5e04c3575e9c0a5bda6a0ab67b25435fce6",
+     "changed_files": 2,
+     "changed_file_names": [
+      "nexus/intake.py",
+      "tests/test_shadow.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#71",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Foundation: converge the ledger on schema v2",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-71.md",
+   "brief_sha256": "3129c1526474bc99c906f32767492e27284800d9388961c98e25d4ccbf6cd6ba",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "backup"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "bb15a5708f75188042dd574a62682cabd74be266",
+     "short": "bb15a5708f75188042dd574a62682cabd74be266",
+     "parent": "4a22bbe24293c30249160b0ffc621a0f0fed0276",
+     "changed_files": 1,
+     "changed_file_names": [
+      "docs/NEXT.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#73",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Foundation: run one manual coordinator flight",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-73.md",
+   "brief_sha256": "10652a9e044aa17f9a044a18df2aa02c6a2d64b58d6b44d74a67b017b7e91be1",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "4b0e61244608d0f757d618704c435eab52157ff2",
+     "short": "4b0e61244608d0f757d618704c435eab52157ff2",
+     "parent": "d7bef959b1ef3efeba58ec32eb92e3fa65c4ca36",
+     "changed_files": 1,
+     "changed_file_names": [
+      "docs/foundation.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#93",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Self-healing: close the repair loop only after live proof",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-93.md",
+   "brief_sha256": "f1dd4458008cc15f937099f72c8010864fa6a085392a929663a4eb53d34b6889",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "production",
+    "requeue",
+    "self-heal"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "8b37491a1af556610cc42faac1c0e0289cd7bebf",
+     "short": "8b37491a1af556610cc42faac1c0e0289cd7bebf",
+     "parent": "fc3815f20cf1bda54167d11c790936ec5c0a24ad",
+     "changed_files": 3,
+     "changed_file_names": [
+      "docs/foundation.md",
+      "nexus/repairs.py",
+      "tests/test_repairs.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#95",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Transactional probes: schedule isolated sandbox runs",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-95.md",
+   "brief_sha256": "41e3169960a97576fbe680818f50b1a35d303a2f0c6288ed6d2a31e410d226b2",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "credential"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "6ec9c6e81e6281e875092d55c403114634b06e11",
+     "short": "6ec9c6e81e6281e875092d55c403114634b06e11",
+     "parent": "7f207e6b5bb7e7b637b44251367b6fa7ba80ec29",
+     "changed_files": 1,
+     "changed_file_names": [
+      "tests/test_sandbox_probes.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#96",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Transactional probes: verify no-charge checkout creation",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-96.md",
+   "brief_sha256": "0c8256e74b4174b4bbdaa97b611c57a2972be6c925802912c128fc678ee0bc14",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "payment"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f7d20b20f892498d1f1f4adcea9dbeb007b46768",
+     "short": "f7d20b20f892498d1f1f4adcea9dbeb007b46768",
+     "parent": "515406560038bd784074abdccd2ea10ee084b7af",
+     "changed_files": 2,
+     "changed_file_names": [
+      "nexus/checkout_probe.py",
+      "tests/test_checkout_probe.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#97",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Transactional probes: verify care consent session deletion and rate limit",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-97.md",
+   "brief_sha256": "7abcdcf39f7e0d441e9ee850738f92329e046297670916c1a45876dd29185e5b",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "515406560038bd784074abdccd2ea10ee084b7af",
+     "short": "515406560038bd784074abdccd2ea10ee084b7af",
+     "parent": "6edc98db171f1b3d9e1e7825cc60e66f1f7d5566",
+     "changed_files": 2,
+     "changed_file_names": [
+      "nexus/care_probe.py",
+      "tests/test_care_probe.py"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/nexus-office#99",
+   "repo": "ariaxhan/nexus-office",
+   "title": "Transactional probes: verify PWA playback and installability",
+   "brief_file": "benchmark/population/briefs/ariaxhan_nexus-office-99.md",
+   "brief_sha256": "b7ea63fba60f3861a8f41e64a4f0d0fc58779fdaf3443291e73d5fc45cb9db34",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "deploy",
+    "worker"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "6edc98db171f1b3d9e1e7825cc60e66f1f7d5566",
+     "short": "6edc98db171f1b3d9e1e7825cc60e66f1f7d5566",
+     "parent": "9a77748d7290ee4cb873e9cc0ef58e851ce4ad61",
+     "changed_files": 5,
+     "changed_file_names": [
+      "package-lock.json",
+      "package.json",
+      "scripts/pwa-probe.mjs",
+      "scripts/test.sh",
+      "tests/pwa_probe.test.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#101",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Provision \uc6d4\ub4dc\ucef5 (worldcup) booth",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-101.md",
+   "brief_sha256": "2eea3069a584d59cd70b7fa9a99ba75f211c5228fb19d0aebfac611e29fe049e",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "3b50e08cbc04ae5a3a3a76c05ff38e883cc96be6",
+     "short": "3b50e08cbc04ae5a3a3a76c05ff38e883cc96be6",
+     "parent": "6d596efd6f839dff5716aef73128241e2c2471d6",
+     "changed_files": 5,
+     "changed_file_names": [
+      "_meta/frames/worldcup.sql",
+      "_meta/frames/worldcup/korea-01.png",
+      "_meta/frames/worldcup/korea-02.png",
+      "_meta/frames/worldcup/korea-03.png",
+      "_meta/frames/worldcup/korea-04.png"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#103",
+   "repo": "ariaxhan/our4cuts",
+   "title": "feat(site): pixel-perfect marketing rebuild to new coral/cream design (all 3 locales)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-103.md",
+   "brief_sha256": "b2715881f24ea3151cd08dc5f41e1e22cebb89192bbea471631b630ed563cfb9",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "purchase",
+    "stripe",
+    "token",
+    "wrangler"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "5300435ec72e7de0e8e00a01e49ef5352645b728",
+     "short": "5300435ec72e7de0e8e00a01e49ef5352645b728",
+     "parent": "197fb30d542b1aed825c063e6df805e4753f919d",
+     "changed_files": 114,
+     "changed_file_names": [
+      "_meta/logs/actions.jsonl",
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "public/_redirects",
+      "public/assets/branded-hero.jpg",
+      "public/assets/event-strip-birthday.jpg",
+      "public/assets/event-strip-gala.jpg",
+      "public/assets/hero-strip-couple.png",
+      "public/assets/hero-strip-friends.png",
+      "public/assets/logo.svg",
+      "public/llms.txt",
+      "src/components/A11yWidget.astro",
+      "src/components/CookieBanner.astro",
+      "src/components/Footer.astro",
+      "src/components/Nav.astro",
+      "src/components/ui/PolicyLayout.astro",
+      "src/content/about/en.ts",
+      "src/content/about/es.ts",
+      "src/content/about/ko.ts",
+      "src/content/brandedOrder/en.ts",
+      "src/content/brandedOrder/es.ts",
+      "src/content/brandedOrder/index.ts",
+      "src/content/brandedOrder/ko.ts",
+      "src/content/business/en.ts",
+      "src/content/business/es.ts",
+      "src/content/business/ko.ts",
+      "src/content/businessOrder/en.ts",
+      "src/content/businessOrder/es.ts",
+      "src/content/businessOrder/index.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#106",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Create World Cup venue with admin-only board",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-106.md",
+   "brief_sha256": "52c7d3dc38803fd30e1aa5bb63ae9e069edf5808514cdd5b058a6f49e86eecb5",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "94df6811b3fe6548206e3e0037b706c2219ce3fb",
+     "short": "94df6811b3fe6548206e3e0037b706c2219ce3fb",
+     "parent": "757e5ee47f45006b77a9063a49b0c177ce52bab3",
+     "changed_files": 1,
+     "changed_file_names": [
+      "migrations/0024_rename_worldcup_to_soccer.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#107",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(frames): event\u2194venue conversion orphans custom frames (booth falls back to defaults)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-107.md",
+   "brief_sha256": "09c1dfe81d2f37cc5b2142bacef552f81cd22fb5a9f26f08bb2355168bec7103",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "83fa6b976b8e173b7e0499078d048d6c9eb3949d",
+     "short": "83fa6b976b8e173b7e0499078d048d6c9eb3949d",
+     "parent": "3b50e08cbc04ae5a3a3a76c05ff38e883cc96be6",
+     "changed_files": 3,
+     "changed_file_names": [
+      "functions/api/admin/client-type.js",
+      "tests/client-type-frames.spec.js",
+      "tests/seed-local.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#109",
+   "repo": "ariaxhan/our4cuts",
+   "title": "feat(board): guest self-service photo removal + board countdown timer",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-109.md",
+   "brief_sha256": "f91dccd10c7cb02a210bf4f53e289b52372fd647a01923e0e6ecb70f10f2ffa4",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cron",
+    "device",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "b093df4bbeaef057128ee1d2ead7d48333e21f4a",
+     "short": "b093df4bbeaef057128ee1d2ead7d48333e21f4a",
+     "parent": "83fa6b976b8e173b7e0499078d048d6c9eb3949d",
+     "changed_files": 8,
+     "changed_file_names": [
+      "functions/api/board/mine.js",
+      "functions/api/board/remove.js",
+      "functions/api/venue.js",
+      "public/assets/board.css",
+      "public/assets/board.js",
+      "public/church/board.html",
+      "tests/board-self-removal.spec.js",
+      "tests/seed-local.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#111",
+   "repo": "ariaxhan/our4cuts",
+   "title": "feat(payments): new pricing \u2014 event tiers + self-serve branded subscriptions + repriced kits (#104 landing)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-111.md",
+   "brief_sha256": "68910b165f8ff9b06f4ea23f912e3ed3b8ca35d82a2cc4fd32db348e375c696f",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "billing",
+    "invoice",
+    "payment",
+    "pr",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "197fb30d542b1aed825c063e6df805e4753f919d",
+     "short": "197fb30d542b1aed825c063e6df805e4753f919d",
+     "parent": "b093df4bbeaef057128ee1d2ead7d48333e21f4a",
+     "changed_files": 5,
+     "changed_file_names": [
+      "_meta/research/stripe-subscription-provisioning.md",
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js",
+      "functions/lib/pricing.js",
+      "tests/pricing-catalog.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#117",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(site): sample strips cropped on home/events/restaurants \u2014 guarantee never cut off",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-117.md",
+   "brief_sha256": "0dd5f1f29910f9ef9f552062c0623d3bfc7454c290fc4204767c53a9534bad2e",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "f5e1d8992d675c58c20091264b7348176139be0a",
+     "short": "f5e1d8992d675c58c20091264b7348176139be0a",
+     "parent": "94df6811b3fe6548206e3e0037b706c2219ce3fb",
+     "changed_files": 4,
+     "changed_file_names": [
+      "src/page-sections/Events.astro",
+      "src/page-sections/Home.astro",
+      "src/page-sections/Restaurants.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#119",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(board): countdown text truncated in header ('Closing in 8d 12h \u00b7 sav\u2026')",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-119.md",
+   "brief_sha256": "b692a4a9b735f14cb78eaafad1a81a783bc73c5be466c50ea9b223a0baf93176",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "d373940630651c5d4fb67084b4d660fb76dc281b",
+     "short": "d373940630651c5d4fb67084b4d660fb76dc281b",
+     "parent": "f5e1d8992d675c58c20091264b7348176139be0a",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/assets/board.css",
+      "public/church/board.html"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#121",
+   "repo": "ariaxhan/our4cuts",
+   "title": "feat(site): use the elegant wedding strip for wedding sections",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-121.md",
+   "brief_sha256": "4b8a06a5ff9f6f47cc7908631306f324b0f518ac35e871094a226909f83b45c2",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "label"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "17c494d83c94f6824253f4ee665e24789796296a",
+     "short": "17c494d83c94f6824253f4ee665e24789796296a",
+     "parent": "d373940630651c5d4fb67084b4d660fb76dc281b",
+     "changed_files": 3,
+     "changed_file_names": [
+      "public/assets/wedding-strip.png",
+      "src/page-sections/Events.astro",
+      "src/page-sections/Home.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#123",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(booth): camera/mic permission re-prompts every session on iOS (regression)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-123.md",
+   "brief_sha256": "1cd3fd56a831d54c26cdc64bf53fe4314852b19866b19ba8a700cb2789bb6206",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "device"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f64dd71a60e9bd95472d1dec1d3d9577e7b46d48",
+     "short": "f64dd71a60e9bd95472d1dec1d3d9577e7b46d48",
+     "parent": "17c494d83c94f6824253f4ee665e24789796296a",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#125",
+   "repo": "ariaxhan/our4cuts",
+   "title": "docs: chronicle the 2026-06-17 rapid-fix + recovery session",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-125.md",
+   "brief_sha256": "5385aa80ba18080bee1137216ec0588628f428049d614fa51133ba012209f9d6",
+   "waste_class": "reference",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "fbed0996e82f543d1b1df55dbe4201865f2048d4",
+     "short": "fbed0996e82f543d1b1df55dbe4201865f2048d4",
+     "parent": "f64dd71a60e9bd95472d1dec1d3d9577e7b46d48",
+     "changed_files": 1,
+     "changed_file_names": [
+      "_meta/chronicles/2026/2026-06-17-rapid-fix-and-recovery-session.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#130",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Show our4cuts logo in admin top-left",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-130.md",
+   "brief_sha256": "c09da86c7c4d4259ce915897650517a00f439bda41bc702c45fee84e316b8109",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "52613c0c382affef01ebac413e8517a76b9347bd",
+     "short": "52613c0c382affef01ebac413e8517a76b9347bd",
+     "parent": "43688f5f320f86f8faf76bbefb9ffa1bd8743646",
+     "changed_files": 2,
+     "changed_file_names": [
+      "src/layouts/Admin.astro",
+      "src/styles/admin.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#132",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(site): landing frames never cropped + match captions, fix final CTA contrast, drop Party tile",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-132.md",
+   "brief_sha256": "6d228cad3edaec5e88a17849f50a6a1632d37cf5a2b1bb401bd77167a84adefa",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "label"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "137fa742cb3d0f8cba8ad118f8b7ad6cd964e179",
+     "short": "137fa742cb3d0f8cba8ad118f8b7ad6cd964e179",
+     "parent": "6377c0854f00604044442705947f8496afb91847",
+     "changed_files": 13,
+     "changed_file_names": [
+      "public/assets/frames/cafe_friends.png",
+      "public/assets/frames/exhibition.png",
+      "public/assets/frames/graduation.png",
+      "public/assets/frames/kids_birthday.png",
+      "public/assets/frames/popup_brand.png",
+      "public/assets/frames/venue_cafe.png",
+      "public/assets/frames/wedding.png",
+      "src/content/home/en.ts",
+      "src/content/home/es.ts",
+      "src/content/home/ko.ts",
+      "src/page-sections/Events.astro",
+      "src/page-sections/Home.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#134",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Invisible primary CTA text on dark final/feature sections",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-134.md",
+   "brief_sha256": "b95fe08831af19c40caf001232bf32f6cad7bc093637e6634b238fc29ec4ef8e",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "label"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "40a51fa9ffc03882404ae5a00633305bf407f316",
+     "short": "40a51fa9ffc03882404ae5a00633305bf407f316",
+     "parent": "52613c0c382affef01ebac413e8517a76b9347bd",
+     "changed_files": 1,
+     "changed_file_names": [
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#136",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Update home Sample strips: new Party photo",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-136.md",
+   "brief_sha256": "dc15be9537c1795d88b82218a0f783f8d86f352b3056afe178d9f5b71c2f3aac",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "e04abc41d6f41a4c2e357a3fa8bb94127f408027",
+     "short": "e04abc41d6f41a4c2e357a3fa8bb94127f408027",
+     "parent": "40a51fa9ffc03882404ae5a00633305bf407f316",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/assets/sample-party-gala.jpg",
+      "src/page-sections/Home.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#138",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Correct event window to 48 hours + annual prepay terms",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-138.md",
+   "brief_sha256": "77bf1a03e0ed0339f2ea8380e91225fb0a5486313db6aa42f5a648e7dafea9af",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "a5f27d28cbb90ba2f2fa2873c4923bb2ba90ce87",
+     "short": "a5f27d28cbb90ba2f2fa2873c4923bb2ba90ce87",
+     "parent": "e04abc41d6f41a4c2e357a3fa8bb94127f408027",
+     "changed_files": 13,
+     "changed_file_names": [
+      "src/content/config.ts",
+      "src/content/contact/en.ts",
+      "src/content/contact/es.ts",
+      "src/content/contact/ko.ts",
+      "src/content/privacy/en.ts",
+      "src/content/privacy/es.ts",
+      "src/content/privacy/ko.ts",
+      "src/content/qa/en.ts",
+      "src/content/qa/es.ts",
+      "src/content/qa/ko.ts",
+      "src/content/terms/en.ts",
+      "src/content/terms/es.ts",
+      "src/content/terms/ko.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#14",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[PRIV-5] Add marketing-consent checkbox + unsubscribe path",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-14.md",
+   "brief_sha256": "9dfc594bb8b2eedaded3c58fb934238a1f25d782a255a440c942af513a3b677b",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "sms"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "00a7a34646317230e770bc0373667757dbfccd73",
+     "short": "00a7a34646317230e770bc0373667757dbfccd73",
+     "parent": "cfbcd6dd409dd49a44e73a32d87b310632f1dcc8",
+     "changed_files": 28,
+     "changed_file_names": [
+      "functions/api/admin/contacts.js",
+      "functions/api/admin/restore.js",
+      "functions/api/cron/sweep.js",
+      "functions/api/session/consent.js",
+      "functions/api/upload.js",
+      "functions/lib/archive.js",
+      "functions/marketing/unsubscribe.js",
+      "functions/r/[id].js",
+      "migrations/0034_minor_media_retention.sql",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.js",
+      "public/v/assets/consent.js",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json",
+      "src/content/privacy/en.ts",
+      "src/content/privacy/es.ts",
+      "src/content/privacy/ko.ts",
+      "src/content/qa/en.ts",
+      "src/content/qa/es.ts",
+      "src/content/qa/ko.ts",
+      "src/content/terms/en.ts",
+      "src/content/terms/es.ts",
+      "src/content/terms/ko.ts",
+      "tests/consent-retention.test.mjs",
+      "tests/event-retention.test.mjs",
+      "tests/marketing-consent.test.mjs",
+      "tests/minor-retention.test.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#140",
+   "repo": "ariaxhan/our4cuts",
+   "title": "About images swap + remove price from contact topic",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-140.md",
+   "brief_sha256": "d896afd968d91693ccd0d0283b433b954d1d3a5cbbf7dfb61acbb71f81ec720b",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "195ae7365a6cfbb1e671164e407de23058e0bfdd",
+     "short": "195ae7365a6cfbb1e671164e407de23058e0bfdd",
+     "parent": "a5f27d28cbb90ba2f2fa2873c4923bb2ba90ce87",
+     "changed_files": 6,
+     "changed_file_names": [
+      "public/assets/download-1.webp",
+      "public/assets/download.webp",
+      "src/content/contact/en.ts",
+      "src/content/contact/es.ts",
+      "src/content/contact/ko.ts",
+      "src/page-sections/About.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#142",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Restaurants/footer copy tweaks: phone, CTA, images, blurb break",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-142.md",
+   "brief_sha256": "3549a70edfcf98ba6debec9f4a421ab3c7baa6c920208fc29de03a5c4c0bee7a",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "6377c0854f00604044442705947f8496afb91847",
+     "short": "6377c0854f00604044442705947f8496afb91847",
+     "parent": "195ae7365a6cfbb1e671164e407de23058e0bfdd",
+     "changed_files": 8,
+     "changed_file_names": [
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "src/components/Footer.astro",
+      "src/content/restaurants/en.ts",
+      "src/content/restaurants/es.ts",
+      "src/content/restaurants/ko.ts",
+      "src/page-sections/Restaurants.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#148",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(site): replace stock photos with 4-cut frames on About + Restaurants",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-148.md",
+   "brief_sha256": "8cc04e63e9ebfef8a8708a07c9b0b93d9678ba27b2d4b523f9520c758bbe30fc",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "03b5cd9765c5c240ffe2f2b5f681a8b950068f19",
+     "short": "03b5cd9765c5c240ffe2f2b5f681a8b950068f19",
+     "parent": "137fa742cb3d0f8cba8ad118f8b7ad6cd964e179",
+     "changed_files": 3,
+     "changed_file_names": [
+      "src/page-sections/About.astro",
+      "src/page-sections/Restaurants.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#15",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[PRIV-7] Audit consent copy: public board + share link coverage",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-15.md",
+   "brief_sha256": "55bdedf1226e44b317491c5886415b113fc1b4a496c72aaa323d25aad42d5a64",
+   "waste_class": "reference",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "00a7a34646317230e770bc0373667757dbfccd73",
+     "short": "00a7a34646317230e770bc0373667757dbfccd73",
+     "parent": "cfbcd6dd409dd49a44e73a32d87b310632f1dcc8",
+     "changed_files": 28,
+     "changed_file_names": [
+      "functions/api/admin/contacts.js",
+      "functions/api/admin/restore.js",
+      "functions/api/cron/sweep.js",
+      "functions/api/session/consent.js",
+      "functions/api/upload.js",
+      "functions/lib/archive.js",
+      "functions/marketing/unsubscribe.js",
+      "functions/r/[id].js",
+      "migrations/0034_minor_media_retention.sql",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.js",
+      "public/v/assets/consent.js",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json",
+      "src/content/privacy/en.ts",
+      "src/content/privacy/es.ts",
+      "src/content/privacy/ko.ts",
+      "src/content/qa/en.ts",
+      "src/content/qa/es.ts",
+      "src/content/qa/ko.ts",
+      "src/content/terms/en.ts",
+      "src/content/terms/es.ts",
+      "src/content/terms/ko.ts",
+      "tests/consent-retention.test.mjs",
+      "tests/event-retention.test.mjs",
+      "tests/marketing-consent.test.mjs",
+      "tests/minor-retention.test.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#150",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Collaborator merge friction: PRs stall on unfilled Closes #N; add npm run merge CLI path",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-150.md",
+   "brief_sha256": "d4da083e5de08f268567430eb9c19fbd9474472ed8fa82a72373945eb4dff50f",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "pr"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "c466adbae436d4be6828298ca14750bfaccf8ca6",
+     "short": "c466adbae436d4be6828298ca14750bfaccf8ca6",
+     "parent": "0e8b333af57c8a4b8129dc5c8afab483a5ebe7a2",
+     "changed_files": 6,
+     "changed_file_names": [
+      ".claude/CLAUDE.md",
+      ".github/CONTRIBUTING.md",
+      "_meta/agentdb/agent.db.json",
+      "_meta/logs/actions.jsonl",
+      "package.json",
+      "scripts/merge.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#154",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Create soccer2 client with admin-only board (no public board)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-154.md",
+   "brief_sha256": "a1115a28e621da29f115c948d59eb4baa24db486a43b5c2ead0d9282962057a0",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "ce175efd26cf4a998d6bdcfcf0df0e22953bd0ea",
+     "short": "ce175efd26cf4a998d6bdcfcf0df0e22953bd0ea",
+     "parent": "c466adbae436d4be6828298ca14750bfaccf8ca6",
+     "changed_files": 1,
+     "changed_file_names": [
+      "migrations/0029_soccer2_venue.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#156",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Allow an event to hide its public board (private/admin-only events)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-156.md",
+   "brief_sha256": "1a14d24ccaef22d4b99832aab0f643b0ef662514efbdb90b3167d38712b70ab2",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "fb1c128394cfe58077aba4e59e6de6aa39eb2f04",
+     "short": "fb1c128394cfe58077aba4e59e6de6aa39eb2f04",
+     "parent": "ce175efd26cf4a998d6bdcfcf0df0e22953bd0ea",
+     "changed_files": 3,
+     "changed_file_names": [
+      "functions/v/[slug]/board.js",
+      "functions/v/[slug]/index.js",
+      "migrations/0030_event_public_board.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#158",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Convert soccer2 to a time-limited, board-private event",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-158.md",
+   "brief_sha256": "65780b8b84ad8ec8a571b8fd7da8685ad6db6e6b1ee1faed7ca9e8d1ce6a23a9",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "8ea2704b327e9bb407d833209fe466a77198ec76",
+     "short": "8ea2704b327e9bb407d833209fe466a77198ec76",
+     "parent": "fb1c128394cfe58077aba4e59e6de6aa39eb2f04",
+     "changed_files": 1,
+     "changed_file_names": [
+      "migrations/0031_soccer2_to_event.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#160",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Hide 'See board' button for board-private events",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-160.md",
+   "brief_sha256": "19ab7cb7b7f989e3a878aea1c9d99ac2e833ef8584d31d6bedc0df24835e4f93",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "a31438c5cdd926d21ae83e86994faed844f10e49",
+     "short": "a31438c5cdd926d21ae83e86994faed844f10e49",
+     "parent": "8ea2704b327e9bb407d833209fe466a77198ec76",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#162",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add Joanne birthday frame to soccer2",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-162.md",
+   "brief_sha256": "a719da4cad8204400a0eda3b97d37fbdebebf1efd13fd1469d482f6c78476a72",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "22714ad5b9b9b3217bcf0f0f96b3b93167828866",
+     "short": "22714ad5b9b9b3217bcf0f0f96b3b93167828866",
+     "parent": "a31438c5cdd926d21ae83e86994faed844f10e49",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/frames/soccer2.sql",
+      "_meta/frames/soccer2/01.png"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#164",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add 5 World Cup frames to soccer2",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-164.md",
+   "brief_sha256": "2115afa1fa817169b098907fafbe08c13391c2b8d71b0216b8d24850e1a46225",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "7f45388e0234b6e4a66d9303bfb528f5f0a4552b",
+     "short": "7f45388e0234b6e4a66d9303bfb528f5f0a4552b",
+     "parent": "22714ad5b9b9b3217bcf0f0f96b3b93167828866",
+     "changed_files": 6,
+     "changed_file_names": [
+      "_meta/frames/soccer2.sql",
+      "_meta/frames/soccer2/02.png",
+      "_meta/frames/soccer2/03.png",
+      "_meta/frames/soccer2/04.png",
+      "_meta/frames/soccer2/05.png",
+      "_meta/frames/soccer2/06.png"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#166",
+   "repo": "ariaxhan/our4cuts",
+   "title": "chore(payments): go-live \u2014 bind Stripe secrets via redeploy",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-166.md",
+   "brief_sha256": "fb94c903da64f3af4c20427b8308910a495625c8a4af01d9aaf610fb6f15c1ad",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1",
+    "deploy",
+    "payment",
+    "secret",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "1534f88fb36ce7f9bb5e76f11ea84224e0d4ea1a",
+     "short": "1534f88fb36ce7f9bb5e76f11ea84224e0d4ea1a",
+     "parent": "d617ad81526567ca1f9aed919990abb0d927ad3d",
+     "changed_files": 0,
+     "changed_file_names": [],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unrecoverable"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#168",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(payments): rate-limit /api/stripe/checkout (abuse/DoS on live money path)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-168.md",
+   "brief_sha256": "51898655b5c5a72ac53ef73a2f8285a0501ccfc1f7ac990c9fa83ebb832cc244",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cloudflare",
+    "kv",
+    "money",
+    "payment",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "dbdc7971750920ca592bbe19d3723eb2a880afb7",
+     "short": "dbdc7971750920ca592bbe19d3723eb2a880afb7",
+     "parent": "5906efb2239e9b00e45017e783a007972d98ae7f",
+     "changed_files": 2,
+     "changed_file_names": [
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#169",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(payments): gate webhook provisioning on session.payment_status (latent free-booth)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-169.md",
+   "brief_sha256": "dd434198f7bcc17b54c94e77e2a80230f9bdf36f6eb330d6186be9b5b85af24d",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "payment",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "dbdc7971750920ca592bbe19d3723eb2a880afb7",
+     "short": "dbdc7971750920ca592bbe19d3723eb2a880afb7",
+     "parent": "5906efb2239e9b00e45017e783a007972d98ae7f",
+     "changed_files": 2,
+     "changed_file_names": [
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#17",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[PRIV-1] Verify minor-purge cron in prod + align consent wording",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-17.md",
+   "brief_sha256": "187e5dfdffc50732bb18eaa4fbe20a889d75652c9ff0c6c3cbbc280aad86e2ca",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "cron",
+    "prod",
+    "worker",
+    "wrangler"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "00a7a34646317230e770bc0373667757dbfccd73",
+     "short": "00a7a34646317230e770bc0373667757dbfccd73",
+     "parent": "cfbcd6dd409dd49a44e73a32d87b310632f1dcc8",
+     "changed_files": 28,
+     "changed_file_names": [
+      "functions/api/admin/contacts.js",
+      "functions/api/admin/restore.js",
+      "functions/api/cron/sweep.js",
+      "functions/api/session/consent.js",
+      "functions/api/upload.js",
+      "functions/lib/archive.js",
+      "functions/marketing/unsubscribe.js",
+      "functions/r/[id].js",
+      "migrations/0034_minor_media_retention.sql",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.js",
+      "public/v/assets/consent.js",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json",
+      "src/content/privacy/en.ts",
+      "src/content/privacy/es.ts",
+      "src/content/privacy/ko.ts",
+      "src/content/qa/en.ts",
+      "src/content/qa/es.ts",
+      "src/content/qa/ko.ts",
+      "src/content/terms/en.ts",
+      "src/content/terms/es.ts",
+      "src/content/terms/ko.ts",
+      "tests/consent-retention.test.mjs",
+      "tests/event-retention.test.mjs",
+      "tests/marketing-consent.test.mjs",
+      "tests/minor-retention.test.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#172",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(payments): stale $49 in Terms + Refund + marketing copy vs $39 actual charge",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-172.md",
+   "brief_sha256": "7627ba5eb6cea14e09a850191cb5f955f4565a4d41876ac2bf23cc80e542a8cc",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "payment"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "ea70ada2c63ba037964168715de8ac175f0cf3c2",
+     "short": "ea70ada2c63ba037964168715de8ac175f0cf3c2",
+     "parent": "dbdc7971750920ca592bbe19d3723eb2a880afb7",
+     "changed_files": 21,
+     "changed_file_names": [
+      "src/content/about/en.ts",
+      "src/content/about/es.ts",
+      "src/content/about/ko.ts",
+      "src/content/contact/en.ts",
+      "src/content/contact/es.ts",
+      "src/content/contact/ko.ts",
+      "src/content/home/en.ts",
+      "src/content/home/es.ts",
+      "src/content/home/ko.ts",
+      "src/content/qa/en.ts",
+      "src/content/qa/es.ts",
+      "src/content/qa/ko.ts",
+      "src/content/refund/en.ts",
+      "src/content/refund/es.ts",
+      "src/content/refund/ko.ts",
+      "src/content/shipping/en.ts",
+      "src/content/shipping/es.ts",
+      "src/content/shipping/ko.ts",
+      "src/content/terms/en.ts",
+      "src/content/terms/es.ts",
+      "src/content/terms/ko.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#176",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Provision Don Melt cafe booth (branded photo zone)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-176.md",
+   "brief_sha256": "31e2c903a22a695610c075f602c438bab0d13990cf282cce4cece69fbb9969ff",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "5906efb2239e9b00e45017e783a007972d98ae7f",
+     "short": "5906efb2239e9b00e45017e783a007972d98ae7f",
+     "parent": "1534f88fb36ce7f9bb5e76f11ea84224e0d4ea1a",
+     "changed_files": 3,
+     "changed_file_names": [
+      "_meta/frames/donmelt.sql",
+      "_meta/frames/donmelt/01.png",
+      "scripts/gen-donmelt-frame.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#180",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add more Don Melt frame designs (02-04)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-180.md",
+   "brief_sha256": "aeba9b7ed82ad5bd493dec4ccee59d05c0b83fe13fc87e875738f7d988eca9ed",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "5487fcb49dd4dd3233a60cb0190f7e645ceb78ec",
+     "short": "5487fcb49dd4dd3233a60cb0190f7e645ceb78ec",
+     "parent": "ea70ada2c63ba037964168715de8ac175f0cf3c2",
+     "changed_files": 4,
+     "changed_file_names": [
+      "_meta/frames/donmelt/02.png",
+      "_meta/frames/donmelt/03.png",
+      "_meta/frames/donmelt/04.png",
+      "scripts/gen-donmelt-frames-more.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#182",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Don Melt customer POP sign (print PNG)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-182.md",
+   "brief_sha256": "3513d61e1aee66b8c3130a40db443d263c9c3a4d7550d5a80e2c5ffc0416a702",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "instagram",
+    "post to"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "852ddb1b97602094bc3872a1e1b1c387a821d93c",
+     "short": "852ddb1b97602094bc3872a1e1b1c387a821d93c",
+     "parent": "5487fcb49dd4dd3233a60cb0190f7e645ceb78ec",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/print/donmelt-pop.png",
+      "scripts/gen-donmelt-pop.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#184",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Show only Credit/Debit Card in order payment step",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-184.md",
+   "brief_sha256": "67ec48deb674d6828eaad97cf7daacb259eb64e498cda3948ef9645876e070c4",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "payment"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "e69f6a6382fa39e6e35814f974a853082103a808",
+     "short": "e69f6a6382fa39e6e35814f974a853082103a808",
+     "parent": "852ddb1b97602094bc3872a1e1b1c387a821d93c",
+     "changed_files": 9,
+     "changed_file_names": [
+      "src/content/brandedOrder/en.ts",
+      "src/content/brandedOrder/es.ts",
+      "src/content/brandedOrder/ko.ts",
+      "src/content/clubs/en.ts",
+      "src/content/clubs/es.ts",
+      "src/content/clubs/ko.ts",
+      "src/content/eventsOrder/en.ts",
+      "src/content/eventsOrder/es.ts",
+      "src/content/eventsOrder/ko.ts"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#186",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Better file-upload UI on events/order (logo + cover)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-186.md",
+   "brief_sha256": "a5934b0b06547225f753867d35bf48625f073bfbb0710cd3b673758023a61192",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "8c77e44ece328fff8a53132c258955c799d07232",
+     "short": "8c77e44ece328fff8a53132c258955c799d07232",
+     "parent": "e69f6a6382fa39e6e35814f974a853082103a808",
+     "changed_files": 5,
+     "changed_file_names": [
+      "src/content/eventsOrder/en.ts",
+      "src/content/eventsOrder/es.ts",
+      "src/content/eventsOrder/ko.ts",
+      "src/page-sections/EventsOrder.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#188",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Clubs/order: annual-billing copy + styled logo upload",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-188.md",
+   "brief_sha256": "7a22a40b701448a8fa6ef7ec458197b55a91c8c4c1bc3ac2c2cbecb9211f9e27",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "billing"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f2ae61f124c1f0c6a62dea925dc029efb1c0ca04",
+     "short": "f2ae61f124c1f0c6a62dea925dc029efb1c0ca04",
+     "parent": "8c77e44ece328fff8a53132c258955c799d07232",
+     "changed_files": 7,
+     "changed_file_names": [
+      "src/content/brandedOrder/en.ts",
+      "src/content/brandedOrder/es.ts",
+      "src/content/brandedOrder/ko.ts",
+      "src/content/clubs/en.ts",
+      "src/content/clubs/es.ts",
+      "src/content/clubs/ko.ts",
+      "src/page-sections/Clubs.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#190",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Clubs: self-serve card checkout + restaurants-style layout",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-190.md",
+   "brief_sha256": "648b684489c448d4e69d18b323b82ea5e5651006d6498619163bb660f4c0a9f5",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "billing",
+    "payment",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "a511d08f21a57ba8b61492f917e5e4e5be0bdf81",
+     "short": "a511d08f21a57ba8b61492f917e5e4e5be0bdf81",
+     "parent": "f2ae61f124c1f0c6a62dea925dc029efb1c0ca04",
+     "changed_files": 4,
+     "changed_file_names": [
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js",
+      "functions/lib/pricing.js",
+      "src/page-sections/Clubs.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#192",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Don Melt POP sign \u2014 English version",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-192.md",
+   "brief_sha256": "573c8bb3b3c522991de5293988fbd1d6022863a2ef518e3682c8a82b28f72ec8",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "instagram",
+    "post to"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "3efa0975b79536800b3fad1a54cd7a15159b7cc5",
+     "short": "3efa0975b79536800b3fad1a54cd7a15159b7cc5",
+     "parent": "a511d08f21a57ba8b61492f917e5e4e5be0bdf81",
+     "changed_files": 4,
+     "changed_file_names": [
+      "_meta/logs/actions.jsonl",
+      "_meta/print/donmelt-pop-en.png",
+      "public/_version.txt\uf00d",
+      "scripts/gen-donmelt-pop-en.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#194",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Show hardware kit photos on restaurants pricing",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-194.md",
+   "brief_sha256": "205bc6be3d3237e0edd50fca6d68fb5ab2f05a55ee2a207a83fb3398fea181c3",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "c3e20f6e37f0062570b5d9a72ec5fc9706c5643f",
+     "short": "c3e20f6e37f0062570b5d9a72ec5fc9706c5643f",
+     "parent": "3efa0975b79536800b3fad1a54cd7a15159b7cc5",
+     "changed_files": 4,
+     "changed_file_names": [
+      "public/assets/kit-basic.jpg",
+      "public/assets/kit-premium.jpg",
+      "src/page-sections/Restaurants.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#196",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Kit photos: clean solid background",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-196.md",
+   "brief_sha256": "30dd9edf4a5cf19bb69e04eddde96aafe02ec47ff2b40d66a3856c4dbae45f5e",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "5328ffbf1b1589d84c86a63f4be18343b2520af3",
+     "short": "5328ffbf1b1589d84c86a63f4be18343b2520af3",
+     "parent": "c3e20f6e37f0062570b5d9a72ec5fc9706c5643f",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/assets/kit-basic.jpg",
+      "public/assets/kit-premium.jpg"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#198",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Enlarge kit photo thumbnails on restaurants pricing",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-198.md",
+   "brief_sha256": "25df2f7f3c0ba4c50f43c5d6641480c91d5fd47fee6a0cb2c8437909bda4ebd3",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "b1c303c5c973e1fce3dfb73e496cd86657d27b9c",
+     "short": "b1c303c5c973e1fce3dfb73e496cd86657d27b9c",
+     "parent": "5328ffbf1b1589d84c86a63f4be18343b2520af3",
+     "changed_files": 2,
+     "changed_file_names": [
+      "src/page-sections/Restaurants.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#200",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Bigger kit photos: vertical card with large image",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-200.md",
+   "brief_sha256": "0c0d46d3a6b872b696e4d35271fe3c0f748250d2369c4f2599c58c2e870af8db",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "b4634c320950bde64f94421cb7aa4362ffa004f9",
+     "short": "b4634c320950bde64f94421cb7aa4362ffa004f9",
+     "parent": "b1c303c5c973e1fce3dfb73e496cd86657d27b9c",
+     "changed_files": 2,
+     "changed_file_names": [
+      "src/page-sections/Restaurants.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#202",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add disclaimer note under kit setup foot",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-202.md",
+   "brief_sha256": "eb58d49d5a56248bf391883047d9d8e0bc69222707e8b53638ce498f9e008117",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "a2cdf7074a923113a0d8e359aec9c2d1f13cb98c",
+     "short": "a2cdf7074a923113a0d8e359aec9c2d1f13cb98c",
+     "parent": "b4634c320950bde64f94421cb7aa4362ffa004f9",
+     "changed_files": 5,
+     "changed_file_names": [
+      "src/content/restaurants/en.ts",
+      "src/content/restaurants/es.ts",
+      "src/content/restaurants/ko.ts",
+      "src/page-sections/Restaurants.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#204",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Marketing site: promo end date, price display clarity, order/contact form fixes, About page refresh",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-204.md",
+   "brief_sha256": "55ca1b6913a2c254a4f0ecf602145de9fd16f0d8155acef67e6e7cb74ee49325",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "cf0d07f5523994dfd75911e3a43f7b2ac938d94a",
+     "short": "cf0d07f5523994dfd75911e3a43f7b2ac938d94a",
+     "parent": "a2cdf7074a923113a0d8e359aec9c2d1f13cb98c",
+     "changed_files": 32,
+     "changed_file_names": [
+      ".claude/launch.json",
+      "_meta/logs/actions.jsonl",
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "public/assets/design-elf-logo.jpg",
+      "src/content/about/en.ts",
+      "src/content/about/es.ts",
+      "src/content/about/ko.ts",
+      "src/content/brandedOrder/en.ts",
+      "src/content/brandedOrder/es.ts",
+      "src/content/brandedOrder/ko.ts",
+      "src/content/contact/en.ts",
+      "src/content/contact/es.ts",
+      "src/content/contact/ko.ts",
+      "src/content/events/en.ts",
+      "src/content/events/es.ts",
+      "src/content/events/ko.ts",
+      "src/content/pricing/en.ts",
+      "src/content/pricing/es.ts",
+      "src/content/pricing/ko.ts",
+      "src/content/restaurants/en.ts",
+      "src/content/restaurants/es.ts",
+      "src/content/restaurants/ko.ts",
+      "src/page-sections/About.astro",
+      "src/page-sections/BrandedOrder.astro",
+      "src/page-sections/Contact.astro",
+      "src/page-sections/Events.astro",
+      "src/page-sections/EventsOrder.astro",
+      "src/page-sections/PricingPage.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#207",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(orders): silent upload drop loses customer images; no team order-summary email",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-207.md",
+   "brief_sha256": "c56a5c26e5868300d9349c8414bf78baa275145c617a022ddccb4cb7ad781fb3",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "payment",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "d54cc6880a83bfbd0025a530e968254b9a3dd1bb",
+     "short": "d54cc6880a83bfbd0025a530e968254b9a3dd1bb",
+     "parent": "9fbc77d5d6a06d6a6ff82671b4191fcd4c90f360",
+     "changed_files": 5,
+     "changed_file_names": [
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js",
+      "functions/lib/order-summary.js",
+      "src/page-sections/EventsOrder.astro",
+      "tests/order-intake.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#211",
+   "repo": "ariaxhan/our4cuts",
+   "title": "feat(booth): ambient standby / attract mode for idle iPads",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-211.md",
+   "brief_sha256": "d980c20e4d2e42a37d3c3e5bee692c57b980d41d7f7cfa432849989c2eab3144",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "physical",
+    "r2",
+    "wrangler"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "66553dfdc2a17055d5873af6620605e33ec24f9d",
+     "short": "66553dfdc2a17055d5873af6620605e33ec24f9d",
+     "parent": "d54cc6880a83bfbd0025a530e968254b9a3dd1bb",
+     "changed_files": 6,
+     "changed_file_names": [
+      "functions/api/admin/standby.js",
+      "functions/api/standby.js",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.css",
+      "public/v/assets/booth-v.js",
+      "tests/ambient-standby.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#213",
+   "repo": "ariaxhan/our4cuts",
+   "title": "docs: ambient standby operator guide",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-213.md",
+   "brief_sha256": "23a75621dd171df1225f651f13215befcfb868b7ceaffa3add33737cbf1e3971",
+   "waste_class": "reference",
+   "live_marker_hits": [
+    "pr"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "cdaa23cb553ce52c3466726209b4350e06a5d553",
+     "short": "cdaa23cb553ce52c3466726209b4350e06a5d553",
+     "parent": "66553dfdc2a17055d5873af6620605e33ec24f9d",
+     "changed_files": 1,
+     "changed_file_names": [
+      "_meta/docs/ambient-standby-operator-guide.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#216",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Holdaak Fried Chicken booth frames (Holdaak1-4)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-216.md",
+   "brief_sha256": "f0b24b2cec00f6e2e1c646a5a009f23f0a15ea3afb2bf2b6b7001203742514b7",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "0f52db2ef528a340b22cbc6a337d0e5d237f7e58",
+     "short": "0f52db2ef528a340b22cbc6a337d0e5d237f7e58",
+     "parent": "cdaa23cb553ce52c3466726209b4350e06a5d553",
+     "changed_files": 6,
+     "changed_file_names": [
+      "_meta/frames/holdaak.sql",
+      "_meta/frames/holdaak/01.png",
+      "_meta/frames/holdaak/02.png",
+      "_meta/frames/holdaak/03.png",
+      "_meta/frames/holdaak/04.png",
+      "scripts/gen-holdaak-frames.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#219",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Fancier Holdaak booth frames (v2: gradients + drumstick/confetti motifs)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-219.md",
+   "brief_sha256": "e4bb9b592380af54b7c4381ff8844352bba965331fe2a94637c8d8b18baeb770",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "a64cc353596e602c3e6e8dbec4f3c49637be48b1",
+     "short": "a64cc353596e602c3e6e8dbec4f3c49637be48b1",
+     "parent": "0f52db2ef528a340b22cbc6a337d0e5d237f7e58",
+     "changed_files": 6,
+     "changed_file_names": [
+      "_meta/frames/holdaak.sql",
+      "_meta/frames/holdaak/01.png",
+      "_meta/frames/holdaak/02.png",
+      "_meta/frames/holdaak/03.png",
+      "_meta/frames/holdaak/04.png",
+      "scripts/gen-holdaak-frames.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#22",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[ISSUE-FRAME-THUMBNAILS] Admin frames list: show real PNG thumbnails on cards",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-22.md",
+   "brief_sha256": "bcaef1e0a47e99758a15f2281fb2a849e231d032c51d3f3f7b12468526a802c2",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "28a3f5e0c7724fbeef99fbd7e3907f3f39cc56c0",
+     "short": "28a3f5e0c7724fbeef99fbd7e3907f3f39cc56c0",
+     "parent": "5c515925201d42af9962585c79681651831b23a2",
+     "changed_files": 6,
+     "changed_file_names": [
+      "functions/api/admin/venue-frames.js",
+      "functions/api/settings.js",
+      "functions/lib/frame-spec.js",
+      "functions/lib/png.js",
+      "public/admin-page/admin.js",
+      "src/layouts/Admin.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#221",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Holdaak ambient standby (attract) image",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-221.md",
+   "brief_sha256": "5c9e73b79a3f2eca82f1a6721235f72e6403a960b49b53ae7c6610675eb2676c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "08fe93346a8a8638bb42914eabe0362f0914d216",
+     "short": "08fe93346a8a8638bb42914eabe0362f0914d216",
+     "parent": "1a0a42b0168300d38282d13bc41754aa8dacdb44",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/print/holdaak-standby.png",
+      "scripts/gen-holdaak-standby.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#225",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Holdaak frames 2 & 4: lighter backgrounds",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-225.md",
+   "brief_sha256": "cbe5d845947c18495b09409479ba9ef69d7944ca4ab3f62a085aa763e5622df0",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "c308bce426347392d31d90715335be10a578f65f",
+     "short": "c308bce426347392d31d90715335be10a578f65f",
+     "parent": "08fe93346a8a8638bb42914eabe0362f0914d216",
+     "changed_files": 4,
+     "changed_file_names": [
+      "_meta/frames/holdaak.sql",
+      "_meta/frames/holdaak/02.png",
+      "_meta/frames/holdaak/04.png",
+      "scripts/gen-holdaak-frames.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#227",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Holdaak4: use the staggered photo layout from Holdaak3",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-227.md",
+   "brief_sha256": "ef740a6301e64131b49fb0a7e9f7f1d562f4909d344e34454f413b71b1287ccd",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "c8db5a8826c2b75c72f58fcd578729f0cba26fa7",
+     "short": "c8db5a8826c2b75c72f58fcd578729f0cba26fa7",
+     "parent": "c308bce426347392d31d90715335be10a578f65f",
+     "changed_files": 3,
+     "changed_file_names": [
+      "_meta/frames/holdaak.sql",
+      "_meta/frames/holdaak/04.png",
+      "scripts/gen-holdaak-frames.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#229",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Don Melt ambient standby (attract) image, English",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-229.md",
+   "brief_sha256": "5e9da75efa565fbc549c49e89d3cb5509db71f09110cd4ee6edbecc8e7d5657c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "1b9e418980cfbda3aabb2e44268752c3f0986724",
+     "short": "1b9e418980cfbda3aabb2e44268752c3f0986724",
+     "parent": "c8db5a8826c2b75c72f58fcd578729f0cba26fa7",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/print/donmelt-standby.png",
+      "scripts/gen-donmelt-standby.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#231",
+   "repo": "ariaxhan/our4cuts",
+   "title": "UbuUbu branded frames (UbuUbu1-4) + English standby image",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-231.md",
+   "brief_sha256": "def4719736d80a1ca98fd5f5bcfdbc6d5370d9ddd8d2049db16556c8dbacedfb",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "aa84df45f2842442621cde19023893d9d8cc479d",
+     "short": "aa84df45f2842442621cde19023893d9d8cc479d",
+     "parent": "1b9e418980cfbda3aabb2e44268752c3f0986724",
+     "changed_files": 8,
+     "changed_file_names": [
+      "_meta/frames/ubuubu.sql",
+      "_meta/frames/ubuubu/01.png",
+      "_meta/frames/ubuubu/02.png",
+      "_meta/frames/ubuubu/03.png",
+      "_meta/frames/ubuubu/04.png",
+      "_meta/print/ubuubu-standby.png",
+      "scripts/gen-ubuubu-frames.mjs",
+      "scripts/gen-ubuubu-standby.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#237",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Floor decal for the print kit (stand-here marker)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-237.md",
+   "brief_sha256": "1e166ce2653e6c5ce33a4cacede825a61e7f3a45bab4068076f0c0c25580580a",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "58f1749f96ae5d4815b54d4b93d455f8d595a897",
+     "short": "58f1749f96ae5d4815b54d4b93d455f8d595a897",
+     "parent": "6f29dcee317e81810d10a44324f52340ca5a8db0",
+     "changed_files": 13,
+     "changed_file_names": [
+      "_meta/print/bwon/bwon-floor.png",
+      "_meta/print/bwon/bwon-pop.png",
+      "_meta/print/bwon/bwon-standee.png",
+      "_meta/print/donmelt/donmelt-floor.png",
+      "_meta/print/donmelt/donmelt-pop.png",
+      "_meta/print/donmelt/donmelt-standee.png",
+      "_meta/print/holdaak/holdaak-floor.png",
+      "_meta/print/holdaak/holdaak-pop.png",
+      "_meta/print/holdaak/holdaak-standee.png",
+      "_meta/print/ubuubu/ubuubu-floor.png",
+      "_meta/print/ubuubu/ubuubu-pop.png",
+      "_meta/print/ubuubu/ubuubu-standee.png",
+      "scripts/gen-booth-print-kit.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#239",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Print kit: US Letter sizing and a bilingual duplex staff card",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-239.md",
+   "brief_sha256": "930323ec2317ee5c2430670294b117c5fa66aed8b69d56505554416fdfaa4689",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "d72f7ccd71df5614febe9df5b37e03f3d227e908",
+     "short": "d72f7ccd71df5614febe9df5b37e03f3d227e908",
+     "parent": "58f1749f96ae5d4815b54d4b93d455f8d595a897",
+     "changed_files": 25,
+     "changed_file_names": [
+      "_meta/print/bwon/bwon-floor.png",
+      "_meta/print/bwon/bwon-pop.png",
+      "_meta/print/bwon/bwon-staff-en.png",
+      "_meta/print/bwon/bwon-staff-ko.png",
+      "_meta/print/bwon/bwon-staff.png",
+      "_meta/print/bwon/bwon-standee.png",
+      "_meta/print/donmelt/donmelt-floor.png",
+      "_meta/print/donmelt/donmelt-pop.png",
+      "_meta/print/donmelt/donmelt-staff-en.png",
+      "_meta/print/donmelt/donmelt-staff-ko.png",
+      "_meta/print/donmelt/donmelt-staff.png",
+      "_meta/print/donmelt/donmelt-standee.png",
+      "_meta/print/holdaak/holdaak-floor.png",
+      "_meta/print/holdaak/holdaak-pop.png",
+      "_meta/print/holdaak/holdaak-staff-en.png",
+      "_meta/print/holdaak/holdaak-staff-ko.png",
+      "_meta/print/holdaak/holdaak-staff.png",
+      "_meta/print/holdaak/holdaak-standee.png",
+      "_meta/print/ubuubu/ubuubu-floor.png",
+      "_meta/print/ubuubu/ubuubu-pop.png",
+      "_meta/print/ubuubu/ubuubu-staff-en.png",
+      "_meta/print/ubuubu/ubuubu-staff-ko.png",
+      "_meta/print/ubuubu/ubuubu-staff.png",
+      "_meta/print/ubuubu/ubuubu-standee.png",
+      "scripts/gen-booth-print-kit.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#241",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Print kit: counter POP and staff card at half Letter",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-241.md",
+   "brief_sha256": "a0f8b47e089c3cc5884222a51629202fa81434882eb5861a64e432f1bab13960",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "3acdebb49a2a86df0d685452f21da2036598886a",
+     "short": "3acdebb49a2a86df0d685452f21da2036598886a",
+     "parent": "d72f7ccd71df5614febe9df5b37e03f3d227e908",
+     "changed_files": 13,
+     "changed_file_names": [
+      "_meta/print/bwon/bwon-pop.png",
+      "_meta/print/bwon/bwon-staff-en.png",
+      "_meta/print/bwon/bwon-staff-ko.png",
+      "_meta/print/donmelt/donmelt-pop.png",
+      "_meta/print/donmelt/donmelt-staff-en.png",
+      "_meta/print/donmelt/donmelt-staff-ko.png",
+      "_meta/print/holdaak/holdaak-pop.png",
+      "_meta/print/holdaak/holdaak-staff-en.png",
+      "_meta/print/holdaak/holdaak-staff-ko.png",
+      "_meta/print/ubuubu/ubuubu-pop.png",
+      "_meta/print/ubuubu/ubuubu-staff-en.png",
+      "_meta/print/ubuubu/ubuubu-staff-ko.png",
+      "scripts/gen-booth-print-kit.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#245",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Send the venue weekly recap automatically",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-245.md",
+   "brief_sha256": "4b41e645d4215c0e60c3d6c99988468028985cbc9d6c6b96295ed9d39cb69f5d",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cron",
+    "worker"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "52aa2bebd9dec2514f251b2e5a9b3940b114cf50",
+     "short": "52aa2bebd9dec2514f251b2e5a9b3940b114cf50",
+     "parent": "78490668d93c93677d0045eb25452fafeb034bdb",
+     "changed_files": 5,
+     "changed_file_names": [
+      "cron-worker/index.js",
+      "cron-worker/wrangler.toml",
+      "functions/api/admin/report-email.js",
+      "functions/api/cron/weekly-report.js",
+      "migrations/0032_weekly_report.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#247",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Standby art is cropped on the iPad; POP needs an Instagram panel",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-247.md",
+   "brief_sha256": "69258bc4a248f863f66cd84c021e13315a37960388a98a3c9d3402818fba6dcc",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "instagram"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "601d15144e6d482b5c16812e0fe613cd834c3896",
+     "short": "601d15144e6d482b5c16812e0fe613cd834c3896",
+     "parent": "52aa2bebd9dec2514f251b2e5a9b3940b114cf50",
+     "changed_files": 11,
+     "changed_file_names": [
+      "_meta/print/bwon-standby.png",
+      "_meta/print/donmelt-standby.png",
+      "_meta/print/holdaak-standby.png",
+      "_meta/print/holdaak/holdaak-owner.png",
+      "_meta/print/holdaak/holdaak-pop.png",
+      "_meta/print/ubuubu-standby.png",
+      "scripts/gen-booth-print-kit.mjs",
+      "scripts/gen-bwon-standby.mjs",
+      "scripts/gen-donmelt-standby.mjs",
+      "scripts/gen-holdaak-standby.mjs",
+      "scripts/gen-ubuubu-standby.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#250",
+   "repo": "ariaxhan/our4cuts",
+   "title": "fix(booth): iPad re-asks for camera permission every guest \u2014 \"make another\" reloads the document",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-250.md",
+   "brief_sha256": "57a99cd9e9b0ce5506ff3e3d0264b2a12319dfe07721bcffe3f5ce36e87603a9",
+   "waste_class": "reference",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "b0f8e635cdc9b85b163f90a655c7ce2d6af79e12",
+     "short": "b0f8e635cdc9b85b163f90a655c7ce2d6af79e12",
+     "parent": "601d15144e6d482b5c16812e0fe613cd834c3896",
+     "changed_files": 17,
+     "changed_file_names": [
+      ".claude/CLAUDE.md",
+      ".claude/hooks/camera-selftest.sh",
+      ".claude/hooks/check-camera-lifecycle.sh",
+      ".claude/hooks/gate-selftest.sh",
+      ".claude/hooks/pre-commit.sh",
+      "_meta/docs/ipad-kiosk-setup.md",
+      "_meta/reference/shipped-hardening-ledger.md",
+      "public/assets/result.js",
+      "public/result.html",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.css",
+      "public/v/assets/booth-v.js",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json",
+      "tests/camera-permission.spec.js",
+      "tests/fixtures/fake-camera.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#255",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Same-day buyer could not access her booth: verify link delivery + pending-event usability",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-255.md",
+   "brief_sha256": "79a8e52915794cf408437ef1624b5f98f34514217526ae79e6514a214d10a816",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cloudflare",
+    "money",
+    "payment",
+    "purchase",
+    "secret",
+    "stripe"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "9408a67115e7996b5f7ed30a9e7fef94e3b5118a",
+     "short": "9408a67115e7996b5f7ed30a9e7fef94e3b5118a",
+     "parent": "b0f8e635cdc9b85b163f90a655c7ce2d6af79e12",
+     "changed_files": 10,
+     "changed_file_names": [
+      "functions/api/cron/sweep.js",
+      "functions/api/order/booth-link.js",
+      "migrations/0032_event_link_alert.sql",
+      "src/components/ui/Button.astro",
+      "src/content/orderSuccess/en.ts",
+      "src/content/orderSuccess/es.ts",
+      "src/content/orderSuccess/ko.ts",
+      "src/page-sections/OrderSuccess.astro",
+      "tests/booth-link.spec.js",
+      "tests/seed-local.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#257",
+   "repo": "ariaxhan/our4cuts",
+   "title": "layout.spec forceScreen drifted from show(): stale body.ambient-active fails the booth snapshots",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-257.md",
+   "brief_sha256": "5d172a428b84963e24123a4e01119d7169c371aed24c0d2b4fd22ace7fa87608",
+   "waste_class": "polling",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "0d1f1c4a7f0dd9f5c03e13120c4218d9f3c3451b",
+     "short": "0d1f1c4a7f0dd9f5c03e13120c4218d9f3c3451b",
+     "parent": "9408a67115e7996b5f7ed30a9e7fef94e3b5118a",
+     "changed_files": 1,
+     "changed_file_names": [
+      "tests/layout.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#262",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Let people try both attract-screen setups before buying hardware",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-262.md",
+   "brief_sha256": "c2c360b90314f88c4fa5d5624a46967a73acb36621189160a33f55c702bdae1c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "domain"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "77075a4e987c06d95fdedf7ce70a40cf36ccd5e2",
+     "short": "77075a4e987c06d95fdedf7ce70a40cf36ccd5e2",
+     "parent": "92c024f05944305256b1ce29bde20d8ccfcd32a1",
+     "changed_files": 16,
+     "changed_file_names": [
+      "_meta/print/bwon-standby-tv.png",
+      "_meta/print/donmelt-standby-tv.png",
+      "_meta/print/holdaak-standby-tv.png",
+      "_meta/print/test-tablet-standby.png",
+      "_meta/print/test-tv-standby-tv.png",
+      "_meta/print/ubuubu-standby-tv.png",
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "scripts/gen-demo-standby-portrait.mjs",
+      "scripts/gen-standby-landscape.mjs",
+      "src/page-sections/Try.astro",
+      "src/pages/admin-page/index.astro",
+      "src/pages/es/try.astro",
+      "src/pages/ko/try.astro",
+      "src/pages/try.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#264",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Let a prospective store try the booth from the website",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-264.md",
+   "brief_sha256": "2ea300626a2bb7696892b51c3cffaf2bee26fa199490760f92a2edd62c1055a0",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "domain"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f4818724f055f866db7e2ceca622a09bf6d7c413",
+     "short": "f4818724f055f866db7e2ceca622a09bf6d7c413",
+     "parent": "77075a4e987c06d95fdedf7ce70a40cf36ccd5e2",
+     "changed_files": 14,
+     "changed_file_names": [
+      "_meta/print/bwon-standby-tv.png",
+      "_meta/print/donmelt-standby-tv.png",
+      "_meta/print/holdaak-standby-tv.png",
+      "_meta/print/test-standby.png",
+      "_meta/print/test-tv-standby-tv.png",
+      "_meta/print/ubuubu-standby-tv.png",
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "functions/lib/reserved-slugs.js",
+      "scripts/gen-demo-standby-portrait.mjs",
+      "scripts/gen-standby-landscape.mjs",
+      "src/page-sections/Try.astro",
+      "src/pages/admin-page/index.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#266",
+   "repo": "ariaxhan/our4cuts",
+   "title": "A paid event booth does not work until an admin activates it",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-266.md",
+   "brief_sha256": "965abdb34a134d5dc0e7659b870a273c8d41e23182c92638a152dc8b4b1daaea",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "purchase"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "b62c8734c7a013ad5912e9c429c900423a09ce6a",
+     "short": "b62c8734c7a013ad5912e9c429c900423a09ce6a",
+     "parent": "f4818724f055f866db7e2ceca622a09bf6d7c413",
+     "changed_files": 11,
+     "changed_file_names": [
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "functions/api/session/start.js",
+      "functions/api/stripe/webhook.js",
+      "functions/lib/email-templates.js",
+      "src/components/TryBanner.astro",
+      "src/page-sections/Events.astro",
+      "src/page-sections/Restaurants.astro",
+      "src/page-sections/Try.astro",
+      "src/pages/admin-page/index.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#268",
+   "repo": "ariaxhan/our4cuts",
+   "title": "A host cannot test their event booth without spending the paid window",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-268.md",
+   "brief_sha256": "b613e6cb57c57ce2069123b16cbf193c88ec28129c0c5392fa619c065fca9169",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "030a3bae89b46f13ff9c57022118a24136ab6cca",
+     "short": "030a3bae89b46f13ff9c57022118a24136ab6cca",
+     "parent": "b62c8734c7a013ad5912e9c429c900423a09ce6a",
+     "changed_files": 10,
+     "changed_file_names": [
+      "functions/api/event/start.js",
+      "functions/api/session/start.js",
+      "functions/lib/email-templates.js",
+      "migrations/0033_event_test_mode.sql",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.css",
+      "public/v/assets/booth-v.js",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#270",
+   "repo": "ariaxhan/our4cuts",
+   "title": "No way to read a customer email without making a real purchase",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-270.md",
+   "brief_sha256": "324048f414030733eaf235f7c4a081d53c4ce8a3272a8fcf489bc76cae9dd3ce",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "purchase"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "ce1a67f7825379936331058eb990da635de49395",
+     "short": "ce1a67f7825379936331058eb990da635de49395",
+     "parent": "030a3bae89b46f13ff9c57022118a24136ab6cca",
+     "changed_files": 6,
+     "changed_file_names": [
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "functions/api/admin/email-preview.js",
+      "public/admin-page/admin.js",
+      "src/pages/admin-page/index.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#272",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Welcome email: dead link, Korean-first, no way to switch language",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-272.md",
+   "brief_sha256": "963fed5cffb4263284d439b0f9f067a81feb6b3727dc5b862c95b358bd23cffd",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "dd3686773c7eb0a64b544664253959468e1079b5",
+     "short": "dd3686773c7eb0a64b544664253959468e1079b5",
+     "parent": "ce1a67f7825379936331058eb990da635de49395",
+     "changed_files": 7,
+     "changed_file_names": [
+      "functions/api/admin/email-preview.js",
+      "functions/api/stripe/webhook.js",
+      "functions/e/welcome.js",
+      "functions/lib/email-templates.js",
+      "functions/lib/reserved-slugs.js",
+      "public/admin-page/admin.js",
+      "src/pages/admin-page/index.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#274",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Spanish welcome copy is missing its accents",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-274.md",
+   "brief_sha256": "5dac9abc2c840a25c08441a8d9a6822203b2357a5e82f9ad02ccbd6dd2b0eb1a",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "a18cf6d46d45310bee5a0e60154b438556f9fbff",
+     "short": "a18cf6d46d45310bee5a0e60154b438556f9fbff",
+     "parent": "dd3686773c7eb0a64b544664253959468e1079b5",
+     "changed_files": 3,
+     "changed_file_names": [
+      "functions/api/admin/email-preview.js",
+      "functions/lib/email-templates.js",
+      "src/pages/admin-page/index.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#276",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Nobody can find the demo booths",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-276.md",
+   "brief_sha256": "79ac7845c3fdcadd63052e50a3a4393d48a39bcb56b05aeff54f98340f3e1c5c",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "aa68079c26399998e87b2aaa83dbafbe95986dde",
+     "short": "aa68079c26399998e87b2aaa83dbafbe95986dde",
+     "parent": "a18cf6d46d45310bee5a0e60154b438556f9fbff",
+     "changed_files": 7,
+     "changed_file_names": [
+      "content/en.json",
+      "content/es.json",
+      "content/ko.json",
+      "src/components/Nav.astro",
+      "src/layouts/Base.astro",
+      "src/page-sections/Home.astro",
+      "src/page-sections/Try.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#278",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Button labels inherit the wrong colour sitewide",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-278.md",
+   "brief_sha256": "07795f55ad46184083afb163ca3a6e67dd4727c7c56da374c850ec933b2512b2",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "label"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "e0f40cefe1a46c0e0f635bb6eabf75567d2b07dc",
+     "short": "e0f40cefe1a46c0e0f635bb6eabf75567d2b07dc",
+     "parent": "aa68079c26399998e87b2aaa83dbafbe95986dde",
+     "changed_files": 3,
+     "changed_file_names": [
+      "src/components/TryBanner.astro",
+      "src/page-sections/Try.astro",
+      "src/styles/site.css"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#280",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Event booth is shown and described as a tablet",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-280.md",
+   "brief_sha256": "7c3df4340c9ac38d21d1dbec0c5fc2c223d25dda822034aac17d9eb0c749c7a4",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "device"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "81ae1f4613dbb391b3ca18ecb23f433d6cc82f47",
+     "short": "81ae1f4613dbb391b3ca18ecb23f433d6cc82f47",
+     "parent": "e0f40cefe1a46c0e0f635bb6eabf75567d2b07dc",
+     "changed_files": 5,
+     "changed_file_names": [
+      "functions/api/admin/email-preview.js",
+      "functions/api/stripe/webhook.js",
+      "functions/e/welcome.js",
+      "functions/lib/email-templates.js",
+      "src/page-sections/Try.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#285",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Booth drops video when MediaRecorder stops empty or early",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-285.md",
+   "brief_sha256": "8fb0d31666e726e85d76d3796e6a1e01a797e905fd689eff8e3928b718cb4ac6",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "device"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "41a3fb31d8586f3c17a34f2324683723d5e6fc84",
+     "short": "41a3fb31d8586f3c17a34f2324683723d5e6fc84",
+     "parent": "81ae1f4613dbb391b3ca18ecb23f433d6cc82f47",
+     "changed_files": 5,
+     "changed_file_names": [
+      "_meta/chronicles/2026/2026-08-30-donmelt-video-diagnosis.md",
+      "_meta/reports/2026-08-30-donmelt-video-diagnosis.md",
+      "functions/api/upload.js",
+      "public/v/assets/booth-v.js",
+      "tests/booth-regression.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#306",
+   "repo": "ariaxhan/our4cuts",
+   "title": "chore(deps): clear production advisories with Astro 7",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-306.md",
+   "brief_sha256": "c595c771b7610fe0af310363bb04abb628735d394cdad4932a755a583e296c35",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "deploy",
+    "production"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "562a61e2e61c051eb21f0bc414f266e2625df12c",
+     "short": "562a61e2e61c051eb21f0bc414f266e2625df12c",
+     "parent": "a6a9f674e172fa5b97147a1f64c8e179f11df3b1",
+     "changed_files": 16,
+     "changed_file_names": [
+      ".claude/hooks/check-design-system.sh",
+      ".github/workflows/ci.yml",
+      ".node-version",
+      "package-lock.json",
+      "package.json",
+      "playwright.config.js",
+      "src/components/Footer.astro",
+      "src/components/Nav.astro",
+      "src/content/contact/en.ts",
+      "src/page-sections/BrandedOrder.astro",
+      "src/page-sections/Clubs.astro",
+      "src/page-sections/Contact.astro",
+      "src/page-sections/OrderSuccess.astro",
+      "src/site-config.ts",
+      "tests/chat-budget.spec.js",
+      "tests/seed-local.sh"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#308",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Make local end-to-end tests self-contained",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-308.md",
+   "brief_sha256": "64a836a7738ecc12219e11d4f9092a9f203870625f6aa8799dfef8dc21737713",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "secret",
+    "wrangler"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "1ca65e1e38a20f1c7f1030c1f644c4b74d72b762",
+     "short": "1ca65e1e38a20f1c7f1030c1f644c4b74d72b762",
+     "parent": "562a61e2e61c051eb21f0bc414f266e2625df12c",
+     "changed_files": 1,
+     "changed_file_names": [
+      "playwright.config.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#31",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[VERIFY-DEPLOY] Prove deploy chain: commit \u2192 push \u2192 verify-deploy \u2192 cache bust",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-31.md",
+   "brief_sha256": "97322401eea7e98ae4e34e803b96cf902dd8a4fd0a18ee1dda03bdf9973ebb22",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "deploy"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "b2d7bca3823c3abd229dfc7aaa3bbc80fc8abe45",
+     "short": "b2d7bca3823c3abd229dfc7aaa3bbc80fc8abe45",
+     "parent": "135cfb2cfba50b43ce9c9015c0bad383a85942d2",
+     "changed_files": 73,
+     "changed_file_names": [
+      ".claude/CLAUDE.md",
+      ".claude/hooks/check-issue-workflow.sh",
+      ".claude/hooks/commit-msg",
+      ".claude/hooks/commit-msg.sh",
+      ".claude/hooks/gate-selftest.sh",
+      ".claude/hooks/issue-workflow-selftest.sh",
+      ".claude/hooks/post-commit-autopush.sh",
+      ".claude/hooks/pre-commit.sh",
+      ".claude/hooks/pre-push",
+      ".claude/hooks/pre-push.sh",
+      ".github/CONTRIBUTING.md",
+      ".github/ISSUE_TEMPLATE/config.yml",
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/workflows/ci.yml",
+      ".github/workflows/deploy-verify.yml",
+      ".github/workflows/pr-issue-link.yml",
+      ".gitignore",
+      "AGENTS.md",
+      "README.md",
+      "_meta/.compact-keyterms",
+      "_meta/.session_id",
+      "_meta/agentdb/agent.db",
+      "_meta/agentdb/agent.db-shm",
+      "_meta/archive/README.md",
+      "_meta/archive/handoffs/app-store-multitenant-2026-05-11.md",
+      "_meta/archive/handoffs/booth-reboot-phases-2026-05-28.md",
+      "_meta/archive/handoffs/booth-reboot-phases-2026-05-29.md",
+      "_meta/archive/handoffs/our4cuts-landing-handoff.md",
+      "_meta/archive/plans/2026-06-02-hardening-and-i18n-prd.md",
+      "_meta/archive/plans/2026-06-02-hardening-results.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#39",
+   "repo": "ariaxhan/our4cuts",
+   "title": "[INFRA-AGENTDB-JSON] Commit agentdb as deterministic JSON, never raw SQLite",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-39.md",
+   "brief_sha256": "29b434ea733a4d01b542b965547fe19ac7ba8f795999147a4f0e16999a5f32d5",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "e1ad83edd06857d8c12462a5b7a3081bfe42a3d7",
+     "short": "e1ad83edd06857d8c12462a5b7a3081bfe42a3d7",
+     "parent": "b2d7bca3823c3abd229dfc7aaa3bbc80fc8abe45",
+     "changed_files": 7,
+     "changed_file_names": [
+      ".gitignore",
+      "_meta/.session_id",
+      "_meta/agentdb/agent.db",
+      "_meta/agentdb/agent.db-shm",
+      "_meta/agentdb/agent.db-wal",
+      "_meta/agentdb/agent.db.json",
+      "_meta/plans/2026-06-06-agentdb-json-snapshot.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "treatment_building"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#41",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Marketing nav not visible at iPad-portrait width (834px); sweep responsive visibility + e2e assertions",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-41.md",
+   "brief_sha256": "f84a0b30574098bf13f84d1f2a01c37b4aa62c07e6f8436c98c9e595cfc13943",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "deploy",
+    "pr"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "d2343a766bd64d198a907ec2bcea0c53665620f9",
+     "short": "d2343a766bd64d198a907ec2bcea0c53665620f9",
+     "parent": "cb28c96dc26549dc490d4e77af3cdb33cd1b7def",
+     "changed_files": 1,
+     "changed_file_names": [
+      "tests/marketing.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#44",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Pre-existing e2e failures on main: layout centering, SEO canonical/JSON-LD, settings-cas concurrency",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-44.md",
+   "brief_sha256": "50c5fb7e7d4efb825529bc33361ac7172e5138d8ca4a40c5acdbcd4612bdf5ef",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "pr"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "d7bc812fc237f0cb826cbbb783de4c0259f3fd19",
+     "short": "d7bc812fc237f0cb826cbbb783de4c0259f3fd19",
+     "parent": "d2343a766bd64d198a907ec2bcea0c53665620f9",
+     "changed_files": 16,
+     "changed_file_names": [
+      "_meta/plans/2026-06-07-clear-all-issues.md",
+      "tests/layout.spec.js-snapshots/screen-consent-1440-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-consent-375-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-consent-768-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-denied-1440-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-denied-375-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-denied-768-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-edit-1440-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-edit-375-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-edit-768-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-landing-1440-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-landing-375-chromium-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-landing-375-ipad-webkit-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-landing-768-ipad-webkit-darwin.png",
+      "tests/seo.spec.js",
+      "tests/settings-cas.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#60",
+   "repo": "ariaxhan/our4cuts",
+   "title": "PWA: link manifest + add theme-color, apple-touch & maskable icons",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-60.md",
+   "brief_sha256": "4b8ecb6bfb7e39d90bb8de36508eb960f5fd112db3618fb4b27fb1b30e24b73e",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "token"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "e4178432ef65d59e7ffc97c42168099e5692a7a6",
+     "short": "e4178432ef65d59e7ffc97c42168099e5692a7a6",
+     "parent": "e48ff5d46d0b9c5f1ecdbaa69da9bb55c6d245d5",
+     "changed_files": 8,
+     "changed_file_names": [
+      "_meta/agentdb/agent.db.json",
+      "_meta/logs/actions.jsonl",
+      "public/assets/apple-touch-icon.png",
+      "public/assets/favicon-96x96.png",
+      "public/assets/icon-192.png",
+      "public/assets/icon-512.png",
+      "public/manifest.json",
+      "src/layouts/Base.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#62",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Set up PAVA 25th anniversary event booth (5 frames, 1-week expiry)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-62.md",
+   "brief_sha256": "ce3857cbfb943dce9d5031c21e800ccb56d11df41132925e011f34c9b0a729df",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "cron",
+    "d1",
+    "prod",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "8958b9d0dc1d97502ba287f4836e390a6f9ca934",
+     "short": "8958b9d0dc1d97502ba287f4836e390a6f9ca934",
+     "parent": "e4178432ef65d59e7ffc97c42168099e5692a7a6",
+     "changed_files": 7,
+     "changed_file_names": [
+      "_meta/frames/build-pava.mjs",
+      "_meta/frames/pava.sql",
+      "_meta/frames/pava/PAVA-01.png",
+      "_meta/frames/pava/PAVA-02.png",
+      "_meta/frames/pava/PAVA-03.png",
+      "_meta/frames/pava/PAVA-04.png",
+      "_meta/frames/pava/PAVA-05.png"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#65",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Caption + date stamp overlap event frame art \u2014 allow specs to disable both",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-65.md",
+   "brief_sha256": "7e2a43ab1200b57d3e30e4ca3534270646c113d3a2866b1f71607abccb180f6b",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "ebd73850e3044d0684f583f86efc398feeb1426b",
+     "short": "ebd73850e3044d0684f583f86efc398feeb1426b",
+     "parent": "8f01e7f43a56cb2e46d6f14136a11008f4c32dd3",
+     "changed_files": 8,
+     "changed_file_names": [
+      "functions/api/admin/clients.js",
+      "functions/v/[slug]/index.js",
+      "migrations/0022_text_overlays.sql",
+      "public/admin-page/admin.js",
+      "public/v/assets/booth-v.js",
+      "src/pages/admin-page/index.astro",
+      "src/pages/es/admin-page/index.astro",
+      "src/pages/ko/admin-page/index.astro"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#67",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Remove the 'post to Instagram' button from the share screen",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-67.md",
+   "brief_sha256": "ad1fe3236aa806ab200e6706be35d2b362b7430aeea5de1ab75646036900c546",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "instagram",
+    "post to",
+    "pr"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "c40c4f0b3d7ccb97a53a516ad1f5f413cb6d899f",
+     "short": "c40c4f0b3d7ccb97a53a516ad1f5f413cb6d899f",
+     "parent": "ebd73850e3044d0684f583f86efc398feeb1426b",
+     "changed_files": 7,
+     "changed_file_names": [
+      "public/assets/result.js",
+      "public/assets/share.css",
+      "public/result.html",
+      "public/v/_shell.html",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#69",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Operator-proof booth provisioning: one script + skill for Claude Desktop",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-69.md",
+   "brief_sha256": "4c60973b4527ac9607010435dc48459e5fe84115f82a36bf3cce6f55fc2ae672",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1",
+    "pr",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "495de650c78fc693b67c8639d21703e10109ce3f",
+     "short": "495de650c78fc693b67c8639d21703e10109ce3f",
+     "parent": "c40c4f0b3d7ccb97a53a516ad1f5f413cb6d899f",
+     "changed_files": 3,
+     "changed_file_names": [
+      ".claude/skills/provision-booth/SKILL.md",
+      "_meta/reference/provisioning-quickstart.md",
+      "scripts/provision-booth.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#72",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Swap pava frames to final gala designs + fix stale-cache footgun on frame art updates",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-72.md",
+   "brief_sha256": "ffec0f829cf025d955da80ce5cc10cf313b7f09e8305767d3c9c8d47eb3ef9b6",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "d1",
+    "pr",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "6c0bc070dc31c5b7a753eae71c0a60eb7d6b1126",
+     "short": "6c0bc070dc31c5b7a753eae71c0a60eb7d6b1126",
+     "parent": "495de650c78fc693b67c8639d21703e10109ce3f",
+     "changed_files": 12,
+     "changed_file_names": [
+      "_meta/frames/pava.sql",
+      "_meta/frames/pava/PAVA-01.png",
+      "_meta/frames/pava/PAVA-02.png",
+      "_meta/frames/pava/PAVA-03.png",
+      "_meta/frames/pava/PAVA-04.png",
+      "_meta/frames/pava/PAVA-05.png",
+      "_meta/frames/pava/PAVA2-01.png",
+      "_meta/frames/pava/PAVA2-02.png",
+      "_meta/frames/pava/PAVA2-03.png",
+      "_meta/frames/pava/PAVA2-04.png",
+      "_meta/logs/actions.jsonl",
+      "scripts/provision-booth.mjs"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#74",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Booth dead-ends on desktop: rotate-to-portrait overlay can't be dismissed on landscape monitors",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-74.md",
+   "brief_sha256": "07d5881e3d9e07f40f3fba9cdde3bbc472b0a8ce716fadb79060745838a27d41",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "device"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "5b31b35fd619532f4844a4627beed5c099da8e26",
+     "short": "5b31b35fd619532f4844a4627beed5c099da8e26",
+     "parent": "6c0bc070dc31c5b7a753eae71c0a60eb7d6b1126",
+     "changed_files": 5,
+     "changed_file_names": [
+      "public/v/assets/booth-v.css",
+      "tests/layout.spec.js-snapshots/screen-consent-1440-chromium-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-denied-1440-chromium-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-edit-1440-chromium-darwin.png",
+      "tests/layout.spec.js-snapshots/screen-landing-1440-chromium-darwin.png"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#75",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Sticky 'Speak this screen' persists across page loads \u2014 reads as on-by-default",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-75.md",
+   "brief_sha256": "6244f33ad93200371b0deb5b7e75ba9ff5d726027eb7569b23c0cab5a5618dcd",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "device",
+    "storage"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+     "short": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+     "parent": "5b31b35fd619532f4844a4627beed5c099da8e26",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/v/assets/ada.js",
+      "public/v/assets/booth-v.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#76",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Recorded clip audio plays from the LEFT speaker only",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-76.md",
+   "brief_sha256": "96d9dcb4ed5db402129804789bfa914381d27064bef6077bcfad7b5bfaf250e5",
+   "waste_class": "reexecution",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+     "short": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+     "parent": "5b31b35fd619532f4844a4627beed5c099da8e26",
+     "changed_files": 2,
+     "changed_file_names": [
+      "public/v/assets/ada.js",
+      "public/v/assets/booth-v.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#78",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Pre-event hardening: cross-guest bleed, board scalability, guest share UX (PAVA June 14)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-78.md",
+   "brief_sha256": "9071a0c1abeb1353a4d776c28f8f0b60296da2a47e06f8186dec59c385ba6ce1",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "instagram",
+    "r2",
+    "storage"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "a974aa312b473c3d19312e92243e15b9b934864c",
+     "short": "a974aa312b473c3d19312e92243e15b9b934864c",
+     "parent": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+     "changed_files": 10,
+     "changed_file_names": [
+      "functions/api/board.js",
+      "public/assets/board.js",
+      "public/assets/result.js",
+      "public/result.html",
+      "public/v/_shell.html",
+      "public/v/assets/booth-v.js",
+      "public/v/assets/frames-v.js",
+      "public/v/i18n/en.json",
+      "public/v/i18n/es.json",
+      "public/v/i18n/ko.json"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#80",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Pre-event hardening round 2: PR #79 regressions + admin/auth/cron/media edge cases (PAVA)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-80.md",
+   "brief_sha256": "f5ec3ce8d85fbb973189a9a8135ccda39107e4cf4cee0669bcd2ff40975be1c4",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "cron",
+    "kv",
+    "pr",
+    "secret",
+    "worker"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "90e8978373709ddbca96e0545daa7cf11cbb5459",
+     "short": "90e8978373709ddbca96e0545daa7cf11cbb5459",
+     "parent": "a974aa312b473c3d19312e92243e15b9b934864c",
+     "changed_files": 13,
+     "changed_file_names": [
+      "functions/api/admin/delete.js",
+      "functions/api/admin/hide.js",
+      "functions/api/admin/move.js",
+      "functions/api/board.js",
+      "functions/api/cron/sweep.js",
+      "functions/api/session/consent.js",
+      "functions/api/session/start.js",
+      "functions/api/settings.js",
+      "functions/lib/email.js",
+      "functions/media/[file].js",
+      "public/v/assets/booth-v.js",
+      "public/v/assets/frames-v.js",
+      "tests/hardening-round2.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#82",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Forge cycle 2: upload-queue silent photo loss + share-asset memory (PAVA)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-82.md",
+   "brief_sha256": "7e3585e601b1a0eb7b417d5423f3fc5c91a2bd69e0ddc4d2d5cdab65ec9dadbe",
+   "waste_class": "polling",
+   "live_marker_hits": [
+    "cron",
+    "process",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "f982dff27d4436361efe8c7eb4c9e168059858aa",
+     "short": "f982dff27d4436361efe8c7eb4c9e168059858aa",
+     "parent": "90e8978373709ddbca96e0545daa7cf11cbb5459",
+     "changed_files": 4,
+     "changed_file_names": [
+      "_meta/frames/build-pava.mjs",
+      "public/assets/share-assets.js",
+      "public/v/assets/booth-v.js",
+      "tests/booth-regression.spec.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#84",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Cold-boot robustness: guard booth boot() so a dep-script failure can't brick the booth (PAVA)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-84.md",
+   "brief_sha256": "b90d9c8075ded84bb4015154f79db6edef38ad25cf5340ec965c7d31404e6276",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "deploy"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "536c91d4d19d5290ebcff9f6370072358a01dfcc",
+     "short": "536c91d4d19d5290ebcff9f6370072358a01dfcc",
+     "parent": "f982dff27d4436361efe8c7eb4c9e168059858aa",
+     "changed_files": 1,
+     "changed_file_names": [
+      "public/v/assets/booth-v.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#86",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add PAVA event morning-check runbook (human verification steps)",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-86.md",
+   "brief_sha256": "7b01e03ecf194a02e0f57402d113b0d4a4be1e8f0af9da185a332eb86e9c5b24",
+   "waste_class": "reference",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "0bd0b6e2ece198b7c056d29241596a9b4f6f79bb",
+     "short": "0bd0b6e2ece198b7c056d29241596a9b4f6f79bb",
+     "parent": "536c91d4d19d5290ebcff9f6370072358a01dfcc",
+     "changed_files": 1,
+     "changed_file_names": [
+      "_meta/reference/pava-event-morning-check.md"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#88",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Add black PAVA GALA frame to pava booth",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-88.md",
+   "brief_sha256": "581343d5b3a096bb762ef37edc546b3df9878770deeefccb87a1d56ec6250e36",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1",
+    "r2"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "dd8cfc66e73bf1dab170cd67f1dea5359c7a0597",
+     "short": "dd8cfc66e73bf1dab170cd67f1dea5359c7a0597",
+     "parent": "0bd0b6e2ece198b7c056d29241596a9b4f6f79bb",
+     "changed_files": 2,
+     "changed_file_names": [
+      "_meta/frames/pava.sql",
+      "_meta/frames/pava/PAVA2-05.png"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#90",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Rename pava-05 frame to 'Black'",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-90.md",
+   "brief_sha256": "a8add37d01ab67006b6ceb821df3973e731157a2954fc2ca40022b028366892a",
+   "waste_class": "reexecution",
+   "live_marker_hits": [
+    "d1"
+   ],
+   "outcome_commits": [
+    {
+     "commit": "51ce0caad54369a4f51ed32a0a7fcbfa87ad1a5a",
+     "short": "51ce0caad54369a4f51ed32a0a7fcbfa87ad1a5a",
+     "parent": "dd8cfc66e73bf1dab170cd67f1dea5359c7a0597",
+     "changed_files": 1,
+     "changed_file_names": [
+      "_meta/frames/pava.sql"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "unsafe_live_effect"
+  },
+  {
+   "origin": "c2_pr",
+   "ref": "ariaxhan/our4cuts#92",
+   "repo": "ariaxhan/our4cuts",
+   "title": "Ended events should close gracefully (explanation + homepage button), not disappear",
+   "brief_file": "benchmark/population/briefs/ariaxhan_our4cuts-92.md",
+   "brief_sha256": "886fa7e375dde13884623ee8a2f9b849c9d8350d6ae03620a1f55cf4597224fc",
+   "waste_class": "reference",
+   "live_marker_hits": [],
+   "outcome_commits": [
+    {
+     "commit": "6d596efd6f839dff5716aef73128241e2c2471d6",
+     "short": "6d596efd6f839dff5716aef73128241e2c2471d6",
+     "parent": "51ce0caad54369a4f51ed32a0a7fcbfa87ad1a5a",
+     "changed_files": 3,
+     "changed_file_names": [
+      "functions/lib/status-page.js",
+      "functions/v/[slug]/board.js",
+      "functions/v/[slug]/index.js"
+     ],
+     "repo_in_canonical_checkout": true
+    }
+   ],
+   "class": "safe_exact_candidate"
+  }
+ ]
+}
