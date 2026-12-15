@@ -1,0 +1,37 @@
+{
+ "ignored_count": 15,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "_meta/.breakers/auto-approve-safe.fails",
+  "_meta/agentdb/agent.db",
+  "hooks/scripts/__pycache__/context-usage.cpython-314.pyc",
+  "orchestration/router/__pycache__/kernel_router.cpython-314.pyc",
+  "scripts/__pycache__/adjudicate.cpython-314.pyc",
+  "scripts/__pycache__/generate-adapters.cpython-314.pyc",
+  "scripts/__pycache__/governance-sync.cpython-314.pyc",
+  "tests/__pycache__/test_runner.cpython-314.pyc",
+  "tests/kernel9/__pycache__/measure_ambient.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_activation.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_adapters.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_ambient_budget.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_context_usage.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_packs.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_router.cpython-314.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/reviews/test-assertion-failures-teardown.md",
+   "sha256": "fc6fa998ef25ffc4d283bf268043dc9641f44fe42db777d5d13ec37f98a363bf",
+   "size": 1326
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/test_runner.py",
+   "sha256": "2a9884bf4a8945b8d57c987f417da3ac24adaa61bc773b4d722c5b3fac44b4ba",
+   "size": 1641
+  }
+ ]
+}

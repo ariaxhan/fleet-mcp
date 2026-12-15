@@ -1,0 +1,163 @@
+{
+ "argv_sha256": "ef563257a3c791526b5e8915f09b71dec96634c0ca453263ef2fa4d7dc0cab3b",
+ "arm": "with",
+ "attempt": 1,
+ "block": 4,
+ "cache_reset": {
+  "applicable": true,
+  "at": "2026-12-15T10:18:35.447968+00:00",
+  "kv_entries": 0,
+  "namespace": "isolated-local-R273",
+  "raw": {
+   "at": "2026-12-15T10:18:35.445Z",
+   "connection_file": "/Users/slowember/Library/Application Support/runner/attempts/738-1797325431/checkout/benchmark/work/stores/R273/connection.json",
+   "d1_content_counts": {
+    "blobs": 0,
+    "cache_leases": 0,
+    "computed_results": 0,
+    "resources": 0,
+    "verification_runs": 0,
+    "versions": 0
+   },
+   "isolation": "dedicated Wrangler D1/KV/R2/DO persist directory per run",
+   "kv_entries": 0,
+   "kv_list": [],
+   "mcp_url": "http://127.0.0.1:8788/mcp",
+   "namespace": "isolated-local-R273",
+   "r2_storage_files": [],
+   "render_entries": 0,
+   "render_storage_files": [],
+   "run_id": "R273",
+   "schema": "fleet-mcp/cold-reset/v1",
+   "verify_entries": 0
+  },
+  "render_entries": 0,
+  "verify_entries": 0
+ },
+ "codex_bin": {
+  "path": "/Users/slowember/.codex/packages/standalone/releases/0.163.0-aarch64-apple-darwin/bin/codex",
+  "requested": "codex",
+  "sha256": "8813367285524ac798dd96d1b071aea30d58708c7226fd236cd275cf1cfdee31"
+ },
+ "codex_cli_version": "0.163.0",
+ "cohort": "confirmatory",
+ "config_sha256": "ca427d104e2ccce342c32cac2aca020e4efb5c4a749e155f73e3d24a6e2ad013",
+ "cost_usd": null,
+ "end": "2026-12-15T10:28:52.495637+00:00",
+ "error": null,
+ "events_sha256": "786db749b2cd6718ab984de30ab3969d2a7a64bbfc8c466bb6fe647b8193b9f8",
+ "exit_code": 0,
+ "model": "gpt-6.1-sol",
+ "outcome_capture": {
+  "complete": true,
+  "diff_sha256": "a15db0385a607d9e086b9ce558b27cf112a6db2d14f010a3798a12b19cfb4b38",
+  "errors": [],
+  "ignored_count": 15,
+  "uncopied": [],
+  "untracked_count": 2
+ },
+ "plan_sha256": "32d603d77ab7e12a259c7fb5ecd4d5decf28634147eb61f9502b2e8fa6cf07e7",
+ "price": null,
+ "prompt_sha256": "ad32f76576ac535e52af1b42c42c3908becc0ef813a0f2cfab2346c32f6e576c",
+ "ready_for_scoring": true,
+ "reasoning_effort": "low",
+ "repeat_index": 2,
+ "run_id": "R273",
+ "schema": "fleet-mcp/run/v2",
+ "selftest": false,
+ "server_logs": {
+  "server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "start": "2026-12-15T10:18:36.828734+00:00",
+ "start_state": {
+  "baseline_learning_count": 0,
+  "codex_home": {
+   "auth_copied": true,
+   "contains": [
+    "auth.json"
+   ],
+   "mode": "per-run-private"
+  },
+  "fixture_overlay_paths": [],
+  "fixtures_sha256": "bec4038f4a8bb94118fa7af4c6f1a51c30bda8ede28f16e5752f9a24acdc1ff3",
+  "global_memory_policy": "AGENTDB_GLOBAL points to a nonexistent per-run path; no ancestor search",
+  "initialized_memory_sha256": "827f79700c45f6c7021245983d12ec31165d513026a90d7778e6521dc2a7f154",
+  "memory_root_env": "AGENTDB_ROOT",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "tree_head": "c01e043d5a4656e7f2ab8c573f0c72d8383c8be7"
+ },
+ "stderr_sha256": "8f9b250f0ef57a3bb6e51fea82292737f3ff53c81857b6cded010ece240c27dd",
+ "stderr_unrelated_startup_lines": [],
+ "surface_prelaunch": {
+  "argv_sha256": "d4f45aecc914a43cd1ab58625042513666ca8687172e0d40101ef19027118f6c",
+  "enabled_tools_count": 42,
+  "exit_code": 0,
+  "ok": true,
+  "problems": [],
+  "servers": [
+   {
+    "auth_status": "bearer_token",
+    "disabled_reason": null,
+    "enabled": true,
+    "name": "fleet",
+    "startup_timeout_sec": null,
+    "tool_timeout_sec": null,
+    "transport": {
+     "bearer_token_env_var": "FLEETBENCH_MCP_TOKEN",
+     "env_http_headers": null,
+     "http_headers": null,
+     "http_headers_helper": null,
+     "type": "streamable_http",
+     "url": "http://127.0.0.1:8788/mcp"
+    }
+   }
+  ],
+  "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/Users/slowember/Library/Application Support/runner/attempts/738-1797325431/checkout\" (codex_home: AbsolutePathBuf(\"/Users/slowember/Library/Application Support/runner/attempts/738-1797325431/checkout/benchmark/work/R273/attempt-1/codex-home\"))\n",
+  "stdout": "[\n  {\n    \"name\": \"fleet\",\n    \"enabled\": true,\n    \"disabled_reason\": null,\n    \"transport\": {\n      \"type\": \"streamable_http\",\n      \"url\": \"http://127.0.0.1:8788/mcp\",\n      \"bearer_token_env_var\": \"FLEETBENCH_MCP_TOKEN\",\n      \"http_headers\": null,\n      \"env_http_headers\": null,\n      \"http_headers_helper\": null\n    },\n    \"startup_timeout_sec\": null,\n    \"tool_timeout_sec\": null,\n    \"auth_status\": \"bearer_token\"\n  }\n]\n"
+ },
+ "task_id": "ariaxhan_kernel-claude-229",
+ "terminal": true,
+ "terminal_stage": "done",
+ "thread_id": "01a27936-13ca-7fc3-a70c-1052e064b7c0",
+ "timed_out": false,
+ "timeout_s": 1800,
+ "tokens": {
+  "cache_read": 4872071,
+  "cache_write": 0,
+  "ok": true,
+  "output": 19364,
+  "raw_input": 4982871,
+  "raw_output": 19364,
+  "reasoning_output": 8302,
+  "total": 5002235,
+  "uncached_input": 110800
+ },
+ "tool_calls": {
+  "by_class": {
+   "other": 13,
+   "read": 50,
+   "recall": 5,
+   "state_check": 6,
+   "verification": 1
+  },
+  "by_type": {
+   "command": 64
+  },
+  "failed": 12,
+  "mcp_server_calls": 0,
+  "refetch": 0,
+  "total": 64
+ },
+ "turn_completed_events": 1,
+ "usage_raw": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 4872071,
+  "input_tokens": 4982871,
+  "output_tokens": 19364,
+  "reasoning_output_tokens": 8302
+ },
+ "verifier_status": "passed",
+ "wall_s": 615.665167084022,
+ "worktree": "R273/attempt-1"
+}
