@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/research/pricing-v3-four-bucket.md",
+   "sha256": "1fb30d44ddf8f92ffc8a2a123e288e515bb06571722e68200a8e771497805680",
+   "size": 18712
+  }
+ ]
+}

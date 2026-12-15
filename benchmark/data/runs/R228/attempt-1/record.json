@@ -1,0 +1,114 @@
+{
+ "argv_sha256": "2d389f33f03d636d9b45827e9d00cd67dd28cdae93059c8626ecca832fdbe291",
+ "arm": "without",
+ "attempt": 1,
+ "block": 0,
+ "cache_reset": {
+  "applicable": false,
+  "at": "2026-12-15T08:48:46.621868+00:00",
+  "reason": "no server in the control arm"
+ },
+ "codex_bin": {
+  "path": "/Users/slowember/.codex/packages/standalone/releases/0.163.0-aarch64-apple-darwin/bin/codex",
+  "requested": "codex",
+  "sha256": "8813367285524ac798dd96d1b071aea30d58708c7226fd236cd275cf1cfdee31"
+ },
+ "codex_cli_version": "0.163.0",
+ "cohort": "confirmatory",
+ "config_sha256": "ca427d104e2ccce342c32cac2aca020e4efb5c4a749e155f73e3d24a6e2ad013",
+ "cost_usd": null,
+ "end": "2026-12-15T08:50:51.618132+00:00",
+ "error": null,
+ "events_sha256": "54466219a3aaea1175d5cb7b5c880333d3ed521b3d9a02fc6d7be8aad2faf99e",
+ "exit_code": 0,
+ "model": "gpt-6.1-sol",
+ "outcome_capture": {
+  "complete": true,
+  "diff_sha256": "ad0ec200a651c0ae5a4e32d2909a4d2bd2edb46ad876db793eb6d1d32af89823",
+  "errors": [],
+  "ignored_count": 0,
+  "uncopied": [],
+  "untracked_count": 1
+ },
+ "plan_sha256": "32d603d77ab7e12a259c7fb5ecd4d5decf28634147eb61f9502b2e8fa6cf07e7",
+ "price": null,
+ "prompt_sha256": "7882a3e58b8b6634f7b7ce1ae31187427a34f7a91f59f3550b3bad615c732168",
+ "ready_for_scoring": true,
+ "reasoning_effort": "low",
+ "repeat_index": 2,
+ "run_id": "R228",
+ "schema": "fleet-mcp/run/v2",
+ "selftest": false,
+ "server_logs": {},
+ "start": "2026-12-15T08:48:47.649253+00:00",
+ "start_state": {
+  "baseline_learning_count": 0,
+  "codex_home": {
+   "auth_copied": true,
+   "contains": [
+    "auth.json"
+   ],
+   "mode": "per-run-private"
+  },
+  "fixture_overlay_paths": [],
+  "fixtures_sha256": "bee8aa0763e9d92c6bcc37168b69f26ba970943ea5b87b660d3671f48a9fd803",
+  "global_memory_policy": "AGENTDB_GLOBAL points to a nonexistent per-run path; no ancestor search",
+  "initialized_memory_sha256": "ae119d0f260580312620f0fb01d109bd3f414c70863c9a54b3cd728433f87e09",
+  "memory_root_env": "AGENTDB_ROOT",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "tree_head": "de900867705f070f3430de8b8f9392f8cb873b34"
+ },
+ "stderr_sha256": "7846f901ab4e0172f464e5ba71384991df6dd3a09fe47f5d708e360dfb1c19d2",
+ "stderr_unrelated_startup_lines": [],
+ "surface_prelaunch": {
+  "argv_sha256": "625bd7c5bfb391cd93d9ab620c2be359f0a6c3dbe000a75d5639adaf2da6b250",
+  "exit_code": 0,
+  "ok": true,
+  "problems": [],
+  "servers": [],
+  "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/Users/slowember/Library/Application Support/runner/attempts/738-1797324293/checkout\" (codex_home: AbsolutePathBuf(\"/Users/slowember/Library/Application Support/runner/attempts/738-1797324293/checkout/benchmark/work/R228/attempt-1/codex-home\"))\n",
+  "stdout": "[]\n"
+ },
+ "task_id": "ariaxhan_our4cuts-58",
+ "terminal": true,
+ "terminal_stage": "done",
+ "thread_id": "01a278e3-d85a-71e0-8a75-270e383fbe5f",
+ "timed_out": false,
+ "timeout_s": 1800,
+ "tokens": {
+  "cache_read": 137294,
+  "cache_write": 0,
+  "ok": true,
+  "output": 5025,
+  "raw_input": 179228,
+  "raw_output": 5025,
+  "reasoning_output": 72,
+  "total": 184253,
+  "uncached_input": 41934
+ },
+ "tool_calls": {
+  "by_class": {
+   "other": 3,
+   "read": 3,
+   "state_check": 2
+  },
+  "by_type": {
+   "command": 7
+  },
+  "failed": 1,
+  "mcp_server_calls": 0,
+  "refetch": 0,
+  "total": 7
+ },
+ "turn_completed_events": 1,
+ "usage_raw": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 137294,
+  "input_tokens": 179228,
+  "output_tokens": 5025,
+  "reasoning_output_tokens": 72
+ },
+ "verifier_status": "passed",
+ "wall_s": 123.96866054198472,
+ "worktree": "R228/attempt-1"
+}
