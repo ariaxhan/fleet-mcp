@@ -1,0 +1,7 @@
+id,metric,control,treatment,pct_change,ci95,n,status
+"H1","Total tokens per task (primary endpoint, paired)","447176.723","314748.213","-13.723","[-26.254, -3.29]","47","UNPROVEN: missing or zero totals in pairs ariaxhan_nexus-office-2066,ariaxhan_kernel-claude-17,ariaxhan_kernel-claude-33"
+"H2","Wall-clock time per task (key secondary, Holm)","105.719","88.427","-11.599","[-19.793, -2.568]","50","NOT MET (null result)"
+"H3","State-check and re-fetch tool calls per task (exploratory)","2.14","2.16","0.935","[-0.28, 0.26]","50","NOT MET (exploratory)"
+"H4","Outcome correctness (key secondary, non-inferiority)","PENDING","PENDING","PENDING","[-33.289, 21.984]","50","UNPROVEN: non-inferiority not shown at this N"
+"H6","Recall adoption (with arm sessions)","n/a","0.22","PENDING","[0.1153, 0.3596]","50","NOT MET"
+"H7","Sleep commands (with arm sessions)","n/a","0","PENDING","0.058155079116972264","50","ZERO OBSERVED"
