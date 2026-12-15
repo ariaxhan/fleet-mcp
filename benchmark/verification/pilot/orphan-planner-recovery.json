@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-12-15T07:29:43.173776+00:00",
+  "prior_pid": 39727,
+  "terminated_children": [
+    39728,
+    39729,
+    39730,
+    39731,
+    39732,
+    39733,
+    39734,
+    39735,
+    39736,
+    39737,
+    39738,
+    39739,
+    39740,
+    39741,
+    39742,
+    39743,
+    39744,
+    39745,
+    39746
+  ],
+  "diagnosis": "Prior runner timeout deleted cwd and stopped stdout consumer. Last heartbeat elapsed_s=3334; coordinator native stack waits on Python thread condition with no reader on stdout pipe. No new checkpoint after N65. Reuse 36 durable cells and resume remaining identical seeded cells with stdout redirected directly to durable file.",
+  "retained_input_key": "dfbaa00d5d3de10faeead551d2e2c35b9d157e1545adbadf944de8f8b58f6248",
+  "benchmark_arms_launched": 0,
+  "statistical_implementation_changes": 0
+}

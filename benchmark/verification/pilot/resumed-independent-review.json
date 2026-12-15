@@ -1,0 +1,74 @@
+{
+  "schema": "fleet-mcp.resumed-independent-review/v1",
+  "observed_at": "2026-12-15T07:26:08.409096+00:00",
+  "reviewer": "/root/verify_pilot",
+  "method": "Independent standard-library raw parsing, checksums and paired reconstruction. Both scorers used only for equivalence check.",
+  "checks": {
+    "raw_token_totals": 20,
+    "distinct_threads": 20,
+    "old_current_scorer_exactly_equal": 20,
+    "archive_primary_entries_rehashed": 451,
+    "archive_independent_mirror_entries_rehashed": 451,
+    "all_destination_acknowledgements": true,
+    "variance_source_hash_mismatches": []
+  },
+  "sd": {
+    "tokens": {
+      "all_pairs": 0.4036146458592128,
+      "excluding_R203": 0.41411422121445185
+    },
+    "wall": {
+      "all_pairs": 0.23951966117002865,
+      "excluding_R203": 0.25329481738406073
+    },
+    "correctness": {
+      "all_pairs": 0.4216370213557839,
+      "excluding_R203": 0.44095855184409843
+    }
+  },
+  "prior_n30_review_sha256": "b55b5c536d418ca7d3b3fbeefaad4253b5c0cc5b476af516b80b0f01669f704f",
+  "checkpoint_cells": 36,
+  "checkpoint_rows": 108,
+  "selection_verified": false,
+  "partial_passing_normal_n": [],
+  "confirmatory_records_observed": false,
+  "limitations": [
+    "Full-grid selection pending."
+  ],
+  "real_destination_spot_checks": {
+    "observed_at": "2026-12-15T07:24:48.990657+00:00",
+    "checks": [
+      {
+        "destination": "muse",
+        "sha256": "f3ff89a66518cb016beee3afc01de1429f7823172f4e7817e633a387a14e51d0",
+        "verified": true
+      },
+      {
+        "destination": "r2",
+        "sha256": "f3ff89a66518cb016beee3afc01de1429f7823172f4e7817e633a387a14e51d0",
+        "verified": true
+      },
+      {
+        "destination": "local-mirror",
+        "sha256": "f3ff89a66518cb016beee3afc01de1429f7823172f4e7817e633a387a14e51d0",
+        "verified": true
+      }
+    ]
+  },
+  "independent_sd_upper95": {
+    "df": 9,
+    "chi_square_lower05": 3.3251128430668118,
+    "sd_upper95": 0.6812997122641685,
+    "method": "Half-integer chi-square CDF recurrence and bisection; standard library only"
+  },
+  "freeze_generator_tests": {
+    "command": "python3.12 -m unittest tests/bench_freeze_pilot_n_test.py",
+    "passed": 10,
+    "exit_code": 0
+  },
+  "prior_independent_n30_rechecked": {
+    "exact_result_equal": true,
+    "independent_receipt_sha256": "7b3eea3690b42f717db02deea66bc940a37f6c95572a8494cb678c2bff098027",
+    "checkpoint_sha256": "f8b5818db5ce22d5dab61fa5ecc82499937dd486633cf435af50a25e26621cf0"
+  }
+}
