@@ -1,0 +1,21 @@
+diff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml
+index ae4f38e..0bb02af 100644
+--- a/.github/workflows/claude.yml
++++ b/.github/workflows/claude.yml
+@@ -25,11 +25,13 @@ concurrency:
+ jobs:
+   claude:
+     # Manual implementation remains owner-only; do not broaden action actor defaults.
++    # Public comments are untrusted input. Require a trusted repository association
++    # before a mention can start this agent with push, PR, and issue write access.
+     if: |
+       (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+-      github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') ||
+-      github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') ||
+-      github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') ||
++      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)) ||
++      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)) ||
++      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association)) ||
+       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'claude')
+     runs-on: ubuntu-latest
+     timeout-minutes: 30
