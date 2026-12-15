@@ -1,0 +1,71 @@
+diff --git a/hooks/scripts/detect-secrets.sh b/hooks/scripts/detect-secrets.sh
+index a01b55f..f4ddf6f 100755
+--- a/hooks/scripts/detect-secrets.sh
++++ b/hooks/scripts/detect-secrets.sh
+@@ -12,6 +12,9 @@ CONTENT=$(echo "$INPUT" | jq -r '.tool_input.content // .tool_input.new_string /
+ PATTERNS=(
+   'sk-[a-zA-Z0-9]{20,}'                    # OpenAI API keys
+   'sk-proj-[a-zA-Z0-9]{20,}'               # OpenAI project keys
++  'sk-ant-[a-zA-Z0-9]{20,}'                # Anthropic API keys
++  '"type":[[:space:]]*"service_account"'   # GCP service account keys
++  'DefaultEndpointsProtocol=https;AccountName=' # Azure connection strings
+   'ghp_[a-zA-Z0-9]{36,}'                   # GitHub PATs
+   'github_pat_[a-zA-Z0-9_]{20,}'           # GitHub fine-grained PATs
+   'AKIA[A-Z0-9]{16}'                       # AWS access keys
+diff --git a/tests/run-tests.sh b/tests/run-tests.sh
+index 546154a..2d74661 100755
+--- a/tests/run-tests.sh
++++ b/tests/run-tests.sh
+@@ -645,6 +645,42 @@ test_detect_secrets_blocks_openai_key() {
+   assert_exit_code 2 "$exit_code" "OpenAI key should be blocked"
+ }
+ 
++test_detect_secrets_blocks_anthropic_key() {
++  local key="sk-ant-"
++  key+=$(printf 'x%.0s' {1..20})
++  local json
++  json=$(jq -n --arg content "$key" '{tool_input: {content: $content}}')
++  echo "$json" \
++    | "$PLUGIN_ROOT/hooks/scripts/detect-secrets.sh" >/dev/null 2>&1
++  local exit_code=$?
++  assert_exit_code 2 "$exit_code" "Anthropic key should be blocked"
++}
++
++test_detect_secrets_blocks_gcp_service_account() {
++  local account_type="service_"
++  account_type+="account"
++  local whitespace json exit_code
++  for whitespace in '' ' ' $'\t'; do
++    json=$(jq -n --arg content "{\"type\":${whitespace}\"${account_type}\"}" \
++      '{tool_input: {content: $content}}')
++    echo "$json" \
++      | "$PLUGIN_ROOT/hooks/scripts/detect-secrets.sh" >/dev/null 2>&1
++    exit_code=$?
++    assert_exit_code 2 "$exit_code" "GCP service account should be blocked" || return 1
++  done
++}
++
++test_detect_secrets_blocks_azure_connection_string() {
++  local connection="DefaultEndpointsProtocol=https;"
++  connection+="AccountName=test;AccountKey=example;EndpointSuffix=core.windows.net"
++  local json
++  json=$(jq -n --arg content "$connection" '{tool_input: {content: $content}}')
++  echo "$json" \
++    | "$PLUGIN_ROOT/hooks/scripts/detect-secrets.sh" >/dev/null 2>&1
++  local exit_code=$?
++  assert_exit_code 2 "$exit_code" "Azure connection string should be blocked"
++}
++
+ test_detect_secrets_blocks_private_key() {
+   local header="-----BEGIN RSA"
+   header+=" PRIVATE KEY-----"
+@@ -1197,6 +1233,9 @@ run_test_suite() {
+       run_test "detect-secrets blocks AWS key" test_detect_secrets_blocks_aws_key
+       run_test "detect-secrets blocks GitHub PAT" test_detect_secrets_blocks_github_pat
+       run_test "detect-secrets blocks OpenAI key" test_detect_secrets_blocks_openai_key
++      run_test "detect-secrets blocks Anthropic key" test_detect_secrets_blocks_anthropic_key
++      run_test "detect-secrets blocks GCP service account" test_detect_secrets_blocks_gcp_service_account
++      run_test "detect-secrets blocks Azure connection string" test_detect_secrets_blocks_azure_connection_string
+       run_test "detect-secrets blocks private key" test_detect_secrets_blocks_private_key
+       run_test "detect-secrets allows clean code" test_detect_secrets_allows_clean_code
+       run_test "guard-bash blocks force push" test_guard_bash_blocks_force_push
