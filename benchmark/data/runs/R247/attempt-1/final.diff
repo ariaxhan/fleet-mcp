@@ -1,0 +1,297 @@
+diff --git a/__tests__/components/exercises/ExerciseRenderer.test.tsx b/__tests__/components/exercises/ExerciseRenderer.test.tsx
+index 9f29032..8e81da2 100644
+--- a/__tests__/components/exercises/ExerciseRenderer.test.tsx
++++ b/__tests__/components/exercises/ExerciseRenderer.test.tsx
+@@ -223,3 +223,29 @@ describe('ExerciseRenderer', () => {
+     });
+   });
+ });
++
++describe('diagnose exercise', () => {
++  const exercise: Exercise = {
++    ...multipleChoiceExercise,
++    type: 'diagnose',
++    id: 'diagnose-1',
++    scenario: 'An LLM invents details about a document it was not given.',
++  };
++
++  it('renders the scenario and submits the selected root cause', () => {
++    const onAnswer = jest.fn();
++    renderWithProviders(<ExerciseRenderer exercise={exercise} onAnswer={onAnswer} />);
++    expect(screen.getByText(exercise.scenario)).toBeTruthy();
++    fireEvent.press(screen.getByText('A gradient algorithm'));
++    fireEvent.press(screen.getByLabelText('Check answer'));
++    expect(onAnswer).toHaveBeenCalledWith({ type: 'diagnose', selectedOptionId: 'a' });
++  });
++
++  it('prevents submission when disabled', () => {
++    const onAnswer = jest.fn();
++    renderWithProviders(<ExerciseRenderer exercise={exercise} onAnswer={onAnswer} disabled />);
++    fireEvent.press(screen.getByText('A gradient algorithm'));
++    fireEvent.press(screen.getByLabelText('Check answer'));
++    expect(onAnswer).not.toHaveBeenCalled();
++  });
++});
+diff --git a/__tests__/domain/grading/gradeDiagnose.test.ts b/__tests__/domain/grading/gradeDiagnose.test.ts
+new file mode 100644
+index 0000000..d78c54a
+--- /dev/null
++++ b/__tests__/domain/grading/gradeDiagnose.test.ts
+@@ -0,0 +1,51 @@
++import { gradeDiagnose } from '@/domain/grading/gradeDiagnose';
++import { gradeExercise, formatCorrectAnswer } from '@/domain/grading';
++import { validateExercise } from '@/data/schemas/validateExercise';
++import type { DiagnoseExercise } from '@/types/exercises';
++
++const exercise: DiagnoseExercise = {
++  type: 'diagnose',
++  id: 'diagnose-1',
++  question: 'What caused this response?',
++  scenario: 'Asked to summarize an absent document, an LLM invents a summary.',
++  options: [
++    { id: 'context', text: 'The document was missing from the context.' },
++    { id: 'tokens', text: 'The text was split into tokens.' },
++  ],
++  correctOptionId: 'context',
++  explanation: 'Without the document, the LLM generated unsupported details.',
++  concepts: ['context', 'hallucination'],
++};
++
++describe('gradeDiagnose', () => {
++  it.each(['context', 'tokens', 'unknown', ''])('grades selected cause %s', (selectedOptionId) => {
++    const correct = selectedOptionId === 'context';
++    expect(gradeDiagnose(exercise, { type: 'diagnose', selectedOptionId })).toEqual({
++      correct,
++      correctAnswer: 'context',
++      explanation: exercise.explanation,
++      conceptUpdates: exercise.concepts.map((conceptId) => ({ conceptId, delta: correct ? 10 : -5 })),
++    });
++  });
++
++  it('supports exercises without concepts and preserves inputs', () => {
++    const input = Object.freeze({ ...exercise, concepts: Object.freeze([]) });
++    const answer = Object.freeze({ type: 'diagnose' as const, selectedOptionId: 'context' });
++    expect(gradeDiagnose(input, answer).conceptUpdates).toEqual([]);
++    expect(input).toEqual({ ...exercise, concepts: [] });
++    expect(answer.selectedOptionId).toBe('context');
++  });
++
++  it('dispatches grading and formats the correct cause', () => {
++    const result = gradeExercise(exercise, { type: 'diagnose', selectedOptionId: 'tokens' });
++    expect(result.correct).toBe(false);
++    expect(formatCorrectAnswer(exercise, result.correctAnswer)).toBe(exercise.options[0].text);
++  });
++
++  it('validates required scenario and cause choices', () => {
++    expect(validateExercise(exercise).valid).toBe(true);
++    for (const patch of [{ scenario: '' }, { options: [] }, { correctOptionId: 'unknown' }]) {
++      expect(validateExercise({ ...exercise, ...patch }).valid).toBe(false);
++    }
++  });
++});
+diff --git a/src/components/exercises/DiagnoseExercise.tsx b/src/components/exercises/DiagnoseExercise.tsx
+new file mode 100644
+index 0000000..b3a8804
+--- /dev/null
++++ b/src/components/exercises/DiagnoseExercise.tsx
+@@ -0,0 +1,35 @@
++import React from 'react';
++import { View } from 'react-native';
++import type { DiagnoseExercise as DiagnoseExerciseData } from '@/types/exercises';
++import type { DiagnoseAnswer } from '@/types/grading';
++import { useColors, useTypography } from '@/theme/ThemeContext';
++import { spacing } from '@/theme/spacing';
++import { FormattedText } from '@/components/common/FormattedText';
++import { MultipleChoice } from './MultipleChoice';
++
++type Props = {
++  exercise: DiagnoseExerciseData;
++  onAnswer: (answer: DiagnoseAnswer) => void;
++  disabled?: boolean;
++  revealResult?: boolean;
++};
++
++export const DiagnoseExercise: React.FC<Props> = ({ exercise, onAnswer, disabled, revealResult }) => {
++  const colors = useColors();
++  const typography = useTypography();
++
++  return (
++    <View style={{ gap: spacing.space6 }}>
++      <FormattedText style={{ ...typography.body, color: colors.ink }}>
++        {exercise.scenario}
++      </FormattedText>
++      <MultipleChoice
++        key={exercise.id}
++        exercise={{ ...exercise, type: 'multiple_choice' }}
++        onAnswer={({ selectedOptionId }) => onAnswer({ type: 'diagnose', selectedOptionId })}
++        disabled={disabled}
++        revealResult={revealResult}
++      />
++    </View>
++  );
++};
+diff --git a/src/components/exercises/ExerciseRenderer.tsx b/src/components/exercises/ExerciseRenderer.tsx
+index c028f8d..26c4f83 100644
+--- a/src/components/exercises/ExerciseRenderer.tsx
++++ b/src/components/exercises/ExerciseRenderer.tsx
+@@ -13,6 +13,7 @@ import React, { useCallback, useRef } from 'react';
+ 
+ import type { Exercise } from '@/types/exercises';
+ import type { ExerciseAnswer } from '@/types/grading';
++import { DiagnoseExercise } from './DiagnoseExercise';
+ import { MultipleChoice } from './MultipleChoice';
+ import { Sort } from './Sort';
+ import { Sequence } from './Sequence';
+@@ -60,6 +61,16 @@ export const ExerciseRenderer: React.FC<Props> = ({
+   }
+ 
+   switch (exercise.type) {
++    case 'diagnose':
++      return (
++        <DiagnoseExercise
++          key={exercise.id}
++          exercise={exercise}
++          onAnswer={guardedOnAnswer}
++          disabled={disabled}
++          revealResult={revealResult}
++        />
++      );
+     case 'multiple_choice':
+       return (
+         <MultipleChoice
+diff --git a/src/data/schemas/validateExercise.ts b/src/data/schemas/validateExercise.ts
+index 1297935..7886ea2 100644
+--- a/src/data/schemas/validateExercise.ts
++++ b/src/data/schemas/validateExercise.ts
+@@ -167,6 +167,11 @@ export function validateExercise(raw: unknown): ValidationResult<Exercise> {
+   }
+ 
+   switch (raw.type) {
++    case 'diagnose':
++      if (!isNonEmptyString(raw.scenario))
++        errors.push('scenario must be a non-empty string');
++      errors.push(...validateMultipleChoice(raw));
++      break;
+     case 'multiple_choice':
+       errors.push(...validateMultipleChoice(raw));
+       break;
+diff --git a/src/domain/grading/formatCorrectAnswer.ts b/src/domain/grading/formatCorrectAnswer.ts
+index 2708822..145e377 100644
+--- a/src/domain/grading/formatCorrectAnswer.ts
++++ b/src/domain/grading/formatCorrectAnswer.ts
+@@ -18,6 +18,7 @@ export function formatCorrectAnswer(exercise: Exercise | null, answer: unknown):
+   if (answer == null || exercise == null) return undefined;
+ 
+   switch (exercise.type) {
++    case 'diagnose':
+     case 'multiple_choice': {
+       const opt = exercise.options.find((o) => o.id === answer);
+       return opt?.text;
+diff --git a/src/domain/grading/gradeDiagnose.ts b/src/domain/grading/gradeDiagnose.ts
+new file mode 100644
+index 0000000..7b98fee
+--- /dev/null
++++ b/src/domain/grading/gradeDiagnose.ts
+@@ -0,0 +1,15 @@
++import type { DiagnoseExercise } from '@/types/exercises';
++import type { DiagnoseAnswer, GradeResult } from '@/types/grading';
++
++export function gradeDiagnose(exercise: DiagnoseExercise, answer: DiagnoseAnswer): GradeResult {
++  const correct = answer.selectedOptionId === exercise.correctOptionId;
++  return {
++    correct,
++    correctAnswer: exercise.correctOptionId,
++    explanation: exercise.explanation,
++    conceptUpdates: exercise.concepts.map((conceptId) => ({
++      conceptId,
++      delta: correct ? 10 : -5,
++    })),
++  };
++}
+diff --git a/src/domain/grading/index.ts b/src/domain/grading/index.ts
+index 7f10168..e48e60b 100644
+--- a/src/domain/grading/index.ts
++++ b/src/domain/grading/index.ts
+@@ -8,10 +8,13 @@ import { gradeMatch } from './gradeMatch';
+ import { gradeTriage } from './gradeTriage';
+ import { gradeComparison } from './gradeComparison';
+ import { gradeDecisionTree } from './gradeDecisionTree';
++import { gradeDiagnose } from './gradeDiagnose';
+ import { gradeSpotTheFlaw } from './gradeSpotTheFlaw';
+ 
+ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): GradeResult {
+   switch (exercise.type) {
++    case 'diagnose':
++      return gradeDiagnose(exercise, answer as Parameters<typeof gradeDiagnose>[1]);
+     case 'multiple_choice':
+       return gradeMultipleChoice(exercise, answer as Parameters<typeof gradeMultipleChoice>[1]);
+     case 'sort':
+@@ -36,6 +39,7 @@ export function gradeExercise(exercise: Exercise, answer: ExerciseAnswer): Grade
+ }
+ 
+ export {
++  gradeDiagnose,
+   gradeMultipleChoice,
+   gradeSort,
+   gradeSequence,
+diff --git a/src/types/exercises.ts b/src/types/exercises.ts
+index a77ce0f..19e63d7 100644
+--- a/src/types/exercises.ts
++++ b/src/types/exercises.ts
+@@ -12,6 +12,7 @@ export const EXERCISE_TYPES = [
+   'comparison',
+   'decision_tree',
+   'spot_the_flaw',
++  'diagnose',
+ ] as const;
+ 
+ export type ExerciseType = (typeof EXERCISE_TYPES)[number];
+@@ -114,6 +115,15 @@ export interface SpotTheFlawExercise extends ExerciseBase {
+   readonly correctReasonId: string;
+ }
+ 
++export interface DiagnoseExercise extends ExerciseBase {
++  readonly type: 'diagnose';
++  /** Flawed AI/LLM output or interaction to diagnose. */
++  readonly scenario: string;
++  /** Candidate root causes of the observed behavior. */
++  readonly options: readonly { readonly id: string; readonly text: string }[];
++  readonly correctOptionId: string;
++}
++
+ // --- Discriminated union ---
+ 
+ export type Exercise =
+@@ -124,4 +134,5 @@ export type Exercise =
+   | TriageExercise
+   | ComparisonExercise
+   | DecisionTreeExercise
+-  | SpotTheFlawExercise;
++  | SpotTheFlawExercise
++  | DiagnoseExercise;
+diff --git a/src/types/grading.ts b/src/types/grading.ts
+index 7570491..80f505c 100644
+--- a/src/types/grading.ts
++++ b/src/types/grading.ts
+@@ -61,6 +61,11 @@ export interface SpotTheFlawAnswer {
+   readonly selectedReasonId: string;
+ }
+ 
++export interface DiagnoseAnswer {
++  readonly type: 'diagnose';
++  readonly selectedOptionId: string;
++}
++
+ export type ExerciseAnswer =
+   | MultipleChoiceAnswer
+   | SortAnswer
+@@ -69,7 +74,8 @@ export type ExerciseAnswer =
+   | TriageAnswer
+   | ComparisonAnswer
+   | DecisionTreeAnswer
+-  | SpotTheFlawAnswer;
++  | SpotTheFlawAnswer
++  | DiagnoseAnswer;
+ 
+ /**
+  * Grading function signature. Each exercise type implements this.

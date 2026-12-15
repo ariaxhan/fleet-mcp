@@ -1,0 +1,28 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "__tests__/domain/grading/gradeDiagnose.test.ts",
+   "sha256": "dd4807cb5e83e9ff0ecf5acfcf2e71851b6c037f784c1f9a5f19a6c9124b9f2c",
+   "size": 2293
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "src/components/exercises/DiagnoseExercise.tsx",
+   "sha256": "f00fa20cc30a2e9a5baa8ef44600a51e27d0ddbcbcf51267f690682404fbcc14",
+   "size": 1220
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "src/domain/grading/gradeDiagnose.ts",
+   "sha256": "3bd91f8452da0abc839ad2bc8e6fe6f500376a5336633325092139d173186b5d",
+   "size": 530
+  }
+ ]
+}
