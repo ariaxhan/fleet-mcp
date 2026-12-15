@@ -1,6 +1,6 @@
 # Executable freeze-input readiness, issue #58
 
-Date: 2026-12-15 UTC. Status: NOT READY, NOT FROZEN.
+Date: 2026-12-15 UTC. Status: INPUTS READY (60 of 60 executable tasks), NOT FROZEN. Superseded earlier text below that says one manifest is ready describes the 2026-12-14 audit of the v1 pool; #59, #60 and #61 later recovered the amended pool.
 
 This receipt supplies integration work for #33 and records the remaining source
 recovery in [#59](https://github.com/ariaxhan/fleet-mcp/issues/59). It makes no
@@ -127,3 +127,12 @@ Wrangler stores. No shadow output was applied or graded.
 
 Scope throughout: personal-project corpus only. No excluded data, repos,
 issues, or MCP content were read, ingested, quoted, or served.
+
+
+## Amendment C reconciliation (final)
+
+Frame: `benchmark/tasks/pool-v2-amended.json` (seed 20261215, 10 pilot + 50 confirmatory). `readiness.py` now audits that frame: `60` of `60` tasks ready, missing `[]`, `bench_prereg_v1_exists` = `False`. Source head at receipt: `e2d96d8332c92d7514796fe8957bb59d5824ef9f`.
+
+Run IDs: one immutable mapping. Archive R001-R200 belong to the superseded v1 pool; they are retired (never run), keep their journal entries, and are never recycled (`run-dispositions.json`, `run-id-mapping.json`). The active schedule is R201-R360 (pilot 20, confirmatory 100, repeatability 40), appended to `ledger.md` by `extend_ledger.py` and to the archive journal by `scripts/archive/seed_ledger.py` (journal now 360 rows, first 200 byte for byte unchanged). Arm order, repeat selection (`20261215|repeat-floor30`, ten tasks from confirmatory ranks 1-30) and block shuffles are seeded; `freeze_plan.py --check` reproduces plan and mapping. Plan sha256 `32d603d77ab7e12a259c7fb5ecd4d5decf28634147eb61f9502b2e8fa6cf07e7`.
+
+Commands run this attempt: `python3.12 benchmark/tasks/preflight_recovered.py /Users/slowember/VaultsInternal/CodingVault` (ready, 60 of 60 qualified), `python3.12 benchmark/harness/freeze_plan.py --check`, `node benchmark/harness/isolated_store_proof.mjs`, `node benchmark/harness/task_surface_proof.mjs`, `python3.12 tests/bench_*_test.py`, `benchmark/tasks/test_*.py`. All passed. No agent arm, pilot or freeze ran; #33 owns bench-prereg-v1.

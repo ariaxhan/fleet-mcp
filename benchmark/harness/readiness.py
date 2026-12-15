@@ -17,14 +17,17 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def receipt():
+    # Amendment C: the frame is the 60 drawn tasks of pool-v2-amended.json (fleet-mcp#61), audited with
+    # the same preflight.audit used by preflight_recovered.py, with no live source store required here.
     spec = importlib.util.spec_from_file_location('task_preflight', ROOT / 'benchmark/tasks/preflight.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    tasks = module.audit(root=ROOT)
+    pool = json.loads((ROOT / 'benchmark/tasks/pool-v2-amended.json').read_text())['tasks']
+    tasks = module.audit(root=ROOT, tasks=[dict(t) for t in pool])
     paths = set()
     for pattern in ('benchmark/harness/*.py', 'benchmark/harness/*.mjs',
                     'benchmark/harness/*.json', 'benchmark/harness/*methods.md',
-                    'benchmark/tasks/*.json', 'benchmark/tasks/manifests/*.json',
+                    'benchmark/tasks/*.json', 'benchmark/tasks/oracle-receipts/*.json', 'benchmark/tasks/recovery-specs/*.json', 'benchmark/tasks/manifests/*.json',
                     'benchmark/tasks/verifiers/*.py', 'benchmark/fixtures/**/*',
                     'benchmark/data/plan.json', 'benchmark/data/run-id-mapping.json',
                     'benchmark/data/run-dispositions.json', 'benchmark/data/ledger.md',

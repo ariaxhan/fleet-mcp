@@ -1,8 +1,128 @@
 {
   "schema": "fleet-mcp/expected-run-dispositions/v1",
   "effective": "pre-freeze, before any agent arm",
-  "policy": "Inactive legacy repeat slots are not scheduled and are not missing observations or data loss. Keep their original expected-run journal entries and IDs. Active confirmatory base pairs beyond selected N are not-selected-by-pilot-N; active repeats always lie in ranks1-30. Archive completeness must reconcile the frozen active schedule and these dispositions, retaining all original rows.",
+  "policy": "Inactive legacy repeat slots are not scheduled and are not missing observations or data loss. Keep their original expected-run journal entries and IDs. Active confirmatory base pairs beyond selected N are not-selected-by-pilot-N; active repeats always lie in ranks1-30. Archive completeness must reconcile the frozen active schedule and these dispositions, retaining all original rows. Amendment C (fleet-mcp#58, before any arm): all of R001-R200 are retired because they bind to the superseded v1 pool; active schedule is R201-R360 over pool-v2-amended.json. Retired rows keep their journal entries and IDs, are never recycled, and are not missing observations.",
   "inactive": [
+    {
+      "run_id": "R001",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R002",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R003",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R004",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R005",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R006",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R007",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R008",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R009",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R010",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R011",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R012",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R013",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R014",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R015",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R016",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R017",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R018",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R019",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R020",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R021",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R022",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R023",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R024",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
     {
       "run_id": "R025",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
@@ -22,6 +142,66 @@
       "run_id": "R028",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R029",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R030",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R031",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R032",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R033",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R034",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R035",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R036",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R037",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R038",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R039",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R040",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
     },
     {
       "run_id": "R041",
@@ -44,6 +224,116 @@
       "status": "never-run-inactive-prereg-input"
     },
     {
+      "run_id": "R045",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R046",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R047",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R048",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R049",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R050",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R051",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R052",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R053",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R054",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R055",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R056",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R057",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R058",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R059",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R060",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R061",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R062",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R063",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R064",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R065",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R066",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
       "run_id": "R067",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
@@ -62,6 +352,46 @@
       "run_id": "R070",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R071",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R072",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R073",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R074",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R075",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R076",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R077",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R078",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
     },
     {
       "run_id": "R079",
@@ -84,6 +414,76 @@
       "status": "never-run-inactive-prereg-input"
     },
     {
+      "run_id": "R083",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R084",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R085",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R086",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R087",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R088",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R089",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R090",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R091",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R092",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R093",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R094",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R095",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R096",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
       "run_id": "R097",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
@@ -102,6 +502,16 @@
       "run_id": "R100",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R101",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R102",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
     },
     {
       "run_id": "R103",
@@ -124,6 +534,36 @@
       "status": "never-run-inactive-prereg-input"
     },
     {
+      "run_id": "R107",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R108",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R109",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R110",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R111",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R112",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
       "run_id": "R113",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
@@ -142,6 +582,46 @@
       "run_id": "R116",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R117",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R118",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R119",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R120",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R121",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R122",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R123",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R124",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
     },
     {
       "run_id": "R125",
@@ -164,6 +644,76 @@
       "status": "never-run-inactive-prereg-input"
     },
     {
+      "run_id": "R129",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R130",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R131",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R132",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R133",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R134",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R135",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R136",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R137",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R138",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R139",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R140",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R141",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R142",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
       "run_id": "R143",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
@@ -184,6 +734,56 @@
       "status": "never-run-inactive-prereg-input"
     },
     {
+      "run_id": "R147",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R148",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R149",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R150",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R151",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R152",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R153",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R154",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R155",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R156",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
       "run_id": "R157",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
@@ -202,6 +802,206 @@
       "run_id": "R160",
       "reason": "replaced by seeded repeat selection from ranks1-30 before freeze",
       "status": "never-run-inactive-prereg-input"
+    },
+    {
+      "run_id": "R161",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R162",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R163",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R164",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R165",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R166",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R167",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R168",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R169",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R170",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R171",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R172",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R173",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R174",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R175",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R176",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R177",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R178",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R179",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R180",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R181",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R182",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R183",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R184",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R185",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R186",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R187",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R188",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R189",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R190",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R191",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R192",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R193",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R194",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R195",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R196",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R197",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R198",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R199",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
+    },
+    {
+      "run_id": "R200",
+      "reason": "superseded by amendment C amended pool before freeze",
+      "status": "never-run-retired-superseded"
     }
   ]
 }
