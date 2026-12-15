@@ -1,0 +1,14 @@
+diff --git a/public/v/assets/booth-v.js b/public/v/assets/booth-v.js
+index e2d3c2a..cf5a21c 100644
+--- a/public/v/assets/booth-v.js
++++ b/public/v/assets/booth-v.js
+@@ -240,6 +240,9 @@
+       limiter.attack.value = 0.003;
+       limiter.release.value = 0.25;
+       const dest = ctx.createMediaStreamDestination();
++      // Record mono so playback sends the mic to both speakers.
++      dest.channelCount = 1;
++      dest.channelCountMode = 'explicit';
+       source.connect(gain); gain.connect(limiter); limiter.connect(dest);
+       Session.audioBoost = { source, gain, limiter, dest };
+       Session.recordStream = new MediaStream([
