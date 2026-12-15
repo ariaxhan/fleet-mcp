@@ -7,3 +7,7 @@ Handling: attempt-1 directories are preserved unmodified as interruption evidenc
 ## Addendum: missing node_modules (2026-12-15 UTC)
 
 Root cause of every prelaunch "cache reset failed" record (R222, R224, R229, R231 attempts 1 and 2): this attempt's checkout had no node_modules, so isolated_store.mjs could not spawn wrangler (ENOENT). It affected only with-arm runs, which need the local Worker. No agent launched and no outcome was observed in any of them. `npm ci` fixed it. The affected runs are preserved as prelaunch-failure attempts and rerun as the next attempt number, the same class as R203 attempt-1 (fault before agent launch). Because of the retry, these pairs ran later than their planned block position; the primary analysis is unchanged and a sensitivity analysis excluding retried and reordered pairs is reported beside it.
+
+## Addendum: relative --work path, R225 attempt-1 (2026-12-15 UTC)
+
+R225 attempt-1 failed before any agent launch: `--work` was left at its relative default, so `git worktree add` (run with cwd in the task repo) created the worktree inside the task repo instead of the checkout and the fixture overlay step raised "fixture and worktree roots must exist". No outcome was observed. The stray worktree in the task repo was removed. attempt-1 is preserved as prelaunch-failure evidence; R225 was rerun as attempt 2 with an absolute `--work`. Same class as R203 attempt-1; the sensitivity analysis excluding retried pairs covers it.

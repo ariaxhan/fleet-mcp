@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T08:48:36.303000+00:00",
+ "correct": false,
+ "duration_s": 0.057830333011224866,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R225",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 114,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "d171249473399576ce155dc354289d5fd2386a34fb80e670c030343bd046347f",
+ "stdout_tail": "FAIL\n - venues: needs an explicit registration/setup fee amount\n - quick wins: needs at least three feature ideas\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_58.py"
+ ]
+}
