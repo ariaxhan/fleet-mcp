@@ -16,7 +16,17 @@
     "new_rows": "tasks in the original personal repo allowlist, not in the original 166 candidates, whose latest attempt with outcome=done ended after 2026-12-13T03:09:37Z (epoch 1797131377) and at or before the cutoff",
     "cutoff_utc": "2026-12-15T00:00:00Z",
     "cutoff_epoch": 1797292800,
-    "repo_allowlist_unchanged": ["ariaxhan/Vaults", "ariaxhan/kernel-claude", "ariaxhan/llm-bench", "ariaxhan/model-familiarity-engine", "ariaxhan/modelmind", "ariaxhan/nexus-office", "ariaxhan/oss-contrib", "ariaxhan/our4cuts", "ariaxhan/paper-rooms"],
+    "repo_allowlist_unchanged": [
+      "ariaxhan/Vaults",
+      "ariaxhan/kernel-claude",
+      "ariaxhan/llm-bench",
+      "ariaxhan/model-familiarity-engine",
+      "ariaxhan/modelmind",
+      "ariaxhan/nexus-office",
+      "ariaxhan/oss-contrib",
+      "ariaxhan/our4cuts",
+      "ariaxhan/paper-rooms"
+    ],
     "not_added": "ariaxhan/runner-sdk (single task, not in the original allowlist; allowlist kept unchanged so the rule has no discretionary repo choice)",
     "original_eligibility_applied_unchanged_to_new_rows": "no TBS pattern in title or brief, ledger outcome note records a commit, brief retrievable and non-empty",
     "treatment_building_exclusion": "exclude any row, original or new, whose brief builds or modifies the treatment (fleet-mcp, agentdb, recall store, Fleet MCP server) even when it lives in another personal repo"
@@ -40,5 +50,14 @@
     "rule": "after #59 recovers executable inputs and independent oracles for the reviewed safe set, draw 60 without replacement from the recovered safe set by the stratified rule of benchmark/pool/draw.py with this seed; no outcome-based substitution; never split one task into several identities",
     "this_issue_does_not_draw": true
   },
-  "estimand_disclosure": "The target population changes from completed personal-project tasks as of 2026-12-13 to completed, live-effect-free, non-treatment personal-project tasks as of 2026-12-15. The estimate generalizes to code and document tasks in checkout-only form, not to live account, device, storage, deployment or runner-operations work. Strata are recomputed by the unchanged waste-class patterns and are disclosed in the inventory."
+  "estimand_disclosure": "The target population changes from completed personal-project tasks as of 2026-12-13 to completed, live-effect-free, non-treatment personal-project tasks as of 2026-12-15. The estimate generalizes to code and document tasks in checkout-only form, not to live account, device, storage, deployment or runner-operations work. Strata are recomputed by the unchanged waste-class patterns and are disclosed in the inventory.",
+  "frame_expansion_b": {
+    "added": "2026-12-15, before any source-B row was collected; ledger source A had already been collected and found to yield 18 new rows, 15 unsafe and 3 treatment-building by the mechanical rule (disclosed, no row from it was selected)",
+    "kind": "second dated objective expansion: closed GitHub issues of the unchanged personal repo allowlist",
+    "source": "GitHub issues API (issues only, pull requests excluded) for each allowlist repo, state closed, state_reason completed, closed_at at or before cutoff_utc",
+    "reference_commit": "the newest commit in the canonical local checkout (all refs) whose message matches (close[sd]?|fix(e[sd])?|resolve[sd]?) #N or contains #N as a whole token and whose author date is at or after the issue created_at; a row without one is excluded as unrecoverable",
+    "dedup": "a source-B row whose ref is already an original candidate or source-A row is not duplicated; one issue is one identity",
+    "brief": "the issue body byte for byte, as in the original frame; empty body excluded",
+    "same_filters": "TBS pattern in title or brief excluded, fleet-mcp repo excluded, treatment_building and safety rule v2 applied identically"
+  }
 }
