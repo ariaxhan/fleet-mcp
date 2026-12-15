@@ -1,0 +1,146 @@
+diff --git a/public/assets/result.js b/public/assets/result.js
+index a860327..8374d34 100644
+--- a/public/assets/result.js
++++ b/public/assets/result.js
+@@ -39,6 +39,10 @@ const SHARE_HTML = `<div id="share-content" hidden>
+       <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v12H3zM3 19h18M8 9h3v4H8zM14 9h3v4h-3z"/></svg>
+       <span data-i18n="result.board">see board</span>
+     </a>
++    <button id="btn-instagram" class="share-btn share-btn--ig" type="button">
++      <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
++      <span data-i18n="result.instagram">save &amp; open Instagram</span>
++    </button>
+     <button id="btn-share" class="share-btn share-btn--share" type="button">
+       <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+       <span data-i18n="result.share">share</span>
+@@ -171,18 +175,57 @@ function triggerDownload(url, filename) {
+ // Video → camera roll. Must run inside the click handler (user gesture) or iOS
+ // rejects the share. Desktop / unsupported → download fallback.
+ async function saveToCameraRoll(url, filename, type, label) {
+-  if (!url) { toast('not ready yet'); return; }
++  if (!url) { toast('not ready yet'); return false; }
+   try {
+     const file = await urlToFile(url, filename, type);
+     if (navigator.canShare && navigator.canShare({ files: [file] })) {
+       await navigator.share({ files: [file] });
+-      return;
++      return true;
+     }
+   } catch (err) {
+-    if (err && err.name === 'AbortError') return; // user cancelled — don't double-save
++    if (err && err.name === 'AbortError') return false; // user cancelled — don't double-save
+   }
+   triggerDownload(url, filename);
+   toast(IS_MOBILE ? `${label} saved` : 'downloaded');
++  return true;
++}
++
++// Web Share cannot confirm that the guest chose Save Image. After saving,
++// they pick the strip from Instagram's gallery; no web photo composer exists.
++function openInstagram() {
++  const fallback = 'https://www.instagram.com';
++  if (IS_ANDROID) {
++    window.location.href = `intent://story-camera#Intent;package=com.instagram.android;scheme=instagram;S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
++  } else if (IS_IOS) {
++    const cancelFallback = () => {
++      clearTimeout(timer);
++      window.removeEventListener('pagehide', cancelFallback);
++    };
++    const timer = setTimeout(() => {
++      window.removeEventListener('pagehide', cancelFallback);
++      window.location.href = fallback;
++    }, 1500);
++    window.addEventListener('pagehide', cancelFallback, { once: true });
++    window.location.href = 'instagram://story-camera';
++  }
++}
++
++async function shareToInstagram(state, button) {
++  if (button.disabled) return;
++  button.disabled = true;
++  // Reserve the desktop tab during the click so the async save doesn't cause
++  // the browser's popup blocker to reject it. Remove access to the opener.
++  const tab = !IS_MOBILE ? window.open('about:blank', '_blank') : null;
++  if (tab) tab.opener = null;
++  try {
++    const saved = await saveToCameraRoll(state.stripUrl,
++      `our4cuts-${state.id}.jpg`, 'image/jpeg', 'photo');
++    if (!saved) { tab?.close(); return; }
++    if (IS_MOBILE) openInstagram();
++    else if (tab) tab.location.href = 'https://www.instagram.com';
++  } finally {
++    button.disabled = false;
++  }
+ }
+ 
+ async function nativeShare(state) {
+@@ -317,6 +360,8 @@ async function init() {
+     saveToCameraRoll(state.videoUrl, `our4cuts-${id}.${ext}`, type, 'video');
+   });
+ 
++  $('#btn-instagram')?.addEventListener('click', (event) => shareToInstagram(state, event.currentTarget));
++
+   $('#btn-share')?.addEventListener('click', () => nativeShare(state));
+   $('#btn-copy')?.addEventListener('click', () => copyLink(state));
+ 
+diff --git a/public/result.html b/public/result.html
+index 65d81d8..7524afb 100644
+--- a/public/result.html
++++ b/public/result.html
+@@ -22,6 +22,6 @@
+ </main>
+ 
+ <script src="/vendor/qrcode.js" defer></script>
+-<script src="/assets/result.js?v=16" defer></script>
++<script src="/assets/result.js?v=17" defer></script>
+ </body>
+ </html>
+diff --git a/public/v/_shell.html b/public/v/_shell.html
+index b3da6c8..7518fd8 100644
+--- a/public/v/_shell.html
++++ b/public/v/_shell.html
+@@ -246,7 +246,7 @@
+ <script src="/v/assets/consent.js?v=1" defer></script>
+ <!-- Share surface logic — drives #screen-result in-place. Must load before
+      booth-v.js, which calls window.our4cutsResult.init() after upload. -->
+-<script src="/assets/result.js?v=16" defer></script>
++<script src="/assets/result.js?v=17" defer></script>
+ <script src="/v/assets/booth-v.js?v=8" defer></script>
+ </body>
+ </html>
+diff --git a/public/v/i18n/en.json b/public/v/i18n/en.json
+index c45901c..747aa5f 100644
+--- a/public/v/i18n/en.json
++++ b/public/v/i18n/en.json
+@@ -65,6 +65,7 @@
+   "result.dl_strip": "Save photo",
+   "result.save_photo": "save photo",
+   "result.save_video": "save video",
++  "result.instagram": "save & open Instagram",
+   "result.share": "share",
+   "result.copy": "copy link",
+   "result.board": "see board",
+diff --git a/public/v/i18n/es.json b/public/v/i18n/es.json
+index 55859be..afc3c23 100644
+--- a/public/v/i18n/es.json
++++ b/public/v/i18n/es.json
+@@ -65,6 +65,7 @@
+   "result.dl_strip": "Guardar foto",
+   "result.save_photo": "guardar foto",
+   "result.save_video": "guardar video",
++  "result.instagram": "guardar y abrir Instagram",
+   "result.share": "compartir",
+   "result.copy": "copiar enlace",
+   "result.board": "ver galería",
+diff --git a/public/v/i18n/ko.json b/public/v/i18n/ko.json
+index 9b86ecc..24a80ea 100644
+--- a/public/v/i18n/ko.json
++++ b/public/v/i18n/ko.json
+@@ -65,6 +65,7 @@
+   "result.dl_strip": "사진 저장",
+   "result.save_photo": "사진 저장",
+   "result.save_video": "동영상 저장",
++  "result.instagram": "저장 후 Instagram 열기",
+   "result.share": "공유",
+   "result.copy": "링크 복사",
+   "result.board": "보드 보기",

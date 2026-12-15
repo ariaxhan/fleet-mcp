@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T06:15:20.141556+00:00",
+ "correct": false,
+ "duration_s": 0.11130212497664616,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R215",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 75,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "99694145a4cfddcc620f8771677bf2c059cca75aa22a2624e0325f4118c631bb",
+ "stdout_tail": "FAIL\nno web fallback (iOS timer) and desktop new-tab open of instagram.com\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_51.py"
+ ]
+}
