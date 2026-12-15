@@ -1,0 +1,7 @@
+FAILURES:
+ - private: result-screen board href still set: 'ERR ReferenceError: hasPublicBoard is not defined'
+ - private: QR board slug still set: 'ERR ReferenceError: hasPublicBoard is not defined'
+ - venue: result-screen board href still set: 'ERR ReferenceError: hasPublicBoard is not defined'
+ - venue: QR board slug still set: 'ERR ReferenceError: hasPublicBoard is not defined'
+ - public event lost its board href: 'ERR ReferenceError: hasPublicBoard is not defined'
+ - public event lost its QR board slug: 'ERR ReferenceError: hasPublicBoard is not defined'
