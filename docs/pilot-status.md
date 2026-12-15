@@ -1,25 +1,84 @@
-# Pilot capture complete, N planning in progress
+# Pilot complete, confirmatory N frozen
 
-All 20 expected pilot assignments R201 through R220 have terminal records.
-The frozen scheduling sequence was resumed at R204, preserving R203 attempt-2.
-Execution receipts: `benchmark/verification/pilot/completed-runs.jsonl`.
-Raw capture, verdicts and outcome artifacts are under `benchmark/data/runs/`
-and `benchmark/data/verdicts/`. Each finished assignment was checkpointed before
-the next one launched. No confirmatory or repeatability arm was launched.
+Dated registration: `benchmark/verification/registration/pilot-n-2026-12-15.json`.
+Independent timestamp and verification: adjacent `pilot-n-2026-12-15.msg.txt`,
+`.tsq` and `.tsr`. Numeric N is fixed before any confirmatory outcome.
+This is a pilot planning record, not a claim of experimental effectiveness.
 
-Pilot-only variance and provenance are in `benchmark/analysis/pilot/variance.json`.
-The actual full registered power computation is running with durable per-N
-checkpoints outside the throwaway checkout. No numeric N is claimed or frozen
-until that command exits, independent verification passes and its receipt is
-committed. Pilot data is never pooled with confirmatory data.
+## Acceptance
 
-R203 remains flagged for discarded server logs and unverified v1 isolation,
-as registered in amendment v2. Its outcome is preserved and never replaced.
-The larger raw SD from all ten pairs and the R203-excluded sensitivity is
-passed to the original ten-pair power rule. The dated interpretation and
-independent implementation review are in `benchmark/verification/pilot/`.
+- All 20 expected pilot assignments R201-R220 have terminal records, reconciled
+  in `benchmark/verification/pilot/completed-runs.jsonl` and the expected ledger.
+  R203 attempt-2 is preserved as a postlaunch outcome with server-log data loss
+  and unverified v1 isolation explicitly recorded. It is never silently replaced.
+- Harness isolation and capture repairs are in amendment v2 and issue #62.
+  The minimal-terminal scorer defect is fixed by #64; rescoring all actual pilot
+  records is exactly equivalent before and after that repair. Independent review
+  and the complete passing test logs are in `benchmark/verification/pilot/`.
+- Paired SD estimates below come from `benchmark/analysis/pilot/variance.json`.
+  Raw input hashes and both original and refreshed scorer provenance are retained.
+- Confirmatory N is **50 tasks, two arms per task**, frozen by
+  the dated registration above. Uncapped first passing N: **73**.
+  Planning status: **UNPROVEN**. This status is not a claim about
+  the observed effect or correctness non-inferiority.
+- Pilot data remains under `benchmark/analysis/pilot/`, never pooled with
+  confirmatory data. No confirmatory or repeatability outcome was launched or
+  observed before registration.
 
-The historical checkpoints below are retained as provenance, not current waits.
+## Paired-difference SDs
+
+| Metric and scale | All ten pairs | Excluding the R203 pair |
+|---|---:|---:|
+| Primary total tokens, log(with/without) | 0.4036146458592128 | 0.41411422121445185 |
+| Wall time, log(with/without) | 0.23951966117002865 | 0.25329481738406073 |
+| Binary correctness, with minus without | 0.4216370213557839 | 0.44095855184409843 |
+
+These measured values cite `benchmark/analysis/pilot/variance.json`, with
+independent reconstruction in
+`benchmark/verification/pilot/resumed-independent-review.json`.
+The registered amendment uses the larger raw token SD,
+0.41411422121445185, and original ten-pair degrees of freedom (9).
+Its one-sided 95% upper SD limit is 0.6812997122641681.
+The nine-pair, eight-degree sensitivity is separately recorded, not substituted.
+
+## Power and freeze
+
+`benchmark/analysis/pilot/power.json` contains the full registered grid:
+every integer N from 30 through 100, all three distribution scenarios,
+1,000 synthetic samples per cell and 10,000 bootstrap resamples per sample,
+seed 20261123. Those counts and the 80% target, two-sided alpha 0.05,
+true ratio 0.80, floor 30 and cap 50 are preregistered design decisions.
+Normal BCa improvement power at the cap is 0.638;
+maximum Monte Carlo SE per cell is 0.015811388300841896.
+The joint interval-plus-point decision is reported separately in that output.
+No seed or simulation setting was rerun to cross a boundary.
+
+Independent full-grid and selection checks:
+`benchmark/verification/pilot/independent-n-freeze.json`.
+The timestamp token proves the registration existed by its external timestamp.
+Original `bench-prereg-v1` and amendment v2 bytes remain unchanged.
+No effectiveness result is published here. Confirmatory claims require the
+registered experiment and independent verification under G3.
+
+## Harness and execution findings
+
+| Finding | Repair and retained evidence |
+|---|---|
+| R203 v1 attempted unrelated startup and discarded server logs | #62, dated amendment v2, effective-surface prelaunch proof, all original evidence retained and data loss declared |
+| Untracked outcomes and verifier exceptions could escape capture | #62, complete outcome and terminal capture plus regression tests |
+| Minimal terminal records were not explicitly unscorable | #64, explicit data-loss handling; actual pilot scorer equivalence independently verified |
+| Runner timeout removed the planner cwd and stdout consumer | Durable per-N checkpoints reused with unchanged input key; resumed stdout and final output use persistent archive paths; orphan recovery receipt retained |
+| Main scorer changed after initial variance provenance | Original receipts preserved; refreshed provenance independently checked with identical numerical inputs |
+
+Full pilot archive audit: `benchmark/verification/pilot/archive-final.json`.
+Live checks of all destinations this attempt:
+`benchmark/verification/pilot/resumed-independent-review.json`.
+Final analysis and registration archive checks:
+`benchmark/verification/pilot/final-analysis-archive.json`.
+The R203 data-loss incident remains visible despite successful archive copies.
+
+Historical readiness and resume records follow. They are provenance, not current
+waits or descriptions of the completed pilot.
 
 # Pilot resume audit, issue #34
 

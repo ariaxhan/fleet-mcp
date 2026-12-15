@@ -21,3 +21,22 @@ Annotated tag `bench-prereg-v2` points to commit f760eced45e66c9bcacd94003063fa1
 - `git ls-remote --tags origin 'bench-prereg*'` after the push: `bench-prereg-v1` tag b7fe4ba6e670f3304e923841c9ff826fa20a7cd2, peeled de040a1938d1040a07aa15f66ce880d89375721f (unchanged); `bench-prereg-v2` tag e9b8bd9deda746ee73be3919bda4a134c95d06fa, peeled f760eced45e66c9bcacd94003063fa1d1bfa036b.
 - Token re-verified against `bench-prereg-v2.msg.txt` with OpenSSL 4.1.0 (Homebrew): `Verification: OK`. The `.tsr`, `.tsq` and amendment files are unchanged.
 - No arm ran.
+
+## Numeric post-pilot registration, 2026-12-15 UTC
+
+`pilot-n-2026-12-15.json` freezes confirmatory N at 50 tasks, two arms each,
+under the v1 rule and amendment v2. The first passing uncapped N is 73.
+At the cap, simulated normal BCa improvement power is 0.638, below the
+preregistered 0.80 target. The target-sized-effect power claim is UNPROVEN.
+These values cite `benchmark/analysis/pilot/power.json`; independent checks
+are in `benchmark/verification/pilot/independent-n-freeze.json`.
+
+- RFC 3161 request and token: `pilot-n-2026-12-15.tsq` and `.tsr`.
+- Timestamp message: `pilot-n-2026-12-15.msg.txt`, binding the numeric receipt,
+  full-grid output and all 71 checkpoint records by SHA-256.
+- FreeTSA granted the timestamp at 2026-12-15T08:17:56.835Z, accuracy 500 ms.
+  OpenSSL verifies it successfully against the committed CA and TSA certificates.
+- Reproduce verification from this directory:
+  `openssl ts -verify -data pilot-n-2026-12-15.msg.txt -in pilot-n-2026-12-15.tsr -CAfile freetsa-cacert.pem -untrusted freetsa-tsa.crt`.
+- No confirmatory outcome existed at registration. Pilot data stays separate.
+  This registration is a planning artifact, not an effectiveness result.

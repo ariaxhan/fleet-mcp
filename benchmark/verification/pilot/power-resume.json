@@ -14,5 +14,12 @@
   },
   "prior_orphan_stopped_before_resume": true,
   "benchmark_arms_launched": 0,
-  "resume_rule": "Same registered grid, seed, trials, bootstrap count and actual pilot input; output path changed only."
+  "resume_rule": "Same registered grid, seed, trials, bootstrap count and actual pilot input; output path changed only.",
+  "status": "completed",
+  "exit_code": 0,
+  "completed_cells": 71,
+  "completed_rows": 213,
+  "finished_at": "2026-12-15T08:18:32.497123+00:00",
+  "output_sha256": "7c962484596d7297be2411d8964eea1076d6ba8e1f0def911a7dd192430b0cf5",
+  "stdout_sha256": "d52355eced918875ff7fb7775bcabb2b4c4d322c1a89348d70fde607504ff68a"
 }

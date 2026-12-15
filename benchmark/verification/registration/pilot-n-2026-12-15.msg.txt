@@ -1,0 +1,9 @@
+Fleet MCP dated post-pilot confirmatory N registration, 2026-12-15 UTC
+Selected confirmatory N: 50 tasks, two arms each.
+Uncapped first passing N: 73. Target-sized-effect power claim: UNPROVEN.
+Rule: frozen v1 protocol plus amendment v2, 80% power, two-sided alpha 0.05, upper pilot SD confidence limit, floor30 cap50.
+No confirmatory outcome observed. Pilot data never pooled.
+Source implementation commit: 1dbfd073db2086024f832948f3876bea2d415832
+cf1150191892543efe43d17c1ed0ad6e238a0a1b17c532a0f015323d6d688baa  benchmark/verification/registration/pilot-n-2026-12-15.json
+7c962484596d7297be2411d8964eea1076d6ba8e1f0def911a7dd192430b0cf5  benchmark/analysis/pilot/power.json
+1f9293ae67ce47c7f74fd7b2981f229e03a6364472cefe15f3f3333b53d77649  benchmark/analysis/pilot/power-checkpoints.json
