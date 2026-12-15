@@ -1,0 +1,17 @@
+{
+ "corpus_sha256": "bc70185174dbcf38965604a1d0d7c13a06844b792075e23cc6d44a1f17aa0fa8",
+ "resources": [
+  {
+   "body": {
+    "change_feed_seq": 1,
+    "content_hash": "f2a92798a1aa51229d1ecc8ea4615fe626489c9e72173258f30cef1eb562d01e",
+    "correlation_id": "36c3cccd-94f4-479f-a2f6-09ba806aee18",
+    "name": "ariaxhan/fleet-mcp/benchmark/fixtures/ariaxhan_our4cuts-283/corpus/brief.md",
+    "version": 1
+   },
+   "path": "benchmark/fixtures/ariaxhan_our4cuts-283/corpus/brief.md",
+   "status": 201
+  }
+ ],
+ "source_commit": "638bf6cb3140db404602b51b864c46bb6d3fbd0f"
+}
