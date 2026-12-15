@@ -1,0 +1,18 @@
+{
+ "ignored_count": 11,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "_meta/.breakers/auto-approve-safe.fails",
+  "_meta/agentdb/agent.db",
+  "orchestration/router/__pycache__/kernel_router.cpython-314.pyc",
+  "orchestration/router/__pycache__/skill_signals.cpython-314.pyc",
+  "scripts/__pycache__/adjudicate.cpython-314.pyc",
+  "scripts/__pycache__/generate-adapters.cpython-314.pyc",
+  "scripts/__pycache__/governance-sync.cpython-314.pyc",
+  "tests/__pycache__/test_claude_dispatch.cpython-314.pyc",
+  "tests/__pycache__/test_contract_scope.cpython-314.pyc",
+  "tests/__pycache__/test_error_loop.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_adapters.cpython-314.pyc"
+ ],
+ "untracked": []
+}
