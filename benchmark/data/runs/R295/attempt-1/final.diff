@@ -1,0 +1,36 @@
+diff --git a/.claude/CLAUDE.md b/.claude/CLAUDE.md
+index 07fd57c..811c08e 100644
+--- a/.claude/CLAUDE.md
++++ b/.claude/CLAUDE.md
+@@ -1,5 +1,31 @@
+ # our4cuts — project rules (inherits KERNEL → NEXUS → ARIA)
+ 
++## compression — mandatory
++
++minimum text. zero meaningful loss.
++
++* default: bullets + fragments.
++* prose only when structure would lose meaning.
++* delete anything removable.
++* merge anything redundant.
++* shorten anything compressible.
++* never narrate work; report results, evidence, blockers, decisions.
++* preserve correctness, clarity, decisions, evidence, uncertainty, action.
++* length follows information. never pad; never omit.
++* between tool calls: silence by default. no preamble, no plan, no progress report.
++* one line only if it states a finding that changes what happens next. never intent.
++
++before emitting:
++
++1. convert prose → bullets/fragments wherever lossless.
++2. delete every removable word, sentence, bullet, section, preamble, recap, transition, or explanation.
++3. repeat until further compression would lose meaning.
++
++do not emit while removable text remains.
++
++verbosity is a defect.
++omission is also a defect.
++
+ The repo has **two completely separate apps**. Confusing them is the most common cause of architectural drift.
+ 
+ > **Issues & PRs:** https://github.com/ariaxhan/our4cuts/issues — workflow in `.github/CONTRIBUTING.md`. PRs must `Closes #N`. Never mirror issue state into `_meta/` markdown. Architecture: `_meta/reference/venue-vs-event.md`. History: `_meta/archive/`.
