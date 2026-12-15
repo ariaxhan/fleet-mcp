@@ -1,0 +1,191 @@
+diff --git a/docs/brief-surface-expansion.md b/docs/brief-surface-expansion.md
+new file mode 100644
+index 00000000..24bc3faa
+--- /dev/null
++++ b/docs/brief-surface-expansion.md
+@@ -0,0 +1,8 @@
++# Bounded brief surface expansion
++
++- Trigger: dispatching nexus-office#618 with `_meta/services` included a TTS virtualenv; prompt rendering exceeded 1.8 MB.
++- Generator v3 prunes `.venv`, `venv`, `node_modules`, `__pycache__`, `.git`, `dist`, and `build` at every directory depth, for directory and glob roots. Excluded roots refuse as unmatched; ordinary file and creation-target roots remain supported.
++- Derived scope: maximum 500 unique paths and 32 KiB of UTF-8 path text, counting two separator bytes per path. Exceeding either limit refuses with rc 2 before writing output; narrow the roots. Overlapping roots count each path once.
++- `derived_from.surface_excludes` and `derived_from.surface_limits` record the policy under the generator hash.
++- Validation: all 27 `tests/test_brief_record.py` tests pass, including CLI generation over dependency trees, bounded rendering, path-count/byte refusals with no output file, and overlapping roots at the path limit.
++- Full `npm test` stopped in `tests/crash_tower/test_crash_v0.py`: only 18 faults injected against a minimum of 30. Later suites were not reached.
+diff --git a/scripts/brief_record.py b/scripts/brief_record.py
+index 6d5e0693..3874258d 100644
+--- a/scripts/brief_record.py
++++ b/scripts/brief_record.py
+@@ -21,7 +21,11 @@ import sys
+ 
+ SCHEMA_ID = 'nexus.brief/v1'
+ GENERATOR_ID = 'scripts/brief_record.py'
+-GENERATOR_VERSION = '2'
++GENERATOR_VERSION = '3'
++SURFACE_EXCLUDES = ('.venv', 'venv', 'node_modules', '__pycache__', '.git', 'dist', 'build')
++# Keep the rendered CLAIMED SCOPE useful to a lane, including long-path trees.
++SURFACE_MAX_PATHS = 500
++SURFACE_MAX_BYTES = 32 * 1024
+ HASH_PLACEHOLDER = 'receipt-computed'
+ PROSE_FIELD = 'task'
+ SHORT = 400        # every string except the one prose field and verbatim evidence stays short
+@@ -309,29 +313,64 @@ def validate_intake(rec):
+     return errors
+ 
+ 
++def _surface_glob(base, parts):
++    """Glob by component so excluded trees are pruned before traversal."""
++    if not parts:
++        if base.is_file():
++            yield base
++        return
++    part, *rest = parts
++    if part == '**':
++        yield from _surface_glob(base, rest)
++        children = base.iterdir()
++    else:
++        children = base.glob(part)
++    for child in children:
++        if child.name in SURFACE_EXCLUDES:
++            continue
++        if part == '**':
++            if child.is_dir() and not child.is_symlink():
++                yield from _surface_glob(child, parts)
++            elif not rest and child.is_file():
++                yield child
++        elif not rest or (child.is_dir() and not child.is_symlink()):
++            yield from _surface_glob(child, rest)
++
++
+ def expand_surface(base, roots):
+     """Derive allowed paths from declared change-surface roots against the repo tree.
+     A file root stands for itself (it may be a creation target). A directory or glob
+     root must match at least one existing path, else generation refuses (#609 S2)."""
+     base = Path(base)
+-    derived, missing = [], []
++    derived, missing, size = set(), [], 0
+     for root in roots:
++        parts = Path(root).parts
++        if any(part in SURFACE_EXCLUDES for part in parts):
++            missing.append(root)
++            continue
+         if any(ch in root for ch in '*?['):
+-            hits = sorted(p.relative_to(base).as_posix() for p in base.glob(root) if p.is_file())
+-            if hits:
+-                derived += hits
+-            else:
+-                missing.append(root)
++            hits = (p.relative_to(base).as_posix() for p in _surface_glob(base, parts))
+         elif (base / root).is_dir():
+-            derived += sorted(p.relative_to(base).as_posix() for p in (base / root).rglob('*')
+-                              if p.is_file() and '.git' not in p.parts)
++            hits = (p.relative_to(base).as_posix() for p in _surface_glob(base / root, ('**', '*')))
+         elif (base / root).exists() or '.' in Path(root).name:
+-            derived.append(root)
++            hits = iter([root])
+         else:
++            hits = iter([])
++        found = False
++        for hit in hits:
++            found = True
++            if hit in derived:
++                continue
++            derived.add(hit)
++            size += len(hit.encode('utf-8')) + 2  # rendered comma + space
++            if len(derived) > SURFACE_MAX_PATHS or size > SURFACE_MAX_BYTES:
++                raise ValueError(f'derived claim_scope exceeds {SURFACE_MAX_PATHS} paths or '
++                                 f'{SURFACE_MAX_BYTES} bytes; narrow the surface roots')
++        if not found:
+             missing.append(root)
+     if missing:
+-        raise ValueError('surface root(s) match nothing in the repo tree: ' + ', '.join(missing))
+-    return sorted(set(derived))
++        raise ValueError('surface root(s) match nothing after generated/dependency exclusions: ' + ', '.join(missing))
++    return sorted(derived)
+ 
+ 
+ # --- generation from the issue record ---
+@@ -437,7 +476,9 @@ def from_issue(issue, slug, *, scope='nexus', runner='claude', tier=None, claim=
+         'evidence': parse_evidence(allt),
+         PROSE_FIELD: (issue.get('body') or '').strip() + '\n',
+         'derived_from': {'issue_updated_at': issue.get('updatedAt', ''), 'dispatcher_fields': dispatcher or ['none'],
+-                         'surface': 'expanded' if expand_base else 'declared'},
++                         'surface': 'expanded' if expand_base else 'declared',
++                         'surface_excludes': list(SURFACE_EXCLUDES),
++                         'surface_limits': {'paths': SURFACE_MAX_PATHS, 'bytes': SURFACE_MAX_BYTES}},
+         'simplify': sim,
+     }
+     rec['generated_by'] = stamp_record(rec)
+diff --git a/tests/test_brief_record.py b/tests/test_brief_record.py
+index 6318968e..60ea9e0f 100644
+--- a/tests/test_brief_record.py
++++ b/tests/test_brief_record.py
+@@ -220,6 +220,68 @@ class BriefUnificationTests(unittest.TestCase):
+         finally:
+             b.repo_path = orig
+ 
++    def generate_in(self, base, root):
++        issue, output = base / 'issue.json', base / 'brief.yaml'
++        issue.write_text(json.dumps(dict(ISSUE, body=ISSUE['body'].replace(
++            'nexus/dispatch.py, tests/test_dispatch.py', root))))
++        result = subprocess.run([
++            sys.executable, str(ROOT / 'scripts/brief_record.py'), 'generate',
++            '--repo', 'ariaxhan/nexus-office', '--issue', '481', '--issue-json', str(issue),
++            '--base', str(base), '--simplify-verdict', 'exempt', '--simplify-basis', 'fixture',
++            '--out', str(output)], capture_output=True, text=True)
++        return result, output
++
++    def test_generator_prunes_dependency_trees_and_records_exclusions(self):
++        with tempfile.TemporaryDirectory() as d:
++            base = Path(d)
++            service = base / '_meta/services/tts'
++            service.mkdir(parents=True)
++            (service / 'source.py').write_text('')
++            excluded = ['.venv', 'venv', 'node_modules', '__pycache__', '.git', 'dist', 'build']
++            for name in excluded:
++                generated = service / name / 'nested'
++                generated.mkdir(parents=True)
++                for i in range(b.SURFACE_MAX_PATHS + 1):
++                    (generated / f'{i}.py').touch()
++            result, output = self.generate_in(base, '_meta/services')
++            self.assertEqual(result.returncode, 0, result.stderr)
++            rec = b.read(output)
++            self.assertEqual(rec['claim_scope'], ['_meta/services/tts/source.py'])
++            self.assertEqual(rec['derived_from']['surface_excludes'], excluded)
++            self.assertEqual(b.validate_intake(rec), [])
++            self.assertLess(len(b.render(rec).encode()), 8192)
++            for root in ('_meta/services/**/*.py', '_meta/services/**'):
++                self.assertEqual(b.expand_surface(base, [root]), rec['claim_scope'])
++            with self.assertRaises(ValueError):
++                b.expand_surface(base, ['_meta/services/tts/.venv'])
++            with self.assertRaises(ValueError):
++                b.expand_surface(base, ['_meta/services/tts/.venv/**/*.py'])
++
++    def test_generator_refuses_oversized_scope_without_writing_a_record(self):
++        for long_paths in (False, True):
++            with self.subTest(long_paths=long_paths), tempfile.TemporaryDirectory() as d:
++                base = Path(d)
++                surface = base / 'src'
++                surface.mkdir()
++                count = b.SURFACE_MAX_PATHS + 1 if not long_paths else 180
++                for i in range(count):
++                    (surface / (f'{i}.py' if not long_paths else 'x' * 200 + f'{i}.py')).touch()
++                result, output = self.generate_in(base, 'src')
++                self.assertEqual(result.returncode, 2)
++                self.assertIn('derived claim_scope exceeds', result.stderr)
++                self.assertIn('narrow the surface roots', result.stderr)
++                self.assertEqual(result.stdout, '')
++                self.assertFalse(output.exists())
++
++    def test_scope_limit_counts_unique_paths_and_accepts_the_boundary(self):
++        with tempfile.TemporaryDirectory() as d:
++            base = Path(d)
++            surface = base / 'src'
++            surface.mkdir()
++            for i in range(b.SURFACE_MAX_PATHS):
++                (surface / f'{i}.py').touch()
++            self.assertEqual(len(b.expand_surface(base, ['src', 'src/*.py'])), b.SURFACE_MAX_PATHS)
++
+     def test_base_expands_surface_roots_against_the_work_tree(self):
+         # Cross-repo work (#609 follow-up): the issue lives in one repo, the
+         # change surface in another tree. --base expands roots against the
