@@ -1,0 +1,21 @@
+diff --git a/_meta/contracts/yaml-skill-unification-2026-07-10.md b/_meta/contracts/yaml-skill-unification-2026-07-10.md
+index 075353e..ecc2abb 100644
+--- a/_meta/contracts/yaml-skill-unification-2026-07-10.md
++++ b/_meta/contracts/yaml-skill-unification-2026-07-10.md
+@@ -1,11 +1,15 @@
+ ---
+ type: note
+-status: active
++status: superseded
+ created: 2026-07-10
+ ---
+ 
+ # CONTRACT: yaml-skill-unification | 2026-07-10
+ 
++**Superseded:** The commands-layer removal is complete. JSON, rather than YAML,
++is now the canonical machine-readable runtime-state format (see `CLAUDE.md`'s
++`manifest_runtime` block). The original plan below is retained for historical context.
++
+ **GOAL:** Remove the kernel commands layer; every kernel operation is a first-class skill.
+ YAML is the canonical machine-readable representation for resumable runtime state
+ (handoff, checkpoint, retrospective mutations, context receipts). Hooks are first-class:
