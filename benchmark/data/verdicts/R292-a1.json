@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T11:04:08.638080+00:00",
+ "correct": false,
+ "duration_s": 0.18732654198538512,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R292",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 84,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "7091ab38af7e1759633c6c8acf36fe2c8d3e9c6ee4911647170a5f339ac740a8",
+ "stdout_tail": ".claude/CLAUDE.md: expected exactly one \"## compression - mandatory\" block, found 0\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_283.py"
+ ]
+}
