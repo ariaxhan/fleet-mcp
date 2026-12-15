@@ -2,7 +2,7 @@
 
 Generated from `index.jsonl` (append-only, hash-chained). Do not edit by hand.
 
-Entries: 642. Generated: 2026-12-15T06:49:23.848792+00:00
+Entries: 663. Generated: 2026-12-15T08:25:41.171744+00:00
 
 | ID | Run | Kind | Bytes | SHA-256 | Sensitivity | Copies |
 |---|---|---|---|---|---|---|
@@ -648,3 +648,24 @@ Entries: 642. Generated: 2026-12-15T06:49:23.848792+00:00
 | A-6616979f9dfa354e | R220 | tool-log | 47864 | `6616979f9dfa354e14512c94f10de4142c45bc507141051dd6b243d3a7150765` | plain | 4 |
 | A-48b453c93f616877 | R220 | pilot-run | 5613 | `48b453c93f6168773a991a94e778cd4adc3a2c286a175f37fd69a4b811002619` | plain | 4 |
 | A-25d9738948c1b73e | R220 | outcome-artifact | 781 | `25d9738948c1b73e2466a2f8317401c5c4b7045dca7996d459eee5be47336cd7` | plain | 4 |
+| A-1f9293ae67ce47c7 | pilot-planning | analysis-output | 149575 | `1f9293ae67ce47c7f74fd7b2981f229e03a6364472cefe15f3f3333b53d77649` | plain | 4 |
+| A-7c962484596d7297 | pilot-planning | analysis-output | 69261 | `7c962484596d7297be2411d8964eea1076d6ba8e1f0def911a7dd192430b0cf5` | plain | 4 |
+| A-d1a10e75df76f3b5 | pilot-planning | analysis-output | 42404 | `d1a10e75df76f3b572e8058d1f0bf11a59919d71785b42f5950f02a0bc053718` | plain | 4 |
+| A-ab4e158f36e06b6e | pilot-planning | analysis-output | 597 | `ab4e158f36e06b6e05a7480ed98fc8628075ac49e62624095a31fef74d01911b` | plain | 4 |
+| A-79e30fee3c4a9f73 | pilot-planning | analysis-output | 43873 | `79e30fee3c4a9f73f68043be07eb282a8852c25ba21e136dbe30047c78a2077d` | plain | 4 |
+| A-d1862f31c3f06537 | pilot-planning | analysis-output | 236 | `d1862f31c3f065378d392df53f3fab41f59c30ab080586954f7916b24217d97d` | plain | 4 |
+| A-07c0b1d76dd6eb99 | pilot-planning | analysis-output | 597 | `07c0b1d76dd6eb99379a9392c24c2dcbf6cefa1a199d6fa4d3be875c63dcfa8a` | plain | 4 |
+| A-1b50c812e84f0f56 | pilot-planning | analysis-output | 469 | `1b50c812e84f0f56f90c24c9117b278a91f9fcedc62b9d9dbca9f55bc752b95a` | plain | 4 |
+| A-ad58c6a329575dbc | pilot-planning | amendment | 4662 | `ad58c6a329575dbcb3158f66af1be1ed3b0bb364e1d705682541164ee3b2876f` | plain | 4 |
+| A-cf1150191892543e | pilot-planning | amendment | 4755 | `cf1150191892543efe43d17c1ed0ad6e238a0a1b17c532a0f015323d6d688baa` | plain | 4 |
+| A-c7fdfdc98f7ebd82 | pilot-planning | amendment | 791 | `c7fdfdc98f7ebd822ffb7ad6e1a383077f45c86d3a96b1692f5bee8a9aec3da5` | plain | 4 |
+| A-eda29913392164c5 | pilot-planning | amendment | 69 | `eda29913392164c5335ff45d2cfd909b1afd07b04563f5ad296276a3c084d353` | plain | 4 |
+| A-daab290aa2923df4 | pilot-planning | verifier-receipt | 2488 | `daab290aa2923df489a6c296b491e665a213ffb418f35d8c03f8cc9a4da7f773` | plain | 4 |
+| A-6af027d298d6d17e | pilot-planning | verifier-receipt | 7433 | `6af027d298d6d17e9826e4488ccef4eed8058520e7ab3721e20c57fe5bd5891a` | plain | 4 |
+| A-69a789ecd9f9d753 | pilot-planning | verifier-receipt | 850 | `69a789ecd9f9d753ec912d0c789604e0c75f789c8d905f67c87d6765493f189a` | plain | 4 |
+| A-09662766188aa32c | pilot-planning | verifier-receipt | 1211 | `09662766188aa32cff99d478e2e6a671acfefe883ec9ab05ccd3400273066ad5` | plain | 4 |
+| A-edff4b6bd4e6485e | pilot-planning | verifier-receipt | 1326 | `edff4b6bd4e6485ea9cd28492f1b89fda93a5ddc485437ffaf2e9980f14f6e8f` | plain | 4 |
+| A-a34bdf640a52d0ee | pilot-planning | verifier-receipt | 830 | `a34bdf640a52d0ee5ae3319b0461da8c09a0a268aeec451dadf7c60ad5d0cafc` | plain | 4 |
+| A-0a1bade2df9b47db | pilot-planning | verifier-receipt | 607 | `0a1bade2df9b47db218e86dd89f8b09e3070eff57e7bd721dde6c9dd88febfcb` | plain | 4 |
+| A-f30d91888d101f34 | pilot-planning | verifier-receipt | 18973 | `f30d91888d101f34b8630ddad27304beead76733adb53ecdd94698cd62daec09` | plain | 4 |
+| A-166adfae9e564a91 | pilot-planning | verifier-receipt | 10673 | `166adfae9e564a91b879d224cda288cffd8c6b7a040a8f07ec7011284e93cffc` | plain | 4 |

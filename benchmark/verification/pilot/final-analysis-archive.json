@@ -1,0 +1,387 @@
+{
+  "schema": "fleet-mcp.pilot-final-analysis-archive/v1",
+  "observed_at": "2026-12-15T08:25:43.668096+00:00",
+  "checks": [
+    {
+      "path": "benchmark/analysis/pilot/power-checkpoints.json",
+      "sha256": "1f9293ae67ce47c7f74fd7b2981f229e03a6364472cefe15f3f3333b53d77649",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/power-checkpoints.json",
+      "sha256": "1f9293ae67ce47c7f74fd7b2981f229e03a6364472cefe15f3f3333b53d77649",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/power-checkpoints.json",
+      "sha256": "1f9293ae67ce47c7f74fd7b2981f229e03a6364472cefe15f3f3333b53d77649",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/power.json",
+      "sha256": "7c962484596d7297be2411d8964eea1076d6ba8e1f0def911a7dd192430b0cf5",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/power.json",
+      "sha256": "7c962484596d7297be2411d8964eea1076d6ba8e1f0def911a7dd192430b0cf5",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/power.json",
+      "sha256": "7c962484596d7297be2411d8964eea1076d6ba8e1f0def911a7dd192430b0cf5",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/variance-initial.json",
+      "sha256": "d1a10e75df76f3b572e8058d1f0bf11a59919d71785b42f5950f02a0bc053718",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/variance-initial.json",
+      "sha256": "d1a10e75df76f3b572e8058d1f0bf11a59919d71785b42f5950f02a0bc053718",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/variance-initial.json",
+      "sha256": "d1a10e75df76f3b572e8058d1f0bf11a59919d71785b42f5950f02a0bc053718",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/planning-input.json",
+      "sha256": "ab4e158f36e06b6e05a7480ed98fc8628075ac49e62624095a31fef74d01911b",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/planning-input.json",
+      "sha256": "ab4e158f36e06b6e05a7480ed98fc8628075ac49e62624095a31fef74d01911b",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/planning-input.json",
+      "sha256": "ab4e158f36e06b6e05a7480ed98fc8628075ac49e62624095a31fef74d01911b",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/variance.json",
+      "sha256": "79e30fee3c4a9f73f68043be07eb282a8852c25ba21e136dbe30047c78a2077d",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/variance.json",
+      "sha256": "79e30fee3c4a9f73f68043be07eb282a8852c25ba21e136dbe30047c78a2077d",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/variance.json",
+      "sha256": "79e30fee3c4a9f73f68043be07eb282a8852c25ba21e136dbe30047c78a2077d",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/token-log-ratios.json",
+      "sha256": "d1862f31c3f065378d392df53f3fab41f59c30ab080586954f7916b24217d97d",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/token-log-ratios.json",
+      "sha256": "d1862f31c3f065378d392df53f3fab41f59c30ab080586954f7916b24217d97d",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/token-log-ratios.json",
+      "sha256": "d1862f31c3f065378d392df53f3fab41f59c30ab080586954f7916b24217d97d",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/planning-input-initial.json",
+      "sha256": "07c0b1d76dd6eb99379a9392c24c2dcbf6cefa1a199d6fa4d3be875c63dcfa8a",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/planning-input-initial.json",
+      "sha256": "07c0b1d76dd6eb99379a9392c24c2dcbf6cefa1a199d6fa4d3be875c63dcfa8a",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/planning-input-initial.json",
+      "sha256": "07c0b1d76dd6eb99379a9392c24c2dcbf6cefa1a199d6fa4d3be875c63dcfa8a",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/resumed-power.log.gz",
+      "sha256": "1b50c812e84f0f56f90c24c9117b278a91f9fcedc62b9d9dbca9f55bc752b95a",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/resumed-power.log.gz",
+      "sha256": "1b50c812e84f0f56f90c24c9117b278a91f9fcedc62b9d9dbca9f55bc752b95a",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/analysis/pilot/resumed-power.log.gz",
+      "sha256": "1b50c812e84f0f56f90c24c9117b278a91f9fcedc62b9d9dbca9f55bc752b95a",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.tsr",
+      "sha256": "ad58c6a329575dbcb3158f66af1be1ed3b0bb364e1d705682541164ee3b2876f",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.tsr",
+      "sha256": "ad58c6a329575dbcb3158f66af1be1ed3b0bb364e1d705682541164ee3b2876f",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.tsr",
+      "sha256": "ad58c6a329575dbcb3158f66af1be1ed3b0bb364e1d705682541164ee3b2876f",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.json",
+      "sha256": "cf1150191892543efe43d17c1ed0ad6e238a0a1b17c532a0f015323d6d688baa",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.json",
+      "sha256": "cf1150191892543efe43d17c1ed0ad6e238a0a1b17c532a0f015323d6d688baa",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.json",
+      "sha256": "cf1150191892543efe43d17c1ed0ad6e238a0a1b17c532a0f015323d6d688baa",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.msg.txt",
+      "sha256": "c7fdfdc98f7ebd822ffb7ad6e1a383077f45c86d3a96b1692f5bee8a9aec3da5",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.msg.txt",
+      "sha256": "c7fdfdc98f7ebd822ffb7ad6e1a383077f45c86d3a96b1692f5bee8a9aec3da5",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.msg.txt",
+      "sha256": "c7fdfdc98f7ebd822ffb7ad6e1a383077f45c86d3a96b1692f5bee8a9aec3da5",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.tsq",
+      "sha256": "eda29913392164c5335ff45d2cfd909b1afd07b04563f5ad296276a3c084d353",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.tsq",
+      "sha256": "eda29913392164c5335ff45d2cfd909b1afd07b04563f5ad296276a3c084d353",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/registration/pilot-n-2026-12-15.tsq",
+      "sha256": "eda29913392164c5335ff45d2cfd909b1afd07b04563f5ad296276a3c084d353",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-independent-review.json",
+      "sha256": "daab290aa2923df489a6c296b491e665a213ffb418f35d8c03f8cc9a4da7f773",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-independent-review.json",
+      "sha256": "daab290aa2923df489a6c296b491e665a213ffb418f35d8c03f8cc9a4da7f773",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-independent-review.json",
+      "sha256": "daab290aa2923df489a6c296b491e665a213ffb418f35d8c03f8cc9a4da7f773",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/independent-n-freeze.json",
+      "sha256": "6af027d298d6d17e9826e4488ccef4eed8058520e7ab3721e20c57fe5bd5891a",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/independent-n-freeze.json",
+      "sha256": "6af027d298d6d17e9826e4488ccef4eed8058520e7ab3721e20c57fe5bd5891a",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/independent-n-freeze.json",
+      "sha256": "6af027d298d6d17e9826e4488ccef4eed8058520e7ab3721e20c57fe5bd5891a",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/scorer-provenance-refresh.json",
+      "sha256": "69a789ecd9f9d753ec912d0c789604e0c75f789c8d905f67c87d6765493f189a",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/scorer-provenance-refresh.json",
+      "sha256": "69a789ecd9f9d753ec912d0c789604e0c75f789c8d905f67c87d6765493f189a",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/scorer-provenance-refresh.json",
+      "sha256": "69a789ecd9f9d753ec912d0c789604e0c75f789c8d905f67c87d6765493f189a",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-tests.json",
+      "sha256": "09662766188aa32cff99d478e2e6a671acfefe883ec9ab05ccd3400273066ad5",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-tests.json",
+      "sha256": "09662766188aa32cff99d478e2e6a671acfefe883ec9ab05ccd3400273066ad5",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-tests.json",
+      "sha256": "09662766188aa32cff99d478e2e6a671acfefe883ec9ab05ccd3400273066ad5",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/power-resume.json",
+      "sha256": "edff4b6bd4e6485ea9cd28492f1b89fda93a5ddc485437ffaf2e9980f14f6e8f",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/power-resume.json",
+      "sha256": "edff4b6bd4e6485ea9cd28492f1b89fda93a5ddc485437ffaf2e9980f14f6e8f",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/power-resume.json",
+      "sha256": "edff4b6bd4e6485ea9cd28492f1b89fda93a5ddc485437ffaf2e9980f14f6e8f",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/orphan-planner-recovery.json",
+      "sha256": "a34bdf640a52d0ee5ae3319b0461da8c09a0a268aeec451dadf7c60ad5d0cafc",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/orphan-planner-recovery.json",
+      "sha256": "a34bdf640a52d0ee5ae3319b0461da8c09a0a268aeec451dadf7c60ad5d0cafc",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/orphan-planner-recovery.json",
+      "sha256": "a34bdf640a52d0ee5ae3319b0461da8c09a0a268aeec451dadf7c60ad5d0cafc",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-registration-check.json",
+      "sha256": "0a1bade2df9b47db218e86dd89f8b09e3070eff57e7bd721dde6c9dd88febfcb",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-registration-check.json",
+      "sha256": "0a1bade2df9b47db218e86dd89f8b09e3070eff57e7bd721dde6c9dd88febfcb",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-registration-check.json",
+      "sha256": "0a1bade2df9b47db218e86dd89f8b09e3070eff57e7bd721dde6c9dd88febfcb",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-bench.log.gz",
+      "sha256": "f30d91888d101f34b8630ddad27304beead76733adb53ecdd94698cd62daec09",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-bench.log.gz",
+      "sha256": "f30d91888d101f34b8630ddad27304beead76733adb53ecdd94698cd62daec09",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-bench.log.gz",
+      "sha256": "f30d91888d101f34b8630ddad27304beead76733adb53ecdd94698cd62daec09",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-repo.log.gz",
+      "sha256": "166adfae9e564a91b879d224cda288cffd8c6b7a040a8f07ec7011284e93cffc",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-repo.log.gz",
+      "sha256": "166adfae9e564a91b879d224cda288cffd8c6b7a040a8f07ec7011284e93cffc",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "path": "benchmark/verification/pilot/resumed-repo.log.gz",
+      "sha256": "166adfae9e564a91b879d224cda288cffd8c6b7a040a8f07ec7011284e93cffc",
+      "destination": "local-mirror",
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "pilot_run_archive": "benchmark/verification/pilot/archive-final.json",
+  "note": "Targeted live hash audit of final analysis, registration and review artifacts. Earlier complete raw archive audit preserved."
+}
