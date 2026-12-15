@@ -55,3 +55,13 @@ Analysis is intent-to-treat, arms as assigned (`python3.12 benchmark/harness/fle
 | H7 sleep commands | 0 observed, upper 95% bound 5.8% | ZERO OBSERVED |
 
 Not independently verified yet: no result is published; verification by a party other than the producer is still required.
+
+## Repeatability substudy record (2026-12-15 UTC, issue #36)
+
+Executed under the frozen plan: 10 tasks (preregistration section 11) x 2 arms x 2 extra runs = 40 runs (repeat_index 1 and 2), every one with a terminal captured record. The experiment total is 20 pilot + 100 confirmatory + 40 repeatability = 160 runs (design minimum 120). Cache reset: all 30 with-arm runs of these tasks carry a cache-reset receipt with `applicable: true`; the without arm has no server, so reset is not applicable and is recorded as such per run.
+
+Analysis: `python3 benchmark/analysis/repeatability/repeatability.py <repo root>`, output `benchmark/analysis/repeatability/repeatability.json`. Model exactly as preregistered (log total tokens; fixed arm, order, scheduling block; task random intercept; task-specific random arm effect; residual variance). The fit is singular (task intercept and arm-effect correlation at the boundary, -1.0), so the preregistered fallback applies and the variance decomposition is labeled UNPROVEN.
+
+- Within-task-arm variance of log tokens: without 0.081, with 0.042 (descriptive).
+- Paired task means (10 tasks, task bootstrap, seed 20261215): with vs without -17.5% tokens, 95% CI [-33.7%, -3.8%]. Descriptive, 10 tasks, never pooled into the primary H1.
+- Not independently verified; no result is published (verification issue #37).

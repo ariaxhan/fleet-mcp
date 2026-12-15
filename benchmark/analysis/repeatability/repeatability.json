@@ -1,0 +1,72 @@
+{
+ "label": "REPEATABILITY SUBSTUDY (prereg section 11); not pooled into primary",
+ "n_runs": 60,
+ "missing_runs": 0,
+ "tasks": [
+  "ariaxhan_kernel-claude-229",
+  "ariaxhan_kernel-claude-277",
+  "ariaxhan_kernel-claude-297",
+  "ariaxhan_kernel-claude-298",
+  "ariaxhan_nexus-office-1509",
+  "ariaxhan_our4cuts-200",
+  "ariaxhan_our4cuts-283",
+  "ariaxhan_our4cuts-319",
+  "ariaxhan_our4cuts-58",
+  "ariaxhan_paper-rooms-31"
+ ],
+ "blocks": [
+  0,
+  1,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cache_reset_applicable_with_runs": {
+  "n": 30,
+  "all": true
+ },
+ "mixed_model": {
+  "beta_arm": -0.1929202978730229,
+  "se_arm": 0.11789348640139546,
+  "sd_task_intercept": 0.5317799122096485,
+  "sd_task_arm": 0.32107760682215813,
+  "corr": -1.0,
+  "sd_resid": 0.23204927846079135,
+  "converged": true,
+  "singular": true,
+  "nll": -42.866322731834124
+ },
+ "within_task_arm_variance_log_tokens": {
+  "0": 0.08116380704833458,
+  "1": 0.04228265507458243
+ },
+ "paired_task_means": {
+  "mean_log_diff": -0.19292029787301496,
+  "pct_change": -17.54523102750909,
+  "ci95_log": [
+   -0.4104455143454361,
+   -0.03893687808586428
+  ],
+  "ci95_pct": [
+   -33.66453497185914,
+   -3.818858139192205
+  ],
+  "n_tasks": 10
+ },
+ "per_task_log_diff": {
+  "ariaxhan_kernel-claude-229": -0.16474551549340788,
+  "ariaxhan_kernel-claude-277": -0.08207654957515764,
+  "ariaxhan_kernel-claude-297": 0.15994773696575315,
+  "ariaxhan_kernel-claude-298": -1.0606571390324842,
+  "ariaxhan_nexus-office-1509": -0.052929510623146214,
+  "ariaxhan_our4cuts-200": 0.008494523878706417,
+  "ariaxhan_our4cuts-283": -0.2493107634927103,
+  "ariaxhan_our4cuts-319": -0.20790527468076903,
+  "ariaxhan_our4cuts-58": -0.1508694228729741,
+  "ariaxhan_paper-rooms-31": -0.1291510638039597
+ },
+ "decomposition_status": "UNPROVEN",
+ "bootstrap": "task-cluster, 10000 resamples, seed 20261215 (paired task means)"
+}
