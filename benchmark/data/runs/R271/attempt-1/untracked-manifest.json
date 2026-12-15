@@ -1,0 +1,29 @@
+{
+ "ignored_count": 14,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "_meta/.breakers/auto-approve-safe.fails",
+  "_meta/agentdb/agent.db",
+  "hooks/scripts/__pycache__/context-usage.cpython-314.pyc",
+  "orchestration/router/__pycache__/kernel_router.cpython-314.pyc",
+  "scripts/__pycache__/adjudicate.cpython-314.pyc",
+  "scripts/__pycache__/generate-adapters.cpython-314.pyc",
+  "scripts/__pycache__/governance-sync.cpython-314.pyc",
+  "tests/kernel9/__pycache__/measure_ambient.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_activation.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_adapters.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_ambient_budget.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_context_usage.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_packs.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_router.cpython-314.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/test_runner.py",
+   "sha256": "de2c1c663d4abd04f00c525bb81c2c1cbda18a4923991df056ac1afd358a285f",
+   "size": 1275
+  }
+ ]
+}
