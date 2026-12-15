@@ -165,7 +165,7 @@ class Archive:
                 except (subprocess.CalledProcessError, OSError) as e:
                     print(f'upload to {dn} failed for {s[:12]}: {e}; will retry next sweep', file=sys.stderr)
                     break                               # destination down: try the others, retry later
-                ok = verify_remote(spec, s, src.stat().st_size)
+                ok = verify_remote(spec, s, src.stat().st_size) is True
                 self.append('acknowledgements.jsonl', {'destination': dn, 'sha256': s, 'ok': ok})
                 if ok: done.append((dn, s))
         return done
@@ -244,12 +244,13 @@ class Archive:
                     if not remote[s]: errs.append(('remote-mismatch', dn, s))
                 elif deep_remote or not spec.startswith('r2:'):
                     pending.append(s)
-            # r2 has no hash query, so a deep check downloads every object: parallel here, and the 60 s sweep
+            # r2 has no hash query, so a deep check downloads every object: 4-way here, and the 60 s sweep
             # skips it (each object was downloaded and hashed when acknowledged); `verify` stays deep.
             from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(16) as pool:
+            with ThreadPoolExecutor(4) as pool:     # 16 tripped the r2 API rate limit
                 oks = pool.map(lambda s: verify_remote(spec, s, (self.root / 'objects' / s).stat().st_size), pending)
-                errs.extend(('remote-mismatch', dn, s) for s, ok in zip(pending, oks) if not ok)
+                errs.extend(('remote-mismatch' if ok is False else 'remote-unreadable', dn, s)
+                            for s, ok in zip(pending, oks) if not ok)
         return errs
 
     def snapshot(self):
@@ -346,8 +347,10 @@ def remote_shas(spec, shas):
     if kind != 'ssh' or not shas:
         return None
     host, _, path = rest.partition(':')
-    out = subprocess.run(['ssh', host, f'cd {path}/objects && sha256sum -- ' + ' '.join(shas) + ' 2>/dev/null; true'],
-                         capture_output=True, text=True)
+    # Names go over stdin: as one command string they passed Linux's 128 KiB single-argument limit at ~2000
+    # objects, sha256sum never ran, and every object read as a remote mismatch.
+    out = subprocess.run(['ssh', host, f'cd {path}/objects && xargs sha256sum -- 2>/dev/null; true'],
+                         input='\n'.join(shas) + '\n', capture_output=True, text=True)
     if out.returncode == 255:
         raise OSError(f'ssh {host} unreachable: {out.stderr.strip()}')
     got = {}
@@ -368,10 +371,17 @@ def verify_remote(spec, s, size, deep=True):
         out = subprocess.run(['ssh', host, f'sha256sum {path}/objects/{s} 2>/dev/null'], capture_output=True, text=True)
         return out.stdout.split()[:1] == [s]
     if kind == 'r2':
-        with tempfile.TemporaryDirectory() as t:
-            r = subprocess.run(WRANGLER + ['r2', 'object', 'get', f'{rest}/objects/{s}', '--file', f'{t}/o',
-                                '--remote'], capture_output=True)
-            return r.returncode == 0 and file_sha(f'{t}/o') == s
+        # The Cloudflare API throttles (429, code 971) under load. A failed read is retried with backoff and,
+        # if it never succeeds, is None (unreadable), never reported as a hash mismatch.
+        import time
+        for wait in (0, 2, 5, 15, 30, 60):
+            time.sleep(wait)
+            with tempfile.TemporaryDirectory() as t:
+                r = subprocess.run(WRANGLER + ['r2', 'object', 'get', f'{rest}/objects/{s}', '--file', f'{t}/o',
+                                    '--remote'], capture_output=True)
+                if r.returncode == 0 and Path(f'{t}/o').exists():
+                    return file_sha(f'{t}/o') == s
+        return None
     return False
 
 
@@ -463,7 +473,13 @@ def main(argv=None):
         r = ar.reconcile(load(a.dispositions), load(a.gaps))
         print(json.dumps(r, indent=1)); return 0 if not (r['incomplete_runs'] or r['orphan_runs']) else 1
     elif a.cmd == 'verify':
-        e = ar.verify(); print(json.dumps(e) if e else 'OK'); return 1 if e else 0
+        # An unreachable destination (the Muse tunnel is VM-initiated) is named, not fatal: every reachable copy is
+        # still checked deep. Fails on any error, or when fewer than MIN_COPIES destinations were verified.
+        waits = []; e = ar.verify(waits)
+        checked = len(ar.destinations()) - len(waits)
+        if not e and not waits: print('OK'); return 0
+        print(json.dumps({'errors': e, 'waiting_on': waits, 'destinations_verified': checked}))
+        return 1 if e or checked < MIN_COPIES else 0
     elif a.cmd == 'snapshot': print(json.dumps(ar.snapshot()))
     elif a.cmd == 'prune-spool': print(ar.prune_spool())
     elif a.cmd == 'index': ar.render_index(a.out)

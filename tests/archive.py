@@ -65,6 +65,21 @@ class T(unittest.TestCase):
         got = (self.a.root / 'inbox/R7/tool-log/a1__tool-events.derived-from-events.jsonl').read_text().splitlines()
         self.assertEqual(got, ev[2:])
 
+    def test_verify_cli_names_unreachable_destination(self):
+        import io, contextlib
+        from unittest import mock
+        self.a.add_destination('muse', 'ssh:down:/x')
+        m = self.t / 'm.json'; m.write_text('{}'); self.a.capture(m, 'measurement', 'R1'); self.a.upload('mirror'); self.a.upload('second')
+        real = fa.remote_shas
+        def fake(spec, shas):
+            if spec.startswith('ssh:'): raise OSError('ssh down unreachable: refused')
+            return real(spec, shas)
+        out = io.StringIO()
+        with mock.patch.object(fa, 'remote_shas', fake), contextlib.redirect_stdout(out):
+            rc = fa.main(['--root', str(self.a.root), 'verify'])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(out.getvalue())['destinations_verified'], 2)
+
     def test_tamper_detected(self):
         f = self.t / 'f'; f.write_text('data'); self.a.capture(f, 'measurement', 'R9')
         self.a.upload()
@@ -105,6 +120,7 @@ class T(unittest.TestCase):
         try:
             self.assertEqual(fa.remote_shas('ssh:h:/p', [good, bad]), {good: True, bad: False})
             self.assertEqual(len(calls), 1)
+            self.assertNotIn(good, ' '.join(calls[0]))   # names go over stdin, never argv (128 KiB arg limit)
             fa.subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 255, '', 'refused')
             with self.assertRaises(OSError):
                 fa.remote_shas('ssh:h:/p', [good])
