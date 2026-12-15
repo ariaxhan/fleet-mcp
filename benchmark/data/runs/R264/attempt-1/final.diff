@@ -1,0 +1,290 @@
+diff --git a/app/Office/Shot/ShotHarness.swift b/app/Office/Shot/ShotHarness.swift
+index cfcefaa1..bd396b3d 100644
+--- a/app/Office/Shot/ShotHarness.swift
++++ b/app/Office/Shot/ShotHarness.swift
+@@ -96,7 +96,7 @@ enum ShotHarness {
+             ("oss", { model.browsePath = [.category("ws:oss-contrib")] }),
+             ("oss-pr", { if let item = model.data?.browse["prs:oss-contrib"]?.first { model.browsePath = [.category("ws:oss-contrib"), .item(item)] } }),
+             ("chat", { model.tab = .chat }),
+-            ("issues", { model.tab = .issues }),
++            ("all-open", { model.tab = .summary; model.summaryPath = [.card("all_open")] }),
+         ]
+         if ShotScreen.current == "widgets" {
+             await settle(1.0)
+diff --git a/app/Shared/OfficeShell.swift b/app/Shared/OfficeShell.swift
+index e1a461c7..c45477f8 100644
+--- a/app/Shared/OfficeShell.swift
++++ b/app/Shared/OfficeShell.swift
+@@ -1,6 +1,6 @@
+ import SwiftUI
+ 
+-/// Summary · Chat · Browse · Feed · Issues. A floating tab bar on iPhone, a sidebar on the Mac.
++/// Summary · Chat · Browse · Feed. A floating tab bar on iPhone, a sidebar on the Mac.
+ struct OfficeShell: View {
+     @Bindable var model: SummaryModel = .shared
+ 
+@@ -34,7 +34,6 @@ struct OfficeShell: View {
+                 ChatScreen(model: model).tabItem { Label("Chat", systemImage: "bubble.left.and.text.bubble.right.fill") }.tag(OfficeTab.chat)
+                 browseStack.tabItem { Label("Browse", systemImage: "square.grid.2x2.fill") }.tag(OfficeTab.browse)
+                 FeedScreen().tabItem { Label("Feed", systemImage: "newspaper.fill") }.tag(OfficeTab.feed)
+-                issuesStack.tabItem { Label("Issues", systemImage: "list.bullet.rectangle") }.tag(OfficeTab.issues)
+             }
+             #else
+             NavigationSplitView {
+@@ -43,7 +42,6 @@ struct OfficeShell: View {
+                     Label("Chat", systemImage: "bubble.left.and.text.bubble.right.fill").tag(OfficeTab.chat)
+                     Label("Browse", systemImage: "square.grid.2x2.fill").tag(OfficeTab.browse)
+                     Label("Feed", systemImage: "newspaper.fill").tag(OfficeTab.feed)
+-                    Label("Issues", systemImage: "list.bullet.rectangle").tag(OfficeTab.issues)
+                 }
+                 .navigationSplitViewColumnWidth(min: 180, ideal: 200)
+             } detail: {
+@@ -52,7 +50,6 @@ struct OfficeShell: View {
+                 case .chat: ChatScreen(model: model)
+                 case .browse: browseStack
+                 case .feed: FeedScreen()
+-                case .issues: issuesStack
+                 }
+             }
+             #endif
+@@ -67,14 +64,6 @@ struct OfficeShell: View {
+         }
+     }
+ 
+-    private var issuesStack: some View {
+-        NavigationStack {
+-            IssuesScreen(model: model)
+-                .discussable(.init(title: "Office issues"))
+-                .navigationDestination(for: OfficeRoute.self, destination: destination)
+-        }
+-    }
+-
+     private var browseStack: some View {
+         NavigationStack(path: $model.browsePath) {
+             BrowseScreen(model: model)
+@@ -105,7 +94,7 @@ struct OfficeShell: View {
+         }
+     }
+ 
+-    /// `--screen summary|detail|item|review|lesson|insights|browse|category|chat|widgets|issues`, for screenshots and deep tests.
++    /// `--screen summary|detail|item|review|lesson|insights|browse|category|chat|widgets`, for screenshots and deep tests.
+     private func applyScreenArgument() {
+         switch ShotScreen.current {
+         case "detail": model.summaryPath = [.card("running")]
+@@ -135,7 +124,6 @@ struct OfficeShell: View {
+             if ShotScreen.current == "oss-pr", let item = model.data?.browse["prs:oss-contrib"]?.first { model.browsePath.append(.item(item)) }
+         case "chat": model.tab = .chat
+         case "feed": model.tab = .feed
+-        case "issues": model.tab = .issues
+         case "settings": model.tab = .browse; model.browsePath = [.category("settings")]
+         default: break
+         }
+diff --git a/app/Shared/Summary.swift b/app/Shared/Summary.swift
+index b0d31e86..e7608f56 100644
+--- a/app/Shared/Summary.swift
++++ b/app/Shared/Summary.swift
+@@ -230,7 +230,7 @@ enum OfficeRoute: Hashable {
+ }
+ 
+ enum OfficeTab: String, Hashable, CaseIterable {
+-    case summary, chat, browse, feed, issues
++    case summary, chat, browse, feed
+ }
+ 
+ @MainActor @Observable
+diff --git a/app/Shared/SummaryViews.swift b/app/Shared/SummaryViews.swift
+index 5793a281..4f7fe9fd 100644
+--- a/app/Shared/SummaryViews.swift
++++ b/app/Shared/SummaryViews.swift
+@@ -285,7 +285,11 @@ struct CardDetailScreen: View {
+     let id: String
+ 
+     var body: some View {
+-        if id == "needs" || id == "needs_tim" { NeedsScreen(model: model, id: id) } else { plain }
++        if id == "needs" || id == "needs_tim" {
++            NeedsScreen(model: model, id: id)
++        } else if id == "all_open" {
++            AllOpenWorkScreen(model: model)
++        } else { plain }
+     }
+ 
+     private var plain: some View {
+@@ -312,13 +316,46 @@ struct CardDetailScreen: View {
+ }
+ 
+ /// The complete GitHub-open inventory, independent of decision filters and runner intake.
+-struct IssuesScreen: View {
++struct AllOpenWorkScreen: View {
+     let model: SummaryModel
+     @State private var collapsed = Set<String>()
++    @State private var owner = "All"
++    @State private var repo = "All"
++    @State private var minAge = 0
++    @State private var sort = "Age"
++
++    private var pool: [SummaryItem] { model.data?.card("all_open")?.items ?? [] }
++
++    private var items: [SummaryItem] {
++        pool.filter {
++            let recordedOwner = $0.owner?.lowercased() ?? ""
++            let itemOwner = recordedOwner.isEmpty ? "aria" : recordedOwner
++            return (owner == "All" || itemOwner == owner.lowercased())
++                && (repo == "All" || $0.repo == repo)
++                && $0.age >= Double(minAge) * 86400
++        }.sorted {
++            switch sort {
++            case "Priority": return ($0.priority ?? 3, -$0.age) < ($1.priority ?? 3, -$1.age)
++            case "Repo": return ($0.repo ?? "", -$0.age) < ($1.repo ?? "", -$1.age)
++            default: return $0.age > $1.age
++            }
++        }
++    }
++
++    // Preserve the sorted pool's first occurrence of each repo, as NeedsScreen does.
++    private var groups: [(String, [SummaryItem])] {
++        var order: [String] = []
++        var by: [String: [SummaryItem]] = [:]
++        for item in items {
++            let name = item.repo ?? "Repository not recorded"
++            if by[name] == nil { order.append(name) }
++            by[name, default: []].append(item)
++        }
++        return order.map { ($0, by[$0]!) }
++    }
+ 
+     var body: some View {
+         let open = model.data?.card("all_open")
+-        let groups = Dictionary(grouping: open?.items ?? [], by: { $0.repo ?? "Repository not recorded" })
+         List {
+             SwiftUI.Section {
+                 if let open {
+@@ -342,8 +379,24 @@ struct IssuesScreen: View {
+                     Text("Refresh failed: \(error)").font(.footnote).foregroundStyle(.orange)
+                 }
+             }
+-            ForEach(groups.keys.sorted(), id: \.self) { repo in
+-                let rows = groups[repo] ?? []
++            SwiftUI.Section {
++                ScrollView(.horizontal, showsIndicators: false) {
++                    HStack(spacing: 8) {
++                        chip("Owner: \(owner)", ["Aria", "Tim", "All"], $owner)
++                        chip(repo == "All" ? "Repo: All" : "Repo: \(repo.split(separator: "/").last ?? "")",
++                             ["All"] + Array(Set(pool.compactMap(\.repo))).sorted(), $repo)
++                        Menu {
++                            Picker("Age", selection: $minAge) { ForEach(NeedsScreen.ages, id: \.0) { Text($0.1).tag($0.0) } }
++                        } label: { chipLabel(NeedsScreen.ages.first { $0.0 == minAge }?.1 ?? "Any age") }
++                        chip("Sort: \(sort)", ["Age", "Priority", "Repo"], $sort)
++                    }
++                }
++                .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
++            }
++            if !pool.isEmpty && items.isEmpty {
++                Text("No open issues match these filters.").foregroundStyle(.secondary)
++            }
++            ForEach(groups, id: \.0) { repo, rows in
+                 SwiftUI.Section {
+                     if !collapsed.contains(repo) {
+                         ForEach(rows) { item in
+@@ -384,10 +437,26 @@ struct IssuesScreen: View {
+                 }
+             }
+         }
+-        .navigationTitle("Issues")
++        .navigationTitle(open?.title ?? "All open work")
+         .largeTitle()
+         .refreshable { await model.refresh() }
+     }
++
++    private func chip(_ title: String, _ values: [String], _ binding: Binding<String>) -> some View {
++        Menu {
++            Picker(title, selection: binding) { ForEach(values, id: \.self) { Text($0).tag($0) } }
++        } label: { chipLabel(title) }
++    }
++
++    private func chipLabel(_ text: String) -> some View {
++        HStack(spacing: 4) {
++            Text(text).lineLimit(1)
++            Image(systemName: "chevron.down").font(.caption2.weight(.bold))
++        }
++        .font(.footnote.weight(.medium))
++        .padding(.horizontal, 10).padding(.vertical, 6)
++        .background(Color.secondary.opacity(0.15), in: Capsule())
++    }
+ }
+ 
+ /// Decisions first, followed by every open issue, independent of decision filters.
+diff --git a/docs/all-open-work-detail.md b/docs/all-open-work-detail.md
+new file mode 100644
+index 00000000..2fc73997
+--- /dev/null
++++ b/docs/all-open-work-detail.md
+@@ -0,0 +1,14 @@
++# All open work card detail
++
++- Owner: Nexus Office chat. Supersedes #1382 tab approach; #1378 unchanged.
++- Summary → `all_open` → `AllOpenWorkScreen`; four tabs on iOS/Mac. Removed Issues tab, stack, enum case, screenshot/deep-link case.
++- Live `model.data` inventory; default Owner All, Repo All, Any age, Age sort. Unknown owners join Aria. Filter before grouping; repo order follows first occurrence in sorted items, matching NeedsScreen. Counts reflect filtered rows; header retains inventory total/caption/as-of/errors.
++- Existing collapsible repo rows and `OfficeRoute.item` navigation retained. NeedsScreen unchanged.
++- Screenshot harness now frames `all-open`; iOS UI regression enters through Summary card and checks controls, collapse/expand, issue navigation.
++
++Validation:
++
++- Swift frontend parse of changed Swift files: passed. `git diff --check`: passed.
++- `npm test`: 212 tests; 3 failures, 27 errors in runner suite (sandbox permissions, runner fixtures/process checks). No runner changes.
++- Open-work Python suite: 15 tests; 13 passed, 2 errors from existing `collect` mocks returning two values where refresh expects three. No server changes.
++- `npm run shot -- --offscreen`: blocked during project generation: “Couldn't find current username.” No PNGs produced; native build, visual/UI checks and live DB/GitHub count comparison remain unverified.
+diff --git a/ios/SettingsUITests/IssuesTests.swift b/ios/SettingsUITests/IssuesTests.swift
+index b4b6a85d..536376f8 100644
+--- a/ios/SettingsUITests/IssuesTests.swift
++++ b/ios/SettingsUITests/IssuesTests.swift
+@@ -1,13 +1,22 @@
+ import XCTest
+ 
+-/// Enter through the real tab; validate the production inventory and existing item route.
+-final class IssuesTests: XCTestCase {
+-    func testIssuesTabGroupsAndOpensLiveIssues() {
++/// Enter through the Summary card; validate the production inventory and existing item route.
++final class AllOpenWorkTests: XCTestCase {
++    func testAllOpenWorkCardGroupsFiltersAndOpensLiveIssues() {
+         let app = XCUIApplication(bundleIdentifier: "app.nexusoffice.Mobile")
+         app.launch()
+-        let tab = app.tabBars.buttons["Issues"]
+-        XCTAssertTrue(tab.waitForExistence(timeout: 60))
+-        tab.tap()
++        XCTAssertFalse(app.tabBars.buttons["Issues"].exists)
++        let card = app.staticTexts["All open work"].firstMatch
++        XCTAssertTrue(card.waitForExistence(timeout: 60))
++        for _ in 0..<12 {
++            if card.isHittable { break }
++            app.swipeUp()
++        }
++        card.tap()
++        XCTAssertTrue(app.buttons["Owner: All"].exists)
++        XCTAssertTrue(app.buttons["Repo: All"].exists)
++        XCTAssertTrue(app.buttons["Any age"].exists)
++        XCTAssertTrue(app.buttons["Sort: Age"].exists)
+         let caption = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "open issues across")).firstMatch
+         XCTAssertTrue(caption.waitForExistence(timeout: 60))
+         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "issue-open-")).firstMatch
+@@ -22,7 +31,7 @@ final class IssuesTests: XCTestCase {
+         group.tap()
+         XCTAssertTrue(app.buttons[firstIssue].waitForExistence(timeout: 10))
+         let shot = XCTAttachment(screenshot: app.screenshot())
+-        shot.name = "Issues — live grouped inventory"
++        shot.name = "All open work — live grouped inventory"
+         shot.lifetime = .keepAlways
+         add(shot)
+         row.tap()
+diff --git a/scripts/shoot.sh b/scripts/shoot.sh
+index 88debaab..4432a628 100755
+--- a/scripts/shoot.sh
++++ b/scripts/shoot.sh
+@@ -93,7 +93,7 @@ echo "shoot: running the light framing"
+ shoot_run --light --office-url http://127.0.0.1:8790 $QUIET
+ 
+ MISSING=0
+-for framing in summary detail needs item insights browse category workspace oss oss-pr chat issues light; do
++for framing in summary detail needs item insights browse category workspace oss oss-pr chat all-open light; do
+   if [ -f "$ROOT/shots/app-$framing.png" ]; then
+     echo "shoot: shots/app-$framing.png"
+   else
