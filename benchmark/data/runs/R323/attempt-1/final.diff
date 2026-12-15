@@ -1,0 +1,92 @@
+diff --git a/client/phone/office-bundle.js b/client/phone/office-bundle.js
+index 5bbb8fd3..2dfed9c4 100644
+--- a/client/phone/office-bundle.js
++++ b/client/phone/office-bundle.js
+@@ -503,6 +503,7 @@ function apply() {
+   const body = document.body;
+   const theme = prefs.theme === "auto" ? dark.matches ? "dark" : "light" : prefs.theme;
+   body.dataset.theme = prefs.background ? luminance(prefs.background) < 0.18 ? "dark" : "light" : theme;
++  document.documentElement.dataset.theme = body.dataset.theme;
+   applyContrast(body);
+   body.style.setProperty("--accent-ink", luminance(prefs.accent || "#b9573c") > 0.18 ? "#171915" : "#ffffff");
+   body.dataset.motion = String(prefs.motion);
+diff --git a/client/phone/office-register-sw.js b/client/phone/office-register-sw.js
+index 70a0e651..4b6c583b 100644
+--- a/client/phone/office-register-sw.js
++++ b/client/phone/office-register-sw.js
+@@ -1,3 +1,17 @@
++// Resolve the saved appearance before the module or network can render Ask.
++// This script runs synchronously in the head; CSS inherits these tokens.
++try {
++  const {preferences = {}} = JSON.parse(localStorage.getItem('office-preferences-cache') || '{}');
++  let theme = preferences.theme || 'auto';
++  if (preferences.background) {
++    const channels = preferences.background.slice(1).match(/../g).map(value => parseInt(value, 16) / 255)
++      .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
++    theme = channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722 < .18 ? 'dark' : 'light';
++  }
++  if (theme === 'auto') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
++  document.documentElement.dataset.theme = theme;
++} catch { /* With no usable cache, CSS follows the device until preferences arrive. */ }
++
+ function startOffice() {
+   const app = document.createElement('script');
+   app.type = 'module';
+diff --git a/client/phone/office-settings.js b/client/phone/office-settings.js
+index 78bfe627..7f233e02 100644
+--- a/client/phone/office-settings.js
++++ b/client/phone/office-settings.js
+@@ -16,6 +16,7 @@ export function apply(){
+  const body=document.body;
+  const theme=prefs.theme==='auto'?(dark.matches?'dark':'light'):prefs.theme;
+  body.dataset.theme=prefs.background?(luminance(prefs.background)<.18?'dark':'light'):theme;
++ document.documentElement.dataset.theme=body.dataset.theme;
+  applyContrast(body);
+  body.style.setProperty('--accent-ink',luminance(prefs.accent||'#b9573c')>.18?'#171915':'#ffffff');
+  body.dataset.motion=String(prefs.motion);
+diff --git a/client/phone/office-sw.js b/client/phone/office-sw.js
+index 7b2a6319..7b8186b8 100644
+--- a/client/phone/office-sw.js
++++ b/client/phone/office-sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='nexus-office-shell-v24';
++const CACHE='nexus-office-shell-v25';
+ const ASSETS=['/','/office.css','/office-v2.css','/office-bundle.js','/office-register-sw.js','/manifest.webmanifest','/office-icon.svg','/office-icon-192.png','/office-icon-512.png'];
+ self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+diff --git a/client/phone/office-v2.css b/client/phone/office-v2.css
+index 246bf602..7cd74530 100644
+--- a/client/phone/office-v2.css
++++ b/client/phone/office-v2.css
+@@ -86,15 +86,15 @@ main{max-width:850px;margin-inline:auto}
+ .ask-scroll-region{flex:1 1 0;min-height:0;position:relative;display:flex;overflow:hidden}.ask-thread{flex:1 1 0;min-height:0;width:100%;max-width:800px;margin-inline:auto;display:flex;flex-direction:column;gap:18px;padding:18px 16px;overflow-y:auto;overscroll-behavior:contain}.ask-jump{position:absolute;right:12px;bottom:12px;min-width:44px;min-height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 12px #0002;font-size:1.25rem;z-index:1}.ask-jump[hidden]{display:none}
+ .ask-intro{color:var(--muted);max-width:34rem}.ask-prompt{align-self:flex-start;min-height:36px;font:.82rem/1.2 system-ui;text-align:left;border-radius:99px;padding:8px 14px}
+ .ask-bubble{overflow-wrap:anywhere}
+-.ask-bubble.office{align-self:stretch;max-width:100%;padding:2px 0;background:transparent;color:var(--ink)}.ask-bubble.user{align-self:flex-end;max-width:85%;padding:11px 14px;border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--accent) 13%,var(--paper));color:var(--ink)}.ask-bubble.system{align-self:center;max-width:92%;background:transparent;color:var(--muted);font:.75rem/1.4 system-ui;padding:2px;text-align:center}
++.ask-bubble.office{align-self:stretch;max-width:100%;padding:2px 0;background:transparent;color:var(--ink)}.ask-bubble.user{align-self:flex-end;max-width:85%;padding:11px 14px;border-radius:18px 18px 6px 18px;background:var(--ask-user,color-mix(in srgb,var(--accent) 13%,var(--paper)));color:var(--ink)}.ask-bubble.system{align-self:center;max-width:92%;background:transparent;color:var(--muted);font:.75rem/1.4 system-ui;padding:2px;text-align:center}
+ .ask-bubble small{font-size:.72rem;color:var(--muted)}
+-.ask-status{font-weight:650}.ask-status.is-working,.ask-status.is-sending{color:#8b4b24}.ask-status.is-queued{color:#6d716a}.ask-status.is-completed,.ask-status.is-delivered{color:#49654d}.ask-status.is-failed,.ask-status.is-not_delivered{color:#9a382e}
+-.ask-bubble a{color:#94452f}
+-.ask-copy{white-space:pre-wrap;line-height:1.6}.ask-queue-status,.ask-steer-hint{margin:0 auto;width:min(100%,800px);padding:4px 16px 0;color:var(--muted);font:.75rem/1.35 system-ui;text-align:left}.ask-steer-hint{color:var(--accent-text,var(--accent))}.ask-delivery-error{margin-top:8px;color:#9a382e;font:.75rem/1.4 system-ui}.ask-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;width:min(100%,800px);margin-inline:auto;padding:10px 16px 12px;border-top:1px solid var(--line)}
++.ask-status{font-weight:650}.ask-status.is-working,.ask-status.is-sending{color:var(--ask-working,#8b4b24)}.ask-status.is-queued{color:var(--ask-queued,#6d716a)}.ask-status.is-completed,.ask-status.is-delivered{color:var(--ask-success,#49654d)}.ask-status.is-failed,.ask-status.is-not_delivered{color:var(--ask-error,#9a382e)}
++.ask-bubble a{color:var(--ask-link,#94452f)}
++.ask-copy{white-space:pre-wrap;line-height:1.6}.ask-queue-status,.ask-steer-hint{margin:0 auto;width:min(100%,800px);padding:4px 16px 0;color:var(--muted);font:.75rem/1.35 system-ui;text-align:left}.ask-steer-hint{color:var(--accent-text,var(--accent))}.ask-delivery-error{margin-top:8px;color:var(--ask-error,#9a382e);font:.75rem/1.4 system-ui}.ask-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;width:min(100%,800px);margin-inline:auto;padding:10px 16px 12px;border-top:1px solid var(--line)}
+ .ask-compose textarea{min-height:48px;max-height:35dvh;padding:12px 14px;resize:none;border-radius:16px;line-height:1.45}
+ .ask-compose textarea:focus{outline:none;box-shadow:none;border-color:var(--line)}
+ .ask-compose button{min-height:44px}.ask-steer{grid-column:2;justify-self:end;background:transparent;color:var(--accent-text,var(--accent));border-color:var(--accent)}
+-.ask-rating{display:flex;align-items:center;gap:6px;margin-top:12px;font:.72rem/1.2 system-ui}.ask-rating button{min-height:28px;padding:4px 9px;font:.72rem/1.2 system-ui;border-radius:99px;background:#fffdf7;color:#292c29;border-color:#bbb9ae}.ask-rating .active{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
++.ask-rating{display:flex;align-items:center;gap:6px;margin-top:12px;font:.72rem/1.2 system-ui}.ask-rating button{min-height:28px;padding:4px 9px;font:.72rem/1.2 system-ui;border-radius:99px;background:var(--ask-rating-bg,#fffdf7);color:var(--ask-rating-ink,#292c29);border-color:var(--ask-rating-line,#bbb9ae)}.ask-rating .active{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
+ .find-group{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:15px}
+ .find-group>summary{cursor:pointer;font-size:1.05rem}.find-group>.intro{display:none}
+ body[data-page=ask]{height:100dvh;overflow:hidden}
+@@ -143,3 +143,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
+ .ask-speak{background:transparent;border:0;border-radius:99px;color:var(--accent-text,var(--accent));font:.72rem/1.3 system-ui;padding:2px 6px;min-height:24px;margin-left:auto}
+ .ask-speak[disabled]{color:var(--muted)}
+ .ask-speak.is-ready{box-shadow:0 0 0 2px var(--accent);font-weight:600}
++
++/* Dark Ask surfaces apply to every delivery state and cached redraw alike.
++   Keep the light palette above unchanged. */
++:root[data-theme=dark]{--bg:#232722;--paper:#2c302a;--ink:#e9e6d9;--muted:#b1b4a5;--line:#42483d;--ask-user:#383e34;--ask-link:#efaa87;--ask-working:#e9b784;--ask-success:#a8c9a7;--ask-error:#ffaba0;--ask-queued:var(--muted);--ask-rating-bg:var(--paper);--ask-rating-ink:var(--ink);--ask-rating-line:var(--line)}
++@media(prefers-color-scheme:dark){
++ :root:not([data-theme]){--bg:#232722;--paper:#2c302a;--ink:#e9e6d9;--muted:#b1b4a5;--line:#42483d;--ask-user:#383e34;--ask-link:#efaa87;--ask-working:#e9b784;--ask-success:#a8c9a7;--ask-error:#ffaba0;--ask-queued:var(--muted);--ask-rating-bg:var(--paper);--ask-rating-ink:var(--ink);--ask-rating-line:var(--line)}
++}

@@ -1,0 +1,21 @@
+{
+ "ignored_count": 14,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "node_modules/@esbuild/darwin-arm64/README.md",
+  "node_modules/@esbuild/darwin-arm64/bin/esbuild",
+  "node_modules/@esbuild/darwin-arm64/package.json",
+  "node_modules/esbuild/LICENSE.md",
+  "node_modules/esbuild/README.md",
+  "node_modules/esbuild/bin/esbuild",
+  "node_modules/esbuild/install.js",
+  "node_modules/esbuild/lib/main.d.ts",
+  "node_modules/esbuild/lib/main.js",
+  "node_modules/esbuild/package.json",
+  "node_modules/ms/index.js",
+  "node_modules/ms/license.md",
+  "node_modules/ms/package.json",
+  "node_modules/ms/readme.md"
+ ],
+ "untracked": []
+}
