@@ -21,7 +21,8 @@ class T(unittest.TestCase):
         self.a.capture_transcript(tr, 'R1', self.t / 'c.pem')
         m = self.t / 'm.json'; m.write_text('{"x":1}')
         self.a.capture(m, 'measurement', 'R1')
-        self.assertEqual(self.a.reconcile(), {'expected': 1, 'incomplete_runs': [], 'orphan_runs': []})
+        self.assertEqual(self.a.reconcile(), {'expected': 1, 'retired': 0, 'incomplete_runs': [],
+                                              'documented_gaps': [], 'orphan_runs': []})
         self.a.snapshot()
         self.a.upload(); self.assertEqual(self.a.upload(), [])  # idempotent resume
         self.assertEqual(self.a.verify(), [])
@@ -31,6 +32,28 @@ class T(unittest.TestCase):
         self.assertNotIn('ghp_', body); self.assertIn('REDACTED', body)
         rc = fa.restore_drill(f'dir:{self.t / "m2"}', self.t / 'r', self.t / 'k.pem')
         self.assertEqual((rc['result'], rc['raw_transcripts_decrypted']), ('PASS', 1))
+
+    def test_reconcile_dispositions(self):
+        for run, arm in (('R1', 'without'), ('R2', 'with'), ('R3', 'with'), ('R4', 'with')):
+            self.a.expect(run, arm, 'confirmatory', ['measurement', 'server-log'])
+        m = self.t / 'm.json'; m.write_text('{}')
+        for run in ('R1', 'R2', 'R3'): self.a.capture(m, 'measurement', run)
+        r = self.a.reconcile({'inactive': [{'run_id': 'R4', 'status': 'retired'}]},
+                             {'gaps': [{'run': 'R3', 'kinds': ['server-log']}]})
+        self.assertEqual((r['retired'], r['incomplete_runs'], r['documented_gaps']),
+                         (1, [{'run': 'R2', 'missing_kinds': ['server-log']}], [{'run': 'R3', 'kinds': ['server-log']}]))
+
+    def test_feed_runs_idempotent(self):
+        import feed_runs
+        d = self.t / 'runs' / 'R9' / 'attempt-2'; d.mkdir(parents=True)
+        (d / 'tool-events.jsonl').write_text('{}'); (d / 'final.diff').write_text('')
+        feed_runs.main(['--root', str(self.a.root), str(self.t / 'runs')])
+        self.assertTrue((self.a.root / 'inbox/R9/tool-log/a2__tool-events.jsonl').exists())
+        self.assertTrue((self.a.root / 'inbox/R9/outcome-artifact/a2__final.diff').exists())
+        r = fa.sweep(self.a, self.t / 'c.pem')
+        self.assertEqual(r['ingested'], 2)
+        feed_runs.main(['--root', str(self.a.root), str(self.t / 'runs')])
+        self.assertEqual(fa.sweep(self.a, self.t / 'c.pem')['ingested'], 0)
 
     def test_tamper_detected(self):
         f = self.t / 'f'; f.write_text('data'); self.a.capture(f, 'measurement', 'R9')

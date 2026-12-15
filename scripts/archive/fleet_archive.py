@@ -18,6 +18,7 @@ KINDS = ('baseline-fixture', 'pilot-run', 'confirmatory-run', 'repeat-run', 'fai
          'tool-log', 'server-log', 'upstream-log', 'measurement', 'outcome-artifact', 'render',
          'analysis-input', 'analysis-output', 'verifier-receipt', 'state-snapshot')
 MIN_COPIES = 2
+NOT_APPLICABLE = {'without': {'server-log', 'upstream-log'}}   # the without arm runs no Fleet MCP server
 SECRET_PATTERNS = [
     (re.compile(r'gh[pousr]_[A-Za-z0-9]{20,}'), 'github-token'),
     (re.compile(r'sk-[A-Za-z0-9_-]{20,}'), 'api-key'),
@@ -48,6 +49,13 @@ class Archive:
 
     # ---- journals -------------------------------------------------------
     def rows(self, name):
+        # Parsed journals are cached by (size, mtime): verify and render_index asked for acknowledgements once per
+        # object, re-hashing the whole chain each time, so a 2000-object sweep took over 15 minutes (fleet-mcp#41).
+        st = (self.root / name).stat()
+        key = (st.st_size, st.st_mtime_ns)
+        cache = self.__dict__.setdefault('_rows', {})
+        if cache.get(name, (None,))[0] == key:
+            return list(cache[name][1])
         out, prev = [], '0' * 64
         for line in (self.root / name).read_text().splitlines():
             row = json.loads(line)
@@ -58,7 +66,8 @@ class Archive:
                 raise ValueError(f'{name}: checksum mismatch')
             prev = ev
             out.append({**row, 'event_sha256': ev})
-        return out
+        cache[name] = (key, out)
+        return list(out)
 
     def append(self, name, row):
         rows = self.rows(name)
@@ -161,37 +170,61 @@ class Archive:
                 if ok: done.append((dn, s))
         return done
 
-    def copies(self, s):
-        acks = {a['destination'] for a in self.rows('acknowledgements.jsonl') if a['sha256'] == s and a.get('ok')}
-        return len(acks) + 1  # primary object store counts as one copy
+    def acked(self):
+        """{sha256: {destinations with an ok ack}} in one pass over the journal."""
+        out = {}
+        for a in self.rows('acknowledgements.jsonl'):
+            if a.get('ok'):
+                out.setdefault(a['sha256'], set()).add(a['destination'])
+        return out
+
+    def copies(self, s, acked=None):
+        return len((acked if acked is not None else self.acked()).get(s, ())) + 1  # primary counts as one copy
 
     def prune_spool(self):
         """Release a spool staging copy only after acks from >= 2 distinct independent destinations
         (archive verification plus an independent backup). objects/ is never touched."""
-        released, acks = [], self.rows('acknowledgements.jsonl')
+        released, acked = [], self.acked()
         for p in (self.root / 'spool').iterdir():
             if re.fullmatch('[a-f0-9]{64}', p.name):
-                if len({a['destination'] for a in acks if a['sha256'] == p.name and a.get('ok')}) >= 2:
+                if len(acked.get(p.name, ())) >= 2:
                     p.unlink(); released.append(p.name)
         return released
 
     # ---- reconcile / verify --------------------------------------------
-    def reconcile(self):
+    def reconcile(self, dispositions=None, gaps=None):
+        """Every ledger row stays in the denominator. A row retired by a pre-freeze disposition is reported as
+        retired, a kind the arm cannot produce (no Fleet MCP server in the without arm) as not applicable, and a
+        missing kind with a committed, reasoned gap record as a documented gap. Anything else is incomplete."""
         idx = self.rows('index.jsonl')
-        problems = []
+        retired = {d['run_id']: d['status'] for d in (dispositions or {}).get('inactive', [])}
+        documented = {}
+        for g in (gaps or {}).get('gaps', []):
+            documented.setdefault(g['run'], set()).update(g['kinds'])
+        have = {}
+        for r in idx:
+            have.setdefault(r['run'], set()).add(r['kind'])
+        problems, ret, gap_rows = [], [], []
         for run in self.rows('expected-runs.jsonl'):
-            kinds = {r['kind'] for r in idx if r['run'] == run['run']}
-            missing = sorted(set(run['metadata']['required_kinds']) - kinds)
-            if missing:
-                problems.append({'run': run['run'], 'missing_kinds': missing})
+            rid = run['run']
+            if rid in retired:
+                ret.append(rid); continue
+            missing = set(run['metadata']['required_kinds']) - have.get(rid, set()) - NOT_APPLICABLE.get(run['arm'], set())
+            gap = missing & documented.get(rid, set())
+            if gap:
+                gap_rows.append({'run': rid, 'kinds': sorted(gap)})
+            if missing - gap:
+                problems.append({'run': rid, 'missing_kinds': sorted(missing - gap)})
         known = {r['run'] for r in self.rows('expected-runs.jsonl')}
-        orphans = sorted({r['run'] for r in idx if r['run'] not in known and not r['run'].startswith('_')})
-        return {'expected': len(known), 'incomplete_runs': problems, 'orphan_runs': orphans}
+        groups = set((gaps or {}).get('non_run_groups', {}))     # named evidence groups that are not runs
+        orphans = sorted({r['run'] for r in idx if r['run'] not in known | groups and not r['run'].startswith('_')})
+        return {'expected': len(known), 'retired': len(ret), 'incomplete_runs': problems,
+                'documented_gaps': gap_rows, 'orphan_runs': orphans}
 
-    def verify(self, waits=None):
+    def verify(self, waits=None, deep_remote=True):
         """Unreachable destination = a named wait (copies stay pending, retried next sweep), not a verify error.
         Mismatches and unacked objects on a reachable destination are still errors."""
-        errs = []
+        errs, acked = [], self.acked()
         for r in self.rows('index.jsonl'):
             p = self.root / r['object']
             if not p.exists() or file_sha(p) != r['sha256'] or p.stat().st_size != r['bytes']:
@@ -203,14 +236,20 @@ class Archive:
             except OSError as e:
                 if waits is None: raise
                 waits.append({'destination': dn, 'reason': str(e)}); continue
+            pending = []
             for s in shas:
-                acked = any(a['destination'] == dn and a['sha256'] == s and a.get('ok')
-                            for a in self.rows('acknowledgements.jsonl'))
-                if not acked:
-                    errs.append(('unacked', dn, s)); continue
-                ok = remote[s] if remote is not None else verify_remote(spec, s, (self.root / 'objects' / s).stat().st_size)
-                if not ok:
-                    errs.append(('remote-mismatch', dn, s))
+                if dn not in acked.get(s, ()):
+                    errs.append(('unacked', dn, s))
+                elif remote is not None:
+                    if not remote[s]: errs.append(('remote-mismatch', dn, s))
+                elif deep_remote or not spec.startswith('r2:'):
+                    pending.append(s)
+            # r2 has no hash query, so a deep check downloads every object: parallel here, and the 60 s sweep
+            # skips it (each object was downloaded and hashed when acknowledged); `verify` stays deep.
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(16) as pool:
+                oks = pool.map(lambda s: verify_remote(spec, s, (self.root / 'objects' / s).stat().st_size), pending)
+                errs.extend(('remote-mismatch', dn, s) for s, ok in zip(pending, oks) if not ok)
         return errs
 
     def snapshot(self):
@@ -222,13 +261,14 @@ class Archive:
         lines = ['# Data index', '', 'Generated from `index.jsonl` (append-only, hash-chained). Do not edit by hand.', '',
                  f'Entries: {len(idx)}. Generated: {now()}', '',
                  '| ID | Run | Kind | Bytes | SHA-256 | Sensitivity | Copies |', '|---|---|---|---|---|---|---|']
+        acked = self.acked()
         for r in idx:
             lines.append(f"| {r['id']} | {r['run']} | {r['kind']} | {r['bytes']} | `{r['sha256']}` | "
-                         f"{r.get('sensitivity', 'plain')} | {self.copies(r['sha256'])} |")
+                         f"{r.get('sensitivity', 'plain')} | {self.copies(r['sha256'], acked)} |")
         Path(out).write_text('\n'.join(lines) + '\n')
 
 
-def sweep(ar, cert, index_out=None):
+def sweep(ar, cert, index_out=None, dispositions=None, gaps=None):
     """One continuous-capture pass. Harness drops files at <root>/inbox/<run>/<kind>/<file> (kind in KINDS;
     raw transcripts use kind 'raw-transcript'). Each is spooled, indexed, uploaded to every destination and
     acknowledged; the source file is moved to inbox/.ingested/ (never deleted). Safe to re-run after a crash."""
@@ -256,10 +296,11 @@ def sweep(ar, cert, index_out=None):
     ar.upload()
     ar.prune_spool()
     if index_out: ar.render_index(index_out)
-    rec = ar.reconcile(); waits = []
-    errs = ar.verify(waits)
+    rec = ar.reconcile(dispositions, gaps); waits = []
+    errs = ar.verify(waits, deep_remote=False)
     return {'ingested': n, 'verify_errors': errs, 'waiting_on': waits, 'reconcile': {'expected': rec['expected'],
-            'incomplete': len(rec['incomplete_runs']), 'orphans': rec['orphan_runs']}}
+            'retired': rec['retired'], 'incomplete': len(rec['incomplete_runs']),
+            'documented_gaps': len(rec['documented_gaps']), 'orphans': rec['orphan_runs']}}
 
 
 def canon(row): return json.dumps(row, sort_keys=True, separators=(',', ':')) + '\n'
@@ -401,22 +442,26 @@ def main(argv=None):
     s = sub.add_parser('transcript'); s.add_argument('src'); s.add_argument('--run', required=True)
     s.add_argument('--cert', required=True)
     s = sub.add_parser('sweep'); s.add_argument('--cert', required=True); s.add_argument('--index-out')
-    sub.add_parser('upload'); sub.add_parser('reconcile'); sub.add_parser('verify')
+    s.add_argument('--dispositions'); s.add_argument('--gaps')
+    sub.add_parser('upload'); sub.add_parser('verify')
+    s = sub.add_parser('reconcile'); s.add_argument('--dispositions'); s.add_argument('--gaps')
     sub.add_parser('snapshot'); sub.add_parser('prune-spool')
     s = sub.add_parser('index'); s.add_argument('--out', default='benchmark/data/DATA_INDEX.md')
     s = sub.add_parser('drill'); s.add_argument('--from', dest='src', required=True)
     s.add_argument('--to', required=True); s.add_argument('--key')
     a = p.parse_args(argv)
+    load = lambda f: json.loads(Path(f).read_text()) if f and Path(f).exists() else None
     ar = Archive(a.root)
     if a.cmd == 'expect': print(json.dumps(ar.expect(a.run, a.arm, a.phase, a.kinds.split(','))))
     elif a.cmd == 'destination': print(json.dumps(ar.add_destination(a.name, a.spec)))
     elif a.cmd == 'capture': print(json.dumps(ar.capture(a.src, a.kind, a.run)))
     elif a.cmd == 'transcript': print(json.dumps([r['id'] for r in ar.capture_transcript(a.src, a.run, a.cert)]))
     elif a.cmd == 'sweep':
-        r = sweep(ar, a.cert, a.index_out); print(json.dumps(r)); return 1 if r['verify_errors'] else 0
+        r = sweep(ar, a.cert, a.index_out, load(a.dispositions), load(a.gaps)); print(json.dumps(r)); return 1 if r['verify_errors'] else 0
     elif a.cmd == 'upload': print(len(ar.upload()), 'objects acknowledged')
     elif a.cmd == 'reconcile':
-        r = ar.reconcile(); print(json.dumps(r, indent=1)); return 0 if not (r['incomplete_runs'] or r['orphan_runs']) else 1
+        r = ar.reconcile(load(a.dispositions), load(a.gaps))
+        print(json.dumps(r, indent=1)); return 0 if not (r['incomplete_runs'] or r['orphan_runs']) else 1
     elif a.cmd == 'verify':
         e = ar.verify(); print(json.dumps(e) if e else 'OK'); return 1 if e else 0
     elif a.cmd == 'snapshot': print(json.dumps(ar.snapshot()))

@@ -6,4 +6,5 @@ export PATH="$HOME/.local/bin:$HOME/local/node/bin:/opt/homebrew/bin:/usr/local/
 if [ -z "$CLOUDFLARE_API_TOKEN" ] && [ -f "$R/secrets/cloudflare.env" ]; then
   set -a; . "$R/secrets/cloudflare.env"; set +a
 fi
-exec python3 "$R/tool/fleet_archive.py" --root "$R" sweep --cert "$R/tool/archive-recipient.pem" --index-out "$R/DATA_INDEX.md"
+exec python3 "$R/tool/fleet_archive.py" --root "$R" sweep --cert "$R/tool/archive-recipient.pem" --index-out "$R/DATA_INDEX.md" \
+  --dispositions "$R/tool/run-dispositions.json" --gaps "$R/tool/archive-gaps.json"

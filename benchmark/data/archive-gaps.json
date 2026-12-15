@@ -1,0 +1,17 @@
+{
+ "schema": "fleet-mcp/archive-gaps/v1",
+ "policy": "A gap is recorded data loss that cannot be recaptured. It stays visible in reconcile output and is never filled with reconstructed bytes.",
+ "gaps": [
+  {
+   "run": "R203",
+   "kinds": [
+    "server-log"
+   ],
+   "reason": "Server stdout/stderr were discarded by the harness in pilot attempt 2 (recorded data loss; repaired by fleet-mcp#62).",
+   "evidence": "benchmark/verification/pilot/R203-deviation.json"
+  }
+ ],
+ "non_run_groups": {
+  "pilot-planning": "Pilot power-planning inputs captured as a named evidence group, not a benchmark run."
+ }
+}
