@@ -1,0 +1,119 @@
+diff --git a/functions/lib/slug-aliases.js b/functions/lib/slug-aliases.js
+new file mode 100644
+index 0000000..d04d39a
+--- /dev/null
++++ b/functions/lib/slug-aliases.js
+@@ -0,0 +1,15 @@
++// Keep old printed/shared URLs working after a tenant slug rename. Add future
++// aliases here, pointing directly to the current canonical slug.
++const SLUG_ALIASES = new Map([
++  ['worldcup', 'soccer'],
++]);
++
++export function slugAliasRedirect(request, slug) {
++  const canonical = SLUG_ALIASES.get(slug);
++  if (!canonical) return null;
++
++  const url = new URL(request.url);
++  // Replace only the tenant segment; retain /board, trailing slash, and query.
++  url.pathname = url.pathname.replace(/^\/v\/[^/]+/, `/v/${canonical}`);
++  return Response.redirect(url.href, 301);
++}
+diff --git a/functions/v/[slug]/board.js b/functions/v/[slug]/board.js
+index 9486e89..9714f54 100644
+--- a/functions/v/[slug]/board.js
++++ b/functions/v/[slug]/board.js
+@@ -15,6 +15,7 @@
+ import { VENUE_RE } from '../../lib/reserved-slugs.js';
+ import { createLogger, requestId } from '../../lib/log.js';
+ import { statusPage, eventEndedPage } from '../../lib/status-page.js';
++import { slugAliasRedirect } from '../../lib/slug-aliases.js';
+ 
+ const NOT_FOUND_PAGE = () =>
+   statusPage({ status: 404, title: "Not found", message: "This board does not exist or is no longer active." });
+@@ -25,6 +26,8 @@ export const onRequestGet = async ({ params, env, request }) => {
+   const log = createLogger("v.slug.board", { rid: requestId(request) });
+   const slug = String(params.slug || "").toLowerCase();
+   if (!VENUE_RE.test(slug)) return NOT_FOUND_PAGE();
++  const redirect = slugAliasRedirect(request, slug);
++  if (redirect) return redirect;
+   if (!env.DB) {
+     // Missing DB binding is a backend failure, not a genuinely missing board.
+     log.error("board lookup failed (DB binding unavailable)", { slug });
+diff --git a/functions/v/[slug]/index.js b/functions/v/[slug]/index.js
+index ce7007a..534cf45 100644
+--- a/functions/v/[slug]/index.js
++++ b/functions/v/[slug]/index.js
+@@ -13,6 +13,7 @@
+ 
+ import { createLogger, requestId } from '../../lib/log.js';
+ import { statusPage, eventEndedPage } from '../../lib/status-page.js';
++import { slugAliasRedirect } from '../../lib/slug-aliases.js';
+ 
+ const NOT_FOUND_PAGE = () =>
+   statusPage({ status: 404, title: 'Not found', message: 'This photobooth link does not exist or is no longer active.' });
+@@ -103,6 +104,8 @@ export const onRequestGet = async ({ params, env, request }) => {
+   if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) {
+     return NOT_FOUND_PAGE();
+   }
++  const redirect = slugAliasRedirect(request, slug);
++  if (redirect) return redirect;
+ 
+   let venue;
+   try {
+diff --git a/tests/slug-alias.node.js b/tests/slug-alias.node.js
+new file mode 100644
+index 0000000..ee8f29e
+--- /dev/null
++++ b/tests/slug-alias.node.js
+@@ -0,0 +1,50 @@
++// Run with: node --test tests/slug-alias.node.js
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { onRequestGet as booth } from '../functions/v/[slug]/index.js';
++import { onRequestGet as board } from '../functions/v/[slug]/board.js';
++
++for (const [name, handler, suffix] of [['booth', booth, ''], ['board', board, '/board']]) {
++  for (const trailing of ['', '/']) {
++    test(`${name} alias redirects permanently, preserving suffix and query (${trailing || 'no slash'})`, async () => {
++      const response = await handler({
++        params: { slug: 'worldcup' },
++        request: new Request(`https://example.com/v/worldcup${suffix}${trailing}?lang=ko&ref=qr%2Fprint`),
++        // Redirects must work before any backend or asset access.
++        env: new Proxy({}, { get() { throw new Error('Unexpected backend access'); } }),
++      });
++      assert.equal(response.status, 301);
++      assert.equal(response.headers.get('location'),
++        `https://example.com/v/soccer${suffix}${trailing}?lang=ko&ref=qr%2Fprint`);
++    });
++  }
++
++  for (const slug of ['soccer', 'unknown', 'constructor']) {
++    test(`${name} ${slug} follows normal lookup without redirecting`, async () => {
++      const queries = [];
++      const response = await handler({
++        params: { slug },
++        request: new Request(`https://example.com/v/${slug}${suffix}`),
++        env: { DB: { prepare() { return { bind(value) {
++          queries.push(value);
++          return { first: async () => null };
++        } }; } } },
++      });
++      assert.equal(response.status, 404);
++      assert.equal(response.headers.get('location'), null);
++      assert.ok(queries.length > 0);
++      assert.ok(queries.every(value => value === slug));
++    });
++  }
++}
++
++test('canonical board still enforces public_board visibility', async () => {
++  const response = await board({
++    params: { slug: 'soccer' },
++    request: new Request('https://example.com/v/soccer/board'),
++    env: { DB: { prepare() { return { bind() {
++      return { first: async () => ({ public_board: 0 }) };
++    } }; } } },
++  });
++  assert.equal(response.status, 404);
++});
