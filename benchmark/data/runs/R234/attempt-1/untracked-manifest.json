@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/checkout-addons.test.mjs",
+   "sha256": "caceac784c7aebe3e3dd68179e032f99317b3ff7c38e6fb5c770f484ebb0b938",
+   "size": 1848
+  }
+ ]
+}
