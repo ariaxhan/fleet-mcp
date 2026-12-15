@@ -1,0 +1,3 @@
+FAIL
+ - second interrupt did not append to the breadcrumb
+ - nothing in hooks/skills/commands reads interrupts.jsonl on resume

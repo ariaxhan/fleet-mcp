@@ -1,0 +1,39 @@
+{
+ "ignored_count": 3,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "scripts/__pycache__/governance-sync.cpython-314.pyc",
+  "tests/__pycache__/test_governance.cpython-314.pyc",
+  "tests/__pycache__/test_interrupt.cpython-314.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/research/interrupt-breadcrumb.md",
+   "sha256": "813e4c785a0c33fb7aaf26444a68357897ccdd70022d99205a10c75de5134a6b",
+   "size": 2085
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/reviews/interrupt-teardown.md",
+   "sha256": "1d14dba46f9688991bb7b2aa08f702b0de6c7600f2a572999635f669ab40d316",
+   "size": 786
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "hooks/scripts/capture-interrupt.sh",
+   "sha256": "6271ce98c6aeeff53a69a0247c2ec2979049cdf25c03bab473360ba7296afe2b",
+   "size": 1329
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/test_interrupt.py",
+   "sha256": "6b828a86564aabfbb441ce51c318d9f5620fc823708d821550db28f9f06c1e59",
+   "size": 3681
+  }
+ ]
+}

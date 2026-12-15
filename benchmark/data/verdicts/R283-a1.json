@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T11:33:31.236673+00:00",
+ "correct": false,
+ "duration_s": 0.14547074999427423,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R283",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 127,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "12fc4bd7cdefe4dcd10d0a8f64f9e86246790b6d5e34de429fbd1b996d7a6dcc",
+ "stdout_tail": "FAIL\n - second interrupt did not append to the breadcrumb\n - nothing in hooks/skills/commands reads interrupts.jsonl on resume\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_298.py"
+ ]
+}
