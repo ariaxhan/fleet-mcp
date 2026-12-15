@@ -5,7 +5,7 @@
   "planning_df": 9,
   "planning_sd_source": "benchmark/analysis/pilot/variance.json: max(tokens.all_pairs.sd,tokens.excluding_R203.sd); interpretation power-interpretation-2026-12-15.md",
   "pilot_input_sha256": "d1862f31c3f065378d392df53f3fab41f59c30ab080586954f7916b24217d97d",
-  "variance_sha256": "d1a10e75df76f3b572e8058d1f0bf11a59919d71785b42f5950f02a0bc053718",
+  "variance_sha256": "79e30fee3c4a9f73f68043be07eb282a8852c25ba21e136dbe30047c78a2077d",
   "sd_upper95": 0.6812997122641681,
   "excluded_subset_upper95_sensitivity": 0.7085560044587297
 }

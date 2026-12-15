@@ -1,0 +1,61 @@
+{
+  "kind": "synthetic-planning-not-benchmark",
+  "seed": 20261123,
+  "pilot_n": 10,
+  "validation_only": true,
+  "simulation_parameters": {
+    "ns": [
+      30
+    ],
+    "trials": 1000,
+    "resamples": 10000,
+    "pilot_n": 10
+  },
+  "pilot_sd": 0.4036146458592128,
+  "planning_sd": 0.41411422121445185,
+  "planning_sd_source": "benchmark/analysis/pilot/variance.json: max(tokens.all_pairs.sd,tokens.excluding_R203.sd); interpretation power-interpretation-2026-12-15.md",
+  "sd_upper95": 0.6812997122641681,
+  "resamples": 10000,
+  "required_n": null,
+  "required_n_exceeds_search": 30,
+  "selected_n": 50,
+  "target_claim": "UNPROVEN",
+  "rows": [
+    {
+      "shape": "normal",
+      "n": 30,
+      "trials": 1000,
+      "bca_improvement": 0.436,
+      "t_improvement": 0.401,
+      "point_target": 0.485,
+      "bca_joint": 0.412,
+      "t_joint": 0.387,
+      "bca_degenerate": 0.0,
+      "mc_se_max": 0.015811388300841896
+    },
+    {
+      "shape": "student_t5",
+      "n": 30,
+      "trials": 1000,
+      "bca_improvement": 0.475,
+      "t_improvement": 0.444,
+      "point_target": 0.498,
+      "bca_joint": 0.431,
+      "t_joint": 0.413,
+      "bca_degenerate": 0.0,
+      "mc_se_max": 0.015811388300841896
+    },
+    {
+      "shape": "centered_exponential",
+      "n": 30,
+      "trials": 1000,
+      "bca_improvement": 0.381,
+      "t_improvement": 0.48,
+      "point_target": 0.541,
+      "bca_joint": 0.377,
+      "t_joint": 0.469,
+      "bca_degenerate": 0.0,
+      "mc_se_max": 0.015811388300841896
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "observed_at": "2026-12-15T06:52:28.686298+00:00",
+  "audit_sha256": "da88c4de241a37cd1084d2bcf9d3161daf023300fa748915645c1b158878c867",
+  "pilot_index_entries": 451,
+  "local_objects_rehashed": 451,
+  "all_pilot_acknowledgements_present": true,
+  "spot_checks": [
+    {
+      "run": "R202",
+      "sha256": "d346179320f05a567730585c66c59b48705ff65bd573f2237239dee32c3a3acf",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "run": "R202",
+      "sha256": "d346179320f05a567730585c66c59b48705ff65bd573f2237239dee32c3a3acf",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "run": "R202",
+      "sha256": "d346179320f05a567730585c66c59b48705ff65bd573f2237239dee32c3a3acf",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "run": "R214",
+      "sha256": "2d4e241fc21b229539e0cf1217cc300b08a7f7419e3bb2dd43d8f160981d35a5",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "run": "R214",
+      "sha256": "2d4e241fc21b229539e0cf1217cc300b08a7f7419e3bb2dd43d8f160981d35a5",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "run": "R214",
+      "sha256": "2d4e241fc21b229539e0cf1217cc300b08a7f7419e3bb2dd43d8f160981d35a5",
+      "destination": "local-mirror",
+      "verified": true
+    },
+    {
+      "run": "R220",
+      "sha256": "4cbdaca8aaa172ab686902483bf10303e6f279afda69d7b04d1535dc7dbd4731",
+      "destination": "muse",
+      "verified": true
+    },
+    {
+      "run": "R220",
+      "sha256": "4cbdaca8aaa172ab686902483bf10303e6f279afda69d7b04d1535dc7dbd4731",
+      "destination": "r2",
+      "verified": true
+    },
+    {
+      "run": "R220",
+      "sha256": "4cbdaca8aaa172ab686902483bf10303e6f279afda69d7b04d1535dc7dbd4731",
+      "destination": "local-mirror",
+      "verified": true
+    }
+  ],
+  "raw_pilot_missing_kinds": {
+    "R201": [
+      "server-log"
+    ],
+    "R203": [
+      "server-log"
+    ],
+    "R204": [
+      "server-log"
+    ],
+    "R206": [
+      "server-log"
+    ],
+    "R207": [
+      "server-log"
+    ],
+    "R209": [
+      "server-log"
+    ],
+    "R211": [
+      "server-log"
+    ],
+    "R213": [
+      "server-log"
+    ],
+    "R216": [
+      "server-log"
+    ],
+    "R217": [
+      "server-log"
+    ],
+    "R219": [
+      "server-log"
+    ]
+  },
+  "applicability": "Control arms start no server. R203 server stdout/stderr are recorded data loss. No synthetic server-log artifact substitutes for either."
+}

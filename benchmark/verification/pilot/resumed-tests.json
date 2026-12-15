@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-15T07:25:34.738396+00:00",
+  "checks": [
+    {
+      "command": "python3.12 -m unittest discover -s tests -p bench_*test.py",
+      "exit_code": 0,
+      "log": "benchmark/verification/pilot/resumed-bench.log.gz",
+      "plaintext_sha256": "42275a40e05e57ca6e1ba5f98f00a8754c146c7129d439f68abc853bc8a33bd4",
+      "compressed_sha256": "f30d91888d101f34b8630ddad27304beead76733adb53ecdd94698cd62daec09"
+    },
+    {
+      "command": "TMPDIR=/tmp npm test",
+      "exit_code": 0,
+      "log": "benchmark/verification/pilot/resumed-repo.log.gz",
+      "plaintext_sha256": "b944983abea45a7bcfffc31d8b69e3daa6bb15d4c1dc9169780f56ed5b0a16fb",
+      "compressed_sha256": "166adfae9e564a91b879d224cda288cffd8c6b7a040a8f07ec7011284e93cffc"
+    }
+  ],
+  "local_shadow": "Ineligible: resumed authenticated experiment and full production simulation. No new bounded implementation with an existing isolated failing acceptance test. Prior shadow outputs remain ungraded unless independently inspected.",
+  "setup_failure": {
+    "command": "TMPDIR=/tmp npm test",
+    "exit_code": 127,
+    "error": "tsx: command not found",
+    "fix": "npm ci succeeded; full test command rerun and passed"
+  }
+}

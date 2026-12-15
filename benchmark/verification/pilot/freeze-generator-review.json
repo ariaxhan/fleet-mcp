@@ -1,0 +1,17 @@
+{
+  "schema": "fleet-mcp.pilot-freeze-generator-review/v1",
+  "observed_at": "2026-12-15T06:58:49.207966+00:00",
+  "reviewer": "/root/pilot_review",
+  "verdict": "APPROVE",
+  "tests_passed": 10,
+  "command": "python3.12 -m unittest tests/bench_freeze_pilot_n_test.py",
+  "checks": [
+    "Full registered213cell grid and parameters required",
+    "Maximum actual pilot SD and df9 upper confidence limit recomputed",
+    "Raw, code and protocol hashes revalidated",
+    "Production input key binds three unchanged statistical implementations",
+    "Any new unanalyzed postlaunch or duplicate pilot record rejects",
+    "Existing differing registration receipt cannot be overwritten"
+  ],
+  "actual_freeze_executed": false
+}

@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-12-15T07:02:55.187032+00:00",
+  "checks": [
+    {
+      "check": "benchmark-regression",
+      "command": "python3.12 -m unittest discover -s tests -p 'bench_*test.py'",
+      "exit_code": 0,
+      "log": "benchmark/verification/pilot/benchmark-regression.log.gz",
+      "plaintext_sha256": "6adda5022ae40575ede0626a2931e1e80b2a5a5efcaecacb1c677080e7a46c7e",
+      "compressed_sha256": "a5d9b8a8628e0e17809b8d9aa3a860a6d6bc6d256b7e487bee6bfb11e164f057"
+    },
+    {
+      "check": "repo-tests",
+      "command": "TMPDIR=/tmp npm test",
+      "exit_code": 0,
+      "log": "benchmark/verification/pilot/repo-tests.log.gz",
+      "plaintext_sha256": "d8743cc6301e5f212ba88de5b14904a274e0a37b2774bb048f9ead7b8f0d2e6f",
+      "compressed_sha256": "3cce2f06d5954aab7546f282a417c69251ead7373cb8c0a153ec994faa3d556b"
+    }
+  ],
+  "benchmark_tests": 82,
+  "typescript_tests": 195,
+  "typescript_failures": 0,
+  "migration_and_archive_tests": "passed"
+}

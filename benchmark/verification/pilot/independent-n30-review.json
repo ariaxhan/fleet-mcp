@@ -1,0 +1,16 @@
+{
+  "schema": "fleet-mcp.power-independent-cell-review/v1",
+  "observed_at": "2026-12-15T06:51:53.417503+00:00",
+  "reviewer": "/root/pilot_review",
+  "verdict": "APPROVE exact serial equivalence for N30",
+  "exit_code": 0,
+  "elapsed_s": 911.833215542,
+  "validation_only": true,
+  "full_grid_n_selected": false,
+  "independent_receipt_sha256": "7b3eea3690b42f717db02deea66bc940a37f6c95572a8494cb678c2bff098027",
+  "main_checkpoint_sha256": "f8b5818db5ce22d5dab61fa5ecc82499937dd486633cf435af50a25e26621cf0",
+  "main_result_digest": "5ba40c385f3a7cb5948f9d3dab7d8c8ce3554127dc615cdb3e539395801a88ed",
+  "all_three_rows_exactly_equal": true,
+  "entire_subset_result_exactly_equal": true,
+  "input_key": "dfbaa00d5d3de10faeead551d2e2c35b9d157e1545adbadf944de8f8b58f6248"
+}
