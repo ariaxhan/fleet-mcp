@@ -1,0 +1,116 @@
+{
+ "argv_sha256": "bd752c0d05a940d470ee90c3280d3768202b27a8569fd959b95959d9e2204cc8",
+ "arm": "without",
+ "attempt": 1,
+ "block": 6,
+ "cache_reset": {
+  "applicable": false,
+  "at": "2026-12-15T11:38:06.854515+00:00",
+  "reason": "no server in the control arm"
+ },
+ "codex_bin": {
+  "path": "/Users/slowember/.codex/packages/standalone/releases/0.163.0-aarch64-apple-darwin/bin/codex",
+  "requested": "codex",
+  "sha256": "8813367285524ac798dd96d1b071aea30d58708c7226fd236cd275cf1cfdee31"
+ },
+ "codex_cli_version": "0.163.0",
+ "cohort": "confirmatory",
+ "config_sha256": "ca427d104e2ccce342c32cac2aca020e4efb5c4a749e155f73e3d24a6e2ad013",
+ "cost_usd": null,
+ "end": "2026-12-15T11:39:24.121727+00:00",
+ "error": null,
+ "events_sha256": "3b7a3a716d39d1d47c0c2d49f44e064a3ae369fc99080d668f08d118f373e2d5",
+ "exit_code": 0,
+ "model": "gpt-6.1-sol",
+ "outcome_capture": {
+  "complete": true,
+  "diff_sha256": "8b19a11678410dc391b01174e74d21fe5c970b554fc7cd24915588379fbc240b",
+  "errors": [],
+  "ignored_count": 24,
+  "uncopied": [],
+  "untracked_count": 14
+ },
+ "plan_sha256": "32d603d77ab7e12a259c7fb5ecd4d5decf28634147eb61f9502b2e8fa6cf07e7",
+ "price": null,
+ "prompt_sha256": "813c9c48e29f1800a878551109355969069b052176397517241d72cbf3ccbb52",
+ "ready_for_scoring": true,
+ "reasoning_effort": "low",
+ "repeat_index": 0,
+ "run_id": "R301",
+ "schema": "fleet-mcp/run/v2",
+ "selftest": false,
+ "server_logs": {},
+ "start": "2026-12-15T11:38:07.474562+00:00",
+ "start_state": {
+  "baseline_learning_count": 0,
+  "codex_home": {
+   "auth_copied": true,
+   "contains": [
+    "auth.json"
+   ],
+   "mode": "per-run-private"
+  },
+  "fixture_overlay_paths": [
+   "runner_sdk"
+  ],
+  "fixtures_sha256": "4e933543df234242f2e80832d9a58f021d38f3c54d546db01a5328d7ed09cd03",
+  "global_memory_policy": "AGENTDB_GLOBAL points to a nonexistent per-run path; no ancestor search",
+  "initialized_memory_sha256": "9c13eb9d485ef83db8bbc8cbdd17f6239449f6e677ce622509211a4432acc040",
+  "memory_root_env": "AGENTDB_ROOT",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "tree_head": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904"
+ },
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stderr_unrelated_startup_lines": [],
+ "surface_prelaunch": {
+  "argv_sha256": "625bd7c5bfb391cd93d9ab620c2be359f0a6c3dbe000a75d5639adaf2da6b250",
+  "exit_code": 0,
+  "ok": true,
+  "problems": [],
+  "servers": [],
+  "stderr": "",
+  "stdout": "[]\n"
+ },
+ "task_id": "ariaxhan_nexus-office-1509",
+ "terminal": true,
+ "terminal_stage": "done",
+ "thread_id": "01a2797e-df1e-7430-b438-77606fd59336",
+ "timed_out": false,
+ "timeout_s": 1800,
+ "tokens": {
+  "cache_read": 174453,
+  "cache_write": 0,
+  "ok": true,
+  "output": 3117,
+  "raw_input": 207480,
+  "raw_output": 3117,
+  "reasoning_output": 72,
+  "total": 210597,
+  "uncached_input": 33027
+ },
+ "tool_calls": {
+  "by_class": {
+   "other": 1,
+   "read": 6,
+   "state_check": 2
+  },
+  "by_type": {
+   "command": 7
+  },
+  "failed": 0,
+  "mcp_server_calls": 0,
+  "refetch": 0,
+  "total": 7
+ },
+ "turn_completed_events": 1,
+ "usage_raw": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 174453,
+  "input_tokens": 207480,
+  "output_tokens": 3117,
+  "reasoning_output_tokens": 72
+ },
+ "verifier_status": "passed",
+ "wall_s": 76.64692154101795,
+ "worktree": "R301/attempt-1"
+}
