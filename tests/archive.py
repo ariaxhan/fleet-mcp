@@ -55,6 +55,16 @@ class T(unittest.TestCase):
         feed_runs.main(['--root', str(self.a.root), str(self.t / 'runs')])
         self.assertEqual(fa.sweep(self.a, self.t / 'c.pem')['ingested'], 0)
 
+    def test_feed_derives_tool_log_from_events(self):
+        import feed_runs
+        d = self.t / 'runs' / 'R7' / 'attempt-1'; d.mkdir(parents=True)
+        ev = ['{"type":"thread.started"}', '{"type":"item.completed","item":{"type":"agent_message"}}',
+              '{"type":"item.started","item":{"type":"command_execution"}}', '{"type":"item.completed","item":{"type":"mcp_tool_call"}}']
+        (d / 'events.jsonl').write_text('\n'.join(ev) + '\n')
+        feed_runs.main(['--root', str(self.a.root), str(self.t / 'runs')])
+        got = (self.a.root / 'inbox/R7/tool-log/a1__tool-events.derived-from-events.jsonl').read_text().splitlines()
+        self.assertEqual(got, ev[2:])
+
     def test_tamper_detected(self):
         f = self.t / 'f'; f.write_text('data'); self.a.capture(f, 'measurement', 'R9')
         self.a.upload()
