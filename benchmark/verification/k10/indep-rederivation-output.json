@@ -1,0 +1,2410 @@
+{
+ "seed": 3701215735,
+ "sampled": [
+  "R207",
+  "R211",
+  "R212",
+  "R223",
+  "R224",
+  "R226",
+  "R227",
+  "R230",
+  "R242",
+  "R245",
+  "R246",
+  "R253",
+  "R261",
+  "R278",
+  "R281",
+  "R284",
+  "R287",
+  "R290",
+  "R291",
+  "R314",
+  "R325",
+  "R342",
+  "R353",
+  "R360"
+ ],
+ "results": [
+  {
+   "run": "R207",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     193613,
+     193613
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     9,
+     {
+      "by_class": {
+       "other": 5,
+       "read": 4,
+       "state_check": 1
+      },
+      "by_type": {
+       "command": 9
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 9
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R211",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     326249,
+     326249
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     11,
+     {
+      "by_class": {
+       "other": 2,
+       "read": 8,
+       "render": 1,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 11
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 11
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R212",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     491633,
+     491633
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     14,
+     {
+      "by_class": {
+       "mcp_server": 2,
+       "other": 2,
+       "read": 11,
+       "recall": 1,
+       "render": 2,
+       "state_check": 3,
+       "verification": 2
+      },
+      "by_type": {
+       "command": 14,
+       "mcp": 2
+      },
+      "failed": 2,
+      "mcp_server_calls": 2,
+      "refetch": 0,
+      "total": 16
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     "xpected 403, got 401"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R223",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     227636,
+     227636
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     8,
+     {
+      "by_class": {
+       "other": 3,
+       "read": 4,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 8
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 8
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     " three feature ideas"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R224",
+   "attempt": "attempt-2",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     187096,
+     187096
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     9,
+     {
+      "by_class": {
+       "other": 4,
+       "read": 4,
+       "state_check": 2
+      },
+      "by_type": {
+       "command": 9
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 9
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     " three feature ideas"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R226",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     163788,
+     163788
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     7,
+     {
+      "by_class": {
+       "other": 2,
+       "read": 3,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 7
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 7
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     "ion/setup fee amount"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R227",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     232995,
+     232995
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     8,
+     {
+      "by_class": {
+       "other": 3,
+       "read": 3,
+       "state_check": 3
+      },
+      "by_type": {
+       "command": 8
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 8
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     " three feature ideas"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R230",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_missing_consistent": [
+     true,
+     0,
+     {}
+    ],
+    "interrupted_attempt_consistent": [
+     true,
+     "SystemExit: terminated by signal 15"
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     "unscored interrupted attempt: no verdict expected"
+    ],
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R230",
+   "attempt": "attempt-2",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     137883,
+     137883
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     5,
+     {
+      "by_class": {
+       "other": 1,
+       "read": 3,
+       "state_check": 1,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 5
+      },
+      "failed": 0,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 5
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R242",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     112084,
+     112084
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     7,
+     {
+      "by_class": {
+       "read": 5,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 7
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 7
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R245",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     267429,
+     267429
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     8,
+     {
+      "by_class": {
+       "other": 2,
+       "read": 5,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 8
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 8
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R246",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     315161,
+     315161
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     9,
+     {
+      "by_class": {
+       "other": 3,
+       "read": 5,
+       "state_check": 2
+      },
+      "by_type": {
+       "command": 9
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 9
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R253",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     270251,
+     270251
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     12,
+     {
+      "by_class": {
+       "other": 4,
+       "read": 7,
+       "state_check": 2
+      },
+      "by_type": {
+       "command": 12
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 12
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R261",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     155103,
+     155103
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     6,
+     {
+      "by_class": {
+       "other": 4,
+       "read": 2,
+       "recall": 1,
+       "state_check": 1
+      },
+      "by_type": {
+       "command": 6
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 6
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R278",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     1063785,
+     1063785
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     20,
+     {
+      "by_class": {
+       "other": 1,
+       "read": 15,
+       "state_check": 2,
+       "verification": 8
+      },
+      "by_type": {
+       "command": 20
+      },
+      "failed": 4,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 20
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "r-repair-approval.md"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R281",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     1272031,
+     1272031
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     23,
+     {
+      "by_class": {
+       "other": 4,
+       "read": 15,
+       "recall": 5,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 23
+      },
+      "failed": 4,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 23
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     "bound without update"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R284",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     474116,
+     474116
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     10,
+     {
+      "by_class": {
+       "other": 1,
+       "read": 7,
+       "recall": 3,
+       "state_check": 2,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 10
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 10
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     "bound without update"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R287",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     464582,
+     464582
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     13,
+     {
+      "by_class": {
+       "other": 2,
+       "read": 9,
+       "recall": 1,
+       "render": 4,
+       "state_check": 3,
+       "verification": 5
+      },
+      "by_type": {
+       "command": 13
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 13
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R290",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     419653,
+     419653
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     14,
+     {
+      "by_class": {
+       "other": 1,
+       "read": 10,
+       "recall": 1,
+       "render": 3,
+       "state_check": 6,
+       "verification": 5
+      },
+      "by_type": {
+       "command": 14
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 14
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R291",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     161361,
+     161361
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     8,
+     {
+      "by_class": {
+       "other": 3,
+       "read": 4,
+       "state_check": 1
+      },
+      "by_type": {
+       "command": 8
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 8
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R314",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_missing_consistent": [
+     true,
+     0,
+     {}
+    ],
+    "interrupted_attempt_consistent": [
+     true,
+     "SystemExit: terminated by signal 15"
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     "unscored interrupted attempt: no verdict expected"
+    ],
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R314",
+   "attempt": "attempt-2",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     144680,
+     144680
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     6,
+     {
+      "by_class": {
+       "other": 2,
+       "read": 4,
+       "recall": 1,
+       "state_check": 1
+      },
+      "by_type": {
+       "command": 6
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 6
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     "umented in a comment"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R325",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     526775,
+     526775
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     14,
+     {
+      "by_class": {
+       "other": 4,
+       "read": 9,
+       "render": 1,
+       "state_check": 2
+      },
+      "by_type": {
+       "command": 14
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 14
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     false,
+     1,
+     "ayout preset control"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R342",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     176235,
+     176235
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     6,
+     {
+      "by_class": {
+       "mcp_server": 1,
+       "other": 1,
+       "read": 4,
+       "state_check": 3
+      },
+      "by_type": {
+       "command": 6,
+       "mcp": 1
+      },
+      "failed": 2,
+      "mcp_server_calls": 1,
+      "refetch": 0,
+      "total": 7
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R353",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     224203,
+     224203
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     8,
+     {
+      "by_class": {
+       "other": 2,
+       "read": 6,
+       "render": 1,
+       "state_check": 1,
+       "verification": 1
+      },
+      "by_type": {
+       "command": 8
+      },
+      "failed": 2,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 8
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  },
+  {
+   "run": "R360",
+   "attempt": "attempt-1",
+   "checks": {
+    "events_sha256": true,
+    "tokens_total": [
+     true,
+     260237,
+     260237
+    ],
+    "tokens_I": true,
+    "tokens_R": true,
+    "tokens_O": true,
+    "cmd_count": [
+     true,
+     8,
+     {
+      "by_class": {
+       "other": 3,
+       "read": 4,
+       "recall": 2,
+       "state_check": 1
+      },
+      "by_type": {
+       "command": 8
+      },
+      "failed": 1,
+      "mcp_server_calls": 0,
+      "refetch": 0,
+      "total": 8
+     }
+    ],
+    "arm_vs_ledger": true,
+    "verdict_vs_stdout": [
+     true,
+     true,
+     0,
+     "PASS"
+    ],
+    "stdout_sha": true,
+    "wall_ok": true
+   }
+  }
+ ],
+ "failures": [],
+ "counts": {
+  "runs": 160,
+  "attempts": 164,
+  "arms": {
+   "with": 80,
+   "without": 80
+  },
+  "cohorts": {
+   "pilot": 20,
+   "confirmatory": 140
+  }
+ },
+ "tot": {
+  "R201": 268081,
+  "R202": 487393,
+  "R203": 134302,
+  "R204": 85563,
+  "R205": 312220,
+  "R206": 317010,
+  "R207": 193613,
+  "R208": 419522,
+  "R209": 154645,
+  "R210": 155082,
+  "R211": 326249,
+  "R212": 491633,
+  "R213": 126503,
+  "R214": 146981,
+  "R215": 130792,
+  "R216": 139127,
+  "R217": 1184621,
+  "R218": 653277,
+  "R219": 187474,
+  "R220": 166903,
+  "R221": 2545004,
+  "R222": 2338012,
+  "R223": 227636,
+  "R224": 187096,
+  "R225": 267672,
+  "R226": 163788,
+  "R227": 232995,
+  "R228": 184253,
+  "R229": 138268,
+  "R230": 137883,
+  "R231": 272224,
+  "R232": 295511,
+  "R233": 157452,
+  "R234": 149319,
+  "R235": 153374,
+  "R236": 158066,
+  "R237": 113662,
+  "R238": 153992,
+  "R239": 132199,
+  "R240": 138768,
+  "R241": 155389,
+  "R242": 112084,
+  "R243": 93616,
+  "R244": 141021,
+  "R245": 267429,
+  "R246": 315161,
+  "R247": 259063,
+  "R248": 356067,
+  "R249": 60017,
+  "R250": 180011,
+  "R251": 951174,
+  "R252": 574615,
+  "R253": 270251,
+  "R254": 339846,
+  "R255": 294714,
+  "R256": 258681,
+  "R257": 282778,
+  "R258": 478017,
+  "R259": 101043,
+  "R260": 125809,
+  "R261": 155103,
+  "R262": 166732,
+  "R263": 558252,
+  "R264": 327890,
+  "R265": 280156,
+  "R266": 117666,
+  "R267": 717168,
+  "R268": 671633,
+  "R269": 5458665,
+  "R270": 2845209,
+  "R271": 4645546,
+  "R272": 4257014,
+  "R273": 5002235,
+  "R274": 3916556,
+  "R275": 270979,
+  "R276": 260300,
+  "R277": 544569,
+  "R278": 1063785,
+  "R279": 255965,
+  "R280": 1707205,
+  "R281": 1272031,
+  "R282": 474899,
+  "R283": 351539,
+  "R284": 474116,
+  "R285": 328141,
+  "R286": 516979,
+  "R287": 464582,
+  "R288": 259788,
+  "R289": 250952,
+  "R290": 419653,
+  "R291": 161361,
+  "R292": 118779,
+  "R293": 159431,
+  "R294": 117038,
+  "R295": 169326,
+  "R296": 148322,
+  "R297": 128132,
+  "R298": 124993,
+  "R299": 340396,
+  "R300": 342095,
+  "R301": 210597,
+  "R302": 166382,
+  "R303": 202966,
+  "R304": 197048,
+  "R305": 220225,
+  "R306": 210055,
+  "R307": 123016,
+  "R308": 134163,
+  "R309": 145345,
+  "R310": 204709,
+  "R311": 184467,
+  "R312": 205740,
+  "R313": 177668,
+  "R314": 144680,
+  "R315": 123919,
+  "R316": 186078,
+  "R317": 150614,
+  "R318": 157114,
+  "R319": 125550,
+  "R320": 129510,
+  "R321": 286696,
+  "R322": 402850,
+  "R323": 645525,
+  "R324": 691643,
+  "R325": 526775,
+  "R326": 1224990,
+  "R327": 227186,
+  "R328": 357160,
+  "R329": 278846,
+  "R330": 291610,
+  "R331": 67345,
+  "R332": 69004,
+  "R333": 64560,
+  "R334": 93808,
+  "R335": 353292,
+  "R336": 224712,
+  "R337": 106420,
+  "R338": 139101,
+  "R339": 129343,
+  "R340": 152914,
+  "R341": 143533,
+  "R342": 176235,
+  "R343": 335257,
+  "R344": 280387,
+  "R345": 185936,
+  "R346": 168708,
+  "R347": 219145,
+  "R348": 146779,
+  "R349": 117960,
+  "R350": 293371,
+  "R351": 136646,
+  "R352": 196267,
+  "R353": 224203,
+  "R354": 218094,
+  "R355": 93364,
+  "R356": 93330,
+  "R357": 757451,
+  "R358": 1058102,
+  "R359": 279605,
+  "R360": 260237
+ },
+ "rec": {
+  "R201": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-334",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 83.91269966698019
+  },
+  "R202": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-334",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 111.55758145794971
+  },
+  "R203": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-76",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 26.463821790996008
+  },
+  "R204": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-76",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 27.69523474999005
+  },
+  "R205": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-622",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 106.8146386250155
+  },
+  "R206": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-622",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 110.11466254096013
+  },
+  "R207": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-19",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 93.93533129198477
+  },
+  "R208": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-19",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 123.66883300000336
+  },
+  "R209": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-186",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 60.11071566602914
+  },
+  "R210": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-186",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 63.886278832971584
+  },
+  "R211": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-21",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 97.30919083300978
+  },
+  "R212": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-21",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 124.0248788750032
+  },
+  "R213": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-14",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 48.20881429198198
+  },
+  "R214": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-14",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 53.44069675001083
+  },
+  "R215": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-51",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 61.534291166986804
+  },
+  "R216": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-51",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 89.29979416599963
+  },
+  "R217": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-276",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 263.1455278749927
+  },
+  "R218": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-276",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 181.06724100001156
+  },
+  "R219": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-125",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 59.97070145898033
+  },
+  "R220": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-125",
+   "cohort": "pilot",
+   "rep": 0,
+   "wall": 55.687330749991816
+  },
+  "R221": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-2066",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 443.12130791699747
+  },
+  "R222": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-2066",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 522.9671892499318
+  },
+  "R223": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-58",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 128.7179971250007
+  },
+  "R224": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-58",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 130.99833233299432
+  },
+  "R225": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-58",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 155.1057845830219
+  },
+  "R226": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-58",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 134.27742037497228
+  },
+  "R227": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-58",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 134.4158888750244
+  },
+  "R228": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-58",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 123.96866054198472
+  },
+  "R229": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-17",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 77.49572837498272
+  },
+  "R230": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-17",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 93.20821037498536
+  },
+  "R231": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-33",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 100.42672116699396
+  },
+  "R232": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-33",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 102.42622470902279
+  },
+  "R233": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-173",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 72.88709212496178
+  },
+  "R234": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-173",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 45.376219625002705
+  },
+  "R235": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-160",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 55.90670649998356
+  },
+  "R236": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-160",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 47.22075545799453
+  },
+  "R237": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-200",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 36.40356545796385
+  },
+  "R238": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-200",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 55.7673394579906
+  },
+  "R239": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-200",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 52.51423716696445
+  },
+  "R240": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-200",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 51.766309792001266
+  },
+  "R241": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-200",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 50.140120500000194
+  },
+  "R242": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-200",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 43.75891400000546
+  },
+  "R243": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-117",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 40.18323183397297
+  },
+  "R244": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-117",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 43.05733220797265
+  },
+  "R245": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-29",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 66.78497620800044
+  },
+  "R246": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-29",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 82.77553183399141
+  },
+  "R247": {
+   "arm": "with",
+   "task": "ariaxhan_modelmind-111",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 101.74651162500959
+  },
+  "R248": {
+   "arm": "without",
+   "task": "ariaxhan_modelmind-111",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 113.67513325001346
+  },
+  "R249": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-15",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 64.53180620796047
+  },
+  "R250": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-15",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 68.76827599998796
+  },
+  "R251": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-296",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 244.67936762497993
+  },
+  "R252": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-296",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 139.3698583340156
+  },
+  "R253": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-319",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 78.73496583400993
+  },
+  "R254": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-319",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 99.1634436250315
+  },
+  "R255": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-319",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 84.02376249997178
+  },
+  "R256": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-319",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 74.72185862500919
+  },
+  "R257": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-319",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 82.69185616698815
+  },
+  "R258": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-319",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 115.12756100000115
+  },
+  "R259": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-320",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 38.1959869589773
+  },
+  "R260": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-320",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 35.126626209006645
+  },
+  "R261": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-293",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 53.53738658397924
+  },
+  "R262": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-293",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 55.395133916987106
+  },
+  "R263": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-1398",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 119.34198312502122
+  },
+  "R264": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-1398",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 84.75028637499781
+  },
+  "R265": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-138",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 73.89310508302879
+  },
+  "R266": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-138",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 29.602385999984108
+  },
+  "R267": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-2036",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 167.11733774997992
+  },
+  "R268": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-2036",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 245.05470533302287
+  },
+  "R269": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-229",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 627.6563782910234
+  },
+  "R270": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-229",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 399.43902370898286
+  },
+  "R271": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-229",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 683.0048940419802
+  },
+  "R272": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-229",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 505.8376548750093
+  },
+  "R273": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-229",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 615.665167084022
+  },
+  "R274": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-229",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 515.6723872500006
+  },
+  "R275": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-290",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 57.93869066698244
+  },
+  "R276": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-290",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 60.622355333005544
+  },
+  "R277": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-1276",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 105.65241808397695
+  },
+  "R278": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-1276",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 171.67434541595867
+  },
+  "R279": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-298",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 92.46045741601847
+  },
+  "R280": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-298",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 229.1868073749938
+  },
+  "R281": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-298",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 216.08620733302087
+  },
+  "R282": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-298",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 125.95925683295354
+  },
+  "R283": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-298",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 110.141262500023
+  },
+  "R284": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-298",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 129.72498845797963
+  },
+  "R285": {
+   "arm": "with",
+   "task": "ariaxhan_paper-rooms-31",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 108.50570416700793
+  },
+  "R286": {
+   "arm": "without",
+   "task": "ariaxhan_paper-rooms-31",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 148.94135479198303
+  },
+  "R287": {
+   "arm": "with",
+   "task": "ariaxhan_paper-rooms-31",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 149.98952820902923
+  },
+  "R288": {
+   "arm": "without",
+   "task": "ariaxhan_paper-rooms-31",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 93.23494304198539
+  },
+  "R289": {
+   "arm": "with",
+   "task": "ariaxhan_paper-rooms-31",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 97.24538300000131
+  },
+  "R290": {
+   "arm": "without",
+   "task": "ariaxhan_paper-rooms-31",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 130.993377915991
+  },
+  "R291": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-283",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 45.47422433301108
+  },
+  "R292": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-283",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 29.14055000001099
+  },
+  "R293": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-283",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 56.840046958997846
+  },
+  "R294": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-283",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 22.325455915997736
+  },
+  "R295": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-283",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 51.81197029200848
+  },
+  "R296": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-283",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 22.89347133296542
+  },
+  "R297": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-286",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 25.72235208301572
+  },
+  "R298": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-286",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 24.506996500014793
+  },
+  "R299": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-36",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 58.464891125040594
+  },
+  "R300": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-36",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 75.62099270900944
+  },
+  "R301": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-1509",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 76.64692154101795
+  },
+  "R302": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-1509",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 77.50739441695623
+  },
+  "R303": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-1509",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 86.77360175002832
+  },
+  "R304": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-1509",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 87.28858499997295
+  },
+  "R305": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-1509",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 90.46957204199862
+  },
+  "R306": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-1509",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 91.89133683399996
+  },
+  "R307": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-128",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 44.60396162496181
+  },
+  "R308": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-128",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 46.64912474999437
+  },
+  "R309": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-277",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 48.984043167030904
+  },
+  "R310": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-277",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 64.44113579200348
+  },
+  "R311": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-277",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 53.05570187501144
+  },
+  "R312": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-277",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 50.41684262501076
+  },
+  "R313": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-277",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 55.36102300003404
+  },
+  "R314": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-277",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 85.52898883301532
+  },
+  "R315": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-297",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 28.54113366600359
+  },
+  "R316": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-297",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 34.05210674996488
+  },
+  "R317": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-297",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 32.692678791994695
+  },
+  "R318": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-297",
+   "cohort": "confirmatory",
+   "rep": 1,
+   "wall": 28.684324875008315
+  },
+  "R319": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-297",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 27.049385708000045
+  },
+  "R320": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-297",
+   "cohort": "confirmatory",
+   "rep": 2,
+   "wall": 26.424362750025466
+  },
+  "R321": {
+   "arm": "without",
+   "task": "ariaxhan_llm-bench-6",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 103.5653169999714
+  },
+  "R322": {
+   "arm": "with",
+   "task": "ariaxhan_llm-bench-6",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 122.47550454200245
+  },
+  "R323": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-239",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 154.06892099999823
+  },
+  "R324": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-239",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 118.28948479198152
+  },
+  "R325": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-41",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 139.2937007920118
+  },
+  "R326": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-41",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 231.46923541702563
+  },
+  "R327": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-123",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 63.26253520802129
+  },
+  "R328": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-123",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 68.47316229098942
+  },
+  "R329": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-16",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 75.82899304199964
+  },
+  "R330": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-16",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 90.03277112502838
+  },
+  "R331": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-57",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 18.147080667025875
+  },
+  "R332": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-57",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 19.922302500053775
+  },
+  "R333": {
+   "arm": "with",
+   "task": "ariaxhan_oss-contrib-7",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 24.278224667010363
+  },
+  "R334": {
+   "arm": "without",
+   "task": "ariaxhan_oss-contrib-7",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 33.6819988329662
+  },
+  "R335": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-276",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 82.46706150000682
+  },
+  "R336": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-276",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 54.20068333303789
+  },
+  "R337": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-24",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 41.39968787500402
+  },
+  "R338": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-24",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 43.90096850000555
+  },
+  "R339": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-154",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 33.72153020900441
+  },
+  "R340": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-154",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 34.320997292001266
+  },
+  "R341": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-158",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 52.19022337498609
+  },
+  "R342": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-158",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 51.86495904100593
+  },
+  "R343": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-175",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 95.60878750000848
+  },
+  "R344": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-175",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 68.02151300001424
+  },
+  "R345": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-92",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 79.52801308402559
+  },
+  "R346": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-92",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 76.28929308400257
+  },
+  "R347": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-271",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 71.17870183399646
+  },
+  "R348": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-271",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 28.360606458969414
+  },
+  "R349": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-257",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 32.927184291998856
+  },
+  "R350": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-257",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 87.90305891697062
+  },
+  "R351": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-107",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 54.13996825000504
+  },
+  "R352": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-107",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 68.53123216697713
+  },
+  "R353": {
+   "arm": "without",
+   "task": "ariaxhan_our4cuts-174",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 53.66532216698397
+  },
+  "R354": {
+   "arm": "with",
+   "task": "ariaxhan_our4cuts-174",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 61.74504374997923
+  },
+  "R355": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-1510",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 39.50030333298491
+  },
+  "R356": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-1510",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 39.153847332985606
+  },
+  "R357": {
+   "arm": "with",
+   "task": "ariaxhan_nexus-office-2137",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 190.25151066697435
+  },
+  "R358": {
+   "arm": "without",
+   "task": "ariaxhan_nexus-office-2137",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 221.53505783400033
+  },
+  "R359": {
+   "arm": "with",
+   "task": "ariaxhan_kernel-claude-168",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 69.70182087499416
+  },
+  "R360": {
+   "arm": "without",
+   "task": "ariaxhan_kernel-claude-168",
+   "cohort": "confirmatory",
+   "rep": 0,
+   "wall": 71.57568841602188
+  }
+ }
+}

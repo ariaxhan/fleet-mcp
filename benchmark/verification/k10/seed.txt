@@ -1,0 +1,2 @@
+verifier seed (chosen and recorded before drawing the sample): 3701215735
+sample: 24 runs drawn with random.Random(seed).sample(sorted run dirs R201-R360, 24); plus all paired-statistics recomputed on the full set.
