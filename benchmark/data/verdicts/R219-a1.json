@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T06:17:54.136702+00:00",
+ "correct": false,
+ "duration_s": 0.08576158300274983,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R219",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 103,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "379273f2b9c0ddac4e8b38824a69fac28f0c13ea4e6bf9287e3f1d94e6dc1d1a",
+ "stdout_tail": "FAIL: upgrading the v1 fixture through Ledger() raised IntegrityError('FOREIGN KEY constraint failed')\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_125.py"
+ ]
+}

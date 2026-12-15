@@ -1,0 +1,11 @@
+{
+ "ignored_count": 4,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "nexus/__pycache__/__init__.cpython-314.pyc",
+  "nexus/__pycache__/ledger.cpython-314.pyc",
+  "tests/__pycache__/ledger_fixture.cpython-314.pyc",
+  "tests/__pycache__/test_ledger.cpython-314.pyc"
+ ],
+ "untracked": []
+}
