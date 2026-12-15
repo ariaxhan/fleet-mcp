@@ -44,6 +44,8 @@ def load_raw(root, include_selftest=False):
         rec = _load(rec_path)
         if rec.get("selftest") and not include_selftest:
             continue
+        if rec.get("terminal_stage") == "prelaunch":
+            continue  # harness fault before agent exposure (v1 exclusion rule); the terminal record stays on disk
         ev_path = os.path.join(os.path.dirname(rec_path), "events.jsonl")
         events = capture.read_events(ev_path) if os.path.exists(ev_path) else None
         inputs[os.path.relpath(rec_path, root)] = _sha(rec_path)

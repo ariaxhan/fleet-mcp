@@ -15,3 +15,7 @@ Validation: `python3 -m unittest tests/bench_freeze_inputs_test.py tests/bench_h
 ## Amendment C (fleet-mcp#58)
 
 The frame is `benchmark/tasks/pool-v2-amended.json`. R001-R200 are retired never-run IDs bound to the v1 pool; the active schedule is R201-R360 (see `extend_ledger.py`, `freeze_plan.py`, `run-dispositions.json`). The seed is 20261215 for repeat selection, arm order and block shuffles.
+
+## Amendment v2 (fleet-mcp#62, bench-prereg-v2)
+
+`benchmark/amendment-v2.md` and `.json` (one generator, `build_amendment.py`) record the R203 attempt-2 postlaunch pilot outcome, the discarded server logs as data loss, the deviation handling rule, the repaired isolation (private CODEX_HOME, pinned disable flags, prelaunch MCP surface gate) and capture (`outcome.py`), and every hash. `config.v1.json` is the byte-identical v1 config so `build_prereg.py --check` keeps reproducing bench-prereg-v1. `surface_proof.py` regenerates the prelaunch proof. A with run needs both tags. Validation: `python3.12 -m unittest discover -s tests -p "bench_*test.py"`. Local shadow comparison was skipped: the regression tests were written together with the implementation, so no failing acceptance test existed before edits.

@@ -17,7 +17,7 @@ def sha(p):
 
 
 def build():
-    cfg = json.loads((ROOT / "benchmark/harness/config.json").read_text())
+    cfg = json.loads((ROOT / "benchmark/harness/config.v1.json").read_text())
     surf = json.loads((ROOT / "benchmark/harness/treatment-surface.json").read_text())
     pool = json.loads((ROOT / "benchmark/tasks/pool-v2-amended.json").read_text())
     plan = json.loads((ROOT / "benchmark/data/plan.json").read_text())
@@ -72,7 +72,7 @@ def build():
     }
     P["with_arm_tool_set"] = {"tools": surf["tools"], "resource_templates": surf["resource_templates"],
         "decisions": "Single fixed tool list, not scope-filtered per task. Pure reads are exposed as BOTH tools and resource templates; schema overhead is measured separately (M1b) and never subtracted. Admin endpoints and fleetctl are excluded from the with-arm schema. Enforced by mcp_servers.fleet.enabled_tools in config.json.",
-        "config_file_sha256": sha("benchmark/harness/config.json"), "surface_file_sha256": sha("benchmark/harness/treatment-surface.json"), "mcp_source_sha256": SRC_SHA,
+        "config_file_sha256": sha("benchmark/harness/config.v1.json"), "surface_file_sha256": sha("benchmark/harness/treatment-surface.json"), "mcp_source_sha256": SRC_SHA,
         "evaluation_note": "The PRD asks that scope filtering and resources-only reads be evaluated in the spike. This freeze records the single configuration that will run; alternatives were not run as arms (no arm has run) and are not claimed as evaluated by data."}
     P["model_and_runtime"] = {"model_id": cfg["model"], "cli": "codex-cli " + cfg["codex_cli_version"], "reasoning_effort": cfg["reasoning_effort"], "sandbox": cfg["sandbox"],
         "cli_flags": cfg["isolation_args"], "limits": "Per task: wall timeout timeout_s = 1800 s hard bound (limits.wall_s); verifier timeout 60 s (30 s for three tasks); max_attempts 1; no turn or token cap is enforced by the CLI (limits.token_limit says so), tokens are recorded.",

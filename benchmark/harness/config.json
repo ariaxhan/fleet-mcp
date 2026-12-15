@@ -1,12 +1,46 @@
 {
-  "_comment": "Pinned pre-freeze local Worker config. No arm is authorized until #33 records bench-prereg-v1. Each run owns separate local D1/KV/R2/DO stores.",
+  "_comment": "Pinned local Worker config, amended by bench-prereg-v2 (fleet-mcp#62). Each run owns separate local D1/KV/R2/DO stores and a private CODEX_HOME holding only a copy of the model-provider credential.",
   "codex_bin": "codex",
   "codex_cli_version": "0.163.0",
   "model": "gpt-6.1-sol",
   "reasoning_effort": "low",
   "sandbox": "workspace-write",
   "isolation_args": [
-    "--ignore-user-config"
+    "--ignore-user-config",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "remote_plugin",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "browser_use_external",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "in_app_browser",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "skill_search",
+    "--disable",
+    "skill_mcp_dependency_install",
+    "--disable",
+    "recommended_plugins",
+    "--disable",
+    "goals",
+    "--enable",
+    "skip_host_skill_discovery",
+    "-c",
+    "skills.include_instructions=false",
+    "-c",
+    "suppress_unstable_features_warning=true"
   ],
   "arm_args": {
     "without": [],
@@ -25,5 +59,26 @@
     "reset",
     "{run_id}"
   ],
-  "treatment_surface": "benchmark/harness/treatment-surface.json"
+  "treatment_surface": "benchmark/harness/treatment-surface.json",
+  "codex_home": {
+    "mode": "per-run-private",
+    "contains": [
+      "auth.json"
+    ],
+    "auth_source_env": "FLEETBENCH_CODEX_AUTH",
+    "auth_source_default": "~/.codex/auth.json"
+  },
+  "surface_policy": {
+    "without": {
+      "mcp_servers": []
+    },
+    "with": {
+      "mcp_servers": [
+        "fleet"
+      ],
+      "loopback_only": true
+    }
+  },
+  "verifier_output_cap_bytes": 20000000,
+  "untracked_file_cap_bytes": 10000000
 }
