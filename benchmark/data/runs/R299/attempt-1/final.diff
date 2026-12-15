@@ -1,0 +1,136 @@
+diff --git a/functions/api/admin/venue-frames.js b/functions/api/admin/venue-frames.js
+index df4411b..92b6adb 100644
+--- a/functions/api/admin/venue-frames.js
++++ b/functions/api/admin/venue-frames.js
+@@ -3,8 +3,8 @@
+ //
+ // D1-backed per-venue (or per-event) frames for the /v booth engine. Admin-gated.
+ // The PNG overlay goes to R2 frames/<slug>/<id>.png; the zone spec is generated
+-// from the layout preset (lib/frame-spec.js). Church keeps its separate legacy
+-// customFrames flow (/api/admin/frames) — this is the converged venue engine.
++// from the layout preset (lib/frame-spec.js). All tenants, including church,
++// use this shared frame pipeline.
+ 
+ import { json } from "../../lib/auth.js";
+ import { requireAdmin } from "../../lib/admin.js";
+@@ -15,7 +15,7 @@ import { validateFrameSize } from "../../lib/png.js";
+ const ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+ // 10 MB. A 1080×1920 transparent overlay is ~2–5 MB; 10 leaves headroom for
+ // detailed art while staying well under the Workers request-body / isolate-memory
+-// ceiling. Keep in sync with frames.js (church) and admin.js (client pre-check).
++// ceiling. Keep in sync with admin.js (client pre-check).
+ const MAX_PNG = 10 * 1024 * 1024;
+ const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+ function isPng(b) { if (!b || b.length < 8) return false; for (let i = 0; i < 8; i++) if (b[i] !== PNG_MAGIC[i]) return false; return true; }
+diff --git a/functions/api/settings.js b/functions/api/settings.js
+index d150893..1be5e2b 100644
+--- a/functions/api/settings.js
++++ b/functions/api/settings.js
+@@ -33,7 +33,8 @@ const DEFAULTS = {
+   // Strip ids that are hidden from the public /board feed but not deleted
+   // from R2. Admin can unhide from /admin without losing the originals.
+   hiddenStrips: [],
+-  // Designer-uploaded SVG frames. Each entry references SVG blobs stored
++  // Retained legacy frame metadata; the /v booth uses D1 frames instead.
++  // Each entry references SVG blobs stored
+   // in R2 under `frames/<id>-bg.svg` and optionally `frames/<id>-fg.svg`.
+   // Bytes themselves never live in this JSON — only the metadata.
+   customFrames: [],
+@@ -48,8 +49,7 @@ const DEFAULTS = {
+ 
+ const CUSTOM_ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+ const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+-// grid + strip are the original SVG layouts (kept for the church flow).
+-// hero + stagger are PNG-only preset layouts.
++// Layout ids accepted for retained legacy frame metadata.
+ const LAYOUTS = new Set(['grid', 'strip', 'hero', 'stagger']);
+ 
+ function sanitizeCustomFrame(f) {
+@@ -117,11 +117,11 @@ async function writeSettings(env, next) {
+ 
+ // --- Race-safe read-modify-write of the shared _settings.json --------------
+ //
+-// Lost-update hazard: hide.js, frames.js, and PUT /api/settings all do
++// Lost-update hazard: hide.js and PUT /api/settings both do
+ // read → modify → write against the SAME _settings.json. Two concurrent admin
+ // actions each read the old blob, apply their own delta, and the second write
+ // overwrites the first with a stale full object — the first delta vanishes
+-// (e.g. hiding a strip while another tab uploads a frame drops one of them).
++// (e.g. hiding a strip while another tab saves settings loses the hide).
+ //
+ // mutateSettings serializes correctly per-store:
+ //   • R2 (env.MEDIA): real compare-and-set. We read the object + its etag,
+@@ -294,8 +294,8 @@ export const onRequestPut = async ({ request, env, data }) => {
+   catch { return text('bad json', 400); }
+ 
+   // sanitize() always fills EVERY field from DEFAULTS. Writing that whole object
+-  // would clobber fields this PUT doesn't manage — notably customFrames (owned
+-  // by /api/admin/frames) and hiddenStrips (owned by /api/admin/hide) — back to
++  // would clobber omitted fields — notably retained customFrames metadata
++  // and hiddenStrips (owned by /api/admin/hide) — back to
+   // empty whenever an admin saves the settings form without re-sending them.
+   // So we build a delta: keep only the keys the request actually provided, and
+   // apply that delta to the freshest stored settings via the race-safe mutator.
+diff --git a/public/admin-page/admin.js b/public/admin-page/admin.js
+index c92987d..7bd08da 100644
+--- a/public/admin-page/admin.js
++++ b/public/admin-page/admin.js
+@@ -22,9 +22,9 @@
+  *   GET /api/board                → {items:[{id,strip,video,uploaded}],cursor,truncated}
+  *   POST /api/admin/hide?id=&action=hide|show → {ok}
+  *   POST /api/admin/delete?id=    → {ok}
+- *   GET /api/settings             → {customFrames:[{id,name,layout,swatchBg,swatchFg,kind}]}
+- *   POST /api/admin/frames        → multipart: id,name,layout,swatchBg,swatchFg,bg (file)
+- *   DELETE /api/admin/frames?id=  → {ok}
++ *   GET /api/frames?venue=        → {frames:[{id,name_en,name_ko,spec,png_url,thumb_url}]}
++ *   POST /api/admin/venue-frames  → multipart: venue,id,name,layout,bg (PNG file)
++ *   DELETE /api/admin/venue-frames?venue=&id= → {ok}
+  *   POST /api/admin/standby       → multipart: slug (hidden), image (file)
+  *   GET /api/admin/billing        → {subscriptions:[...],orders:[...]}
+  *   GET /api/admin/recap?venue=&lang= → HTML string
+@@ -619,8 +619,8 @@
+     }
+   }
+ 
+-  // Must match MAX_PNG in both upload endpoints (functions/api/admin/frames.js
+-  // and venue-frames.js). Catching it client-side gives an instant, specific
++  // Must match MAX_PNG in functions/api/admin/venue-frames.js.
++  // Catching it client-side gives an instant, specific
+   // reason instead of a non-JSON edge error that reads as a blank "failed".
+   const MAX_FRAME_BYTES = 10 * 1024 * 1024; // 10 MB
+ 
+@@ -887,9 +887,8 @@
+           detailLoaded["frames"] = false;
+           loadDetailFrames();
+         } else {
+-          // Surface the endpoint's real reason. The two endpoints disagree on
+-          // shape — venue-frames → JSON {error}, church → plain text — and a
+-          // platform-level failure (413 too-large, 500) is HTML. So try JSON,
++          // Surface the endpoint's JSON {error}. A platform-level failure
++          // (413 too-large, 500) may be HTML. So try JSON,
+           // fall back to raw text, then the status. Never a reasonless generic.
+           let msg = "";
+           try {
+diff --git a/scripts/check-archive-invariant.sh b/scripts/check-archive-invariant.sh
+index ca9e4d8..9ed5890 100755
+--- a/scripts/check-archive-invariant.sh
++++ b/scripts/check-archive-invariant.sh
+@@ -18,8 +18,8 @@
+ #
+ # ALLOWED locations (NOT guest media, or the sanctioned exception):
+ #   • functions/lib/archive.js          — the canonical archive-then-delete path.
+-#   • functions/api/admin/frames.js     — deletes FRAME OVERLAY assets (frames/*.png,
+-#   • functions/api/admin/venue-frames.js  *.svg), which are art, not guest photos
++#   • functions/api/admin/venue-frames.js — deletes FRAME OVERLAY PNG assets,
++#                                          which are art, not guest photos
+ #                                          (explicitly exempt per PRIV-2/PRIV-5).
+ #   • functions/api/cron/sweep.js, ONLY on the line carrying the
+ #     `INV-ARCHIVE EXCEPTION` marker — the minor 24h hard-purge.
+@@ -36,7 +36,6 @@ SCAN_DIR="$ROOT/functions"
+ # Files where a MEDIA.delete( call is sanctioned (relative to repo root).
+ ALLOWED_FILES=(
+   "functions/lib/archive.js"
+-  "functions/api/admin/frames.js"
+   "functions/api/admin/venue-frames.js"
+ )
+ 
