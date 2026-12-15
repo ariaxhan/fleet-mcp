@@ -1,0 +1,55 @@
+diff --git a/client/phone/office-bundle.js b/client/phone/office-bundle.js
+index 5bbb8fd3..d16ad94e 100644
+--- a/client/phone/office-bundle.js
++++ b/client/phone/office-bundle.js
+@@ -483,6 +483,7 @@ var init_office_native = __esm({
+ 
+ // client/phone/office-settings.js
+ async function loadSettings() {
++  apply();
+   const cached = localStorage.getItem("office-preferences-cache");
+   if (cached) {
+     try {
+diff --git a/client/phone/office-settings.js b/client/phone/office-settings.js
+index 78bfe627..0ec40635 100644
+--- a/client/phone/office-settings.js
++++ b/client/phone/office-settings.js
+@@ -4,6 +4,7 @@ export let prefs={theme:'auto',background:'',accent:'#b9573c',font:'classic',rea
+ let revision=0;
+ const dark=matchMedia('(prefers-color-scheme: dark)');
+ export async function loadSettings(){
++ apply();
+  const cached=localStorage.getItem('office-preferences-cache');
+  if(cached){try{acceptPreferences(JSON.parse(cached));}catch{localStorage.removeItem('office-preferences-cache');}}
+  acceptPreferences(await api('/api/preferences'));
+diff --git a/client/phone/office-sw.js b/client/phone/office-sw.js
+index 7b2a6319..7b8186b8 100644
+--- a/client/phone/office-sw.js
++++ b/client/phone/office-sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='nexus-office-shell-v24';
++const CACHE='nexus-office-shell-v25';
+ const ASSETS=['/','/office.css','/office-v2.css','/office-bundle.js','/office-register-sw.js','/manifest.webmanifest','/office-icon.svg','/office-icon-192.png','/office-icon-512.png'];
+ self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+diff --git a/client/phone/office-v2.css b/client/phone/office-v2.css
+index 246bf602..8475e17b 100644
+--- a/client/phone/office-v2.css
++++ b/client/phone/office-v2.css
+@@ -143,3 +143,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
+ .ask-speak{background:transparent;border:0;border-radius:99px;color:var(--accent-text,var(--accent));font:.72rem/1.3 system-ui;padding:2px 6px;min-height:24px;margin-left:auto}
+ .ask-speak[disabled]{color:var(--muted)}
+ .ask-speak.is-ready{box-shadow:0 0 0 2px var(--accent);font-weight:600}
++
++/* Follow Office's resolved theme, including custom dark backgrounds. These
++   surfaces apply to every delivery/activity state and cached replies alike. */
++body[data-theme=dark] .ask-page{--ask-link:#efb498;--ask-working:#e8bd88;--ask-success:#b4d1b5;--ask-error:#ffb4a9}
++body[data-theme=dark] .ask-bubble.office{background:var(--paper);padding:12px 14px;border-radius:18px 18px 18px 6px}
++body[data-theme=dark] .ask-bubble.user{background:color-mix(in srgb,#a57861 22%,var(--paper))}
++body[data-theme=dark] .ask-bubble a{color:var(--ask-link)}
++body[data-theme=dark] .ask-status.is-working,body[data-theme=dark] .ask-status.is-sending{color:var(--ask-working)}
++body[data-theme=dark] .ask-status.is-queued{color:var(--muted)}
++body[data-theme=dark] .ask-status.is-completed,body[data-theme=dark] .ask-status.is-delivered{color:var(--ask-success)}
++body[data-theme=dark] .ask-status.is-failed,body[data-theme=dark] .ask-status.is-not_delivered,body[data-theme=dark] .ask-delivery-error{color:var(--ask-error)}
++body[data-theme=dark] .ask-rating button{background:var(--paper);color:var(--ink);border-color:var(--muted)}
++body[data-theme=dark] .ask-rating .active{background:var(--ink);color:var(--paper);border-color:var(--ink)}

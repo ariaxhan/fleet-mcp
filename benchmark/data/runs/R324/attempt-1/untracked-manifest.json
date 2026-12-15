@@ -1,0 +1,16 @@
+{
+ "ignored_count": 9,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "client/__pycache__/context.cpython-314.pyc",
+  "client/__pycache__/office_ask.cpython-314.pyc",
+  "client/__pycache__/office_objects.cpython-314.pyc",
+  "client/__pycache__/office_preferences.cpython-314.pyc",
+  "client/__pycache__/office_profiles.cpython-314.pyc",
+  "client/__pycache__/office_workspaces.cpython-314.pyc",
+  "client/__pycache__/private_state.cpython-314.pyc",
+  "client/__pycache__/sessions.cpython-314.pyc",
+  "tests/__pycache__/test_office_ask.cpython-314.pyc"
+ ],
+ "untracked": []
+}
