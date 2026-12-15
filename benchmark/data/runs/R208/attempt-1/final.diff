@@ -1,0 +1,243 @@
+diff --git a/functions/api/admin/venue-frames.js b/functions/api/admin/venue-frames.js
+index e56f186..d3e1e1a 100644
+--- a/functions/api/admin/venue-frames.js
++++ b/functions/api/admin/venue-frames.js
+@@ -11,7 +11,7 @@ import { json } from "../../lib/auth.js";
+ import { requireAdmin } from "../../lib/admin.js";
+ import { isValidSlug } from "../../lib/reserved-slugs.js";
+ import { specForLayout, FRAME_LAYOUTS, MAX_PNG } from "../../lib/frame-spec.js";
+-import { validateFrameSize } from "../../lib/png.js";
++import { validateFrameSize, validateFrameTransparency } from "../../lib/png.js";
+ 
+ const ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+ // MAX_PNG is the canonical overlay-size ceiling from lib/frame-spec.js (#25).
+@@ -75,16 +75,9 @@ export const onRequestPost = async (context) => {
+   const sizeErr = validateFrameSize(buf);
+   if (sizeErr) return json({ error: sizeErr }, { status: 400 });
+ 
+-  // TRANSPARENCY: the admin client now AUTO-PUNCHES the photo windows fully
+-  // transparent (destination-out at the chosen layout's slots) and uploads the
+-  // punched canvas via canvas.toBlob('image/png') — see admin.js setupFramesUpload.
+-  // So the stored overlay is guaranteed transparent where photos go, making
+-  // opaque "black box" frames structurally impossible for the normal path.
+-  // TODO (defense-in-depth): a direct POST here bypasses the client punch (a
+-  // designer could curl an opaque PNG). Add a server-side alpha gate that
+-  // decodes the PNG and asserts the slot rects are transparent — non-trivial
+-  // (must defilter PNG scanlines + handle palette/tRNS/16-bit); tracked in the
+-  // frame-system rebuild. Until then the size gate above is the only server check.
++  // Client punching is a convenience; direct uploads must satisfy the same gate.
++  const alphaErr = await validateFrameTransparency(buf, specForLayout(layout).photoSlots);
++  if (alphaErr) return json({ error: alphaErr }, { status: 400 });
+ 
+   const frameId = `${slug}-${id}`;
+   const pngKey = `frames/${slug}/${id}.png`;
+diff --git a/functions/lib/png.js b/functions/lib/png.js
+index 5dba0e9..4b638cd 100644
+--- a/functions/lib/png.js
++++ b/functions/lib/png.js
+@@ -1,4 +1,4 @@
+-// Tiny PNG header reader — no decoding, just the IHDR dimensions.
++// PNG dimensions and bounded server-side photo-window validation.
+ //
+ // A PNG is: 8-byte signature, then the IHDR chunk: 4-byte length, 4-byte type
+ // ("IHDR"), then width (4 bytes, big-endian) and height (4 bytes, big-endian).
+@@ -50,3 +50,100 @@ export function validateFrameSize(bytes) {
+   }
+   return null;
+ }
++
++// Accept the browser puncher's standard non-interlaced 8-bit RGBA output.
++// Other encodings fail closed; the admin UI converts designer art on upload.
++export async function validateFrameTransparency(bytes, slots) {
++  const invalid = "could not decode PNG — re-export as a non-interlaced 8-bit RGBA PNG and re-upload through the admin.";
++  const sizeErr = validateFrameSize(bytes);
++  if (sizeErr) return sizeErr;
++  try {
++    const signature = [137, 80, 78, 71, 13, 10, 26, 10];
++    if (!signature.every((v, i) => bytes[i] === v)) return invalid;
++    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
++    const parts = [];
++    let offset = 8, ended = false, sawData = false, closedData = false;
++    while (offset < bytes.length) {
++      if (offset + 12 > bytes.length) return invalid;
++      const length = view.getUint32(offset);
++      const end = offset + 12 + length;
++      if (end > bytes.length) return invalid;
++      const type = String.fromCharCode(...bytes.subarray(offset + 4, offset + 8));
++      let crc = 0xffffffff;
++      for (let i = offset + 4; i < end - 4; i++) {
++        crc ^= bytes[i];
++        for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
++      }
++      if (((crc ^ 0xffffffff) >>> 0) !== view.getUint32(end - 4)) return invalid;
++      if (offset === 8) {
++        if (type !== "IHDR" || length !== 13 || bytes[offset + 16] !== 8 ||
++            bytes[offset + 17] !== 6 || bytes[offset + 18] !== 0 ||
++            bytes[offset + 19] !== 0 || bytes[offset + 20] !== 0) return invalid;
++      } else if (type === "IDAT") {
++        if (closedData) return invalid;
++        sawData = true;
++        parts.push(bytes.subarray(offset + 8, end - 4));
++      } else if (type === "IEND") {
++        if (length || !sawData || end !== bytes.length) return invalid;
++        ended = true;
++      } else {
++        if (sawData) closedData = true;
++        // Unknown critical chunks (including duplicate IHDR) cannot be decoded.
++        if ((bytes[offset + 4] & 32) === 0 && type !== "PLTE") return invalid;
++        if (type === "tRNS" || type === "acTL" || type === "fcTL" || type === "fdAT") return invalid;
++      }
++      offset = end;
++    }
++    if (!ended) return invalid;
++    const stride = CANVAS_W * 4;
++    const expected = (stride + 1) * CANVAS_H;
++    const raw = new Uint8Array(expected);
++    const reader = new Blob(parts).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
++    let count = 0;
++    try {
++      while (true) {
++        const { value, done } = await reader.read();
++        if (done) break;
++        if (count + value.length > expected) { await reader.cancel(); return invalid; }
++        raw.set(value, count);
++        count += value.length;
++      }
++    } finally { reader.releaseLock(); }
++    if (count !== expected) return invalid;
++    let previous = new Uint8Array(stride);
++    let row = new Uint8Array(stride);
++    for (let y = 0; y < CANVAS_H; y++) {
++      const start = y * (stride + 1);
++      const filter = raw[start];
++      if (filter > 4) return invalid;
++      for (let i = 0; i < stride; i++) {
++        const a = i >= 4 ? row[i - 4] : 0, b = previous[i], c = i >= 4 ? previous[i - 4] : 0;
++        let predictor = 0;
++        if (filter === 1) predictor = a;
++        if (filter === 2) predictor = b;
++        if (filter === 3) predictor = Math.floor((a + b) / 2);
++        if (filter === 4) {
++          const p = a + b - c;
++          const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
++          predictor = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
++        }
++        row[i] = raw[start + 1 + i] + predictor;
++      }
++      for (const slot of slots) {
++        if (y < slot.y || y >= slot.y + slot.h) continue;
++        for (let x = slot.x; x < slot.x + slot.w; x++) {
++          // The UI punches radius-16 rounded windows. Only require pixels fully
++          // inside the path; boundary pixels can retain antialiased artwork.
++          const dx = Math.max(slot.x + 16 - x, x + 1 - (slot.x + slot.w - 16), 0);
++          const dy = Math.max(slot.y + 16 - y, y + 1 - (slot.y + slot.h - 16), 0);
++          if (dx * dx + dy * dy > 256) continue;
++          if (row[x * 4 + 3] !== 0) return "photo windows must be fully transparent — select the matching layout and re-upload through the admin to punch the windows.";
++        }
++      }
++      [previous, row] = [row, previous];
++    }
++    return null;
++  } catch {
++    return invalid;
++  }
++}
+diff --git a/tests/unit/frame-transparency.test.js b/tests/unit/frame-transparency.test.js
+new file mode 100644
+index 0000000..f0ccfad
+--- /dev/null
++++ b/tests/unit/frame-transparency.test.js
+@@ -0,0 +1,93 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { deflateSync } from 'node:zlib';
++import { validateFrameTransparency } from '../../functions/lib/png.js';
++import { SLOTS } from '../../functions/lib/frame-spec.js';
++import { onRequestPost } from '../../functions/api/admin/venue-frames.js';
++
++function chunk(type, data) {
++  const body = Buffer.concat([Buffer.from(type), data]);
++  let crc = 0xffffffff;
++  for (const byte of body) {
++    crc ^= byte;
++    for (let b = 0; b < 8; b++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
++  }
++  const out = Buffer.alloc(data.length + 12);
++  out.writeUInt32BE(data.length);
++  body.copy(out, 4);
++  out.writeUInt32BE((crc ^ 0xffffffff) >>> 0, out.length - 4);
++  return out;
++}
++function png({ filter = 0, opaque = false, pixel, encoding = 6, excess = false } = {}) {
++  const stride = 1080 * 4;
++  const raw = Buffer.alloc((stride + 1) * 1920 + (excess ? 1 : 0));
++  let previous = Buffer.alloc(stride);
++  for (let y = 0; y < 1920; y++) {
++    const row = Buffer.alloc(stride);
++    for (let x = 0; x < 1080; x++) {
++      row[x * 4] = (x * 7 + y * 13) & 255;
++      row[x * 4 + 1] = (x + y * 3) & 255;
++      row[x * 4 + 3] = opaque ? 255 : 0;
++    }
++    if (pixel && y === pixel.y) row[pixel.x * 4 + 3] = 1;
++    const start = y * (stride + 1);
++    raw[start] = filter;
++    for (let i = 0; i < stride; i++) {
++      const a = i >= 4 ? row[i - 4] : 0, b = previous[i], c = i >= 4 ? previous[i - 4] : 0;
++      const p = a + b - c;
++      const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
++      const pred = [0, a, b, Math.floor((a + b) / 2), pa <= pb && pa <= pc ? a : pb <= pc ? b : c][filter] || 0;
++      raw[start + 1 + i] = row[i] - pred;
++    }
++    previous = row;
++  }
++  const ihdr = Buffer.alloc(13);
++  ihdr.writeUInt32BE(1080); ihdr.writeUInt32BE(1920, 4);
++  ihdr[8] = 8; ihdr[9] = encoding;
++  const compressed = deflateSync(raw);
++  const mid = Math.floor(compressed.length / 2);
++  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]), chunk('IHDR', ihdr),
++    chunk('IDAT', compressed.subarray(0, mid)), chunk('IDAT', compressed.subarray(mid)), chunk('IEND', Buffer.alloc(0))]);
++}
++
++test('all PNG scanline filters and every layout accept transparent windows', async () => {
++  for (let filter = 0; filter <= 4; filter++) {
++    const bytes = png({ filter });
++    for (const slots of Object.values(SLOTS)) assert.equal(await validateFrameTransparency(bytes, slots), null);
++  }
++});
++test('rejects opaque and single nonzero alpha pixels, including slot edges', async () => {
++  assert.match(await validateFrameTransparency(png({ opaque: true }), SLOTS.grid), /transparent/);
++  for (const slots of Object.values(SLOTS)) {
++    for (const s of slots) {
++      assert.match(await validateFrameTransparency(png({ pixel: { x: s.x, y: s.y + 16 } }), slots), /transparent/);
++    }
++  }
++  // Artwork outside the photo path remains valid (rounded corner included).
++  assert.equal(await validateFrameTransparency(png({ pixel: { x: 60, y: 160 } }), SLOTS.grid), null);
++});
++test('fails closed on malformed, unsupported, and oversized decoded PNGs', async () => {
++  const valid = png();
++  const badCrc = Buffer.from(valid); badCrc[40] ^= 1;
++  for (const bytes of [valid.subarray(0, -1), badCrc, png({ encoding: 2 }), png({ filter: 5 }), png({ excess: true })]) {
++    assert.ok(await validateFrameTransparency(bytes, SLOTS.grid));
++  }
++});
++test('direct multipart POST rejects before writes; valid upload persists', async () => {
++  for (const opaque of [true, false]) {
++    const writes = [];
++    const form = new FormData();
++    for (const [k, v] of Object.entries({ venue: 'demo', id: 'test', name: 'Test', layout: 'grid' })) form.set(k, v);
++    form.set('bg', new Blob([png({ opaque })], { type: 'image/png' }), 'frame.png');
++    const context = {
++      request: new Request('https://local.test/api/admin/venue-frames', { method: 'POST', body: form }),
++      data: { user: { email: 'admin@example.test' } },
++      env: { ADMIN_EMAILS: 'admin@example.test',
++        MEDIA: { put: async () => writes.push('r2') },
++        DB: { prepare: () => ({ bind() { return this; }, first: async () => ({ id: 'owner' }), run: async () => writes.push('db') }) } },
++    };
++    const response = await onRequestPost(context);
++    assert.equal(response.status, opaque ? 400 : 201);
++    assert.deepEqual(writes, opaque ? [] : ['r2', 'db']);
++  }
++});
