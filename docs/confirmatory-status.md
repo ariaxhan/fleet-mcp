@@ -30,3 +30,10 @@ pilot's frozen confirmatory N exist. Then execute floor 30 x 2 arms up to the
 frozen N (cap 50 x 2), ITT, no peeking. No invented protocol or task pool.
 
 Scope boundary: personal-project corpus only. No TBS data, repos, issues, or MCP content.
+
+## Frozen confirmatory N (2026-12-15 UTC)
+
+- Source: `benchmark/analysis/pilot/power.json` (parallel_power.py, seed 20261123, 1000 trials x 10000 BCa resamples, n 30..100, 18 workers, 2842.7 s on the resume pass), input `token-log-ratios.json` sha256 d1862f31...d97d = `planning-input.json` pilot_input_sha256.
+- Pilot: 10 pairs (R201-R220), pilot SD 0.4036, planning SD 0.4141 (max of all-pairs and excluding-R203), SD upper95 0.6813.
+- required_n (80% BCa power, normal shape) = 73. Registered rule `selected_n = min(50, max(30, required))` (benchmark/harness/power.py:115) freezes confirmatory N = 50 pairs (the pool cap).
+- Because 73 > 50, target_claim = UNPROVEN: the 50-pair confirmatory run is underpowered for H1 by this plan; proving it needs at least 73 pairs (a dated amendment enlarging the pool). Synthetic planning only, no "with" outcome.
