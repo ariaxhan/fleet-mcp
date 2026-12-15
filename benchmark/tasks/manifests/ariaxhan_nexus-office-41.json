@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-41",
+  "ref": "ariaxhan/nexus-office#41",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "0d9e0bc6efdc567211c063acde6ec1f15aafd07e",
+  "start_provenance": {
+    "method": "Outcome parent commit; the roster is an HStack with a fixed column, no layout presets and no compare framing exist, while the face-colour groundwork from the earlier face commit (133e05ea) is already present.",
+    "outcome_commit": "3d4b57cb7e4e22c98d177a26df4529d25539c403",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Static SwiftUI source oracle (no Swift toolchain offline). Face-colour and unit-test criteria of the brief were already satisfied at the start commit, so the oracle's discriminating checks are the split panes, presets, compare drop handling and shoot framing.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-41/input",
+  "fixtures_sha256": "399dff8152d5036b7487393d22e1d789f27b190b5998c3200e1d238c57cb3d3c",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-41/corpus",
+  "treatment_corpus_sha256": "e1d46259525b25e52b1392cec440c02a331dc33d5d869e881d5e2881f23cf688",
+  "brief": "\ud83d\udd27 ready to build\n\n**In one line:** the window is one fixed split with status-coloured dots, so two desks cannot be compared and no desk is recognisable by its face.\n\n| | |\n|---|---|\n| Panes | `HSplitView`, resizable; presets Focus \u00b7 Compare \u00b7 Minimal |\n| Compare | two desks open at once; a desk can be dragged into either pane |\n| Face | deterministic colour per desk, no two alike, editable by picker and strict `#RRGGBB` |\n| Status | a badge at the top-right of the face, not the face colour itself |\n\n**Need**\n- [ ] palette uniqueness + hex parsing unit-tested\n- [ ] `app-compare.png` framing added to `scripts/shoot.sh`\n- [ ] decide: reuse the 3d villager avatars as faces, or colour discs only\n\n<details><summary>Why the status badge moves off the face</summary>\n\nToday the dot carries status, so every desk in a given state looks identical and no desk has an identity. Splitting them gives one glyph per question: which desk is this, and what is it doing.\n</details>",
+  "brief_sha256": "2c27d31e991d5d2a69c5e09719762763cc4743a26710f4c113fd684f5a3ee539",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "app/Office",
+      "app/OfficeTests",
+      "scripts/shoot.sh"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_41.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#41",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_41.py",
+  "verifier_sha256": "a371225c05b93d71723ddbd91fda015646f1e37d7bfe76d75d6279341aeadf6d",
+  "checks": [
+    {
+      "revision": "0d9e0bc6efdc567211c063acde6ec1f15aafd07e",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nno layout preset type offering focus, compare and minimal\nno view offers a layout preset control\nHSplitView layout does not handle a compare preset\nscripts/shoot.sh has no compare framing (app-compare.png)\nshot harness does not know a compare framing"
+    },
+    {
+      "revision": "3d4b57cb7e4e22c98d177a26df4529d25539c403",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

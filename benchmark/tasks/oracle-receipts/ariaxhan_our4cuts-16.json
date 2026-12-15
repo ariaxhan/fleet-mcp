@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#16",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_16.py",
+  "verifier_sha256": "defbef40f0a428085e6a7ad2ff7883cf094d802bdacc28bfe9603f66a8e21cc0",
+  "checks": [
+    {
+      "revision": "d7bc812fc237f0cb826cbbb783de4c0259f3fd19",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - functions/api/cron/sweep.js:66 logs a raw contact value\n - functions/api/cron/sweep.js:67 logs a raw contact value\n - functions/api/cron/sweep.js:70 logs a raw contact value\n - functions/lib/email.js:22 logs a raw contact value\n - sendEmail logs the raw recipient address"
+    },
+    {
+      "revision": "58547b9d5771a0791503017edc432e215ed3d436",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#57",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_57.py",
+  "verifier_sha256": "1f7848aa51ea913ba26236de0df0da6e62cb833ced8898be8dbd2a1835cbdb83",
+  "checks": [
+    {
+      "revision": "8958b9d0dc1d97502ba287f4836e390a6f9ca934",
+      "role": "start",
+      "correct": false,
+      "output": "FAILURES:\n - CONFIG.shotCountdowns must be [5, 3, 3, 3], got None\n - capture loop countdown starts per shot [5, 5, 5, 5], expected [5, 3, 3, 3] (error: None)\n - shots without a shotCountdowns entry must fall back to CONFIG.countdownSeconds; got [7, 7, 7, 7]"
+    },
+    {
+      "revision": "a06d5ea280e782d5453b9023f85994b3e0791320",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

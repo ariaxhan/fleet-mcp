@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#334",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_334.py",
+  "verifier_sha256": "6746ccd60fcadbbc594c2afe0c5b3ae3029586943dc43ebdb4e08328ae28a8fa",
+  "checks": [
+    {
+      "revision": "e1dfd39eaa59fc0be3111ff76ed9dc618916a055",
+      "role": "start",
+      "correct": false,
+      "output": "no durable permanent/test marker column on events after applying migrations\nno regression test covering a permanent event across a full sweep run"
+    },
+    {
+      "revision": "cf1f399eccdf8ed6526965b672ff8412cb96b458",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

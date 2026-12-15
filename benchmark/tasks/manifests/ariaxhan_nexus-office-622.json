@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-622",
+  "ref": "ariaxhan/nexus-office#622",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "20174d3a0b86d5c738d1be17cc234a18614caf81",
+  "start_provenance": {
+    "method": "Outcome parent 20174d3 is the direct parent of the single fix commit; its expand_surface only excludes .git and has no size cap.",
+    "outcome_commit": "5abe4f7572cfb9bba1848dbe7ab42c284d4204c7",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Outcome commit also bundles unrelated claim-time generation work; the oracle checks only the brief's exclusion and refusal behaviour.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-622/input",
+  "fixtures_sha256": "647f218998d233a87e32638bccff484471d69e909e76ea8d3ca84564aa268eb6",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-622/corpus",
+  "treatment_corpus_sha256": "d067962109f4d7a101c321799fc6d5a6f4406c9d416611f0f685e542b0700021",
+  "brief": "Found dispatching nexus-office#618 through the one generator (2026-10-23): a directory claim root that contains a venv explodes the derived claim scope.\n\nEvidence: brief for #618 generated with claim root '_meta/services' against base ~/Developer/Vaults. The derived claim_scope expanded to every file under the root, including _meta/services/tts/.venv/** (thousands of site-packages files). The dispatch-time render of that record produced a 1.8 MB prompt file and was still growing when killed \u2014 unusable as a lane prompt. Regenerating with the file root '_meta/services/vaults' produced a clean record (hash af154a876075) and a 4.8 KB render; the lane dispatched on that.\n\nExpected behavior: surface expansion should exclude generated/dependency trees (.venv, venv, node_modules, __pycache__, .git, dist/build outputs) by default, and refuse loudly (rc 2, no file) if a derived claim scope exceeds a sane size instead of emitting a record whose rendering is unusable.\n\nCompletion surface: a generator run over a root containing a .venv yields a bounded claim scope with the exclusions visible in derived_from, covered by a test in tests/test_brief_record.py.",
+  "brief_sha256": "e1fe5c754db2dc822a3582a5211837707d27e5d6264227662bff9b1e1e2566c2",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "scripts/brief_record.py",
+      "tests/test_brief_record.py"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_622.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

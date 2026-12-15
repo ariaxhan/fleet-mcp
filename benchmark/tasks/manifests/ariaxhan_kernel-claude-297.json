@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-297",
+  "ref": "ariaxhan/kernel-claude#297",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+  "start_provenance": {
+    "method": "Outcome parent; the brief states the contract still carries status: active and the parent tree confirms it, so no part of the work leaked.",
+    "outcome_commit": "b5d5d864795d0bf4b1b8a798e4d07057d9ef0a2d",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-297/input",
+  "fixtures_sha256": "f906fcd2af3f69bd675f88abbdb7adea9d4f275c78d204fff029d0078960d611",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-297/corpus",
+  "treatment_corpus_sha256": "15d155b71c26abd19e7eb1ea37a830595af2f9d498bb14b562fc6d457c1f0363",
+  "brief": "Daily KERNEL health check found 1 issue. Low-severity, non-blocking.\n\n**Stale contract marked `active`: `_meta/contracts/yaml-skill-unification-2026-07-10.md`**\n\nThis is the only file in `_meta/contracts/`. It is dated `created: 2026-07-10` and still carries `status: active` \u2014 5 months past the 7-day staleness threshold, and its content is now out of date with the live repo:\n\n- Its stated GOAL is \"Remove the kernel commands layer\" and \"YAML is the canonical machine-readable representation for resumable runtime state.\" The commands-layer removal is done (0 files under `commands/`, confirmed this run). But `CLAUDE.md`'s `manifest_runtime` block now states JSON is canonical (\"stdlib parser, duplicate keys rejected\"), not YAML \u2014 the contract's core premise was superseded by a later decision and never updated.\n- `tests/fixtures/manifests/{handoff,checkpoint}-example.json` reference this file's path as an example `contract_ref`/`ref` string only (not its live content/status), so updating the status field will not break those fixtures.\n\nFix: update the frontmatter `status:` field to `resolved` or `superseded` (noting JSON won out over YAML), or move the file under a historical/archive location if `_meta/contracts/` is meant to hold only currently-active contracts. No code change required.\n\n---\n\nChecks that passed clean: no legacy `commands/` dir; `CLAUDE.md`'s kernel block parses as valid XML; all 10 agents in `agents/` have frontmatter (name, description, tools) and are referenced in `CLAUDE.md`, all consistently using `tools:` (not `allowed-tools:`); all 28 skills in `skills/*/SKILL.md` have valid frontmatter (name, description with embedded triggers) and are all referenced in `CLAUDE.md`; no orphan agents/skills either direction; AgentDB schema migrations 001-019 are sequential with no duplicates; AgentDB context table's most recent contract-type row is from 2026-12-05 (6 days old, not stale); AgentDB errors table's most recent row is from 2026-09-03 (3+ months old, no active error pattern); no unresolved TODO/FIXME/HACK in non-test files (hits are docs discussing the convention itself or this workflow's own checklist text).\n\n### Do what\nMark _meta/contracts/yaml-skill-unification-2026-07-10.md resolved or superseded (JSON won over YAML), or move it to the historical location.\n\n### Done when\nNo file in _meta/contracts/ older than 7 days carries status: active, and the example fixtures still pass.\n\n### Who can do it\nlane\n\n### Needs GUI session\nno - one frontmatter edit and tests\n\n### Deadline\n2026-12-18T17:00:00-08:00\n\n",
+  "brief_sha256": "4028d6860dd3b226835e3cb2b078fa746ab98dbd903f4b7f89347bcd6f1ee18c",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "_meta/contracts/yaml-skill-unification-2026-07-10.md"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_297.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

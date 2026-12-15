@@ -1,0 +1,4 @@
+{"ref":"ariaxhan/our4cuts#25","start_commit":"6f31022e6483cd7fcdf7a3291ac5c629ee7c7737","outcome_commit":"593b1554c3846f607fd2a68b85d956b2873fefc8",
+"owned_paths":["functions/","public/admin-page/admin.js","src/layouts/Admin.astro"],"verifier":"ariaxhan_our4cuts_25.py","brief_file":"benchmark/population/briefs/ariaxhan_our4cuts-25.md",
+"start_method":"Outcome parent 6f31022 is the commit before the dedupe; at that commit MAX_PNG and the slot geometry are hand-copied in venue-frames.js, frame-spec.js and admin.js.",
+"claim_note":"BUILTIN_IDS no longer exists in code at the start commit (only in archived plans), so the oracle covers FRAME_SLOTS and MAX_PNG; frame modules are loaded under node to confirm behavior is preserved."}

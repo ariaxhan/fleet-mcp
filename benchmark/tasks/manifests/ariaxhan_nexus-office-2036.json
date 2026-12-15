@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-2036",
+  "ref": "ariaxhan/nexus-office#2036",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "404dc8773aedf6883c11823017ad249820f0a400",
+  "start_provenance": {
+    "method": "Outcome parent commit; the failure reproduces on an exported start tree with global git config disabled.",
+    "outcome_commit": "599071373a7ee2cec392a70bcd104b57fecb4fe1",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle runs only the isolated sibling module (brief's reproduction command) under an empty HOME; the full-suite run is too slow and needs unavailable dependencies.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-2036/input",
+  "fixtures_sha256": "07585a0252ffaccd8b4be46621cceb8ff59cd2ec7a8e93a09bd31b3da4b0a34e",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-2036/corpus",
+  "treatment_corpus_sha256": "fc984d862a5ee3e2f3f39ee23f492beaec70d5b23258e297a4826e1edc2e0985",
+  "brief": "Observed while verifying nexus-office#2002 (production SHA parity is verified separately).\n\n`python3.12 -m unittest discover -s runner/tests` ran 541 tests in 272.093s: one error, three skips. Isolated `python3.12 -m unittest discover -s runner/tests -p test_lane_siblings.py` reproduces the error.\n\nFailure: PreparedSiblingLanding.test_incomplete_attempt_preserves_and_restores_after_main_advances, runner/tests/test_lane_siblings.py:193: restored checkout has no manifest. Immediately preceding diagnostic: trusted exact-commit publication failed; no committer identity configured in canonical checkout or global config; canonical files preserved.\n\nThe fixture creates canonical repositories without local committer identity; its `sh` helper sets identity per command only. The production replay path correctly requires canonical/global identity. Repair the fixture to configure a credential-free test identity in its temporary canonical repositories, preserve the production identity refusal, then rerun the isolated module and full runner suite. Do not change owner global git config.\n\nOwner: Nexus Office runner lane. Acceptance: isolated module and full suite pass without relying on host global identity. Source: #2002 required verification command and this attempt's observed terminal output. Logs: /tmp/e2002-current/tests.log and /tmp/e2002-current/siblings-tests.log.\n\n",
+  "brief_sha256": "5303cb782627e6bf64955e69e1603db8fa3c0bc3685f9361390a881fa2ea6510",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "runner/tests/test_lane_siblings.py"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_2036.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

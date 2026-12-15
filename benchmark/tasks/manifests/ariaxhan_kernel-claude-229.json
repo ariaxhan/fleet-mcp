@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-229",
+  "ref": "ariaxhan/kernel-claude#229",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "c01e043d5a4656e7f2ab8c573f0c72d8383c8be7",
+  "start_provenance": {
+    "method": "Outcome parent c01e043 precedes the single fix commit, and the brief describes the exact defect (run_test grading only the last statement) which the start tree still has.",
+    "outcome_commit": "a2fec19d6e2aa0a15524b2ec7989a9b38da5401b",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle seeds failing tests into the extracted run_test framework; it does not run the full suite.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-229/input",
+  "fixtures_sha256": "bec4038f4a8bb94118fa7af4c6f1a51c30bda8ede28f16e5752f9a24acdc1ff3",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-229/corpus",
+  "treatment_corpus_sha256": "a3f685d4c40af71e193c70896a0485cc441818cc83ebabf4d4c910f5da72e6c5",
+  "brief": "\ud83d\udd27 **Ready to build**\n\n**In one line:** most shell tests in `tests/run-tests.sh` cannot fail on the defect they name, because bash grades a function by its last statement and the asserts before it are ignored.\n\n| | |\n|---|---|\n| Who it hits | anyone trusting a green `run-tests.sh` |\n| Seen | 2026-08-27: the five new #226 tests stayed green with their rules deleted; two asserts already fail silently today |\n| Effort | one line in `run_test`, then fix whatever it exposes |\n\n```mermaid\nflowchart LR\n  A[test fn: assert_A; assert_B; assert_C] --> B[bash returns C's status only]\n  B --> C[A or B fails, prints nothing, test PASS]\n```\n\n**What I need**\n- [ ] Make `run_test` run the function under `set -e` (or add `|| return 1` after every assert)\n- [ ] Fix the two asserts that already fail silently and any others the change exposes\n\n<details><summary>Proof</summary>\n\nFound by the blind instrument-breaker on PR #228. Method: seed the defect in a scratch copy (delete the rule under test), re-run; the test printed PASS with a hidden `FAIL:` line in its captured output. Reproduced for R6, R2b, R14 and the syntax-coach anchor; the five #226 tests were then rewritten with `|| return 1` and each turned red on its seed.\n\nPre-existing silent failures on `main` at cb84dd4: `tests/run-tests.sh:1239`, the asserts `should contain 'Tier 2+: create an AgentDB contract'` and `'surgeon'`. The verifier counted 57 functions with the same shape.\n\nCHECK: `bash tests/run-tests.sh 2>&1 | grep -c 'FAIL:'` must equal the number of red tests, not exceed it.\n</details>\n",
+  "brief_sha256": "d9a922ce47f31deb08e6d5991764746ab50d55547ae84b306e4356df30bb131c",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "tests/run-tests.sh"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_229.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

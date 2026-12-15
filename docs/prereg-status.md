@@ -97,3 +97,7 @@ Commission (owning chat 28a23458, as relayed by the runner inbox; paraphrase, no
 Freeze only after G2 passes and #28, #29, #32 land. Then write `benchmark/preregistration.md` and `.json` from revised PRD Section 8.6, commit, compute SHA-256 of both, create annotated tag `bench-prereg-v1` carrying the hashes, push the tag, and register a remote timestamped record (for example OSF or a public GitHub release plus an RFC 3161 timestamp) before any pilot arm runs.
 
 Scope boundary: personal-project corpus only. No TBS data, repos, issues, or MCP content may be read, ingested, quoted, or served.
+
+## Executable recovery of the amended safe set (#59, 2026-12-15 UTC)
+
+53 of the 67 reviewed safe rows are executable (manifest, hashed fixtures, shared clean memory, oracle failing on start and passing on reference); 14 are dropped with recorded reasons; 7 short of the required 60, so no pool is drawn (`python3.12 benchmark/pool/redraw.py` refuses underfill). Details: `benchmark/tasks/recovery-2026-12-15.md`. NOT FROZEN; no arm, pilot or bench-prereg-v1 ran.

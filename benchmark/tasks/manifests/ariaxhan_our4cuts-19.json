@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-19",
+  "ref": "ariaxhan/our4cuts#19",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "f0eb097c978f24bd53791b7eef39077ea640368b",
+  "start_provenance": {
+    "method": "Outcome parent f0eb097 is the direct parent of the single fix commit; its venue-frames.js still carries the TODO that only the size gate exists server-side.",
+    "outcome_commit": "3e9e5bd96926bc08cb3eb76f7d880f5effedf7a9",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle drives the real POST handler with mocked bindings under node; the one-line brief fixes only the files and the server-side validation requirement.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-19/input",
+  "fixtures_sha256": "79af4a38c9fc3b9069e97236ed5b0620bc4c984cf277c23fa4a145078de80b60",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-19/corpus",
+  "treatment_corpus_sha256": "bce80bb18acf404f7e0474eaaf4b8545bdad597dbc6a1538706b98fc8f89b24d",
+  "brief": "Client punch bypassable via direct POST. Validate server-side in venue-frames.js + png.js.",
+  "brief_sha256": "c0d842b1630eae3c0d19d1f396c70610d56893a7c288a76e76e785a6eb08480a",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/api/admin/venue-frames.js",
+      "functions/lib/png.js",
+      "tests/frame-server-gate.spec.js"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_19.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

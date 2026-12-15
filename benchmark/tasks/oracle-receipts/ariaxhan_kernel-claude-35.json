@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#35",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_35.py",
+  "verifier_sha256": "b0c6b07c29d6183e70b5d4ebe3fd364563a974afd4c92f8a82fb6d9c62c6830f",
+  "checks": [
+    {
+      "revision": "8bf45a3b2974d6a6b0d58a596e41ebc2a607764d",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: commands/diagnose.md missing"
+    },
+    {
+      "revision": "65f481afc200ddc282167b83facd07a129d9b5e1",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

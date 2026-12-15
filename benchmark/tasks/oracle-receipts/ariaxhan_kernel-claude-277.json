@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#277",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_277.py",
+  "verifier_sha256": "912c5039e58a911c74e0b14d45e4ecf44fb6df97950f79f3f23bd9b4abd252b5",
+  "checks": [
+    {
+      "revision": "3fd2564c25943e3512112df69f66fe71c707f246",
+      "role": "start",
+      "correct": false,
+      "output": "kflows/claude.yml: claude action invocation does not cap turns\n.github/workflows/test-autofix.yml: top-level permissions is not empty ({})\n.github/workflows/test-autofix.yml: no top-level concurrency\n.github/workflows/test-autofix.yml: job gate lacks job-level timeout-minutes\n.github/workflows/test-autofix.yml: job autofix lacks job-level timeout-minutes\n.github/workflows/test-autofix.yml: job autofix declares no job-level permissions\n.github/workflows/test-autofix.yml: agent job autofix has no explicit permissions\n.github/workflows/test-autofix.yml: claude action invocation does not cap turns"
+    },
+    {
+      "revision": "970f9d50f171f2eae285e2cb8071ff4a4198441c",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

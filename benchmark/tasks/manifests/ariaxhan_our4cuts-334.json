@@ -1,0 +1,46 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-334",
+  "ref": "ariaxhan/our4cuts#334",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "e1dfd39eaa59fc0be3111ff76ed9dc618916a055",
+  "start_provenance": {
+    "method": "The recorded outcome parent b93e3a1 already contains the permanent-event work (#334 fix commit); the pre-task state is its parent e1dfd39, the last commit before that fix, with no marker column, sweep exemption or admin badge.",
+    "outcome_commit": "cf1f399eccdf8ed6526965b672ff8412cb96b458",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Outcome commit cf1f399 is the follow-up verifier fix on top of the work commit b93e3a1; the oracle is tested against the cumulative outcome tree.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-334/input",
+  "fixtures_sha256": "6b73e13935769dc65766999172998d6479d99bc5397dc21978a729f75408889b",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-334/corpus",
+  "treatment_corpus_sha256": "a9464e05fa023d5d38cff26bc76ea093a40d680ded812bacf356429100f986ca",
+  "brief": "## What happened\n\nBridgeone is a permanent test event, meant to be always on. On Nov 19, 2026 ~21:30 PT the hourly sweep soft-deleted it.\n\nThe chain: bridgeone expired Jun 4, 2026 with purge_at NULL, so the sweep skipped it (the #322 bug). The #322 fix (5139bb9) added a repair stage that set purge_at = expires_at + 48h for such rows. The next sweep then finalized bridgeone: media archived, soft_deleted_at stamped Nov 20 05:30 UTC. The booth and board returned 410 Gone from then until the manual restore on Nov 24.\n\nRestored Nov 24: status back to active, expires_at set to 2099-01-01, purge_at and soft_deleted_at cleared, archive markers cleared. Booth and board verified 200. All 43 sessions intact; no media was ever deleted from MEDIA (0 deleted_media rows).\n\n## The gap\n\nNothing in the code marks an event as permanent or test-only, so any sweep repair that targets expired rows can finalize one. The 2099 expiry protects bridgeone from the current EXPIRE stage, but it is a workaround, not a guard: a future repair or logic change could hit it again, and the next permanent test event gets no protection at all.\n\n## What to do\n\nAdd a durable marker for permanent/test events that the sweep honors in every stage (expire, repair-expired-deadlines, finalize): for example an is_permanent flag on events, or an exemption list the sweep reads. Bridgeone carries the marker. The sweep must skip marked events entirely, and the admin UI should show the marker so nobody un-marks one by accident.\n\n## Acceptance\n\n- [ ] Bridgeone (and any event marked permanent) is skipped by every sweep stage\n- [ ] A regression test covers it: a permanent event with an old expires_at and NULL purge_at survives a full sweep run unchanged\n- [ ] The marker is visible in the admin event view\n\n",
+  "brief_sha256": "beac807330b5cc642d0b0991d8c4ed930140e84218247a7f783542fbfe7a1c97",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/api/cron/sweep.js",
+      "functions/api/admin/clients.js",
+      "migrations/",
+      "public/admin-page/",
+      "tests/",
+      "scripts/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_334.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

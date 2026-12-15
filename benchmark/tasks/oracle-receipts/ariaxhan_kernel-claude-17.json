@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#17",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_17.py",
+  "verifier_sha256": "14e6d651019177a8f830a29c67fc1b85b283c4d96d65eff47b95820dbd64d880",
+  "checks": [
+    {
+      "revision": "5fb9a8675a68dc07d8c21f97315e4d05e3bf3292",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: workflows/ directory with markdown definitions missing"
+    },
+    {
+      "revision": "be79551f96542ef898b800950d4c17fc092f65fa",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

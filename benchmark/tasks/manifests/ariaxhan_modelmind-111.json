@@ -1,0 +1,45 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_modelmind-111",
+  "ref": "ariaxhan/modelmind#111",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/modelmind",
+  "start_commit": "1d9afdfaa3f6d8ac03a9ac68add0bdb93a51d0ab",
+  "start_provenance": {
+    "method": "Outcome parent 1d9afdf is the single-commit parent of the feature commit; it has no diagnose type, grader, component or test.",
+    "outcome_commit": "74789c7c8fe8fb9bf4222ebd54abd0aed6addf79",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle is structural because the brief fixes file paths and dispatch points but not field names; no TypeScript toolchain is run offline.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_modelmind-111/input",
+  "fixtures_sha256": "d548a88e85a35ab3991af6c8b7f054df518a7de28e6ddabdc0d166f046ce603d",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_modelmind-111/corpus",
+  "treatment_corpus_sha256": "f2bf35020336a29672ac3933797d4182972f9253084509fdb03287419ee539b0",
+  "brief": "## Summary\n\nAdd the `diagnose` exercise type to the discriminated union. Users are presented with a flawed AI/LLM output or interaction and must identify the root cause (e.g., hallucination from missing context, prompt injection, tokenization artifact). Teaches diagnostic reasoning about model behavior.\n\n## Files to change\n\n1. **Type definition** \u2014 `src/types/exercises.ts`: Add `DiagnoseExercise` to the discriminated union\n2. **Grading function** \u2014 `src/domain/grading/`: Add `gradeDiagnose.ts` with pure grading logic\n3. **Component** \u2014 `src/components/exercises/`: Add `DiagnoseExercise.tsx` renderer\n4. **Dispatchers** \u2014 Update `ExerciseRenderer` and `gradeExercise` index to handle the new `diagnose` case\n5. **Tests** \u2014 `__tests__/domain/grading/`: Add `gradeDiagnose.test.ts` (test-first, before implementation)\n\n## Notes\n\nThe exercise type system uses a discriminated union in `src/types/exercises.ts`. The compiler enforces exhaustiveness \u2014 adding a new variant without handling all switch cases produces a type error. Follow the existing pattern (7 current types: multiple_choice, sort, sequence, match, triage, comparison, decision_tree).",
+  "brief_sha256": "2916c2753e4f648be9a3abd5f79f4472eb9a16341f843d983f2b5bdbf1a197ce",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "src/types/exercises.ts",
+      "src/types/grading.ts",
+      "src/domain/grading/",
+      "src/components/exercises/",
+      "__tests__/domain/grading/gradeDiagnose.test.ts"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_modelmind_111.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

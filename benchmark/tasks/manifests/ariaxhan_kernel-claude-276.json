@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-276",
+  "ref": "ariaxhan/kernel-claude#276",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "7c910da901aeb7fa7fe3539363ec3e20579e2329",
+  "start_provenance": {
+    "method": "Outcome parent commit; the outcome commit only adds the research doc and the repo has no prior Agent Teams hits under _meta/research.",
+    "outcome_commit": "3fd2564c25943e3512112df69f66fe71c707f246",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-276/input",
+  "fixtures_sha256": "0e15c5b90975918116e533248fa54464b907099108efd4fea2fe517338447425",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-276/corpus",
+  "treatment_corpus_sha256": "6b408917eea7d8eed5533bcfbd17013bc13379c6441a7debd172b2499e517f0e",
+  "brief": "## What should be built?\n\nThis is a research task per KERNEL's own philosophy (\"research proves solutions before coding\")\n\u2014 it should produce a doc and a recommendation, not a code change.\n\nClaude Code's native **Agent Teams** primitive (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`, docs at\ncode.claude.com/docs/en/agent-teams) gives teammates a shared task list plus *direct* inter-agent\nmessaging through a mailbox \u2014 teammates claim tasks and message each other without routing\nthrough a lead. That's structurally different from KERNEL's current coordination model\n(`agents/lane-worker.md` + AgentDB contracts + a single merge authority, see `<git><wip>`): lanes\ntoday are blind to each other until the adversary's coordination phase catches overlap or\nduplication *after the fact*.\n\nKERNEL's own `agents/adversary.md` already treats coordination as the single biggest quality\nrisk it checks (phase id=\"coordination\" priority=\"0\"), citing \"H093: Coordination failures are\n4.3x more impactful than code quality (52.5% of hit impact).\" Fresh external research backs the\nsame conclusion from a different angle: a Nov 2026 MAST-taxonomy study of 1,600+ multi-agent\ntraces found ~79% of failures came from specification/design issues plus inter-agent\nmisalignment, concluding \"the dominant risk is coordination, not detection quality.\" That is\nexactly the failure class Agent Teams' direct messaging targets, and KERNEL doesn't use it or\nhave a documented opinion on it (zero hits for \"agent team\" in the repo).\n\nCaution, also grounded in KERNEL's own evidence: invariant I0.14 is rightly wary of parallel-agent\nprimitives (worktree-per-agent reflex caused ref-lock races \u2014 60 worktree branches / 949 commits\n/ zero merges is the cited failure). Agent Teams is experimental, off by default upstream, and at\nleast one independent review warns it \"wastes tokens\" on work too light to need it. So: research\nfirst, exactly as KERNEL's own flow prescribes.\n\nSpawn the deep-diver agent (`agents/deep-diver.md`) to produce a failure-mode map at\n`_meta/research/` comparing:\n1. Current lane-worker/AgentDB coordination's actual logged coordination failures (check AgentDB\n   verdict history and `_meta/reports/` for past \"coordination\" FAILs)\n2. What Agent Teams' shared-task-list + direct-mailbox model would plausibly have caught or\n   prevented for those same cases\n3. Token/complexity cost at KERNEL's typical lane scale (2-4 concurrent lanes, not large swarms)\n\nOutput a PROCEED / REVISE / RETHINK-style recommendation with evidence, matching the\n`skills/tearitapart/SKILL.md` verdict shape.\n\n## Files likely affected\n\n- `_meta/research/agent-teams-coordination-2026-12.md` (new)\n- `skills/orchestration/SKILL.md` (only if the verdict is PROCEED \u2014 not in scope for this issue)\n\n## Scope\n\nSmall (1-2 files) \u2014 this is a research deliverable, not a code change.\n\n## Done when\n\n- [ ] `_meta/research/` doc exists comparing AgentDB-contract coordination vs native Agent Teams\n      messaging against KERNEL's own actual logged coordination-failure patterns (not generic\n      feature comparison)\n- [ ] Doc states a clear PROCEED/REVISE/RETHINK-style recommendation with the evidence behind it\n- [ ] No production code changed by this issue \u2014 a follow-up issue is filed only if the\n      recommendation is PROCEED\n\n## Additional context\n\nSources: code.claude.com/docs/en/agent-teams; alexop.dev \"From Tasks to Swarms: Agent Teams in\nClaude Code\"; fastero.com \"Claude Code Agent Teams: how they work... and when they waste\ntokens\"; MAST multi-agent failure taxonomy (arxiv 2610.32060) and the agent-to-agent failure\ntaxonomy for private-state systems (arxiv 2610.19342).\n",
+  "brief_sha256": "780a247aa25df480d841f71017537757a50686c73d8daa8ce31bdcd30464108a",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "_meta/research/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_276.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

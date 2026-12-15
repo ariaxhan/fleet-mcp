@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-2066",
+  "ref": "ariaxhan/nexus-office#2066",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "772d5b1c42ec7b210842166bec057ea1807fa48b",
+  "start_provenance": {
+    "method": "Outcome parent commit; the brief's failing test is still unrepaired there, and the one intervening commit range touches only ledger records.",
+    "outcome_commit": "1efd8989dd532ed43baa73367f2a9a1455cf21e1",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. The failure is host dependent (real capture-url script runs from cwd); the oracle simulates a host whose capture works, via a fake node on PATH, and runs the isolated test.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-2066/input",
+  "fixtures_sha256": "b6deca2d447ae7b1d96331b8664c613f64579245c6a5c227fe50bd92869aae36",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-2066/corpus",
+  "treatment_corpus_sha256": "0b01af0ed22f456558aebaf628f03c4c0c41af6ff88177163a81756a6374da08",
+  "brief": "## Do what\nRepair the existing rendered-capture verification regression (or update its fixture to the intended explicit contract while preserving real product capture requirements).\n\n## Evidence\nOn unchanged nexus-office base 7ab09a93, `python3.12 -m unittest discover -s runner/tests` ran 549 tests in 224.325s, failed one, skipped six. Failure: runner/tests/test_runner.py:175, RunnerTest.test_missing_capture_is_tool_failure_but_live_failure_is_work_failure: AssertionError VerificationToolError not raised. Result has commit abc, live_url https://example.com/, evidence [], check_main mocked true and check_live mocked (True, False, \"\"). The test expects VerificationToolError containing no rendered capture.\n\n## Done when\nReproduce in isolation; determine whether the SDK verifier regressed or the test lost required task metadata. Preserve missing-rendered-capture tool-failure vs live-page work-failure semantics. Run the isolated test and the full runner suite successfully. No production or live ledger mutations. Discovered during #2054 verification; documentation-only changes did not touch verifier or tests.\n\n",
+  "brief_sha256": "f810f3d33415ecd3592e705d4b9502a93456614cf18c7a96e3170b5e713365af",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "runner/tests/test_runner.py"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_2066.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

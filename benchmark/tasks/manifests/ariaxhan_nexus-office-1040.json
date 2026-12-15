@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-1040",
+  "ref": "ariaxhan/nexus-office#1040",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "a2bc3c23cc6dfeea9a83522c3f2addf427f88757",
+  "start_provenance": {
+    "method": "Outcome parent commit; tests/test_trees.py repo() commits without a gpgsign override and test_changed.py exports none (no gpgsign in either file).",
+    "outcome_commit": "b7dd5b0184dcb1da6114f11d24668e5cc5101ea6",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. The recorded outcome commit is a large Tower deletion that removes tests/test_trees.py, so it passes the oracle by absence; the oracle behaviourally checks any remaining test_trees.py against a fake signing config.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-1040/input",
+  "fixtures_sha256": "643c11a0dc671a83b223a80b063bc93d63f312155625d12309f4df9960cadd06",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-1040/corpus",
+  "treatment_corpus_sha256": "1e2185a41673292329ae2b00e2a3cd58a9b5c72e4a2d50ec950a6f0d7ff83ca9",
+  "brief": "## [mechanism] SSH-context test runs hang forever on signed git commits\n\nFound by the work-supervision sweep 2026-11-14 ~22:40 PT while landing the nexus-office dirty tree (5 triage-rework files uncommitted since 21:27 PT).\n\n**Mechanism:** `tests/test_trees.py::repo()` creates temp repos and runs a plain `git commit -qm base`. The commit inherits the Studio global config `commit.gpgsign=true` (gpg.format=ssh, signingkey set), so git shells out to `ssh-keygen -Y sign` \u2014 which blocks forever in an SSH session: no keychain/GUI path to approve or supply the key, 0 CPU, no timeout. The landing gate `scripts/test_changed.py` (pid 61725, started 22:01 PT) sat 36 minutes on that one commit (git pid 4000 + ssh-keygen pid 4002, both 0 CPU) with no verdict.\n\n**Evidence (verified live on the Studio this run):**\n- `git config --global --get commit.gpgsign` \u2192 `true`; `gpg.format=ssh`; `tag.gpgsign=true`.\n- Hung tree at kill time: test_changed.py 61725 (36:11), unittest test_trees.py 3997 (31:13), git commit 4000 (31:13), ssh-keygen -Y sign 4002 (31:13) \u2014 all killed by the sweep, lane pid 1335 untouched.\n- Re-run with `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false` unblocks the gate (verdict pending at filing time).\n\n**Fix (one of):** `repo()` in test_trees.py passes `-c commit.gpgsign=false` on its commit (mirrors the `-c user.name/email` it already passes), or `scripts/test_changed.py` exports the env override for its whole run. Either keeps signed commits in real repos untouched \u2014 this only affects temp test repos, which must never sign.\n\n**Blast radius:** any SSH-context run of the gate or test_trees.py hangs indefinitely; the same trap bites any lane that runs tests over SSH. The sweep's dirty-tree landing (Part 1.7) was blocked three consecutive runs by this hang before the cause was identified.\n\n## Acceptance\n\n- [ ] `tests/test_trees.py::repo()` temp-repo commits never sign (pass `-c commit.gpgsign=false` on the commit, mirroring the `-c user.name/email` it already passes), or `scripts/test_changed.py` exports the commit.gpgsign=false override for its whole run\n- [ ] An SSH-context run of the gate / test_trees.py completes with a verdict instead of hanging on `ssh-keygen -Y sign`\n- [ ] Signed commits in real repos untouched - the change affects temp test repos only\n\n",
+  "brief_sha256": "926e611aed07d87e20dd7f32ae18078ee7b6687f67fc273f3e049bc8896b112e",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "tests/test_trees.py",
+      "scripts/test_changed.py"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_1040.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

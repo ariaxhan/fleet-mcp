@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#320",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_320.py",
+  "verifier_sha256": "e1f4e4f455f61923f5ee216d8511639647f347eaef0d18fbc3e3ca98f73ffed2",
+  "checks": [
+    {
+      "revision": "d0ae0adc3999a3fdba35722fbb3d0450e3e5881a",
+      "role": "start",
+      "correct": false,
+      "output": "y to keep it in a tab\nen/venue: email still contains \"Add to Home Screen\"\nen/venue: email does not say to keep it in a tab\nko/event: email still contains \"\ud648 \ud654\uba74\"\nko/event: email does not say to keep it in a tab\nko/venue: email still contains \"\ud648 \ud654\uba74\"\nko/venue: email does not say to keep it in a tab\nes/event: email still contains \"A\u00f1adir a pantalla de inicio\"\nes/event: email does not say to keep it in a tab\nes/venue: email still contains \"A\u00f1adir a pantalla de inicio\"\nes/venue: email does not say to keep it in a tab\nno test asserts the Add to Home Screen phrase is absent from purchaseWelcome output"
+    },
+    {
+      "revision": "d19c8af38da05aa3874437a2d174822167d83c0e",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

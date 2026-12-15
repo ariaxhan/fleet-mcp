@@ -1,0 +1,44 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-175",
+  "ref": "ariaxhan/our4cuts#175",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "999af7cdfce91c49bdb316c4dadac676b1b6c10b",
+  "start_provenance": {
+    "method": "The row's parent 5b200fd already contains the #175 hygiene commits (fbc8b9d 2026-08-26 redacting Resend errors, 8947965 2026-09-14 undeliverable flag), so the work leaked. Start is 999af7c, the commit immediately before fbc8b9d, the first #175 change.",
+    "outcome_commit": "3f16da76790497985dcbb036ce8d735c8694003e",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Row outcome_commit 3f16da76490497985dcbb036ce8d735c8694003e does not exist in the canonical repo; the real commit is 3f16da76790497985dcbb036ce8d735c8694003e (single-digit typo). The SVG item was already satisfied at the start state (#207), so the oracle keeps it as a regression guard.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-175/input",
+  "fixtures_sha256": "0cc6bf695109bc7349db9e4726c80fbaba5234ab213be70d052947bcba179560",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-175/corpus",
+  "treatment_corpus_sha256": "3c46e4bbfcb2b18918261bade0fc0f1f42f84cef1da8f03ec5311745ca6f1a92",
+  "brief": "Adversarial low-severity grab-bag: (1) checkout.js:192 ORDER_MEDIA_RE allows svg for user brand assets \u2192 latent stored-XSS if served inline; drop svg or force Content-Disposition/CSP-sandbox on /media. (2) email.js:61 logs raw Resend error text which can echo the recipient address (PII) on 4xx; redact or log status only. (3) A permanently-bouncing customer_email 500-retries for ~3 days then goes quiet with no durable 'paid, undeliverable' flag.",
+  "brief_sha256": "ad10082973fde70310342a34d753ef90219fe4e4c5e61a129d10a562834e486d",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/lib/email.js",
+      "functions/api/stripe/webhook.js",
+      "functions/api/stripe/checkout.js",
+      "migrations/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_175.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

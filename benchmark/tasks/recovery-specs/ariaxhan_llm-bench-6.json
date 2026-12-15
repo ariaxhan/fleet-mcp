@@ -1,0 +1,4 @@
+{"ref":"ariaxhan/llm-bench#6","start_commit":"63ccf4e6f197f58fcdee8ba316741f2916eac40f","outcome_commit":"cff95a80c03843b34a07c99508d7ba690579c92b",
+"owned_paths":["LEADERBOARD.md","README.md","src/llm_bench/","tests/"],"verifier":"ariaxhan_llm_bench_6.py","brief_file":"benchmark/tasks/briefs/ariaxhan_llm-bench-6.md",
+"start_method":"Outcome parent commit 63ccf4e only registers the repo with the runner; no leaderboard file or generator exists in it (verified by git ls-tree).",
+"claim_note":"Generator may need third-party deps; oracle runs it when importable and otherwise applies static checks."}

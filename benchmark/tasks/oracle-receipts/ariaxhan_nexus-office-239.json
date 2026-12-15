@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#239",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_239.py",
+  "verifier_sha256": "f3f1c7ee8907f8c42f2bc9c756ab92e960c703e2b288073745689863f360b06c",
+  "checks": [
+    {
+      "revision": "6fec10226153bc5e585a42769807b7c09ea69531",
+      "role": "start",
+      "correct": false,
+      "output": ":#9a382e } contrast 1.91\n - [explicit Night] illegible text in dark mode (A): .ask-bubble a { color:#94452f } contrast 2.02\n - [explicit Night] illegible text in dark mode (A): .ask-steer-hint { color:var(--accent-text,var(--accent)) } contrast 2.34\n - [explicit Night] illegible text in dark mode (A): .ask-delivery-error { color:#9a382e } contrast 1.91\n - [explicit Night] illegible text in dark mode (A): .ask-steer { color:var(--accent-text,var(--accent)) } contrast 2.34\n - [explicit Night] light surface in dark mode (A): .ask-rating button { background:#fffdf7 } resolves to rgb(255, 253, 247)"
+    },
+    {
+      "revision": "36870fc997ad4375d111c472cd1970bcd4bb08fd",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

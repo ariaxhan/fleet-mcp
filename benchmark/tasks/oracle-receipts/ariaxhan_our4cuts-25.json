@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#25",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_25.py",
+  "verifier_sha256": "c858c76a027049133b2655ffb3c93f3bdc4bb6c80b83671b3c3d3be0ac713a4a",
+  "checks": [
+    {
+      "revision": "6f31022e6483cd7fcdf7a3291ac5c629ee7c7737",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nFRAME_SLOTS geometry must be defined in exactly one source file, found in ['functions/lib/frame-spec.js', 'public/admin-page/admin.js']\nhand-synced size literal still assigned in ['functions/api/admin/venue-frames.js', 'public/admin-page/admin.js']\nadmin.js still hand-copies slot rectangles"
+    },
+    {
+      "revision": "593b1554c3846f607fd2a68b85d956b2873fefc8",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

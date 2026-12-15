@@ -1,0 +1,46 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-319",
+  "ref": "ariaxhan/our4cuts#319",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "5139bb956b5d545eacac4b35b8e8155183476821",
+  "start_provenance": {
+    "method": "Outcome parent; handleVenue has no notes passthrough and provisionVenue sends no team email, and the outcome is the first commit to touch it.",
+    "outcome_commit": "d0ae0adc3999a3fdba35722fbb3d0450e3e5881a",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle drives checkout.js and webhook.js under node with mocked fetch and D1; no live Stripe or email.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-319/input",
+  "fixtures_sha256": "a88c3f0011c44bc72ea57fd36b4ee333406864a6f1c5689ff653495fa7803791",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-319/corpus",
+  "treatment_corpus_sha256": "e83a55b157cd74c1ad005ef52c47885556e5c9ff33fe36d438fb4dbeb99b09f8",
+  "brief": "## The drop\n\nThe self-serve venue checkout silently drops the order notes. In\nfunctions/api/stripe/checkout.js, handleEvent and handleClubs both forward\nbody.notes into Stripe metadata, but handleVenue never reads body.notes at\nall.\n\nThe venue order form (src/page-sections/BrandedOrder.astro) collects the notes\nand sends them - they contain: Venue type, Location, Devices, Shipping\naddress, Payment preference, Phone, and free-form Notes. The kit shipping\naddress therefore ends up in NO system: not Stripe metadata, not the venues\nrow, not any email.\n\n## Compounding: no team notification for venue orders\n\nprovisionVenue (functions/api/stripe/webhook.js) sends NO team email, unlike\nevent provisioning, which sends the fulfillment summary email (#207). A venue\norder with a $399/$799 physical setup kit produces zero team notification:\nnobody is told a kit must ship, to whom, or where.\n\nContrast with the sales-led path: POST /api/inquiry collects kit, kitQty,\nexpress shipping, and a structured ship-to address and emails all of it to\nthe team. The self-serve path was never finished to the same standard.\n\n## Why this has not bitten yet\n\nNo venue has ever come through self-serve checkout: all 12 venues in D1 have\nplan=NULL, subscription_status=NULL, billed=0 (verified 2026-11-19). This is\nlatent - the first self-serve venue order will hit it, and the shipping\naddress will be lost at the moment the money is taken.\n\n## Also stale (same area, fix in the same pass)\n\n- checkout.js header comment says venue subscriptions are NOT self-serve;\n  code and the live form say self-serve since #111.\n- inquiry.js header comment says events are the only self-serve flow.\n  Same staleness.\n\n## Acceptance\n\n- [ ] Venue checkout forwards order notes into Stripe metadata (same as\n      handleEvent/handleClubs) and the provisioned venue row\n- [ ] Venue provisioning sends a team fulfillment email that includes the kit\n      (basic/premium, qty) and the shipping address from the notes\n- [ ] A test covers venue checkout notes passthrough (notes in -> metadata and\n      venue row out)\n- [ ] The stale NOT self-serve header comments in checkout.js and inquiry.js\n      are corrected\n\n",
+  "brief_sha256": "467188a22cf20be435340852a5e11e1b5d37305c4c5440b6ebe5c234419c8d0e",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js",
+      "functions/api/inquiry.js",
+      "functions/lib/order-summary.js",
+      "migrations",
+      "tests"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_319.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

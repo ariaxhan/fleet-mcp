@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#276",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_276.py",
+  "verifier_sha256": "7d38748174125295ea693b0db2c79878c5b654b70f16a28b78cdc931ad9fbd37",
+  "checks": [
+    {
+      "revision": "7c910da901aeb7fa7fe3539363ec3e20579e2329",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL (_meta/research/community-plugins-2026-04.md):\n - does not discuss lane-worker/lanes\n - does not cover Agent Teams shared task list / direct messaging\n - no clear PROCEED/REVISE/RETHINK recommendation near a verdict/recommendation heading"
+    },
+    {
+      "revision": "3fd2564c25943e3512112df69f66fe71c707f246",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS _meta/research/agent-teams-coordination-2026-12.md"
+    }
+  ]
+}

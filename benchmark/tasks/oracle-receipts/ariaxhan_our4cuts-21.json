@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#21",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_21.py",
+  "verifier_sha256": "f63629b145844341acc3e2c244824c75c40a3dccbe1df8012f5787fb255b1698",
+  "checks": [
+    {
+      "revision": "2fd392c7c7ae1f24e170c3aa0e49f7cc0784ea86",
+      "role": "start",
+      "correct": false,
+      "output": "delete.js POST: logged-in non-admin expected 403, got 401\ndelete.js DELETE: logged-in non-admin expected 403, got 401\nhide.js POST: logged-in non-admin expected 403, got 401\nmove.js POST: logged-in non-admin expected 403, got 401\nrecap.js GET: logged-in non-admin expected 403, got 401\nrecap.js POST: logged-in non-admin expected 403, got 401"
+    },
+    {
+      "revision": "5c515925201d42af9962585c79681651831b23a2",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

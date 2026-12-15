@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-16",
+  "ref": "ariaxhan/our4cuts#16",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "d7bc812fc237f0cb826cbbb783de4c0259f3fd19",
+  "start_provenance": {
+    "method": "Outcome parent; the outcome is the first commit to add PII redaction to email and sweep logs, and the parent still logs raw recipients.",
+    "outcome_commit": "58547b9d5771a0791503017edc432e215ed3d436",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-16/input",
+  "fixtures_sha256": "d8afeb9820f0a4480960c0cdc50398a2f89a23662f2d2fe3767042c1516f53c2",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-16/corpus",
+  "treatment_corpus_sha256": "d1c79c489f0fba2c21349e33bf1d008f3be55281690de22d91f3f03acf06e10d",
+  "brief": "## Problem\nNeed grep audit across functions/* that no email/phone hits logs.\n\n## Tasks\n- git grep log calls near session/consent/upload/admin\n- Optional test/lint gate\n\n## Ref\nPRIV-8",
+  "brief_sha256": "4871efdae42bef38559e8b0ccd83553c557784cc82b89ee84e5a86758b4eeaac",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_16.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

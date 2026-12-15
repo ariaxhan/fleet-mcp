@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/modelmind#111",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_modelmind_111.py",
+  "verifier_sha256": "45aef175c84956c27f4c5ab97ab3d37754247856aae3a65000dff2ea700553e3",
+  "checks": [
+    {
+      "revision": "1d9afdfaa3f6d8ac03a9ac68add0bdb93a51d0ab",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - 'diagnose' not in EXERCISE_TYPES\n - DiagnoseExercise not declared\n - DiagnoseExercise not in Exercise union\n - src/domain/grading/gradeDiagnose.ts missing\n - no Diagnose component in src/components/exercises\n - ExerciseRenderer lacks case 'diagnose'\n - ExerciseRenderer does not import the Diagnose component\n - grading index lacks case 'diagnose' dispatching gradeDiagnose\n - grading index does not import gradeDiagnose\n - grading index does not re-export gradeDiagnose\n - __tests__/domain/grading/gradeDiagnose.test.ts missing"
+    },
+    {
+      "revision": "74789c7c8fe8fb9bf4222ebd54abd0aed6addf79",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

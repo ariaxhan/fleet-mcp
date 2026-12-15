@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#1276",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_1276.py",
+  "verifier_sha256": "9b2c758f4d60741ceba911e8a8d01fda5d0dcc92f29e82e4266f47dd8d90d5bb",
+  "checks": [
+    {
+      "revision": "d46d1b242f8963b0fb9f49d861c6557ec7fba3cf",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: no markdown record comparing Claude Ship (PR Steward / Claude Approvals) with the runner"
+    },
+    {
+      "revision": "2e3bfa8b555689b4ac451f65cc47ac15ac09459b",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS docs/claude-ship-repair-approval-1276.md"
+    }
+  ]
+}

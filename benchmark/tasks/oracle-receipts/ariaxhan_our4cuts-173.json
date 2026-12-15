@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#173",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_173.py",
+  "verifier_sha256": "2f1b20c65cb98bb1f9fe7cf8bc402bce19bb39d865fb66890389b6595703b213",
+  "checks": [
+    {
+      "revision": "4e4ec30031b4ac6f9910feffd9bedd5b63b7d4e8",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - duplicate addons: line items not deduplicated: ['Starter Event (48-hour gallery)', 'Cover File', 'Cover File', 'Cover Design', 'Cover Design', 'Gallery extension (+2 weeks)', 'Gallery extension (+2 weeks)']\n - duplicate extension addon double-added gallery hours: 720 vs 384\n - 24x extension addon produced 25 line items (expected 2)\n - 24x extension addon gallery_hrs wrong: 8112\n - 500-entry addons array reached Stripe with 501 line items"
+    },
+    {
+      "revision": "82d4fd4625b37a397c5ec7de54d999fabc85baa5",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/llm-bench#6",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_llm_bench_6.py",
+  "verifier_sha256": "7bcd1e5594ec5de50f24c4af5c97c2d68d078d10e4209feafb2de297e0cd8204",
+  "checks": [
+    {
+      "revision": "63ccf4e6f197f58fcdee8ba316741f2916eac40f",
+      "role": "start",
+      "correct": false,
+      "output": "no leaderboard markdown file"
+    },
+    {
+      "revision": "cff95a80c03843b34a07c99508d7ba690579c92b",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

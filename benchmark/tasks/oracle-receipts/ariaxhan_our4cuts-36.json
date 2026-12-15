@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#36",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_36.py",
+  "verifier_sha256": "8704559c9ed17103d1f18ab499e5f9b59819021c8f05375787b04ea377d729b4",
+  "checks": [
+    {
+      "revision": "d7bc812fc237f0cb826cbbb783de4c0259f3fd19",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - functions/api/settings.js:120 bare reference to retired frames.js engine: // Lost-update hazard: hide.js, frames.js, and PUT /api/settings all do\n - functions/api/admin/venue-frames.js:18 bare reference to retired frames.js engine: // ceiling. Keep in sync with frames.js (church) and admin.js (client pre-check).\n - functions/api/admin/venue-frames.js:1 comment still describes a separate legacy church frames flow\n - public/admin-page/admin.js:622 reference to retired functions/api/admin/frames.js: // Must match MAX_PNG in both upload endpoints (functions/api/admin/frames.js"
+    },
+    {
+      "revision": "6f31022e6483cd7fcdf7a3291ac5c629ee7c7737",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

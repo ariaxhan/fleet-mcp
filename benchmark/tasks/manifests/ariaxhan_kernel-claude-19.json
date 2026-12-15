@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-19",
+  "ref": "ariaxhan/kernel-claude#19",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+  "start_provenance": {
+    "method": "Outcome parent commit; hooks/scripts/capture-error.sh there still reads CLAUDE_TOOL_USE_RESULT from the environment, which is the bug the brief reports.",
+    "outcome_commit": "7f89242f3becffb4c69c20c3d3b556ed57950e1d",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle checks behavior (a stdin failure payload yields an errors row via the real hook against a throwaway AgentDB). The brief's 'test added' item is not machine-checkable independent of the hook behavior and the reference outcome added no test, so it is not enforced.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-19/input",
+  "fixtures_sha256": "8154f4c52877d1c731159076ac64874d8d37ffa05064949850fe775928d06bea",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-19/corpus",
+  "treatment_corpus_sha256": "810b86155e59b299513d4759192bfd1a574609b0db41448c54ca8569a07ad274",
+  "brief": "## Bug\n\n`capture-error.sh` reads `CLAUDE_TOOL_USE_RESULT` as an env var while all other hooks use `INPUT=$(cat)` for stdin. Both errors tables have **0 rows**. Error capture has been non-functional since inception.\n\n## Evidence\n\n```sql\nSELECT COUNT(*) FROM errors; -- returns 0 in both kernel-claude and Vaults AgentDBs\n```\n\nThe hook reads `$CLAUDE_TOOL_USE_RESULT` (line 12) but Claude Code sends PostToolUseFailure data via stdin JSON.\n\n## Fix\n\n```bash\nINPUT=$(cat)\nTOOL=$(echo \"$INPUT\" | jq -r '.tool_name // \"unknown\"')\nERROR=$(echo \"$INPUT\" | jq -r '.tool_output.error // .tool_output.message // \"unknown\"')\nFILE=$(echo \"$INPUT\" | jq -r '.tool_input.file_path // .tool_input.path // \"\"')\n```\n\n## Scope\n\n1 file: `hooks/scripts/capture-error.sh`\n\n## Done when\n\n- [ ] capture-error.sh reads from stdin like all other hooks\n- [ ] Deliberate Edit failure produces a row in errors table\n- [ ] Test added to test suite verifying error capture",
+  "brief_sha256": "3c5afa1f4787ff5225e740b42d3f0a07c4e0615acd6af1190060ea84d964f240",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "hooks/scripts/capture-error.sh",
+      "tests"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_19.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

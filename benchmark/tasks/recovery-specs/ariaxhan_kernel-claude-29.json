@@ -1,0 +1,4 @@
+{"ref":"ariaxhan/kernel-claude#29","start_commit":"ede7f0c69c5207e59197f8949212b59e1f5c5e48","outcome_commit":"7f89242f3becffb4c69c20c3d3b556ed57950e1d",
+"owned_paths":["hooks/scripts/detect-secrets.sh","tests/"],"verifier":"ariaxhan_kernel_claude_29.py","brief_file":"benchmark/population/briefs/ariaxhan_kernel-claude-29.md",
+"start_method":"Outcome parent ede7f0c is the only commit before the fix; its detect-secrets.sh has only the original 10 patterns and does not block sk-ant, GCP or Azure credentials.",
+"claim_note":"The reference solution blocks GCP API keys/OAuth tokens rather than the service_account JSON form named in the brief, and adds no tests, so the oracle accepts any blocked GCP credential form (service account JSON or API key) and checks hook behavior only, not test additions."}

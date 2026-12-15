@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#229",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_229.py",
+  "verifier_sha256": "f48edc2fd0be8ef397464afaafbf72ed99a30032a69cb0642a33e7951363af26",
+  "checks": [
+    {
+      "revision": "c01e043d5a4656e7f2ab8c573f0c72d8383c8be7",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - run_test graded seeded failing tests wrongly: pass=4 fail=1, expected pass=1 fail=4"
+    },
+    {
+      "revision": "a2fec19d6e2aa0a15524b2ec7989a9b38da5401b",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

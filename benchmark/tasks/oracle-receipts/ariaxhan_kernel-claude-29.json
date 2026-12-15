@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#29",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_29.py",
+  "verifier_sha256": "267614a20f9b789bf8ae2214dbf73465501ac1f64ee91fe89880d27850679471",
+  "checks": [
+    {
+      "revision": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nAnthropic API key (sk-ant-...) is not blocked\nAnthropic key in an assignment is not blocked\nno Google Cloud credential form (service account JSON key or API key) is blocked\nAzure storage connection string is not blocked"
+    },
+    {
+      "revision": "7f89242f3becffb4c69c20c3d3b556ed57950e1d",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

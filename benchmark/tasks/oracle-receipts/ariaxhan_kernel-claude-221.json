@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#221",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_221.py",
+  "verifier_sha256": "1ab9ed8e1e5e53e57be02b4601913ac0e3285f5980b0e063ffd64ff435bb6b7f",
+  "checks": [
+    {
+      "revision": "e3ca51402e132cf627a4775b48446c6b8d054eb3",
+      "role": "start",
+      "correct": false,
+      "output": "arget missing: skills/quality/reference/quality-research.md\n - agents/adversary.md: <skill_load> target missing: skills/quality/reference/quality-research.md\n - agents/blind-evaluator.md: <skill_load> target missing: skills/testing/SKILL.md\n - agents/reviewer.md: <skill_load> target missing: skills/quality/reference/quality-research.md\n - agents/scout.md: <skill_load> target missing: skills/context/SKILL.md\n - agents/scout.md: <skill_load> target missing: skills/context/reference/context-research.md\n - agents/surgeon.md: <skill_load> target missing: skills/quality/reference/quality-research.md"
+    },
+    {
+      "revision": "9ec6ac6cfa3bc796505ab2d881b501da62036261",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

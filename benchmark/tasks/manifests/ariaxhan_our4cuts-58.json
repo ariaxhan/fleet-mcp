@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-58",
+  "ref": "ariaxhan/our4cuts#58",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "de900867705f070f3430de8b8f9392f8cb873b34",
+  "start_provenance": {
+    "method": "Outcome parent de90086 is the direct parent of the commit that adds the doc; the named deliverable path does not exist there while the cited pricing and competitors research does.",
+    "outcome_commit": "f72c8d51a031e31ef949a1438e704822157d4ecd",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle checks document structure and numeric content (tiers, ranges, anchor, fees, citations), not prose or specific prices.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-58/input",
+  "fixtures_sha256": "bee8aa0763e9d92c6bcc37168b69f26ba970943ea5b87b660d3671f48a9fd803",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-58/corpus",
+  "treatment_corpus_sha256": "5f4219c3326d9fb4e45ef3bbafed6bf60cc2243e3a1233f139a9110c66f41049",
+  "brief": "## Goal\n\nRestructure the offering into four pricing buckets and document exact prices + ranges with rationale traced to existing research (`_meta/research/pricing*.md`, `competitors.md`):\n\n1. **Personal events** (birthdays, showers, weddings) \u2014 3 self-serve tiers\n2. **Corporate events** (corporate parties, activations) \u2014 \"starting at\" anchor + request-a-quote\n3. **Venues** (restaurants/caf\u00e9s/grocery, recurring) \u2014 registration/setup fee + 3 monthly subscription tiers\n\nPlus: quick-win feature ideas that punch above their build cost.\n\n## Deliverable (this issue)\n\nA research/spec doc at `_meta/research/pricing-v3-four-bucket.md` \u2014 recommendations only, **no live price changes** to `lib/pricing.js` or the marketing content in this PR. Implementation tracked separately once the numbers are approved.\n\n## Out of scope\n\n- Actually editing `functions/lib/pricing.js` amounts\n- Editing `src/content/*` price figures\n- Building the corporate quote flow / new checkout `type` branching\n\nThose follow in implementation issues after sign-off on the numbers here.",
+  "brief_sha256": "7882a3e58b8b6634f7b7ce1ae31187427a34f7a91f59f3550b3bad615c732168",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "_meta/research/pricing-v3-four-bucket.md"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_58.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

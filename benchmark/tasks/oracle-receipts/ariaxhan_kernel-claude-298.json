@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#298",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_298.py",
+  "verifier_sha256": "8e0c78c2abebb08421b5aff2a1e99d69b45869cc718651c76414254acb406cef",
+  "checks": [
+    {
+      "revision": "109d9d62eb9ef84236d78b9885fb9050efda611a",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - hooks/hooks.json has no Interrupt entry\n - hooks/scripts/capture-interrupt.sh missing\n - hosts.json still describes Interrupt as unbound\n - audit note still says Interrupt unbound without update\n - CLAUDE.md I0.13 does not reference the Interrupt mechanism"
+    },
+    {
+      "revision": "120ddb6b5fd784e596c0c03573a81086357ad6bf",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

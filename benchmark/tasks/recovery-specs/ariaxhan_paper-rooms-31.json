@@ -1,0 +1,4 @@
+{"ref":"ariaxhan/paper-rooms#31","start_commit":"6960a540cbdccd0ec7be8f66917fd90f59c3db71","outcome_commit":"ffc6a1d42e885138a90f55f4dff2e015a9a951c5",
+"owned_paths":[".claude/hooks/block-local-browsers.sh","tests/","package.json"],"verifier":"ariaxhan_paper_rooms_31.py","brief_file":"benchmark/population/briefs/ariaxhan_paper-rooms-31.md",
+"start_method":"Outcome parent 6960a54 predates the fix; its hook still greps whole command text for substrings and several e2e scripts have no CI guard (oracle fails on it).",
+"claim_note":"Oracle runs the hook on pass/block command sets and each e2e script without CI under node with no node_modules; the lint requirement is checked by mutation (a test must fail when a guard is removed)."}

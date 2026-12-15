@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#290",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_290.py",
+  "verifier_sha256": "af7fd3da78a93edcf26b357bb515a455928f045bf2713491307bc8730a1edfc8",
+  "checks": [
+    {
+      "revision": "99f9e904cf28229f4683f15d68cec4d2e604dbc0",
+      "role": "start",
+      "correct": false,
+      "output": "guard-context.sh is cited as enforcement in CLAUDE.md/agents/adversary.md but does not exist\nverdict-gate.sh is cited as enforcement in CLAUDE.md/agents/adversary.md but does not exist\nsession-end.sh is cited as enforcement in CLAUDE.md/agents/adversary.md but does not exist\npre-compact-commit.sh is cited as enforcement in CLAUDE.md/agents/adversary.md but does not exist\nCLAUDE.md manifest_runtime still cites guard-context as enforcement"
+    },
+    {
+      "revision": "3912fb78dc93d93876ad26203a577bad48c86c91",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

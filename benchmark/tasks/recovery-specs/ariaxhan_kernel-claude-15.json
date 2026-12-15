@@ -1,0 +1,4 @@
+{"ref":"ariaxhan/kernel-claude#15","start_commit":"be79551f96542ef898b800950d4c17fc092f65fa","outcome_commit":"ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+"owned_paths":["skills/orchestration/SKILL.md","agents/surgeon.md"],"verifier":"ariaxhan_kernel_claude_15.py","brief_file":"benchmark/population/briefs/ariaxhan_kernel-claude-15.md",
+"start_method":"Outcome parent be79551 is the commit before the worktree work; grep of skills/ and agents/ at that commit shows no worktree guidance in orchestration or surgeon docs.",
+"claim_note":"Documentation task; oracle checks structural doc content by keyword proximity, not exact text."}

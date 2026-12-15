@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#2066",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_2066.py",
+  "verifier_sha256": "36c695ebf1fc91493560e7eb7ead4deb1ff4ca6c9f869aa2ded2aaa0eb83a6da",
+  "checks": [
+    {
+      "revision": "772d5b1c42ec7b210842166bec057ea1807fa48b",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nisolated test fails on a host with a working capture:\nrunner/attempts/2549-1797298467/checkout/tmpzjju_d4f/old/runner/tests/test_runner.py\", line 175, in test_missing_capture_is_tool_failure_but_live_failure_is_work_failure\n    with self.assertRaisesRegex(loop.VerificationToolError, 'no rendered capture'):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: VerificationToolError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.074s\n\nFAILED (failures=1)"
+    },
+    {
+      "revision": "1efd8989dd532ed43baa73367f2a9a1455cf21e1",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

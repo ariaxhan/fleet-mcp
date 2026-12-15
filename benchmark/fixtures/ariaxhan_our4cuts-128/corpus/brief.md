@@ -1,0 +1,1 @@
+When a venue slug is renamed (worldcup→soccer), already-distributed /v/<oldslug>/ QR codes must keep working. Add a slug-alias 301 in the /v booth + board routes.

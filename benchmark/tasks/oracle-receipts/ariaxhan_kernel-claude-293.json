@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#293",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_293.py",
+  "verifier_sha256": "dfaa584603cdafcf338adefd5aeed63089b60d4cae3d9215bafa31693fde73c6",
+  "checks": [
+    {
+      "revision": "0e4982ca892b3ba1a154bb3bcea2921ccaad0c23",
+      "role": "start",
+      "correct": false,
+      "output": "expected False got True\n - pull_request_review untrusted 'NONE' with @claude: expected False got True\n - pull_request_review untrusted 'CONTRIBUTOR' with @claude: expected False got True\n - pull_request_review untrusted 'FIRST_TIME_CONTRIBUTOR' with @claude: expected False got True\n - pull_request_review untrusted 'FIRST_TIMER' with @claude: expected False got True\n - pull_request_review untrusted 'MANNEQUIN' with @claude: expected False got True\n - pull_request_review untrusted None with @claude: expected False got True\n - pull_request_review untrusted '' with @claude: expected False got True"
+    },
+    {
+      "revision": "7fc808615c373f909c04358eff68e70d32188d42",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

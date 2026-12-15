@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-25",
+  "ref": "ariaxhan/our4cuts#25",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "6f31022e6483cd7fcdf7a3291ac5c629ee7c7737",
+  "start_provenance": {
+    "method": "Outcome parent 6f31022 is the commit before the dedupe; at that commit MAX_PNG and the slot geometry are hand-copied in venue-frames.js, frame-spec.js and admin.js.",
+    "outcome_commit": "593b1554c3846f607fd2a68b85d956b2873fefc8",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. BUILTIN_IDS no longer exists in code at the start commit (only in archived plans), so the oracle covers FRAME_SLOTS and MAX_PNG; frame modules are loaded under node to confirm behavior is preserved.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-25/input",
+  "fixtures_sha256": "350d22c662e0aab5956c96b8f7477c92920c9b06871fee1a62866b3fe65f457e",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-25/corpus",
+  "treatment_corpus_sha256": "d7b0c4e5640b90f8f58f001bff2f1ffab4930883d09da9b05a5c3b4875c2ba90",
+  "brief": "Hand-synced constants across admin.js, frame-spec.js, venue-frames.js. Fold into EPIC-FRAMES.",
+  "brief_sha256": "ca4b18ba94468287dd41d332d6c6631c446efd4bf08549ccb66336d3361a801b",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/",
+      "public/admin-page/admin.js",
+      "src/layouts/Admin.astro"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_25.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

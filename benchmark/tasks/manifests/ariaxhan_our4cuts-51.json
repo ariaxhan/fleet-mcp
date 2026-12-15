@@ -1,0 +1,47 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-51",
+  "ref": "ariaxhan/our4cuts#51",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "f72c8d51a031e31ef949a1438e704822157d4ecd",
+  "start_provenance": {
+    "method": "Outcome parent commit; result.js there has no Instagram button (an earlier commit dropped it), result.js is cache-busted at v=16, and the commits since are pricing/docs/booth-countdown work.",
+    "outcome_commit": "8f01e7f43a56cb2e46d6f14136a11008f4c32dd3",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Static plus node --check oracle; platform deep-link behavior cannot be exercised without a browser.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-51/input",
+  "fixtures_sha256": "6b37d26325ca74864bcc35f8f0d2ea37ed9fa85446bbbb6464b6fb9d88d87373",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-51/corpus",
+  "treatment_corpus_sha256": "1af9622ce0aa74fcff0c809daddd4bcf1614fdbec7213882066eddbf533c8994",
+  "brief": "## Want\nAdd an Instagram button to the booth's post-capture share surface (`public/assets/result.js`) that gets the guest into the Instagram app with their strip.\n\n## Constraint (why it's two-step)\nInstagram has **no web intent** that pre-loads a photo into the composer from a browser, and the Stories \"background image\" sharing API only works from a **registered native app** \u2014 not mobile web. So a true one-tap \"post my strip\" is impossible from the web booth.\n\n## Approach\nTwo-step button: **save the strip to the camera roll** (reuse the existing `saveToCameraRoll` Web Share path), then **deep-link into the Instagram app** so the guest picks the just-saved photo from their gallery. Lands on the Story camera.\n\n- iOS: `instagram://story-camera`, with a timed fallback to `https://www.instagram.com` if the app isn't installed (cancelled on `pagehide` when the app does open).\n- Android: `intent://story-camera#Intent;package=com.instagram.android;scheme=instagram;...;end` with `browser_fallback_url`.\n- Desktop: opens instagram.com in a new tab.\n\n## Files\n- `public/assets/result.js` \u2014 button markup + handlers\n- `public/assets/share.css` \u2014 `.share-btn--ig` gradient (already present)\n- `public/v/i18n/{en,ko,es}.json` \u2014 `result.instagram` label\n- cache-bust `result.js?v=` in `public/result.html` + `public/v/_shell.html`",
+  "brief_sha256": "19b2e5076051051ba4256bfa69a64227a45bfefed96ca2c17266f654ffdf629d",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "public/assets/result.js",
+      "public/assets/share.css",
+      "public/v/i18n/en.json",
+      "public/v/i18n/ko.json",
+      "public/v/i18n/es.json",
+      "public/result.html",
+      "public/v/_shell.html"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_51.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

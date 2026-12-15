@@ -1,0 +1,4 @@
+{"ref":"ariaxhan/our4cuts#320","start_commit":"d0ae0adc3999a3fdba35722fbb3d0450e3e5881a","outcome_commit":"d19c8af38da05aa3874437a2d174822167d83c0e",
+"owned_paths":["functions/lib/email-templates.js","tests/"],"verifier":"ariaxhan_our4cuts_320.py","brief_file":"benchmark/tasks/briefs/ariaxhan_our4cuts-320.md",
+"start_method":"Outcome parent d0ae0ad (#319) predates the fix; the start tree still renders Add to Home Screen copy in all locales and has no purchase-welcome test.",
+"claim_note":"Oracle renders purchaseWelcome with node (no network)."}

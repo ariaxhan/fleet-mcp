@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#174",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_174.py",
+  "verifier_sha256": "baa4585228a6554da1d3852a231fc27a40a408c75c128687b4667d4f51d2aa8e",
+  "checks": [
+    {
+      "revision": "3e9e5bd96926bc08cb3eb76f7d880f5effedf7a9",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nevent-es: success_url is not the Spanish page: https://our4cuts.test/order/success?session_id={CHECKOUT_SESSION_ID}\nevent-es: metadata[lang] is 'en', expected es\nclubs-es: success_url is not the Spanish page: https://our4cuts.test/order/success?session_id={CHECKOUT_SESSION_ID}\nclubs-es: metadata[lang] is 'en', expected es\nbooth-link email for a Spanish purchase is not Spanish (html lang='en')\nSpanish and English emails have the same subject"
+    },
+    {
+      "revision": "cbe6846aa5aeb3292830073c4eeb2c0c97b09b9d",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

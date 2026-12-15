@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-14",
+  "ref": "ariaxhan/kernel-claude#14",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "be79551f96542ef898b800950d4c17fc092f65fa",
+  "start_provenance": {
+    "method": "Outcome parent; no skill or command documents a research cache with frontmatter TTL at that commit.",
+    "outcome_commit": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-14/input",
+  "fixtures_sha256": "fd8bca7f45da5076fd51e95253ba09211f96b472535b768d108552b8393b55c6",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-14/corpus",
+  "treatment_corpus_sha256": "8875dfbdea1304676da278ec1cfc055bfd600a64fc486b8c1263390ea6e63309",
+  "brief": "## What should be built?\n\nKERNEL researches anti-patterns before every implementation. Similar questions repeat across sessions, wasting tokens.\n\nAdd a semantic cache so repeated research queries return cached results instead of re-searching.\n\n### Approach\n- Before web search in the research step, check `_meta/cache/` for similar prior results\n- If a cached result exists and is <7 days old (patterns) or <30 days (framework docs), return it\n- Otherwise search and cache the result\n- Cache format: markdown files in `_meta/cache/research/` with frontmatter (query, date, ttl)\n\n## Files likely affected\n\n- skills/build/SKILL.md (add cache check to research step)\n- _meta/cache/research/ (new directory, cache files)\n- commands/ingest.md (reference cache in research phase)\n\n## Scope\n\nSmall (1-2 files)\n\n## Done when\n\n- [ ] Research step checks cache before searching\n- [ ] Cache files created with TTL metadata\n- [ ] Stale cache entries ignored (>TTL)\n- [ ] No behavior change when cache is empty (cold start)\n\n## Additional context\n\nFrom simulation: Convergence contributor analysis. Semantic caching reduces API calls 70-80% for repeated domains. Start simple (file-based, exact match) \u2014 embeddings later.",
+  "brief_sha256": "032a228a6b5866e0f64b792228a92f331f1b28dddbf660d9a8cbfd23d538f799",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "skills/build/SKILL.md",
+      "commands/ingest.md",
+      "_meta/cache/research"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_14.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

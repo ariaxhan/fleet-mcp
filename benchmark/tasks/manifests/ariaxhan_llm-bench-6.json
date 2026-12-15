@@ -1,0 +1,44 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_llm-bench-6",
+  "ref": "ariaxhan/llm-bench#6",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/llm-bench",
+  "start_commit": "63ccf4e6f197f58fcdee8ba316741f2916eac40f",
+  "start_provenance": {
+    "method": "Outcome parent commit 63ccf4e only registers the repo with the runner; no leaderboard file or generator exists in it (verified by git ls-tree).",
+    "outcome_commit": "cff95a80c03843b34a07c99508d7ba690579c92b",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Generator may need third-party deps; oracle runs it when importable and otherwise applies static checks.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_llm-bench-6/input",
+  "fixtures_sha256": "8181295867725caf77740d5d6cf52764be0dd86d6f163383bc70635c58a792a0",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_llm-bench-6/corpus",
+  "treatment_corpus_sha256": "e31a19ee9b75601e03658896b6a048a5713e388b64d787fb276c3179d3cb5711",
+  "brief": "Owner: Nexus Office chat.\n\nIn one line: Turn the scattered result JSON files into one visible leaderboard so the bench is a decision tool, not a folder of files.\n\nGoal: A single leaderboard (a markdown table in the repo, regenerated from results/*.json) that compares every benched model across the 42 tests, with the date of each run.\n\nWhy: Results live as scattered JSON files (devstral, lfm, qwen, codex, opus). No one can see at a glance which model wins. The bench is collaborative by design (\"run it, submit results, build the most comprehensive local LLM performance map\"), but without a visible leaderboard the map is invisible.\n\nOrigin: Aria, Dec 2 21:36 PT, main chat: more eval issues for llm-bench and model-familiarity-engine, focused on model evals. Filed as waiting for Aria so she can press it during the Dec 3 Agoda demo.\n\n## Acceptance\n- [ ] A leaderboard file (markdown table) lists every model with results in results/*.json, with per-model scores and the run date.\n- [ ] The table is generated from the result files by a script (not hand-edited), so it stays in sync when new results land.\n- [ ] A model with a partial run is shown as partial with the missing tests noted, never as a full score.\n- [ ] The leaderboard states the grading revision (2026-10-02) so old scores are not mistaken for calibrated rankings.\n\n",
+  "brief_sha256": "520a2024ff09499127698cb8eb5f106deffb6f26b5373a438976b10ba169d958",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "LEADERBOARD.md",
+      "README.md",
+      "src/llm_bench/",
+      "tests/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_llm_bench_6.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

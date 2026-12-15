@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#175",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_175.py",
+  "verifier_sha256": "5dcfe7d1a5d78220a4d8bbe14137d1452b75c07e6e51dc058b22630b06e65a9e",
+  "checks": [
+    {
+      "revision": "999af7cdfce91c49bdb316c4dadac676b1b6c10b",
+      "role": "start",
+      "correct": false,
+      "output": "FAILURES:\n - sendEmail logs the raw recipient address on Resend 4xx (text body)\n - sendEmail returns the raw recipient address in its error (text body)\n - sendEmail logs the raw recipient address on Resend 4xx (json body)\n - sendEmail returns the raw recipient address in its error (json body)\n - sendEmail logs the raw recipient address on Resend 4xx (json-array body)\n - sendEmail returns the raw recipient address in its error (json-array body)\n - webhook logs the raw bouncing customer address"
+    },
+    {
+      "revision": "3f16da76790497985dcbb036ce8d735c8694003e",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

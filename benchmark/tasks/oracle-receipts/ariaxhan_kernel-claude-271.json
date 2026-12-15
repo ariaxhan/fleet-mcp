@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#271",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_271.py",
+  "verifier_sha256": "70459e1d922c9be4ffbe4832c10054b7126cddeff13321da1204b3295ce5be3c",
+  "checks": [
+    {
+      "revision": "6f82c41fa560fb3921502d6b12e85d4e8d6a9762",
+      "role": "start",
+      "correct": false,
+      "output": "ent: fewer than 3 data-operation rows with verdicts (0)\nskill experiment: no SKILL.md source evidence cited\nskill context-mgmt: fewer than 3 data-operation rows with verdicts (0)\nskill context-mgmt: no SKILL.md source evidence cited\nskill orchestration: fewer than 3 data-operation rows with verdicts (0)\nskill orchestration: no SKILL.md source evidence cited\nfindings category missing: unnecessary retention\nfindings category missing: sensitive inference\nfindings category missing: unexpected disclosure\ndoes not state the audit is static\ndoes not state skills were not executed\nno findings reported"
+    },
+    {
+      "revision": "0e4982ca892b3ba1a154bb3bcea2921ccaad0c23",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

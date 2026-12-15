@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-57",
+  "ref": "ariaxhan/our4cuts#57",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "8958b9d0dc1d97502ba287f4836e390a6f9ca934",
+  "start_provenance": {
+    "method": "Outcome parent 8958b9d (2026-06-10); its booth-v.js has only the single CONFIG.countdownSeconds countdown and no shotCountdowns, so no work is present.",
+    "outcome_commit": "a06d5ea280e782d5453b9023f85994b3e0791320",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-57/input",
+  "fixtures_sha256": "ac98e06cc93a670237b78907f426173cab94648d956c40d228c5af27d8645f84",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-57/corpus",
+  "treatment_corpus_sha256": "2f2e73ce1991ba835aad70a9a8c6eafd85cef35818b31be444fa28227b27bb2b",
+  "brief": "## Want\nThe booth currently uses a single 5s countdown for all 4 shots (`CONFIG.countdownSeconds`). Give the guest a longer lead on the first photo to settle into pose 1, then run the remaining three shots faster.\n\n## Behavior\n- Shot 1: 5 second countdown\n- Shots 2\u20134: 3 second countdown each\n\n## Files\n- `public/v/assets/booth-v.js` \u2014 add `shotCountdowns` array; capture loop reads per-shot value (falls back to `countdownSeconds`).",
+  "brief_sha256": "1a8c0d8a5ba42b18a75608e98be9556c43c0066d34ff265392697ba9a5cdf9c1",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "public/v/assets/booth-v.js"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_57.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

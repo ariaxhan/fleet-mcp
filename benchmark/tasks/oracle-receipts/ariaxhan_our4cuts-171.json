@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#171",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_171.py",
+  "verifier_sha256": "aab65bbfa8f122b964121248035b81225d39d047a270b519e749e2082a4f3733",
+  "checks": [
+    {
+      "revision": "00a7a34646317230e770bc0373667757dbfccd73",
+      "role": "start",
+      "correct": false,
+      "output": "paid checkout session with unrecognised metadata leaves no durable recovery record or alert (only acked)\nvenue provisioned with NULL stripe customer leaves no recovery flag or alert"
+    },
+    {
+      "revision": "5b200fdee1b3b6dbb0c4bb1364549ad48714ebe6",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

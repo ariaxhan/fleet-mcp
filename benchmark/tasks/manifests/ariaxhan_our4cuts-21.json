@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-21",
+  "ref": "ariaxhan/our4cuts#21",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "2fd392c7c7ae1f24e170c3aa0e49f7cc0784ea86",
+  "start_provenance": {
+    "method": "Outcome parent; at that commit delete, hide, move and recap handlers still return a flat 401 for both anonymous and logged-in non-admin callers (no adminGateCode exists).",
+    "outcome_commit": "5c515925201d42af9962585c79681651831b23a2",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-21/input",
+  "fixtures_sha256": "67953f307b0900ec406d3d8fc972c1f14aa17ab14554b72dc2dc237e791e949d",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-21/corpus",
+  "treatment_corpus_sha256": "88688e7921a95da1369c136815534910c99f43ec0f1747a91a24ba6e03fd5fef",
+  "brief": "lib/admin.js mixed responses cause client silent no-ops.",
+  "brief_sha256": "deb0f3c2c2e1cff45b2f82db4724a2964073b30f5f1ca3f3c19a3d28831ebf16",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_21.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

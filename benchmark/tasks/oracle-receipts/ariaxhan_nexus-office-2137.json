@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#2137",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_2137.py",
+  "verifier_sha256": "ea3ca8791e2936b4c5f244738aa84045916d8d9f9954f9d7d61bdb3d0217bcf7",
+  "checks": [
+    {
+      "revision": "0459c1565220a5a52adcf1e132a73560f2f510b2",
+      "role": "start",
+      "correct": false,
+      "output": "----------------------------\nTraceback (most recent call last):\n  File \"/Users/slowember/Library/Application Support/runner/attempts/2549-1797298467/checkout/tmp88w64bi4/old/runner/tests/test_descendant_activity.py\", line 36, in test_real_owned_flock_wait_gets_bounded_default_and_explicit_override\n    self.assertFalse(runner.stalled(item), 'an owned lock wait under twenty minutes was stalled')\nAssertionError: True is not false : an owned lock wait under twenty minutes was stalled\n\n----------------------------------------------------------------------\nRan 23 tests in 3.066s\n\nFAILED (failures=3)"
+    },
+    {
+      "revision": "1740a2a81e5d797048bd16c48b889572e5625d53",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

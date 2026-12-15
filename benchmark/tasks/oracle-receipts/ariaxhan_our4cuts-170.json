@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#170",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_170.py",
+  "verifier_sha256": "e64177ef0f837778f27ab6d802d8f0fa0ca8de63713fe33820e119b4d727b296",
+  "checks": [
+    {
+      "revision": "5096a2546644dc8d800ad1db7e173bc3f8bee69d",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nconcurrent_sameid: buyer email sent 2 times under concurrent delivery (expected exactly 1): {'statuses': [200, 200], 'mails': 2, 'okMails': 2, 'rows': 1, 'after_redelivery': 0}\nconcurrent_diffid: buyer email sent 2 times under concurrent delivery (expected exactly 1): {'statuses': [200, 200], 'mails': 2, 'okMails': 2, 'rows': 1, 'after_redelivery': 0}"
+    },
+    {
+      "revision": "9d1198a6e359a2df8b9f3ee79f9dd353107340b3",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

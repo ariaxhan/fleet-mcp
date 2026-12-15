@@ -1,0 +1,45 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-33",
+  "ref": "ariaxhan/kernel-claude#33",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "8bf45a3b2974d6a6b0d58a596e41ebc2a607764d",
+  "start_provenance": {
+    "method": "Outcome parent commit; hooks.json has no UserPromptSubmit entry, no restore script exists and pre-compact-commit.sh writes no marker.",
+    "outcome_commit": "65f481afc200ddc282167b83facd07a129d9b5e1",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Outcome commit also bundles unrelated #21/#35 work (circuit breaker, diagnose command); the oracle checks only the #33 brief.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-33/input",
+  "fixtures_sha256": "675c9ce68231264b2457651857b1be6d141499f6ee653233b8d8d9566be69ca2",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-33/corpus",
+  "treatment_corpus_sha256": "c3c4a56eccb40dad7dfbc2de6ccec4f29d3768554aa5966ea53604280b0ec891",
+  "brief": "## Problem (Past Struggle S7)\n\npre-compact-commit.sh saves context snapshots. **Nothing restores them.** After compaction, Claude loses all methodology context, active contracts, and learnings \u2014 silently.\n\nPostCompact hook output is NOT injected into context (Anthropic limitation). So we can't use PostCompact for restoration.\n\n## Proven Workaround\n\nUse the **PreCompact \u2192 UserPromptSubmit chain**:\n\n1. PreCompact hook writes a marker file + rich checkpoint\n2. Add a UserPromptSubmit hook that checks for the marker\n3. On next user message post-compaction, inject full context restoration\n4. Delete marker after injection\n\n```json\n// hooks.json addition\n\"UserPromptSubmit\": [{\n  \"matcher\": \"\",\n  \"hooks\": [{\n    \"type\": \"command\",\n    \"command\": \"\\${CLAUDE_PLUGIN_ROOT}/hooks/scripts/post-compact-restore.sh\",\n    \"timeout\": 10\n  }]\n}]\n```\n\n## Teardown Fix: Marker Scope\n\n**Original (broken):** \\`/tmp/kernel-compact-marker-$$\\`\nPID changes between hook invocations \u2014 PreCompact writes with PID X, UserPromptSubmit reads with PID Y. Will never find the marker.\n\n**Fixed:** Use project-scoped path instead of PID-scoped:\n```bash\nMARKER=\"$PROJECT_ROOT/_meta/.compact-marker\"\n```\n\nThis is:\n- Unique per project (no cross-project leakage)\n- Persistent across PID changes\n- Cleaned up after restoration (rm after read)\n- In .gitignore (don't commit temp markers)\n\n## post-compact-restore.sh\n\n```bash\n#!/bin/bash\nPROJECT_ROOT=$(find_project_root)  # or detect from hook context\nMARKER=\"$PROJECT_ROOT/_meta/.compact-marker\"\n\n[ ! -f \"$MARKER\" ] && exit 0  # No compaction happened \u2014 fast exit (~1ms)\n\necho \"## Context Restored After Compaction\"\necho \"\"\ncat \"$MARKER\"\nrm \"$MARKER\"\n```\n\n## Telemetry Integration (#30)\n\nRecord compaction events:\n```bash\nagentdb emit session \"compaction\" --meta '{\"had_active_contract\": true, \"restored\": true}'\n```\n\nTrack: how often does compaction happen? Does restoration work? Do sessions after compaction have different completion rates?\n\n## Risk\n\nUserPromptSubmit fires on EVERY user message. Must be fast. The file existence check (\\`[ ! -f \"$MARKER\" ]\\`) costs ~1ms \u2014 negligible.\n\n## Done when\n\n- [ ] UserPromptSubmit hook added to hooks.json\n- [ ] post-compact-restore.sh created\n- [ ] Marker uses project-scoped path (not PID-scoped)\n- [ ] pre-compact-commit.sh writes marker with rich context\n- [ ] First message post-compaction shows restored context\n- [ ] Subsequent messages don't re-inject (marker deleted)\n- [ ] .gitignore updated to exclude .compact-marker\n- [ ] Telemetry: compaction event recorded (#30)\n- [ ] Test: simulate compaction, verify restoration",
+  "brief_sha256": "31d7c21ac53000110eafcda392e062622c4be64bb4ad6814e08d1de3b6808e16",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "hooks/hooks.json",
+      "hooks/scripts/",
+      "tests/",
+      "tests/run-tests.sh",
+      ".gitignore"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_33.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

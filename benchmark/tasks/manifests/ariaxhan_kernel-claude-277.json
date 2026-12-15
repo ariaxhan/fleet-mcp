@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-277",
+  "ref": "ariaxhan/kernel-claude#277",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "3fd2564c25943e3512112df69f66fe71c707f246",
+  "start_provenance": {
+    "method": "Outcome parent commit; its two workflow files still have workflow-level write permissions, no concurrency, no timeouts and no turn cap, and the intervening log shows only unrelated research/CI-auth commits.",
+    "outcome_commit": "970f9d50f171f2eae285e2cb8071ff4a4198441c",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-277/input",
+  "fixtures_sha256": "d51cfba895e3c1ed3f5ee0f7807da870ab5a18d2133a4ba73517d4b8daf4de11",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-277/corpus",
+  "treatment_corpus_sha256": "1d87011471fbf7ffa9abbc78d753287b3178f2180260da12ed3a3c3fe202dc7d",
+  "brief": "## What should be built?\n\n**Scope note up front:** this issue deliberately excludes `self-improve.yml`,\n`research-scout.yml`, and `maintenance.yml` \u2014 those three are under active repair in #273 (CI\nauth outage). Don't touch those files from this issue; it would collide with that fix.\n\n`.github/workflows/claude.yml` and `.github/workflows/test-autofix.yml` both grant\n`contents: write, pull-requests: write, issues: write, id-token: write` at the **workflow**\nlevel (inherited by every job in the file) and have no `concurrency` group, no job-level\n`timeout-minutes`, and no cap on agent turns for the Claude invocation.\n\nCurrent (Nov/Dec 2026) guidance for agentic GitHub Actions workflows, cross-checked across\nseveral independent write-ups, converges on: set `permissions: {}` at the workflow level and\ngrant each job only what it actually needs; add a `concurrency` group keyed to the triggering\nissue/PR/commit so one issue can't stack N parallel runs; add a job-level `timeout-minutes`; and\ncap agent turns (e.g. `claude_args: --max-turns N`) so a confused run fails loudly instead of\nlooping to the cost ceiling.\n\nThis matters concretely here, not just in theory: `claude.yml` triggers on issues labeled\n`claude` \u2014 and this very research-scout run creates issues labeled `claude` as part of its\nnormal operation (see `research-scout.yml` step 4), which is exactly how `claude.yml` gets\ninvoked. Two auto-triggered runs landing on overlapping work at once currently has no mechanical\nguard \u2014 only the governance prose in `CLAUDE.md`'s `<git><wip>` rule (\"one write cycle in flight\non a shared tree\"), which invariant I0.15 explicitly says isn't sufficient for anything that\nmatters: \"the agent cannot reliably bypass its own rules, but the hook can.\"\n\n`.github/workflows/test-autofix.yml` already has a good in-repo pattern to copy: its `gate` job\nscopes `permissions: {actions: read, contents: read}` at the job level instead of inheriting the\nworkflow-level grant \u2014 the `autofix` job in the same file doesn't do this yet. Use that as the\ntemplate rather than inventing a new pattern.\n\n`.github/workflows/hol-plugin-scanner.yml` is already minimal and read-only; it doesn't need\nthis.\n\n## Files likely affected\n\n- `.github/workflows/claude.yml`\n- `.github/workflows/test-autofix.yml`\n\n## Scope\n\nSmall (1-2 files)\n\n## Done when\n\n- [ ] Both workflows set `permissions: {}` at the top level; each job declares only the\n      permissions it actually uses (mirror `test-autofix.yml`'s existing `gate` job)\n- [ ] Both workflows add a `concurrency` group scoped to the triggering issue/PR/commit (decide\n      and document whether `cancel-in-progress: true` is safe for test-autofix, since cancelling\n      a half-applied fix mid-flight could leave a dirty branch \u2014 it may need queueing instead of\n      cancelling)\n- [ ] Both workflows add a job-level `timeout-minutes`\n- [ ] The Claude invocation in both workflows caps agent turns so a stuck run fails loudly\n      instead of running to the cost ceiling\n- [ ] `self-improve.yml`, `research-scout.yml`, and `maintenance.yml` are explicitly untouched by\n      this issue (tracked separately under #273)\n\n## Additional context\n\nSources (Nov/Dec 2026 agentic-CI best practice write-ups): ajayk.sh \"How to Run an AI Coding\nAgent in GitHub Actions Safely\"; triumphoid.com \"AI Agents In GitHub CI/CD: What Works And What\nDoes Not.\"\n",
+  "brief_sha256": "d51a61eb3621ccd0b711044af1f7493a7032e7fade140a54a10eead9f871f9c1",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      ".github/workflows/claude.yml",
+      ".github/workflows/test-autofix.yml"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_277.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

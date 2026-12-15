@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#24",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_24.py",
+  "verifier_sha256": "91313f6ac0bb31ee165c25f72330fb4d7820fe8c155ff35410d0b2b8959c130f",
+  "checks": [
+    {
+      "revision": "2fd392c7c7ae1f24e170c3aa0e49f7cc0784ea86",
+      "role": "start",
+      "correct": false,
+      "output": ".js: cross-origin Origin request not rejected (status 500)\n - POST standby.js: cross-origin Referer request not rejected (status 500)\n - POST start.js: cross-origin Origin request not rejected (status 500)\n - POST start.js: cross-origin Referer request not rejected (status 500)\n - POST venue-frames.js: cross-origin Origin request not rejected (status 500)\n - POST venue-frames.js: cross-origin Referer request not rejected (status 500)\n - DELETE venue-frames.js: cross-origin Origin request not rejected (status 500)\n - DELETE venue-frames.js: cross-origin Referer request not rejected (status 500)"
+    },
+    {
+      "revision": "5c515925201d42af9962585c79681651831b23a2",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

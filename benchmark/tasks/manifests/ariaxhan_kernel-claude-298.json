@@ -1,0 +1,47 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-298",
+  "ref": "ariaxhan/kernel-claude#298",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "109d9d62eb9ef84236d78b9885fb9050efda611a",
+  "start_provenance": {
+    "method": "Outcome parent; its hooks.json has no Interrupt entry and capture-interrupt.sh does not exist, and the outcome is a single commit on top.",
+    "outcome_commit": "120ddb6b5fd784e596c0c03573a81086357ad6bf",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. The live-fired interrupt criterion cannot be checked offline; the oracle runs the script against synthetic payloads.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-298/input",
+  "fixtures_sha256": "72d63636309a304dde2cdad9319cef8668c90e9b1b1d1be1006f5086b9f9c68b",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-298/corpus",
+  "treatment_corpus_sha256": "15b7c65e9f3b8f46b7df60b4a0262d4c6fa6985acfaae600d15310e25b5f90d9",
+  "brief": "**What should be built?**\n\nWire a new `Interrupt` lifecycle hook that records who stopped a turn (a person, another session, or the system) into a place a resuming session actually reads -- giving invariant `I0.13` (`anchor-drift-stop` in `CLAUDE.md`) the external-trigger signal it currently assumes exists but has no mechanism to capture.\n\nWhy this is a real, currently-unbound gap, not a speculative idea:\n\n- `governance/hosts.json` and `_meta/reports/codex-parity-audit-2026-08-27.md` already catalog `Interrupt` as a lifecycle event available on both Claude Code and Codex (full enum extracted from the `codex-cli` 0.150.1 binary includes `Interrupt`), explicitly flagged \"still unbound by Kernel\" since 2026-08-27. 3.5 months later, `hooks/hooks.json` still has no `Interrupt` entry -- confirmed by direct inspection today (2026-12-11).\n- `CLAUDE.md`'s `I0.13` invariant states: \"Self-detection is unreliable, accept external triggers (user signal, supervising agent intervention, gate failure) as canonical.\" But nothing currently feeds \"a user or another session just interrupted this turn\" into AgentDB, a checkpoint, or a chronicle -- the invariant is prose-only with no sensor behind it.\n- Verified today against the current official Claude Code hooks reference (code.claude.com/docs/en/hooks): the `Interrupt` event fires when a turn is interrupted and carries a matcher field `interrupt_source` with exactly three values -- `user`, `session` (another session interrupted this one), `system`. This maps almost one-to-one onto I0.13's own taxonomy (\"user signal\" / \"supervising agent intervention\").\n- Critically, `Interrupt` hooks cannot block -- exit code and stdout/stderr are ignored (only `terminalSequence` has any effect), and the default timeout is 30s. This makes it categorically different from the `Stop`/`SessionEnd` hooks KERNEL has twice built and then ripped out for this exact repo (`_meta/research/codex-stop-sessionend-autopush.md`; closed issues #193, #200) after Codex-side clamping/hanging broke them. An `Interrupt` hook that only ever does a fast local write cannot hang a turn or get silently discarded the way those did, because nothing downstream depends on its exit status.\n\n**Files likely affected**\n\n- `hooks/hooks.json` -- new `Interrupt` entry, matcher `user|session` (skip `system` unless a later pass finds a use for it), pointing at a new script\n- `hooks/scripts/capture-interrupt.sh` (new) -- reads `session_id`, `interrupt_source`, `hook_event_name` from stdin JSON; appends a single-line breadcrumb (local file write or `agentdb learn pattern` call) -- no network, no git, sub-second, must not fail the hook if jq is missing (output is ignored anyway, so fail-open here is the correct posture, unlike `detect-secrets.sh`'s fail-closed one)\n- `governance/hosts.json` -- flip `Interrupt` from \"unbound\" to bound once wired, for both the Claude and Codex entries if the script is host-agnostic\n- `CLAUDE.md` -- `I0.13` gains a one-line pointer to the mechanism that now backs it\n- `_meta/reference/heuristics.md` or a new `_meta/research/` note -- record why `Interrupt` is safe where `Stop`/`SessionEnd` previously weren't\n\n**Scope**\n\nSmall (1-2 files) for the hook + script; touches 2 more docs/governance files to close the loop honestly (same pattern as issue #290).\n\n**Done when**\n\n- [ ] `hooks/hooks.json` registers `Interrupt` with a matcher on `interrupt_source`\n- [ ] `hooks/scripts/capture-interrupt.sh` exists, is fast (no network/git calls), and degrades silently on malformed input rather than erroring\n- [ ] A live-fired interrupt (actually interrupting a turn, not a synthetic payload) produces a readable breadcrumb that a subsequent /kernel:handoff or session-start recall can surface\n- [ ] `governance/hosts.json` and `_meta/reports/codex-parity-audit-2026-08-27.md`'s \"still unbound\" note are updated to reflect the new state, or a follow-up note explains why they weren't\n- [ ] `CLAUDE.md` `I0.13` references the mechanism\n\n**Additional context**\n\nPrior art on why this is not another doomed Stop/SessionEnd attempt: `_meta/research/codex-stop-sessionend-autopush.md`, closed issues #193 (\"Codex clamps SessionEnd hooks to 3s\"), #200. Those failed because something downstream depended on the hook completing cleanly (an autopush, a test gate). `Interrupt`'s own contract says nothing downstream ever waits on it, which is the structural reason this one can be fire-and-forget safe where those weren't. Catalog source: `governance/hosts.json` (line ~84) and `docs/kernel-9/HOST-CAPABILITIES.md` (line 56). Hook reference verified live 2026-12-11 against code.claude.com/docs/en/hooks. No production code changed by this issue's filing.\n\n### Do what\nWire an Interrupt lifecycle hook that records who stopped a turn into a place a resuming session reads, backing invariant I0.13.\n\n### Who can do it\nlane\n\n### Needs GUI session\nno - hook script and config only\n\n### Deadline\n2026-12-20T17:00:00-08:00\n\n",
+  "brief_sha256": "068ecf1c612663b62c397849e9c80e80668586277a9a65f4ca460abc08a47eed",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "hooks/hooks.json",
+      "hooks/scripts/capture-interrupt.sh",
+      "hooks/scripts/session-start.sh",
+      "governance/hosts.json",
+      "CLAUDE.md",
+      "_meta/reports/codex-parity-audit-2026-08-27.md",
+      "_meta/research"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_298.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

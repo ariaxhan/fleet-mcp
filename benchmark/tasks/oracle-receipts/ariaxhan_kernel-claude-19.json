@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#19",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_19.py",
+  "verifier_sha256": "cc26c5d0efe45add7192bab5a7d7fd5a5469c6f336afc9d7237a1071918a2287",
+  "checks": [
+    {
+      "revision": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nstdin failure payload produced 0 new errors rows, expected 1 (hook rc=1, stderr='')\nhook still reads CLAUDE_TOOL_USE_RESULT env var instead of stdin"
+    },
+    {
+      "revision": "7f89242f3becffb4c69c20c3d3b556ed57950e1d",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

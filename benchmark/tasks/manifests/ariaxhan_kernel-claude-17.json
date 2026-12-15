@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-17",
+  "ref": "ariaxhan/kernel-claude#17",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "5fb9a8675a68dc07d8c21f97315e4d05e3bf3292",
+  "start_provenance": {
+    "method": "Outcome parent commit; no workflows/ directory exists there and CLAUDE.md has no workflows/ reference.",
+    "outcome_commit": "be79551f96542ef898b800950d4c17fc092f65fa",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. commands/ingest.md at the start commit already contains a load-from-workflows/{type}.md line, so the command-loading criterion is pre-satisfied; the remaining criteria fail at start.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-17/input",
+  "fixtures_sha256": "0363c6c74adc74a4b1a63e60205e4ece763ba0c53fcd28f1609f2939556e02b4",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-17/corpus",
+  "treatment_corpus_sha256": "2501004c92ee8b191eaf587a07c390e458fde87c71bb2c96faff92099b4559a5",
+  "brief": "## What should be built?\n\nKERNEL's workflow is embedded in CLAUDE.md XML. Hard to share, version, or compose.\n\nAdd standalone workflow definitions in a `workflows/` directory.\n\n### Example format\n```markdown\n# workflows/feature-implementation.md\n## Trigger\n- issue_labeled: \"feature\"\n- command: /kernel:feature\n## Steps\n1. Scout \u2014 Map affected areas\n2. Researcher \u2014 Find anti-patterns\n3. Surgeon \u2014 Implement\n4. Adversary \u2014 Verify\n5. Validator \u2014 Pre-commit checks\n## On Failure\n- Step 3 fails: Retry with narrower scope\n- Step 4 fails: Return to step 3 with feedback\n```\n\n## Files likely affected\n\n- workflows/ (new directory)\n- CLAUDE.md (reference workflows/)\n- commands/ingest.md (load workflow definition)\n\n## Scope\n\nMedium (3-5 files)\n\n## Done when\n\n- [ ] workflows/ directory with at least 3 definitions (feature, bugfix, refactor)\n- [ ] Consistent markdown structure\n- [ ] CLAUDE.md references workflows/\n- [ ] Workflows loadable by commands",
+  "brief_sha256": "c8db5194e930394dc454895f54930800de582ce5cd44d2c83e18a2e51f5e0fb2",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "workflows/",
+      "CLAUDE.md",
+      "commands/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_17.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

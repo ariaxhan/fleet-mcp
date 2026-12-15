@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#15",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_15.py",
+  "verifier_sha256": "e198106b94971fc9036e99204b00db0f6f93c386e3322d5c7a59d996dc89426e",
+  "checks": [
+    {
+      "revision": "be79551f96542ef898b800950d4c17fc092f65fa",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\norchestration skill does not mention worktrees\nsurgeon agent does not mention worktrees"
+    },
+    {
+      "revision": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

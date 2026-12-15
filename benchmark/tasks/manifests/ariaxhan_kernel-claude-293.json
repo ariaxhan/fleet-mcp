@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-293",
+  "ref": "ariaxhan/kernel-claude#293",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "0e4982ca892b3ba1a154bb3bcea2921ccaad0c23",
+  "start_provenance": {
+    "method": "Outcome parent commit; its claude.yml if: condition checks only contains(..., '@claude') for the three comment/review events, so the work is not present. Prior workflow commits (e2c7864, 0351486) touched other aspects only.",
+    "outcome_commit": "7fc808615c373f909c04358eff68e70d32188d42",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-293/input",
+  "fixtures_sha256": "088250fc2fb60b4ea6aa08686b99075d3d21a82964bb3d91e2ece0957bd18630",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-293/corpus",
+  "treatment_corpus_sha256": "a590d4da71ddbc3c01fd14000e3fffd30606fc853e1d723a8e73fae3f904e9ed",
+  "brief": "### Do what\n\nRestrict .github/workflows/claude.yml's comment-triggered events (issue_comment, pull_request_review_comment, pull_request_review) so the write-capable Claude agent job only runs for comments from the repo owner/collaborators/members, not any GitHub user who comments \"@claude\" on an issue or PR.\n\n**What should be built?**\nRestrict .github/workflows/claude.yml's comment-triggered events (issue_comment, pull_request_review_comment, pull_request_review) so the write-capable Claude agent job only runs for comments from the repo owner/collaborators/members, not any GitHub user who comments \"@claude\" on an issue or PR.\n\nContext: this repo is public (confirmed via gh repo view --json visibility -> PUBLIC). claude.yml's if: condition for issue_comment/pull_request_review_comment/pull_request_review only checks contains(..., '@claude') with no author_association (or equivalent) check, yet the job grants contents: write, pull-requests: write, and issues: write. Any external GitHub user can open an issue or comment on any PR in this repo, include the string \"@claude\", and trigger an agent run with push/PR/issue write access using that untrusted comment body as part of its prompt.\n\nFresh evidence (Dec 2026 research on GitHub Actions AI-agent security): current consensus guidance is to \"treat every source of repository content -- PR titles, issue bodies, code comments, commit messages -- as untrusted input,\" and that \"an agent that reviews code for security issues does not need push access; restricting available tools reduces the consequences of successful prompt injection.\" This repo already shows awareness of the adjacent risk class: test-autofix.yml's gate job carries a detailed comment explaining a deliberately read-only, no-checkout design specifically to dodge an untrusted-ref confusion a security scanner flagged. claude.yml's comment/review triggers don't yet have the equivalent authorization check.\n\nNote on scope: the issues: types: [opened, assigned, labeled] trigger is NOT part of this gap -- it already effectively requires the claude label, which only a collaborator can apply. The gap is specifically the three comment/review-triggered events, which fire on unauthenticated free-text from any commenter.\n\n**Files likely affected**\n- .github/workflows/claude.yml\n\n**Scope**\nSmall (1-2 files)\n\n**Done when**\n- [ ] The if: condition for issue_comment, pull_request_review_comment, and pull_request_review additionally requires github.event.comment.author_association (or .review.author_association) to be OWNER, MEMBER, or COLLABORATOR\n- [ ] Reading the updated workflow logic confirms a \"@claude\" comment from a non-collaborator account would not satisfy the if: condition (a live external-account test isn't available from this session)\n- [ ] A short comment in the workflow documents why the gate exists, matching test-autofix.yml's documentation style\n\n**Additional context**\nPrior art: .github/workflows/test-autofix.yml's gate job and its inline comment on the untrusted-checkout risk class. The issue closed 2026-12-05 that hardened concurrency/timeout/least-privilege permissions on this same workflow did not add a trigger-authorization check -- this is a distinct gap from what that issue fixed.\n\n### Who can do it\n\nlane\n\n\n",
+  "brief_sha256": "877ee459003f2f1969b24081623fc767b386554cf9c79f9627fd2796055638ad",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      ".github/workflows/claude.yml"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_293.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

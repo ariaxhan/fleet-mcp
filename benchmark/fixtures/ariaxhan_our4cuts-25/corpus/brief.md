@@ -1,0 +1,1 @@
+Hand-synced constants across admin.js, frame-spec.js, venue-frames.js. Fold into EPIC-FRAMES.

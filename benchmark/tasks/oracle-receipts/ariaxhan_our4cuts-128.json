@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#128",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_128.py",
+  "verifier_sha256": "064312bf871db41ab0710f12d4587f0bc6a725e84ab51a666e98313defc4b1c8",
+  "checks": [
+    {
+      "revision": "cf0d07f5523994dfd75911e3a43f7b2ac938d94a",
+      "role": "start",
+      "correct": false,
+      "output": "booth: expected 301, got {'name': 'booth', 'status': 503, 'location': None}\nbooth-noslash: expected 301, got {'name': 'booth-noslash', 'status': 503, 'location': None}\nboard: expected 301, got {'name': 'board', 'status': 503, 'location': None}\nboard-qs: expected 301, got {'name': 'board-qs', 'status': 503, 'location': None}"
+    },
+    {
+      "revision": "9fbc77d5d6a06d6a6ff82671b4191fcd4c90f360",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

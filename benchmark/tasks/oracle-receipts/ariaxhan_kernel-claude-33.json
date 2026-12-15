@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#33",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_33.py",
+  "verifier_sha256": "87b824a363d06377e626a749d54bea3aef04b3cfc0b377f42347454424eae09f",
+  "checks": [
+    {
+      "revision": "8bf45a3b2974d6a6b0d58a596e41ebc2a607764d",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - hooks.json has no UserPromptSubmit hook\n - no post-compaction restore script found\n - pre-compact-commit.sh does not write the .compact-marker\n - .gitignore does not exclude .compact-marker"
+    },
+    {
+      "revision": "65f481afc200ddc282167b83facd07a129d9b5e1",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

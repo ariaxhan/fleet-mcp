@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#14",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_14.py",
+  "verifier_sha256": "fc8d801939728f7b8d800dbdfe24772b560f124f0d713be8a9d5bd745599b77d",
+  "checks": [
+    {
+      "revision": "be79551f96542ef898b800950d4c17fc092f65fa",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: no skill/command file documents a complete research cache protocol\nclosest: agents/validator.md\n - no cache frontmatter with query, date, ttl\n - no 7 day TTL for patterns\n - no 30 day TTL for framework docs\n - no stale-entry handling\n - no statement that the cache is checked before searching"
+    },
+    {
+      "revision": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS skills/build/SKILL.md"
+    }
+  ]
+}

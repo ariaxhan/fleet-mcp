@@ -16,6 +16,7 @@ class EpicPlannerCommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'task'
             shutil.copytree(ROOT / 'benchmark/fixtures/epic-planner-docs/input', root)
+            (root / 'docs').mkdir(exist_ok=True)  # git does not track the fixture's empty docs dir
             guide = root / 'docs/epic-planner.md'
             for invocation, valid in [
                 ('prompt ariaxhan/nexus-office#1505 > /tmp/prompt.txt', True),
@@ -39,6 +40,7 @@ class EpicPlannerCommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'task'
             shutil.copytree(ROOT / 'benchmark/fixtures/epic-planner-docs/input', root)
+            (root / 'docs').mkdir(exist_ok=True)  # git does not track the fixture's empty docs dir
             (root / 'docs/epic-planner.md').write_text('Guide candidate')
             for relative in ('runner/epic.py', 'runner_sdk/__init__.py'):
                 with self.subTest(relative=relative):

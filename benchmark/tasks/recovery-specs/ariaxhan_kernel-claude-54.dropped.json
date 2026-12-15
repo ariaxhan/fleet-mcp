@@ -1,0 +1,1 @@
+{"ref":"ariaxhan/kernel-claude#54","reason":"The brief's acceptance item 'local profile outputs <50 lines (currently ~200)' is not met by the outcome: running outcome session-start.sh on a local-profile repo emits 154 lines, so an exact-brief oracle that checks it would reject the reference solution, and dropping that criterion would narrow the brief."}

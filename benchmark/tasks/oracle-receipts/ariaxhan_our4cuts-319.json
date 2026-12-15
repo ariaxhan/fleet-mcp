@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#319",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_319.py",
+  "verifier_sha256": "03d2f8585e81730be657bec4039a9d55ee6171748b1f0e41293121eab1437872",
+  "checks": [
+    {
+      "revision": "5139bb956b5d545eacac4b35b8e8155183476821",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - venue checkout does not forward notes into Stripe metadata\n - provisioned venue row write does not carry the order notes\n - no team fulfillment email sent on venue provisioning\n - no test covering venue checkout notes passthrough\n - checkout.js header still says venue is NOT self-serve\n - inquiry.js header still says events are the only self-serve flow"
+    },
+    {
+      "revision": "d0ae0adc3999a3fdba35722fbb3d0450e3e5881a",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

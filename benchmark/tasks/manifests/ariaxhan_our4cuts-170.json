@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-170",
+  "ref": "ariaxhan/our4cuts#170",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "5096a2546644dc8d800ad1db7e173bc3f8bee69d",
+  "start_provenance": {
+    "method": "Outcome parent 5096a25 is the last commit before the payment repair; its webhook.js still gates the event email on a non-atomic read of link_emailed_at (verified: oracle observes two buyer emails under concurrent delivery).",
+    "outcome_commit": "9d1198a6e359a2df8b9f3ee79f9dd353107340b3",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle drives the real webhook handler under node:sqlite with mocked fetch and a locally signed event; the reference outcome is a broad payment refactor, but only the concurrent-email, retry-after-failure and no-duplicate-order behaviors are asserted.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-170/input",
+  "fixtures_sha256": "b7c20a979e5ab40e87523d19e8b3577c53f66b6a4b5a7d4535a80a4a79dbc383",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-170/corpus",
+  "treatment_corpus_sha256": "5a0bb64e675021fba9eb5609660470bc0e0b4a47e176e04329d4f815f69df0d1",
+  "brief": "Adversarial finding (MED). Event path gates email on a non-atomic read of `link_emailed_at` (webhook.js readDelivery/:256/:277). Two overlapping deliveries of the same event can both read NULL before either stamps \u2192 buyer gets two 'photos ready' emails. Order/charge safe (slug UNIQUE). Venue path is immune (gates on atomic `created`). Fix: claim the email atomically (`UPDATE ... link_emailed_at=now() WHERE slug=? AND link_emailed_at IS NULL`, send only if changes===1; null it back on send failure).",
+  "brief_sha256": "dc391eefb00a0c28473d1349d23218b9bc64e7adb252b7f2d8ce2583a78712c4",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/",
+      "migrations/",
+      "tests/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_170.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

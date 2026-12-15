@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#2036",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_2036.py",
+  "verifier_sha256": "795cf75842e55c5182959e0d1ffb1dbca5bee9590f5ef777e018cba7222d904b",
+  "checks": [
+    {
+      "revision": "404dc8773aedf6883c11823017ad249820f0a400",
+      "role": "start",
+      "correct": false,
+      "output": "s=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/tmpztfyuz2r/tmpnfwuopda/attempt2/siblings/tbs-www/checkout/manifest'\n\n----------------------------------------------------------------------\nRan 20 tests in 26.184s\n\nFAILED (errors=1)"
+    },
+    {
+      "revision": "599071373a7ee2cec392a70bcd104b57fecb4fe1",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

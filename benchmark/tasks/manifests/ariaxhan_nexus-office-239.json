@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-239",
+  "ref": "ariaxhan/nexus-office#239",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "6fec10226153bc5e585a42769807b7c09ea69531",
+  "start_provenance": {
+    "method": "Outcome parent commit; the Ask CSS there still hard-codes light colours (white rating buttons, low-contrast status/link colours) and has no pre-settings dark palette.",
+    "outcome_commit": "36870fc997ad4375d111c472cd1970bcd4bb08fd",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle statically resolves CSS colours per simulated theme state; the brief's visual phone/desktop verification step is not executable offline and is approximated by that resolution.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-239/input",
+  "fixtures_sha256": "03d3e4340007357095e712dc63105c229f53a27720cd43f21dca164e2154568a",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-239/corpus",
+  "treatment_corpus_sha256": "892446aa4a30f5d11b93839539b73bfbbc5c8f188af7ff0194aa7e8f566e2bbb",
+  "brief": "## Problem\nIn dark mode, Ask/chat message bubbles are white or too bright. The contrast is uncomfortable during sustained reading.\n\n## Outcome\nUse dark surfaces for Ask message bubbles when Office is in dark mode, with readable text and clear distinction between user and assistant messages. Keep light mode as it is.\n\n## Acceptance\n- All Ask message states, including working activity and completed messages, use the dark palette in dark mode; no white bubble flashes on load or refresh.\n- Text, links, code, and controls remain legible and accessible.\n- Verify the actual Ask view in dark mode on phone and desktop widths.\n",
+  "brief_sha256": "b530895a552f03e7c2fae0e6a3e3099a20b93cd4144086f0ebe073307599f095",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "client/phone/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_239.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

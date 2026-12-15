@@ -1,0 +1,1 @@
+Destructive admin POSTs rely on SameSite=Lax only. Add Origin check or CSRF token.

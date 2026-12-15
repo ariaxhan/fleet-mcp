@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/paper-rooms#31",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_paper_rooms_31.py",
+  "verifier_sha256": "560fff7e991ba5701a12f85ce62f88c3ea82be685426efdb7ca62aeb8d72ed4e",
+  "checks": [
+    {
+      "revision": "6960a540cbdccd0ec7be8f66917fd90f59c3db71",
+      "role": "start",
+      "correct": false,
+      "output": "o block local browser launch: CI=true node tests/e2e/reader-selection.mjs\nexport-roundtrip.mjs: without CI it must exit 2 before launching a browser (exit 1)\npassages-scrolltop.mjs: without CI it must exit 2 before launching a browser (exit 1)\nreader-marking-scroll.mjs: without CI it must exit 2 before launching a browser (exit 1)\nreader-marking.mjs: without CI it must exit 2 before launching a browser (exit 1)\nreader-selection.mjs: without CI it must exit 2 before launching a browser (exit 1)\nno lint/test fails when an e2e script loses its \"not CI, exit 2\" guard (and passes on the clean tree)"
+    },
+    {
+      "revision": "ffc6a1d42e885138a90f55f4dff2e015a9a951c5",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

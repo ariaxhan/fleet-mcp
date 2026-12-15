@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#19",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_19.py",
+  "verifier_sha256": "4a26f7af07f849558df3261b7820964de251f6bd23df3b29934ff6e07b3c051a",
+  "checks": [
+    {
+      "revision": "f0eb097c978f24bd53791b7eef39077ea640368b",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - opaque_rgba: opaque direct-POST frame must be rejected with 4xx and not stored (got {'status': 201, 'stored': 1})\n - opaque_rgb: opaque direct-POST frame must be rejected with 4xx and not stored (got {'status': 201, 'stored': 1})\n - opaque_strip: opaque direct-POST frame must be rejected with 4xx and not stored (got {'status': 201, 'stored': 1})"
+    },
+    {
+      "revision": "3e9e5bd96926bc08cb3eb76f7d880f5effedf7a9",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

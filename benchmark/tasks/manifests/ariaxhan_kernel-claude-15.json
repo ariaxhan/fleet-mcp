@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-15",
+  "ref": "ariaxhan/kernel-claude#15",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "be79551f96542ef898b800950d4c17fc092f65fa",
+  "start_provenance": {
+    "method": "Outcome parent be79551 is the commit before the worktree work; grep of skills/ and agents/ at that commit shows no worktree guidance in orchestration or surgeon docs.",
+    "outcome_commit": "ede7f0c69c5207e59197f8949212b59e1f5c5e48",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Documentation task; oracle checks structural doc content by keyword proximity, not exact text.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-15/input",
+  "fixtures_sha256": "d0dcbd8f98e5da3729c67a5ab9e7c732c6834b71db814445c32514485dd89e67",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-15/corpus",
+  "treatment_corpus_sha256": "cd9e3e4b29db5dee190da425243038daccf92a868d7f344bc22907626b48708a",
+  "brief": "## What should be built?\n\nCurrently all surgeon agents work in the same worktree. When multiple surgeons run in parallel (tier 3), race conditions on file writes are possible.\n\nAdd worktree isolation so each surgeon gets its own git worktree.\n\n### Approach\n- When spawning surgeon for tier 2+, create: `git worktree add .worktrees/{contract_id} -b {type}/{name}`\n- Surgeon works in isolated worktree\n- On success: merge worktree branch to main, delete worktree\n- On failure: delete worktree (no main pollution)\n\nClaude Code natively supports `isolation: \"worktree\"` for the Agent tool. Document the pattern.\n\n## Files likely affected\n\n- skills/orchestration/SKILL.md (add worktree isolation pattern)\n- agents/surgeon.md (add worktree prepare/cleanup phases)\n\n## Scope\n\nSmall (1-2 files)\n\n## Done when\n\n- [ ] Orchestration skill documents worktree isolation for tier 2+\n- [ ] Surgeon agent has worktree prepare/cleanup phases\n- [ ] Failure mode documented (cleanup on error)\n- [ ] Backwards compatible (works without worktrees for tier 1)",
+  "brief_sha256": "5d683fb2a06822555a8c6ead0dc869d2f95a31d76c1ab2536d96d9393b3dbeb1",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "skills/orchestration/SKILL.md",
+      "agents/surgeon.md"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_15.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

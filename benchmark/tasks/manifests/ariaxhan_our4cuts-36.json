@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-36",
+  "ref": "ariaxhan/our4cuts#36",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "d7bc812fc237f0cb826cbbb783de4c0259f3fd19",
+  "start_provenance": {
+    "method": "Outcome parent commit; the retired church frames.js engine files are already gone there but live source still carries comments and doc refs to it.",
+    "outcome_commit": "6f31022e6483cd7fcdf7a3291ac5c629ee7c7737",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Brief is terse; acceptance is defined as no dangling references to the retired frames.js church engine in live source (functions/, public/, src/), live files still parsing, historical docs out of scope. Doc lines naming the /api/admin/frames endpoint are not required to change.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-36/input",
+  "fixtures_sha256": "4fe30f3a1a462c178d6fcbe662097fa3686fd07bc9bcade3ab7f3152c57d61a3",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-36/corpus",
+  "treatment_corpus_sha256": "cdb6e7ffd39443487be611cde09c1d15f67b6f1dd52a886bd30655a72577557b",
+  "brief": "Grep and remove dead church frame engine refs after /v/church on modern pipeline.",
+  "brief_sha256": "46326c17bd9bec06ed2efa4625dbd0d2c8ec6bef3e6f7df440fdfa7a9fb2e6aa",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/",
+      "public/admin-page/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_36.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

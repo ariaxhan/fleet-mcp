@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#1040",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_1040.py",
+  "verifier_sha256": "6c8c92517300b9f6d4f6f8683fdfec79fd7b26872fe556bafc72ced53f0ae343",
+  "checks": [
+    {
+      "revision": "a2bc3c23cc6dfeea9a83522c3f2addf427f88757",
+      "role": "start",
+      "correct": false,
+      "output": "temp-repo commits in tests/test_trees.py invoke the signer (commit.gpgsign inherited) and scripts/test_changed.py does not export a no-sign override"
+    },
+    {
+      "revision": "b7dd5b0184dcb1da6114f11d24668e5cc5101ea6",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-174",
+  "ref": "ariaxhan/our4cuts#174",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "3e9e5bd96926bc08cb3eb76f7d880f5effedf7a9",
+  "start_provenance": {
+    "method": "Outcome parent commit; checkout.js and webhook.js there still branch only on ko/en, and the preceding commits are unrelated frame-gate and docs work.",
+    "outcome_commit": "cbe6846aa5aeb3292830073c4eeb2c0c97b09b9d",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle executes the real Pages Functions under node with stubbed Stripe/Resend fetch and a fake D1.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-174/input",
+  "fixtures_sha256": "8b54f22effa21b754bc2d18d63135d7312d02d8857d5c243ec5bd65850679b3b",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-174/corpus",
+  "treatment_corpus_sha256": "8c24c0ea513fd373f8b942b5c8f6830d37abd5acdbd673905959835aace856f7",
+  "brief": "Pricing-audit finding (LOW). checkout.js only branches ko/en (:101/:188/:275); `es` is a supported locale (routes + content exist) and EventsOrder.astro sends lang:'es'. A Spanish buyer is redirected to the English /order/success and the webhook stamps lang='en' \u2192 English booth-link email. Fix: treat es first-class in the redirect-prefix map + metadata-lang normalizer; confirm linkDelivery has an es template.",
+  "brief_sha256": "6a87d48477c4aec83a417f352a29f4185914b2a3671a8ad82f6216cdc1190f41",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/api/stripe/checkout.js",
+      "functions/api/stripe/webhook.js",
+      "functions/lib/email-templates.js"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_174.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

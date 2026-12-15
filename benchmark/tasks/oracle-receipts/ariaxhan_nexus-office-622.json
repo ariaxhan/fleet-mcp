@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#622",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_622.py",
+  "verifier_sha256": "741542422c822841648a4860474651392337090477463ab1da7d20d94c59d57b",
+  "checks": [
+    {
+      "revision": "20174d3a0b86d5c738d1be17cc234a18614caf81",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - dependency/generated trees leaked into claim scope: ['svc/__pycache__/app.cpython-312.pyc', 'svc/node_modules/dep/index.js', 'svc/tts/.venv/lib/python3.12/site-packages/pkg/a.py']\n - glob root leaked dependency trees: ['svc/tts/.venv/lib/python3.12/site-packages/pkg/a.py', 'svc/venv/lib/b.py']\n - a 20000-path derived claim scope was accepted (20000 paths)\n - generated record mentions excluded dependency trees as scope paths\n - oversized scope must refuse with rc 2, got 0\n - oversized scope must not write a record"
+    },
+    {
+      "revision": "5abe4f7572cfb9bba1848dbe7ab42c284d4204c7",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

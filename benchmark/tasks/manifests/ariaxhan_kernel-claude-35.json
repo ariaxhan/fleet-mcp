@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-35",
+  "ref": "ariaxhan/kernel-claude#35",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "8bf45a3b2974d6a6b0d58a596e41ebc2a607764d",
+  "start_provenance": {
+    "method": "Outcome parent commit; commands/diagnose.md does not exist there and plugin.json does not register it, the preceding commits being unrelated docs.",
+    "outcome_commit": "65f481afc200ddc282167b83facd07a129d9b5e1",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Content oracle. The brief's GitHub-issue-comment update (#49) and literal YAML block are live/format details the oracle does not enforce beyond requiring the structured diagnosis fields.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-35/input",
+  "fixtures_sha256": "677286c03c0ed6949dea1f2136bcb2e284ce8163e8b1a0cd5bb7df7257ec3ea4",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-35/corpus",
+  "treatment_corpus_sha256": "57780014cc337fdfb971953006b29ed5dd9e376f7cac437f452d52c55b416edc",
+  "brief": "## Problem\n\nDebugging and refactoring are both mixed into /kernel:ingest. The research phase searches for solutions before the problem is even understood. Diagnosis first, prescription second.\n\nFor **bugs**: the failing test/error is a symptom, not the root cause. Jumping to fix without diagnosis means you fix the symptom and miss the disease.\n\nFor **refactors**: understanding the current architecture, coupling, and blast radius before restructuring prevents \"refactoring\" that breaks 5 things to fix 1.\n\n## What /kernel:diagnose does\n\n### Bug Mode (default)\n1. **Reproduce**: Read error output / failing test / stack trace\n2. **Trace**: Follow call stack, check recent git changes (`git log --since=\"3 days\"`)\n3. **Isolate**: Run failing test in isolation, bisect if needed\n4. **Hypothesize**: Form 2-3 hypotheses for root cause, test each\n5. **Diagnose**: Produce structured diagnosis with root cause, affected files, blast radius\n6. **Hand off**: Feed diagnosis into /kernel:ingest or /kernel:auto\n\n### Refactor Mode (`/kernel:diagnose --refactor`)\n1. **Map**: Identify all files/modules touched by the refactor target\n2. **Trace dependencies**: Who calls this? Who depends on it? What breaks if it changes?\n3. **Measure coupling**: How tangled is this code with the rest of the system?\n4. **Identify risks**: What are the edge cases in the current implementation?\n5. **Diagnose**: Produce restructuring plan with safety constraints\n6. **Hand off**: Feed plan into /kernel:ingest with pre-identified scope\n\n### Output Format\n\n```yaml\ndiagnosis:\n  mode: bug|refactor\n  root_cause: \"X happens because Y\"\n  affected_files:\n    - path: src/foo.ts\n      role: origin  # where the bug lives / refactor starts\n    - path: src/bar.ts  \n      role: downstream  # affected by the change\n  blast_radius: 3 files\n  hypotheses_tested:\n    - \"Memory leak in handler\" \u2192 REJECTED (heap stable)\n    - \"Race condition in async init\" \u2192 CONFIRMED (repro with concurrent calls)\n  recommended_approach: \"Fix the race condition with a mutex, not a retry\"\n  tier: 1  # based on blast radius\n```\n\n## Why separate from ingest?\n\nThe debug skill exists but no command orchestrates it. Mixing diagnosis with implementation means the surgeon starts cutting before the X-ray. `/kernel:diagnose` is the X-ray.\n\nThis also provides **telemetry value** (#30): tracking diagnosis\u2192fix pipelines shows which types of bugs recur, how accurate diagnoses are, and whether bisection or trace is more effective.\n\n## Skills loaded\n- debug (systematic debugging methodology)\n- testing (for reproduction + isolation)\n- architecture (for refactor dependency mapping)\n\n## Done when\n\n- [ ] commands/diagnose.md created with dual-mode workflow\n- [ ] Registered in plugin.json commands array\n- [ ] Bug mode: reproduce \u2192 trace \u2192 isolate \u2192 hypothesize \u2192 diagnose \u2192 handoff\n- [ ] Refactor mode: map \u2192 trace deps \u2192 measure coupling \u2192 risks \u2192 diagnose \u2192 handoff\n- [ ] Structured YAML diagnosis output\n- [ ] Telemetry: records diagnosis event to events table (#30)\n- [ ] Integrates with /kernel:ingest for handoff\n\n---\n\n## GitHub Integration Update (#49)\n\nDiagnosis output posted as a **comment on the relevant GitHub Issue** instead of standalone file. If no issue exists, creates one. This threads diagnosis directly with the fix.\n",
+  "brief_sha256": "303edd79b2310bc857649e3c2c2022a4d55170bd3c793385a2c7909bea6c3688",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "commands/diagnose.md",
+      ".claude-plugin/plugin.json"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_35.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

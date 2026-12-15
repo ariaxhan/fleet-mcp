@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#1398",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_1398.py",
+  "verifier_sha256": "ae0f7a2522f9196e1689240d056f53666de4bdcf9baf4e5411f99891da3f318b",
+  "checks": [
+    {
+      "revision": "35f7ac12e6b209c72cb738a20cf8560b29fcdd00",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\nOfficeTab still has an issues case\nIssuesScreen still exists or is referenced\nissuesStack still exists\na tab route for issues remains\nan Issues tab/sidebar label remains\n--screen issues deep-link case remains\nCardDetailScreen does not route \"all_open\" to a dedicated screen"
+    },
+    {
+      "revision": "e73ad40fa736d45c12ca113d3742c64d6e6daf5a",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

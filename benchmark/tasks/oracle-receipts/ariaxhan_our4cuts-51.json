@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#51",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_51.py",
+  "verifier_sha256": "89cd6694fd3a297758edf35b43dc0dee0e2e9b280e948d4a1c51f3080e1f8714",
+  "checks": [
+    {
+      "revision": "f72c8d51a031e31ef949a1438e704822157d4ecd",
+      "role": "start",
+      "correct": false,
+      "output": "m button (share-btn--ig) in the share markup\nno iOS deep link instagram://story-camera\nno Android intent:// deep link for com.instagram.android\nAndroid intent has no browser_fallback_url\niOS fallback must be a timer cancelled on pagehide\nno web fallback (iOS timer) and desktop new-tab open of instagram.com\nno handler that saves the strip via saveToCameraRoll and then opens Instagram\nen.json lacks result.instagram\nko.json lacks result.instagram\nes.json lacks result.instagram\npublic/result.html: result.js cache-bust version not bumped\npublic/v/_shell.html: result.js cache-bust version not bumped"
+    },
+    {
+      "revision": "8f01e7f43a56cb2e46d6f14136a11008f4c32dd3",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

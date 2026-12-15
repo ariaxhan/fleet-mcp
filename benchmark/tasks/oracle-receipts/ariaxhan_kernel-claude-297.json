@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#297",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_297.py",
+  "verifier_sha256": "ee951880d4351192fa447630d3568dcd670ff0e947c2b1fa56d3c7babb161270",
+  "checks": [
+    {
+      "revision": "623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+      "role": "start",
+      "correct": false,
+      "output": "_meta/contracts/yaml-skill-unification-2026-07-10.md still has status: active\ncontract status is 'active', expected resolved or superseded"
+    },
+    {
+      "revision": "b5d5d864795d0bf4b1b8a798e4d07057d9ef0a2d",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

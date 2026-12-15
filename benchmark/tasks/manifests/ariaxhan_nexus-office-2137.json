@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-2137",
+  "ref": "ariaxhan/nexus-office#2137",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "0459c1565220a5a52adcf1e132a73560f2f510b2",
+  "start_provenance": {
+    "method": "Outcome parent 0459c156, the exact commit the brief's evidence names as unmodified main with three failing runner tests under the ten-minute SDK policy; the oracle fails there.",
+    "outcome_commit": "1740a2a81e5d797048bd16c48b889572e5625d53",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle depends on the locally installed runner_sdk (site-packages) to exercise the tests.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-2137/input",
+  "fixtures_sha256": "c5ca4f672c6c91af5ac5c2ec8e503e61c3315cfe06bbf8a8e5326bfe5757b4a2",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-2137/corpus",
+  "treatment_corpus_sha256": "2033ca344da4fcafaffc8f8fb310e1412108a011501c5c4fffb80fc9ef7d16b0",
+  "brief": "Owner: Nexus Office chat\n\n### Do what\nReconcile nexus-office runner tests with the installed runner-sdk 10-minute stall policy, preserving bounded recovery and protection for productive owned work. Review the intended policy before changing expectations; do not increase the runtime timeout merely to pass old tests.\n\n### Evidence\nDuring #2136 attempt 2357-1797166226, unmodified main 0459c156 running `python3.12 -m unittest discover -s runner/tests` exited 1: 572 tests, three failures, six skipped.\n- test_descendant_activity.DescendantActivity.test_real_owned_flock_wait_gets_bounded_default_and_explicit_override: mock times [100,1290,1301] assert no stall under twenty minutes; SDK now has ten-minute default.\n- test_waiting.Waiting.test_recorded_owned_publication_wait_is_not_killed: both jsonl=False and True expect no kill after mark time.time()-600; already at the new ten-minute threshold.\nMain 0459c156 explicitly records SDK 1624858 stall 20m -> 10m.\n\n### Done when\nBoundary assertions cover the intended ten-minute default, explicit override, and productive descendant behavior; `python3.12 -m unittest discover -s runner/tests` and `npm test` pass without weakening runtime recovery.\n\n### Who can do it\nNexus Office chat, runner test repair lane.\n\n### Needs GUI session\nno\n\n",
+  "brief_sha256": "d053a1cd2e39f00ac0f4444cef25bdd964506a7ad289b0ccdc350165aad8b2d5",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "runner/tests/test_descendant_activity.py",
+      "runner/tests/test_waiting.py"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_2137.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

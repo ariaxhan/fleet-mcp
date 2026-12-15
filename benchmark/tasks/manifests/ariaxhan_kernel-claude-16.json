@@ -1,0 +1,44 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-16",
+  "ref": "ariaxhan/kernel-claude#16",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "23c9c6f05731f58c4180c6f983ff143cba4b6805",
+  "start_provenance": {
+    "method": "The recorded outcome parent 5fb9a86 is itself the commit titled feat(flow) conditional branching (#16), so it already contains the work; the pre-task state is its parent 23c9c6f, which has a linear flow and no branch blocks.",
+    "outcome_commit": "be79551f96542ef898b800950d4c17fc092f65fa",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Outcome commit be79551 is the combined #14-#17 commit; the #16 work lives in 5fb9a86 which it descends from.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-16/input",
+  "fixtures_sha256": "463c3c5be1217ca72e34d1294ea4108d4d7de2a55c84fb8659f43e39a831320f",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-16/corpus",
+  "treatment_corpus_sha256": "24fbd6e7407e26937d504c39f89136b6e84c58050a823c31fe0bfb939801f241",
+  "brief": "## What should be built?\n\nKERNEL's flow is linear: READ \u2192 CLASSIFY \u2192 RESEARCH \u2192 SCOPE \u2192 DEFINE SUCCESS \u2192 EXECUTE \u2192 LEARN.\n\nNo conditional branching. No cycles. Every task goes through every step even when unnecessary.\n\n### Approach\nAdd conditional edges:\n- Familiar + tier 1 \u2192 skip research, go to scope\n- Scope reveals unknowns \u2192 loop back to research\n- Execution fails \u2192 branch to debug, then retry\n- Adversary rejects \u2192 loop to surgeon with feedback\n\n## Files likely affected\n\n- CLAUDE.md (update flow section with conditional edges)\n- commands/ingest.md (add branch logic)\n- commands/auto.md (add retry/loop logic)\n\n## Scope\n\nMedium (3-5 files)\n\n## Done when\n\n- [ ] Flow supports skip-research for familiar + tier 1 tasks\n- [ ] Flow supports loop-back from scope to research\n- [ ] Flow supports retry from adversary rejection to surgeon\n- [ ] Auto mode uses loops with max iteration limit\n- [ ] Ingest mode asks human at branch points",
+  "brief_sha256": "aef661f22755d4851fef44ee08dc44673f0ba1908113e2fff187914b173508f2",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "CLAUDE.md",
+      "commands/ingest.md",
+      "commands/auto.md",
+      "workflows/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_16.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

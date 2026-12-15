@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-320",
+  "ref": "ariaxhan/our4cuts#320",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "d0ae0adc3999a3fdba35722fbb3d0450e3e5881a",
+  "start_provenance": {
+    "method": "Outcome parent d0ae0ad (#319) predates the fix; the start tree still renders Add to Home Screen copy in all locales and has no purchase-welcome test.",
+    "outcome_commit": "d19c8af38da05aa3874437a2d174822167d83c0e",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle renders purchaseWelcome with node (no network).",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-320/input",
+  "fixtures_sha256": "b772b62074633453d0210bd1a512b6723cc97616d3af349da78f7581d2542fa0",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-320/corpus",
+  "treatment_corpus_sha256": "1ab686fd26b78a43d5f47972dca18dd60ca027c8865f81bae40bef07437ca38e",
+  "brief": "## The contradiction\n\nThe purchase welcome email (purchaseWelcome in\nfunctions/lib/email-templates.js) tells every buyer, in all three locales\nand for both event and venue orders:\n\n\"In Safari, use Share then Add to Home Screen so it runs full-screen with\nno address bar.\"\n\nThe repo's own rules forbid exactly this:\n\n- .claude/CLAUDE.md section 1b: operator docs must never say Add to Home\n  Screen - standalone mode re-prompts for camera permission on every cold\n  launch.\n- The booth shell (public/v/_shell.html) sets\n  apple-mobile-web-app-capable: no, with a comment explaining why.\n- The manifest sets display: browser.\n\nSo the email both (a) instructs the buyer into the broken flow the codebase\ndeliberately blocks, and (b) promises full-screen, which does not happen.\n\n## Acceptance\n\n- [ ] No welcome email (any locale, event or venue) tells the buyer to Add to\n      Home Screen; the step instead says to keep the booth open in a Safari tab\n- [ ] The email no longer promises full-screen / no-address-bar behavior\n- [ ] A test asserts the phrase is absent from every purchaseWelcome variant\n      (so the copy cannot regress silently)\n\n",
+  "brief_sha256": "35b691f514137d83252e2b9e19f95f2e501b36756b4b602421268b223331ad7d",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/lib/email-templates.js",
+      "tests/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_320.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

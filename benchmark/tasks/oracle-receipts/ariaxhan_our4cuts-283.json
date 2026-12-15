@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#283",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_283.py",
+  "verifier_sha256": "e7cbed753af48521f664aa5c039d2c57b7c6a0386003d43b01bc3cf05a923ce6",
+  "checks": [
+    {
+      "revision": "41a3fb31d8586f3c17a34f2324683723d5e6fc84",
+      "role": "start",
+      "correct": false,
+      "output": ".claude/CLAUDE.md: expected exactly one \"## compression - mandatory\" block, found 0"
+    },
+    {
+      "revision": "f0eb097c978f24bd53791b7eef39077ea640368b",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#1510",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_1510.py",
+  "verifier_sha256": "cb5a7d71dd56e00c84d7db7dad995ba67d81d89bbf273d81899c672ccb78ebe3",
+  "checks": [
+    {
+      "revision": "cb29bfbe40f1ca59d383324b7e9f2f0b5f7be904",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: missing runner/tests/test_epic_contract.py"
+    },
+    {
+      "revision": "88e3d8aad458e30cd366e5912cde6e8dcc884f30",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

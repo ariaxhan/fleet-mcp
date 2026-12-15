@@ -1,0 +1,43 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_kernel-claude-221",
+  "ref": "ariaxhan/kernel-claude#221",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/kernel-claude",
+  "start_commit": "e3ca51402e132cf627a4775b48446c6b8d054eb3",
+  "start_provenance": {
+    "method": "The outcome parent 993aeffc already carries the skill fixes (6827144 on 2026-08-28) and a skill_load existence test (11c619e, 2026-09-06), so it leaks the work. Start is e3ca514 (2026-08-28 01:01), the last commit before those fixes, where tearitapart still loads skills/quality, skills/testing and skills/security that do not exist, matching the brief.",
+    "outcome_commit": "9ec6ac6cfa3bc796505ab2d881b501da62036261",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_kernel-claude-221/input",
+  "fixtures_sha256": "7b5821298247fc8bf9b133d30cadf72d1a7aaa5d169c4ae9a18f005319cc53ff",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_kernel-claude-221/corpus",
+  "treatment_corpus_sha256": "e7a3b67c1282a923776f0db308a3d0205737b4a24b21acfefb8ec80ab0a607ac",
+  "brief": "\ud83d\udd27 ready to build\n\n`skills/tearitapart/SKILL.md` has a `<skill_load>` block that loads `skills/quality`, `skills/testing` and `skills/security`. None of those directories exist in the repo, so the skill is broken inside the plugin, not only standalone.\n\n| Consequence | |\n|---|---|\n| User-facing | `/kernel:tearitapart` runs without the three method blocks it claims to apply |\n| Fix shape | either restore the three skills or drop the loads and inline what matters |\n\n- [ ] Decide: restore or inline\n- [ ] Add a test that every `<skill_load>` target exists (the version-sync test is the pattern)\n\n<details><summary>Evidence</summary>\n\nFound 2026-08-26 while choosing a kernel skill to ship standalone to ComposioHQ/awesome-claude-skills; `debug` was chosen instead because it has no such dependency.\n</details>",
+  "brief_sha256": "9059f35be28dceb600b0c573c8d45fbfd76664ffade4a33eda3f644a0ad4d9b0",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "skills/",
+      "agents/",
+      "tests/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_221.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

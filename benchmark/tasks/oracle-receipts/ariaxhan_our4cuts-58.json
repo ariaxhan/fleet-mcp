@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#58",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_58.py",
+  "verifier_sha256": "a0e1e40ec4edc19dceb18c43aab6f1ff8ba1832f2c0dd9ccc0b95db83e76e609",
+  "checks": [
+    {
+      "revision": "de900867705f070f3430de8b8f9392f8cb873b34",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: _meta/research/pricing-v3-four-bucket.md missing"
+    },
+    {
+      "revision": "f72c8d51a031e31ef949a1438e704822157d4ecd",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

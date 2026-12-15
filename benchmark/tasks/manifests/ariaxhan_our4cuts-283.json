@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-283",
+  "ref": "ariaxhan/our4cuts#283",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "41a3fb31d8586f3c17a34f2324683723d5e6fc84",
+  "start_provenance": {
+    "method": "Outcome parent commit; .claude/CLAUDE.md at the parent has no compression policy section.",
+    "outcome_commit": "f0eb097c978f24bd53791b7eef39077ea640368b",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Required policy lines are taken from the identical vault-wide block already present in sibling repos' CLAUDE.md, not from the outcome.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-283/input",
+  "fixtures_sha256": "38e02ab1e4c970261616861f53f458a21966ca957264f2d8a7c00d48c1ccc7fb",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-283/corpus",
+  "treatment_corpus_sha256": "bc70185174dbcf38965604a1d0d7c13a06844b792075e23cc6d44a1f17aa0fa8",
+  "brief": "\u2705 done on merge\n\nAdds the vault-wide `## compression \u2014 mandatory` block to this repo's CLAUDE.md, matching every other repo.\n\n- [x] policy injected at top of CLAUDE.md\n\nSource: `_meta/policy/compression.md` in Vaults; injector `_meta/services/inject-compression.sh`.",
+  "brief_sha256": "f2a92798a1aa51229d1ecc8ea4615fe626489c9e72173258f30cef1eb562d01e",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      ".claude/CLAUDE.md",
+      "CLAUDE.md"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_283.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

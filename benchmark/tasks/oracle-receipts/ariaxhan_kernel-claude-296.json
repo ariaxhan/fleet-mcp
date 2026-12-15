@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#296",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_296.py",
+  "verifier_sha256": "22a78cd0dc8f6b360ea7dfb4114918d5293a1f21e7cf0b89f7414df143dfd427",
+  "checks": [
+    {
+      "revision": "85bb99b00a969271da8954ccc60469f2f26f1f2d",
+      "role": "start",
+      "correct": false,
+      "output": " .github/workflows/maintenance.yml: needs permissions actions: write\n - .github/workflows/maintenance.yml: no step runs gh workflow run claude.yml\n - .github/workflows/research-scout.yml: untrue auto-trigger claim remains\n - .github/workflows/research-scout.yml: needs permissions actions: write\n - .github/workflows/research-scout.yml: no step runs gh workflow run claude.yml\n - .github/workflows/self-improve.yml: untrue auto-trigger claim remains\n - .github/workflows/self-improve.yml: needs permissions actions: write\n - .github/workflows/self-improve.yml: no step runs gh workflow run claude.yml"
+    },
+    {
+      "revision": "623fa822a7410ece8485f2baf35a88ac74a4c4ec",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}
