@@ -2,14 +2,15 @@
  "schema": "fleet-mcp.population-amendment-c/v1",
  "date": "2026-12-15",
  "owner": "ariaxhan/fleet-mcp#61",
+ "erratum": "cutoff first written as 02:30:00Z, a time after the freeze commit; corrected to 02:00:00Z (epoch 1797300000) before any collection so the window is closed at collection time",
  "status": "frozen before any source-C row is collected, counted or reviewed; not a preregistration; no arm, pilot or freeze authorized",
  "parent": "benchmark/population/amendment-2026-12-15.json (frame, allowlist, TBS filter, treatment-building exclusion, safety rule v2 and seed 20261215 are inherited unchanged)",
  "reason": "fleet-mcp#59 recovered 53 of the 67 reviewed safe rows; 7 more exact executable rows are required to reach 60. The frame is expanded by objective source and window only; no row is chosen by any benchmark effect or by the identity of the missing rows.",
  "source_c1": {
   "kind": "later completed work: same sources A (runner ledger done tasks) and B (closed completed issues) of the parent amendment",
   "window": "completed after 2026-12-15T00:00:00Z (epoch 1797292800) and at or before cutoff_c_utc",
-  "cutoff_c_utc": "2026-12-15T02:30:00Z",
-  "cutoff_c_epoch": 1797301800
+  "cutoff_c_utc": "2026-12-15T02:00:00Z",
+  "cutoff_c_epoch": 1797300000
  },
  "source_c2": {
   "kind": "merged work: merged pull requests of the unchanged allowlist repos",
