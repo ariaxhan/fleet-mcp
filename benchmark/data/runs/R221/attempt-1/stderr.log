@@ -1,0 +1,2 @@
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/Users/slowember/Library/Application Support/runner/attempts/738-1797323231/checkout" (codex_home: AbsolutePathBuf("/Users/slowember/Library/Application Support/runner/attempts/738-1797323231/checkout/benchmark/work/R221/attempt-1/codex-home"))
+2026-12-15T08:27:59.292789Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 503 Service Unavailable, url: wss://chatgpt.com/backend-api/codex/responses

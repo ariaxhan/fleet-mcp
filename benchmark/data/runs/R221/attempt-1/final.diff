@@ -1,0 +1,57 @@
+diff --git a/docs/rendered-capture-validation.md b/docs/rendered-capture-validation.md
+new file mode 100644
+index 00000000..e9449fa5
+--- /dev/null
++++ b/docs/rendered-capture-validation.md
+@@ -0,0 +1,10 @@
++# Rendered capture fixture validation
++
++- Scope: regression found during #2054 verification; test fixture only.
++- Contract: product page work requires a fresh rendered PNG. Missing/stale capture is a verification-tool failure; an unreachable page is a work failure. Tooling/docs source-only verification remains unchanged.
++- Fixture: supply product UI task title/repo to direct verification and runner harvest; disable optional host capture with `RUNNER_CAPTURE_SCRIPT=/nonexistent/capture-url.mjs`. Check fresh PNG acceptance and stale PNG rejection.
++- Reproduction: unchanged test raises `AssertionError: VerificationToolError not raised` when the installed SDK's host capture successfully supplies a PNG. A disposable capture script reproduced this without network access. The original reported environment's SDK is unknown; missing task metadata alone was not reproduced locally.
++- SDK difference: repository pins `7ef7fed3c07fe0936fd2b38a1276caae4494a61d`; installed SDK is `41e9d1436d5cc0a66749668a3d28d91a31654ce3`, which adds automatic host capture. Both pass the corrected isolated test. Production verifier and dependency pins are unchanged.
++- Validation: `python3.12 -m unittest discover -s runner/tests -p test_runner.py -k test_missing_capture_is_tool_failure_but_live_failure_is_work_failure` passes on both SDKs; `git diff --check` passes.
++- Full-suite acceptance remains blocked here: plain discovery ran 262 tests, with 30 failures, 57 errors, 3 skips. Sandbox denies live-log chmod, loopback socket binding and some process operations; import failures prevent complete discovery. A disposable-runtime run with the pinned SDK completed all 549 tests in 228.838s: 9 failures, 17 errors, 6 skips, including an unrelated Tim/Caleb ownership expectation mismatch. The capture regression passed. Logs: `/private/tmp/r221-full.log`, `/private/tmp/r221-suite.log`. Do not treat these runs as a full-suite pass.
++- No deployment, production ledger writes or live service restart performed.
+diff --git a/runner/tests/test_runner.py b/runner/tests/test_runner.py
+index 7c2de29e..36c3d2bb 100644
+--- a/runner/tests/test_runner.py
++++ b/runner/tests/test_runner.py
+@@ -170,19 +170,32 @@ class RunnerTest(unittest.TestCase):
+                 cycle(r)
+                 self.assertEqual(store.task(db, 1)['attempts'], 3)  # stopped: no redispatch
+ 
++    @patch.dict(os.environ, {'RUNNER_CAPTURE_SCRIPT': '/nonexistent/capture-url.mjs'})
+     def test_missing_capture_is_tool_failure_but_live_failure_is_work_failure(self):
++        # Explicit product work: tooling/docs may use source-only proof. No host
++        # capture is available here; never let a real browser satisfy the fixture.
++        task = {'repo': 'o/a', 'title': 'Update the product page UI'}
+         result = {'commit': 'abc', 'live_url': 'https://example.com/', 'expect_text': '', 'evidence': []}
+         with self.assertRaisesRegex(loop.VerificationToolError, 'no rendered capture'):
+-            loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
++            loop.verify(task, result, '/tmp', check_main=lambda p, c: True,
+                         check_live=lambda u, e: (True, False, ''))
+-        why = loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
++        why = loop.verify(task, result, '/tmp', check_main=lambda p, c: True,
+                           check_live=lambda u, e: (False, False, 'site is down'))
+         self.assertEqual(why, 'site is down')
++        with tempfile.TemporaryDirectory() as tmp:
++            capture = Path(tmp) / 'product.png'
++            capture.write_bytes(b'\x89PNG\r\n\x1a\nfixture')
++            captured = {**result, 'evidence': [str(capture)]}
++            self.assertIsNone(loop.verify(task, captured, '/tmp', check_main=lambda p, c: True,
++                                          check_live=lambda u, e: (True, False, '')))
++            with self.assertRaisesRegex(loop.VerificationToolError, 'no rendered capture'):
++                loop.verify(task, captured, '/tmp', since=capture.stat().st_mtime + 60,
++                            check_main=lambda p, c: True, check_live=lambda u, e: (True, False, ''))
+         done = json.dumps({'done': True, **result, 'blocker': ''})
+         db, r, comments, _ = make([done])
+-        r.verify = lambda *args, **kwargs: loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
++        r.verify = lambda task, *args, **kwargs: loop.verify(task, result, '/tmp', check_main=lambda p, c: True,
+                                                         check_live=lambda u, e: (True, False, ''))
+-        store.upsert(db, 'github', 'o/a#1', 't', 'h', 'o/a')
++        store.upsert(db, 'github', 'o/a#1', task['title'], 'h', task['repo'])
+         db.execute('UPDATE tasks SET deadline=? WHERE ref=?', (time.time() + 3600, 'o/a#1'))
+         cycle(r)
+         self.assertEqual(store.last_attempt(db, 1)['outcome'], 'verification-tool')
