@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/reports/agensi-271-static-audit-status.md",
+   "sha256": "44a72d7f30ff5e2facb174351adc8b8bf8ca5ffb611909ab18b878ae6a0c7ddc",
+   "size": 7679
+  }
+ ]
+}

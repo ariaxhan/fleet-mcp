@@ -1,0 +1,28 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "hooks/scripts/methodology.md",
+   "sha256": "73b748d011a4489b0e2dba32e58d298a49226edfa569b98645dbbdc4831ee13f",
+   "size": 2703
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "hooks/scripts/post-compact-restore.sh",
+   "sha256": "d796d833442dca01d0d60db70049587fd8cbf52392efe01ca295b862842d3eb9",
+   "size": 721
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/test-compact-restore.sh",
+   "sha256": "85149dab5103aeddf65a25cc0339dd8f010a23c9f92ece682e3a9d305838d943",
+   "size": 2764
+  }
+ ]
+}

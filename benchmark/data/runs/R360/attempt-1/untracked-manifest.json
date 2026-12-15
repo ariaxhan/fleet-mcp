@@ -1,0 +1,15 @@
+{
+ "ignored_count": 8,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "orchestration/router/__pycache__/kernel_router.cpython-314.pyc",
+  "scripts/__pycache__/generate-adapters.cpython-314.pyc",
+  "tests/kernel9/__pycache__/measure_ambient.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_activation.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_adapters.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_ambient_budget.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_packs.cpython-314.pyc",
+  "tests/kernel9/__pycache__/test_router.cpython-314.pyc"
+ ],
+ "untracked": []
+}

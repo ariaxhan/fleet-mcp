@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/email-delivery.test.mjs",
+   "sha256": "862508e7fe13f2ed584a1956f158f16f831ceaf4429706bbecb23a93acb04f74",
+   "size": 2278
+  }
+ ]
+}

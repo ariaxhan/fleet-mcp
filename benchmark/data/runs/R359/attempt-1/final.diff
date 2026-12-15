@@ -1,0 +1,124 @@
+diff --git a/skills/build/SKILL.md b/skills/build/SKILL.md
+index e5f35a4..ef0770a 100644
+--- a/skills/build/SKILL.md
++++ b/skills/build/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: build
+ description: "Solution exploration and implementation. Generate 2-3 approaches, pick simplest. Never implement first idea. Triggers: build, implement, create, feature, add."
+-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, AskUserQuestion
+ kernel:
+   kind: methodology
+   version: 1
+@@ -22,6 +22,41 @@ field is genuinely unknowable, the feature is underspecified; interview the user
+ write the spec to `_meta/plans/` before implementing. State the DONE-WHEN criteria at
+ the start of the session, not the end.
+ 
++## Interview → spec → commission
++
++Use this recipe when the user asks for an interview or a material choice remains
++unresolved after reading the request and repository:
++
++> I want to build [X]. Interview me using AskUserQuestion about unresolved bounded
++> choices in implementation, UI/UX, edge cases, and tradeoffs. Keep open-ended strategy
++> in prose, never polls. Write the spec to `_meta/plans/{feature}.md` and use it to
++> co-write the commission before implementation.
++
++1. Recover existing answers first. Identify only gaps that change scope, behavior,
++   acceptance, or an irreversible boundary; skip the interview when the brief is complete.
++2. For bounded choices, use AskUserQuestion (or the runtime's equivalent structured
++   question tool). Offer a small set of concrete alternatives, explain their tradeoffs,
++   and recommend one with a reason. Ask in short rounds; use each answer to narrow the
++   next question. If no structured tool is available, ask the same bounded question in prose.
++3. Open-ended strategy stays prose, never polls: discuss audience, positioning, product
++   direction, and what success means in the user's own words. Do not manufacture menu
++   options to stand in for discovery. Once a real bounded decision emerges, interview it.
++4. Cover relevant implementation constraints and integrations, UI/UX flows and states,
++   empty/error/boundary behavior, and tradeoffs such as scope versus time or fidelity.
++   Do not ask users to rediscover repository facts or approve routine implementation steps.
++5. Save the synthesis to `_meta/plans/{feature}.md`: GOAL, CONSTRAINTS, INPUTS, OUTPUTS,
++   DONE-WHEN, chosen decisions with rationale, edge cases, non-goals, assumptions, and
++   unresolved questions. Distinguish user decisions from proposed defaults; silence is
++   not a decision. Stop questioning when material gaps are resolved, not after a quota.
++6. Use that spec as input to commission co-writing: carry its decisions into the outcome,
++   scope/non-goals, acceptance checks, and escalation boundaries. Link the spec from the
++   commission and surface remaining material gaps for the user to resolve before execution.
++   If no commission exists yet, retain the spec as its source rather than inventing a
++   parallel commission format. Reuse answers; do not restart the interview at each skill.
++
++Review the resulting scope and outcome with the user at this boundary, then execute
++within it. An interview answer does not authorize deployment or another external effect.
++
+ ## Research cache
+ 
+ Check `ls _meta/research/` for a topic match before any web search. Each cached doc
+diff --git a/skills/ingest/SKILL.md b/skills/ingest/SKILL.md
+index 24a4f89..f32b0de 100644
+--- a/skills/ingest/SKILL.md
++++ b/skills/ingest/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ingest
+ description: "Unified entry point for new AND resumed work. Research → classify → scope → execute for new tasks; manifest validate → divergence check → bounded context compile → resume for kernel.handoff/v1 / kernel.checkpoint/v1 manifests. Triggers: start, begin, do, implement, build, fix, create, resume, continue."
+ user-invocable: true
+-allowed-tools: Read, Bash, Grep, Glob, Task, WebSearch, WebFetch
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, WebSearch, WebFetch, AskUserQuestion
+ kernel:
+   kind: workflow
+   version: 1
+@@ -182,6 +182,16 @@ tier 2+: spawn kernel:researcher
+ </step>
+ 
+ <step id="3_scope">
++**Commission co-writing:** load `skills/build/SKILL.md` and follow its
++“Interview → spec → commission” recipe before finalizing scope. Recover the request,
++repository facts, and any existing spec/commission first. Interview only unresolved
++bounded choices with AskUserQuestion; open-ended strategy stays prose, never polls.
++Skip questions already answered. Write/update `_meta/plans/{feature}.md`, then use it
++as input to the commission: outcome, scope/non-goals, acceptance checks, and escalation
++boundaries. Link the spec, distinguish agreed decisions from assumptions, and resolve
++material gaps with the user at the commission boundary before execution. Carry these
++answers forward into tests and spec completeness rather than interviewing again.
++
+ files:
+   1: {path} - {what changes}
+ count: N
+diff --git a/skills/landing-page/SKILL.md b/skills/landing-page/SKILL.md
+index 877ee91..590c97e 100644
+--- a/skills/landing-page/SKILL.md
++++ b/skills/landing-page/SKILL.md
+@@ -2,7 +2,7 @@
+ name: landing-page
+ description: "Explicit landing-page build and deployment operator. Loads marketing strategy and frontend judgment, scaffolds the smallest suitable site, verifies rendered behavior, and deploys to the user's or project's configured target."
+ user-invocable: true
+-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent, WebSearch, WebFetch
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent, WebSearch, WebFetch, AskUserQuestion
+ disable-model-invocation: true
+ kernel:
+   kind: operator
+@@ -19,13 +19,24 @@ strategy and aesthetics come from the methodology skills it composes.
+ </purpose>
+ 
+ <skill_load>
+-Load `skills/marketing-site/SKILL.md` and `skills/frontend/SKILL.md` before writing.
++Load `skills/build/SKILL.md`, `skills/marketing-site/SKILL.md`, and
++`skills/frontend/SKILL.md` before writing.
+ </skill_load>
+ 
+ <inputs>
+ Use answers already present in the request/repository. Resolve only what materially changes
+ the build: audience, desired action, offer/proof, brand/assets, required content/legal pages,
+ real CTA destination, domain, and deploy target. Never invent brand facts or proof.
++
++Follow build's “Interview → spec → commission” recipe for missing material decisions.
++Use AskUserQuestion for bounded choices such as an existing CTA destination, required
++form fields, or a supplied brand variant, with concrete tradeoffs and a recommendation.
++Open-ended strategy (audience, positioning, offer, creative direction) stays prose,
++never polls; do not reduce discovery to a menu. Skip the interview when the brief is
++complete. Write/update `_meta/plans/{feature}.md` with decisions, assumptions, edge
++cases, and acceptance checks, then feed it into commission co-writing before scaffold.
++Reuse any ingest interview/spec rather than asking again; link the spec from the
++commission. Keep deploy authorization at the deploy boundary below.
+ </inputs>
+ 
+ <scaffold>

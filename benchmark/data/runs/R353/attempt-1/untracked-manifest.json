@@ -1,0 +1,21 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "functions/lib/locale.js",
+   "sha256": "808f379f3848fd4a575b276f616a73f773e74c06c520234fa10ff00fa5665343",
+   "size": 235
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/checkout-locale.test.js",
+   "sha256": "3645a2f28a34f4024c45412e7c18b2a8c05a30b393c9f24eb9b0b8566855dc57",
+   "size": 2459
+  }
+ ]
+}

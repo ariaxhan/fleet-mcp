@@ -1,0 +1,20 @@
+diff --git a/tests/layout.spec.js b/tests/layout.spec.js
+index fa5ef27..86e8d94 100644
+--- a/tests/layout.spec.js
++++ b/tests/layout.spec.js
+@@ -45,12 +45,14 @@ const CENTERED_SCREENS = [
+ const UPLOADING = { screen: 'screen-uploading', inner: '.dev-stage' };
+ 
+ // Force exactly one screen .active (mirrors booth-v.js show()): clear .active off
+-// every .screen, add it to the target. Done in-page so no app code is touched.
++// every .screen, add it to the target, and sync the ambient chrome visibility.
++// Done in-page so no app code is touched.
+ async function forceScreen(page, screenId) {
+   await page.evaluate((id) => {
+     document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+     const el = document.getElementById(id);
+     if (el) el.classList.add('active');
++    document.body.classList.toggle('ambient-active', id === 'screen-ambient');
+   }, screenId);
+ }
+ 

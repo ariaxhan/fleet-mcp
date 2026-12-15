@@ -1,0 +1,21 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "functions/api/admin/_middleware.js",
+   "sha256": "cf546e3bfff506fce47c6826e59bd5dbe3578319aef57ce5214faec7d7c14ada",
+   "size": 813
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/admin-csrf.node.js",
+   "sha256": "0ca87e59ea0044cee94cde68729b8db3276fecb21dc772e397ebef88480e850a",
+   "size": 1813
+  }
+ ]
+}

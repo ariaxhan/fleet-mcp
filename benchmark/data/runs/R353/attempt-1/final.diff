@@ -1,0 +1,187 @@
+diff --git a/functions/api/stripe/checkout.js b/functions/api/stripe/checkout.js
+index a7c4296..8954395 100644
+--- a/functions/api/stripe/checkout.js
++++ b/functions/api/stripe/checkout.js
+@@ -9,6 +9,7 @@
+ // the 1-cent exploit. Keys read from env only. Returns 503 when unconfigured.
+ // No card data, no PII ever logged.
+ 
++import { normalizeLang, LOCALE_PREFIX } from "../../lib/locale.js";
+ import { json } from "../../lib/auth.js";
+ import { stripeConfigured, stripeRequest } from "../../lib/stripe.js";
+ import { rateLimit, clientIp, tooManyRequests } from "../../lib/ratelimit.js";
+@@ -112,7 +113,7 @@ export const onRequestPost = async (context) => {
+       ? customer_email.trim().toLowerCase()
+       : null;
+ 
+-  const locale = lang === "ko" ? "/ko" : "";
++  const locale = LOCALE_PREFIX[normalizeLang(lang)];
+   const origin = new URL(request.url).origin;
+   const successUrl = `${origin}${locale}/order/success?session_id={CHECKOUT_SESSION_ID}`;
+   // Cancel returns to the order page the buyer started from.
+@@ -199,7 +200,7 @@ async function handleEvent(body, name, lang, params, env) {
+   params["metadata[gallery_hrs]"] = String(computed.galleryHrs);
+   params["metadata[slug]"] = slug;
+   if (name) params["metadata[event_name]"] = String(name).slice(0, 200);
+-  if (lang) params["metadata[lang]"] = lang === "ko" ? "ko" : "en";
++  if (lang) params["metadata[lang]"] = normalizeLang(lang);
+ 
+   // Customer-uploaded order files (logo / cover). Only accept our own
+   // /media/orders/ keys, never arbitrary client-supplied URLs.
+@@ -286,7 +287,7 @@ async function handleVenue(body, name, lang, params, env) {
+   params["metadata[billing]"] = billing;
+   if (kit) params["metadata[kit]"] = kit;
+   if (name) params["metadata[venue_name]"] = String(name).slice(0, 200);
+-  if (lang) params["metadata[lang]"] = lang === "ko" ? "ko" : "en";
++  if (lang) params["metadata[lang]"] = normalizeLang(lang);
+ 
+   return executeCheckout(params, env);
+ }
+@@ -333,7 +334,7 @@ async function handleClubs(body, name, lang, params, env) {
+   params["metadata[plan]"] = "clubs";
+   params["metadata[billing]"] = billing;
+   if (name) params["metadata[venue_name]"] = String(name).slice(0, 200);
+-  if (lang) params["metadata[lang]"] = lang === "ko" ? "ko" : "en";
++  if (lang) params["metadata[lang]"] = normalizeLang(lang);
+   if (typeof body.notes === "string" && body.notes.trim()) {
+     params["metadata[notes]"] = body.notes.trim().slice(0, 480);
+   }
+diff --git a/functions/api/stripe/webhook.js b/functions/api/stripe/webhook.js
+index 79fb337..14bfc1d 100644
+--- a/functions/api/stripe/webhook.js
++++ b/functions/api/stripe/webhook.js
+@@ -28,6 +28,7 @@
+ //
+ // All other event types are acknowledged (200) and ignored.
+ 
++import { normalizeLang } from "../../lib/locale.js";
+ import { json } from "../../lib/auth.js";
+ import { stripeConfigured, verifyWebhook } from "../../lib/stripe.js";
+ import { ulid } from "../../lib/ulid.js";
+@@ -249,7 +250,7 @@ async function handleCheckoutCompleted(env, session, origin, log) {
+   }
+ 
+   const eventName = session.metadata?.event_name || slug || "Untitled Event";
+-  const lang = session.metadata?.lang === "ko" ? "ko" : "en";
++  const lang = normalizeLang(session.metadata?.lang);
+   const eventId = ulid();
+   // Gallery lifetime is SERVER-OWNED: checkout.js stamped gallery_hrs from the
+   // purchased tier (starter 48h / branded 168h / signature 720h). We persist it as
+@@ -422,7 +423,7 @@ async function provisionVenue(env, session, origin, log) {
+ 
+   const venueName = session.metadata?.venue_name || slug || "Untitled Venue";
+   const plan = session.metadata?.plan || null;
+-  const lang = session.metadata?.lang === "ko" ? "ko" : "en";
++  const lang = normalizeLang(session.metadata?.lang);
+   const customerEmail = session.customer_details?.email || session.customer_email || null;
+   // checkout.session.completed carries customer/subscription as plain string ids.
+   const stripeCustomerId = typeof session.customer === "string" ? session.customer : null;
+diff --git a/functions/lib/email-templates.js b/functions/lib/email-templates.js
+index c9075e6..37e2a35 100644
+--- a/functions/lib/email-templates.js
++++ b/functions/lib/email-templates.js
+@@ -90,29 +90,33 @@ export function orderConfirm({ lang = 'en', eventName, amount }) {
+ 
+ export function linkDelivery({ lang = 'en', eventName, url }) {
+   const isKo = lang === 'ko';
++  const isEs = lang === 'es';
+ 
+   const subject = isKo
+     ? `[우리포컷] ${eventName} 사진이 준비되었습니다`
++    : isEs ? `[our4cuts] Tus fotos de ${eventName} están listas`
+     : `[our4cuts] Your ${eventName} photos are ready`;
+ 
+   const heading = isKo
+     ? '사진이 준비되었어요!'
++    : isEs ? '¡Tus fotos están listas!'
+     : 'Your photos are ready!';
+ 
+   const subline = isKo
+     ? `${esc(eventName)} 포토부스에서 찍은 사진을 다운로드하세요.`
++    : isEs ? `Descarga tus fotos de la cabina de ${esc(eventName)}.`
+     : `Download your photos from the ${esc(eventName)} photobooth.`;
+ 
+-  const btnLabel = isKo ? '사진 다운로드' : 'Download photos';
++  const btnLabel = isKo ? '사진 다운로드' : isEs ? 'Descargar fotos' : 'Download photos';
+ 
+   const body = `
+   <h1 style="${H1}">${esc(heading)}</h1>
+   <p style="${SUB}">${subline}</p>
+   <a href="${esc(url)}" style="${BTN}">${btnLabel}</a>
+-  <p style="font-size:12px;color:#999;margin-top:12px;">${isKo ? '링크는 48시간 동안 유효합니다.' : 'This link is valid for 48 hours.'}</p>
++  <p style="font-size:12px;color:#999;margin-top:12px;">${isKo ? '링크는 48시간 동안 유효합니다.' : isEs ? 'Este enlace es válido durante 48 horas.' : 'This link is valid for 48 hours.'}</p>
+   ${footerBlock(lang)}`;
+ 
+-  return { subject, html: wrap(isKo ? 'ko' : 'en', subject, body) };
++  return { subject, html: wrap(isKo ? 'ko' : isEs ? 'es' : 'en', subject, body) };
+ }
+ 
+ // ---------- purchaseWelcome ----------
+diff --git a/functions/lib/locale.js b/functions/lib/locale.js
+new file mode 100644
+index 0000000..fd9afb9
+--- /dev/null
++++ b/functions/lib/locale.js
+@@ -0,0 +1,6 @@
++// Supported buyer locales; unknown or missing values fall back to English.
++export function normalizeLang(lang) {
++  return lang === "ko" || lang === "es" ? lang : "en";
++}
++
++export const LOCALE_PREFIX = { en: "", ko: "/ko", es: "/es" };
+diff --git a/tests/unit/checkout-locale.test.js b/tests/unit/checkout-locale.test.js
+new file mode 100644
+index 0000000..bb3d22b
+--- /dev/null
++++ b/tests/unit/checkout-locale.test.js
+@@ -0,0 +1,50 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { onRequestPost } from '../../functions/api/stripe/checkout.js';
++import { normalizeLang } from '../../functions/lib/locale.js';
++import { linkDelivery, purchaseWelcome } from '../../functions/lib/email-templates.js';
++
++test('checkout preserves supported locales in redirects and fulfillment metadata', async () => {
++  const originalFetch = globalThis.fetch;
++  let params;
++  globalThis.fetch = async (_url, init) => {
++    params = new URLSearchParams(init.body);
++    return Response.json({ url: 'https://checkout.stripe.com/test' });
++  };
++  try {
++    for (const [type, fields, cancel] of [
++      ['event', { plan: 'starter' }, 'events/order'],
++      ['venue', { plan: 'light', billing: 'monthly' }, 'restaurants/order'],
++      ['clubs', { billing: 'monthly' }, 'clubs'],
++    ]) {
++      for (const [lang, prefix, expected] of [
++        ['es', '/es', 'es'], ['ko', '/ko', 'ko'], ['en', '', 'en'],
++        ['fr', '', 'en'], ['toString', '', 'en'], [undefined, '', 'en'],
++      ]) {
++        const response = await onRequestPost({
++          request: new Request('https://our4cuts.com/api/stripe/checkout', {
++            method: 'POST', body: JSON.stringify({ type, name: 'Test', lang, ...fields }),
++          }),
++          env: { STRIPE_SECRET_KEY: 'test', STRIPE_WEBHOOK_SECRET: 'test' },
++        });
++        assert.equal(response.status, 200);
++        assert.equal(params.get('success_url'), `https://our4cuts.com${prefix}/order/success?session_id={CHECKOUT_SESSION_ID}`);
++        assert.equal(params.get('cancel_url'), `https://our4cuts.com${prefix}/${cancel}/`);
++        assert.equal(normalizeLang(params.get('metadata[lang]')), expected);
++        if (lang) assert.equal(params.get('metadata[lang]'), expected);
++      }
++    }
++  } finally {
++    globalThis.fetch = originalFetch;
++  }
++});
++
++test('Spanish delivery and buyer welcome emails have Spanish content', () => {
++  const delivery = linkDelivery({ lang: 'es', eventName: 'Fiesta', url: 'https://our4cuts.com/r/test' });
++  assert.match(delivery.subject, /Tus fotos de Fiesta están listas/);
++  assert.match(delivery.html, /<html lang="es">/);
++  assert.match(delivery.html, /Descargar fotos/);
++  assert.match(delivery.html, /Este enlace es válido durante 48 horas/);
++  const welcome = purchaseWelcome({ lang: 'es', boothName: 'Fiesta', url: 'https://our4cuts.com/v/test/' });
++  assert.match(welcome.html, /<html lang="es">/);
++});

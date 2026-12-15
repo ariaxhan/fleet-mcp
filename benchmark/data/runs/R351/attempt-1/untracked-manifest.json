@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/client-type-frames.test.js",
+   "sha256": "666189f73863c4f77fc96ab53f9e706cd86f1eb8505455f8a071e5682d18410a",
+   "size": 4152
+  }
+ ]
+}

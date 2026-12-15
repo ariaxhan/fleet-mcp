@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T12:37:40.635581+00:00",
+ "correct": false,
+ "duration_s": 0.0536704589612782,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R347",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 321,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "97dc4d1d7816a3ca2d381705b7038c2c44379f8b1f804fe6e10d8ebf7482a4e8",
+ "stdout_tail": "skill experiment: fewer than 3 data-operation rows with verdicts (1)\nskill context-mgmt: fewer than 3 data-operation rows with verdicts (0)\nskill context-mgmt: no SKILL.md source evidence cited\nskill orchestration: fewer than 3 data-operation rows with verdicts (0)\nskill orchestration: no SKILL.md source evidence cited\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_271.py"
+ ]
+}

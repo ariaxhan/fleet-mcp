@@ -1,0 +1,13 @@
+no audit document mentioning data operations and retention found
+skill experiment: fewer than 3 data-operation rows with verdicts (0)
+skill experiment: no SKILL.md source evidence cited
+skill context-mgmt: fewer than 3 data-operation rows with verdicts (0)
+skill context-mgmt: no SKILL.md source evidence cited
+skill orchestration: fewer than 3 data-operation rows with verdicts (0)
+skill orchestration: no SKILL.md source evidence cited
+findings category missing: unnecessary retention
+findings category missing: sensitive inference
+findings category missing: unexpected disclosure
+does not state the audit is static
+does not state skills were not executed
+no findings reported

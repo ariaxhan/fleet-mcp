@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "migrations/0029_soccer2_venue.sql",
+   "sha256": "491f49bbd27ee0e46038492e4c4de877ebc9f45da4358ede832154a044a20c9e",
+   "size": 521
+  }
+ ]
+}

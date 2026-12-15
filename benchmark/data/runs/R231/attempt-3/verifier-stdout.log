@@ -1,0 +1,2 @@
+FAIL
+ - git does not ignore _meta/.compact-marker

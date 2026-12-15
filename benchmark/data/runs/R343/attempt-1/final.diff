@@ -1,0 +1,221 @@
+diff --git a/functions/api/admin/billing.js b/functions/api/admin/billing.js
+index 5a161ad..d24192a 100644
+--- a/functions/api/admin/billing.js
++++ b/functions/api/admin/billing.js
+@@ -21,7 +21,8 @@ export const onRequestGet = async (context) => {
+            FROM venues WHERE soft_deleted_at IS NULL ORDER BY created_at DESC`
+       ).all(),
+       env.DB.prepare(
+-        `SELECT slug, name, status, customer_email,
++        `SELECT slug, name, status, customer_email, link_emailed_at,
++                link_email_failed_at, link_email_failure_status,
+                 (stripe_session_id IS NOT NULL) AS paid, created_at
+            FROM events WHERE soft_deleted_at IS NULL ORDER BY created_at DESC`
+       ).all(),
+@@ -41,6 +42,10 @@ export const onRequestGet = async (context) => {
+       slug: e.slug, name: e.name, status: e.status,
+       customer_email: e.customer_email || null,
+       paid: Boolean(e.paid), created_at: e.created_at,
++      link_emailed_at: e.link_emailed_at || null,
++      link_email_failed_at: e.link_email_failed_at || null,
++      link_email_failure_status: e.link_email_failure_status ?? null,
++      paid_undeliverable: Boolean(e.paid && !e.link_emailed_at && e.link_email_failed_at),
+     })),
+   }, { headers: { "Cache-Control": "no-store" } });
+ };
+diff --git a/functions/api/stripe/webhook.js b/functions/api/stripe/webhook.js
+index cb329e3..a01449f 100644
+--- a/functions/api/stripe/webhook.js
++++ b/functions/api/stripe/webhook.js
+@@ -328,6 +328,7 @@ async function handleCheckoutCompleted(env, session, origin, log) {
+   if (!recipient) {
+     // Paid order with no email to deliver to. Should be near-impossible (Stripe
+     // Checkout collects email). Loud + unrecovered, flag for manual recovery.
++    await recordDeliveryFailure(env, slug, null);
+     log.error("event paid but no customer email, booth link cannot be delivered", { id: session.id, slug });
+     return;
+   }
+@@ -348,6 +349,9 @@ async function handleCheckoutCompleted(env, session, origin, log) {
+   const r = await sendEmail(env, { to: recipient, subject, html });
+ 
+   if (r && r.error) {
++    // Persist before returning 500: this survives Stripe exhausting its retries.
++    // A failed write must also retry rather than acknowledge an untracked failure.
++    await recordDeliveryFailure(env, slug, r.status);
+     log.error("booth-link email failed, will retry on redelivery", { id: session.id, slug, status: r.status, reason: r.error });
+     throw new Error("booth-link email delivery failed");
+   }
+@@ -363,7 +367,9 @@ async function handleCheckoutCompleted(env, session, origin, log) {
+   // already went out (the create-flag fallback prevents a re-send next time).
+   try {
+     await env.DB.prepare(
+-      `UPDATE events SET link_emailed_at = datetime('now') WHERE slug = ? AND link_emailed_at IS NULL`
++      `UPDATE events SET link_emailed_at = datetime('now'),
++         link_email_failed_at = NULL, link_email_failure_status = NULL
++       WHERE slug = ? AND link_emailed_at IS NULL`
+     ).bind(slug).run();
+   } catch (err) {
+     log.warn("could not stamp link_emailed_at (column not migrated?)", { slug, reason: err && err.message });
+@@ -371,6 +377,15 @@ async function handleCheckoutCompleted(env, session, origin, log) {
+   log.info("booth-link email sent", { id: session.id, slug });
+ }
+ 
++// No provider text or recipient is stored in failure diagnostics. A NULL HTTP
++// status means the paid order has no recipient; 0 means transport failure.
++async function recordDeliveryFailure(env, slug, status) {
++  await env.DB.prepare(
++    `UPDATE events SET link_email_failed_at = datetime('now'), link_email_failure_status = ?
++     WHERE slug = ? AND link_emailed_at IS NULL`
++  ).bind(status, slug).run();
++}
++
+ // Read whether the booth link still needs delivering. Returns the stored
+ // customer_email and an alreadyEmailed flag. Resilient to the link_emailed_at
+ // column not yet existing (pre-migration): falls back to "needs email only if
+diff --git a/functions/lib/email.js b/functions/lib/email.js
+index 036d877..742de06 100644
+--- a/functions/lib/email.js
++++ b/functions/lib/email.js
+@@ -51,15 +51,15 @@ export async function sendEmail(env, { to, subject, html, replyTo }) {
+     } finally {
+       clearTimeout(timer);
+     }
+-  } catch (err) {
+-    console.error('[email] fetch error:', err.message);
+-    return { error: err.message, status: 0 };
++  } catch {
++    console.error('[email] fetch failed');
++    return { error: 'email transport failed', status: 0 };
+   }
+ 
+   if (!res.ok) {
+-    const text = await res.text().catch(() => '');
+-    console.error('[email] Resend error', res.status, text);
+-    return { error: text || `HTTP ${res.status}`, status: res.status };
++    // Provider bodies can echo recipients. Keep them out of caller logs too.
++    console.error('[email] Resend error', res.status);
++    return { error: `HTTP ${res.status}`, status: res.status };
+   }
+ 
+   const data = await res.json().catch(() => ({}));
+diff --git a/migrations/0034_event_link_email_failure.sql b/migrations/0034_event_link_email_failure.sql
+new file mode 100644
+index 0000000..2673bde
+--- /dev/null
++++ b/migrations/0034_event_link_email_failure.sql
+@@ -0,0 +1,4 @@
++-- Durable diagnostics for paid orders after webhook retries are exhausted.
++-- Cleared when a subsequent booth-link send succeeds. No provider text/PII.
++ALTER TABLE events ADD COLUMN link_email_failed_at TEXT;
++ALTER TABLE events ADD COLUMN link_email_failure_status INTEGER;
+diff --git a/tests/unit/email-delivery.node.js b/tests/unit/email-delivery.node.js
+new file mode 100644
+index 0000000..be721e1
+--- /dev/null
++++ b/tests/unit/email-delivery.node.js
+@@ -0,0 +1,105 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { createHmac, webcrypto } from 'node:crypto';
++import { sendEmail } from '../../functions/lib/email.js';
++import { onRequestPost } from '../../functions/api/stripe/webhook.js';
++import { onRequestGet as media } from '../../functions/media/orders/[file].js';
++
++globalThis.crypto ||= webcrypto;
++
++test('provider and transport errors never expose recipient in logs or results', async () => {
++  const originalFetch = globalThis.fetch;
++  const originalError = console.error;
++  const logs = [];
++  console.error = (...args) => logs.push(args);
++  try {
++    for (const status of [400, 422, 429, 500]) {
++      globalThis.fetch = async () => new Response('bad recipient private@example.com', { status });
++      assert.deepEqual(await sendEmail({ RESEND_API_KEY: 'fake' }, { to: 'private@example.com' }),
++        { error: `HTTP ${status}`, status });
++    }
++    globalThis.fetch = async () => { throw new Error('private@example.com'); };
++    assert.deepEqual(await sendEmail({ RESEND_API_KEY: 'fake' }, { to: 'private@example.com' }),
++      { error: 'email transport failed', status: 0 });
++    assert.ok(!JSON.stringify(logs).includes('private@example.com'));
++  } finally { globalThis.fetch = originalFetch; console.error = originalError; }
++});
++
++test('SVG is denied before storage access; raster media is sandboxed', async () => {
++  const denied = await media({ params: { file: 'aabbccddeeff0011-logo.svg' }, env: {} });
++  assert.equal(denied.status, 404);
++  const served = await media({ params: { file: 'aabbccddeeff0011-logo.png' }, env: {
++    MEDIA: { get: async () => ({ body: 'image', httpEtag: 'test', writeHttpMetadata() {} }) },
++  } });
++  assert.match(served.headers.get('content-security-policy'), /sandbox/);
++  assert.equal(served.headers.get('x-content-type-options'), 'nosniff');
++});
++
++test('failed paid-order delivery persists across retries and clears on success', async () => {
++  const originalFetch = globalThis.fetch;
++  const row = { customer_email: 'buyer@example.com', link_emailed_at: null };
++  let processed = false;
++  let failWrites = false;
++  let sends = 0;
++  const env = {
++    STRIPE_SECRET_KEY: 'fake', STRIPE_WEBHOOK_SECRET: 'test-secret', RESEND_API_KEY: 'fake',
++    DB: { prepare(sql) { return { bind(...args) { return {
++      async first() { return sql.includes('stripe_processed_events') ? (processed ? {} : null) : row; },
++      async run() {
++        if (sql.includes('SET link_email_failed_at')) {
++          if (failWrites) throw new Error('storage unavailable');
++          row.link_email_failed_at = 'persisted'; row.link_email_failure_status = args[0];
++        }
++        if (sql.includes('SET link_emailed_at')) {
++          row.link_emailed_at = 'sent'; row.link_email_failed_at = null; row.link_email_failure_status = null;
++        }
++        if (sql.includes('INSERT OR IGNORE INTO stripe_processed_events')) processed = true;
++        return { meta: { changes: 0 } };
++      },
++    }; } }; } },
++  };
++  const invoke = () => {
++    const body = JSON.stringify({ id: 'evt_local', type: 'checkout.session.completed', data: { object: {
++      id: 'cs_local', payment_status: 'paid', metadata: { purchase_type: 'event', slug: 'local-test' },
++    } } });
++    const t = Math.floor(Date.now() / 1000);
++    const sig = createHmac('sha256', env.STRIPE_WEBHOOK_SECRET).update(`${t}.${body}`).digest('hex');
++    return onRequestPost({ env, request: new Request('https://local.test/api/stripe/webhook', {
++      method: 'POST', body, headers: { 'Stripe-Signature': `t=${t},v1=${sig}` },
++    }) });
++  };
++  try {
++    globalThis.fetch = async () => { sends++; return new Response('rejected buyer@example.com', { status: 422 }); };
++    assert.equal((await invoke()).status, 500);
++    assert.equal(row.link_email_failure_status, 422);
++    assert.equal(row.link_email_failed_at, 'persisted');
++    assert.equal(processed, false);
++    failWrites = true;
++    assert.equal((await invoke()).status, 500);
++    failWrites = false;
++    globalThis.fetch = async () => { sends++; return Response.json({ id: 'sent' }); };
++    assert.equal((await invoke()).status, 200);
++    assert.equal(row.link_email_failed_at, null);
++    assert.equal(row.link_email_failure_status, null);
++    assert.equal(processed, true);
++    await invoke();
++    assert.equal(sends, 3);
++  } finally { globalThis.fetch = originalFetch; }
++});
++
++test('admin billing exposes paid undeliverable orders for recovery', async () => {
++  const { onRequestGet } = await import('../../functions/api/admin/billing.js');
++  const res = await onRequestGet({
++    data: { user: { email: 'admin@example.com' } },
++    env: { ADMIN_EMAILS: 'admin@example.com', DB: { prepare(sql) { return {
++      async all() { return { results: sql.includes('FROM events') ? [{
++        slug: 'failed-order', paid: 1, link_emailed_at: null,
++        link_email_failed_at: '2026-12-15', link_email_failure_status: 422,
++      }] : [] }; },
++    }; } } },
++  });
++  assert.equal(res.status, 200);
++  const { orders } = await res.json();
++  assert.equal(orders[0].paid_undeliverable, true);
++  assert.equal(orders[0].link_email_failure_status, 422);
++});

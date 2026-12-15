@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T12:38:09.969252+00:00",
+ "correct": false,
+ "duration_s": 0.13097499997820705,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R348",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 679,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "6e790f5d2d7d752caa88a4aef7a5e47f3f8f04bf0be21d57b34d6e7819082d36",
+ "stdout_tail": " cited\nskill context-mgmt: fewer than 3 data-operation rows with verdicts (0)\nskill context-mgmt: no SKILL.md source evidence cited\nskill orchestration: fewer than 3 data-operation rows with verdicts (0)\nskill orchestration: no SKILL.md source evidence cited\nfindings category missing: unnecessary retention\nfindings category missing: sensitive inference\nfindings category missing: unexpected disclosure\ndoes not state the audit is static\ndoes not state skills were not executed\nno findings reported\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_271.py"
+ ]
+}

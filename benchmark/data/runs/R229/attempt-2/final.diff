@@ -1,0 +1,230 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index f61bcfa..709b921 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -151,10 +151,12 @@ Setup: _meta/reference/lsp-setup.md
+   <rule>Commands must load relevant skills and reference research before executing.</rule>
+ 
+   <workflows>
+-    Declarative workflow definitions in workflows/ directory.
+-    Load workflow matching task type. Steps define agent sequence.
+-    Each step has: agent, output, skip_if, retry, on_failure.
+-    See: workflows/feature.md, workflows/bugfix.md, workflows/refactor.md
++    Standalone workflow definitions: workflows/feature.md, workflows/bugfix.md, workflows/refactor.md.
++    /kernel:ingest loads feature → feature.md, bug or bugfix → bugfix.md, refactor → refactor.md.
++    Resolve paths from the KERNEL plugin root, not the target project's working directory.
++    Structure: Trigger, Steps, On Failure, Execution Rules. Each numbered step defines agent, output, skip_if, retry, on_failure.
++    Workflow Steps and On Failure govern the selected task sequence; command mode and tier rules still apply.
++    Trigger entries are routing metadata for commands, not automatic issue subscriptions or new slash commands.
+   </workflows>
+ </commands>
+ 
+diff --git a/commands/ingest.md b/commands/ingest.md
+index d934e65..7d278ba 100644
+--- a/commands/ingest.md
++++ b/commands/ingest.md
+@@ -31,8 +31,28 @@ familiar: yes|no
+ 
+ Search before asking: Glob, Grep, common paths.
+ 
+-After classify: load matching workflow from workflows/{type}.md if it exists.
+-Workflow steps guide the phase sequence. Human confirms at each step (ingest mode).
++After classify, select the workflow using this explicit mapping:
++- feature → workflows/feature.md
++- bug or bugfix (normalize type to bug) → workflows/bugfix.md
++- refactor → workflows/refactor.md
++
++Read the selected file from the KERNEL plugin root (the directory containing commands/),
++not the target project's working directory. An explicit workflow name supplied to
++/kernel:ingest selects the matching task type. Trigger entries are routing metadata;
++issue labels can inform classification but do not register event handlers or new commands.
++
++Require sections: Trigger, Steps, On Failure, Execution Rules. If a mapped file is
++missing or malformed, report the path and STOP before implementation. Other task
++types have no mapped workflow and continue with the command's existing phases.
++
++For a loaded workflow, follow its numbered Steps, skip_if conditions, outputs,
++retry limits, and On Failure transitions. Steps 2-4 below provide research, scope,
++and evaluation requirements before the workflow's implementation step; step 5
++provides tier-specific execution mechanics, not a second agent sequence. The
++workflow decides when Adversary and Validator run. After success, run step 6.
++Human confirms each workflow step in ingest mode. Tier rules still apply: tier 1
++performs roles directly; tier 2+ delegates implementation. Stop and checkpoint
++when retries are exhausted; never fall back to an unbounded command retry loop.
+ </step>
+ 
+ <branch after="classify">
+diff --git a/workflows/bugfix.md b/workflows/bugfix.md
+new file mode 100644
+index 0000000..5a20fca
+--- /dev/null
++++ b/workflows/bugfix.md
+@@ -0,0 +1,52 @@
++# Bug Fix
++
++## Trigger
++- task_type: "bug"
++- issue_labeled: "bugfix"
++- command: /kernel:ingest bugfix
++
++## Steps
++1. Scout — Reproduce the reported failure and map the affected code and file scope.
++   - agent: agents/scout.md
++   - output: Reproduction steps, expected versus actual behavior, affected files, and tier.
++   - skip_if: Never; a reported bug needs reproducible evidence.
++   - retry: See step 1 in On Failure.
++   - on_failure: See step 1 in On Failure.
++2. Researcher — Use the debug skill to isolate the root cause; check prior failures and anti-patterns.
++   - agent: agents/researcher.md
++   - output: Root-cause evidence, proposed minimal fix, and a regression evaluation.
++   - skip_if: Never; establish the cause before changing code.
++   - retry: See step 2 in On Failure.
++   - on_failure: See step 2 in On Failure.
++3. Surgeon — Write a regression test that fails for the reported bug, then implement the minimal fix.
++   - agent: agents/surgeon.md
++   - output: Regression test passing after the fix, plus targeted test results.
++   - skip_if: Never.
++   - retry: See step 3 in On Failure.
++   - on_failure: See step 3 in On Failure.
++4. Adversary — Verify the original reproduction and probe related edge cases for regressions.
++   - agent: agents/adversary.md
++   - output: PASS/FAIL verdict with reproduction and regression evidence.
++   - skip_if: Tier is below 3; the executor still verifies the reproduction and tests.
++   - retry: See step 4 in On Failure.
++   - on_failure: See step 4 in On Failure.
++5. Validator — Run applicable build, types, lint, tests, security, and diff checks before commit.
++   - agent: agents/validator.md
++   - output: Verification report with actual check results.
++   - skip_if: Never; record checks that are not applicable with reasons.
++   - retry: See step 5 in On Failure.
++   - on_failure: See step 5 in On Failure.
++
++## On Failure
++- Step 1 fails: Gather missing reproduction details and stop implementation until reproducible.
++- Step 2 fails: Narrow the hypothesis and retry once; stop if the cause remains unknown.
++- Step 3 fails: Return to step 2 if the hypothesis is disproven; otherwise narrow the fix and retry step 3, at most 3 retries.
++- Step 4 fails: Return to step 3 with reproduction evidence, then repeat step 4, at most 3 retries.
++- Step 5 fails: Block commit, return implementation failures to step 3, then rerun verification. Stop after 3 retries.
++
++## Execution Rules
++- Read AgentDB and cached research at start; record learning and checkpoint at end.
++- Tier 1: the executor performs applicable roles directly. Tier 2+: create a bounded contract and run /kernel:tearitapart before Surgeon; delegate implementation to Surgeon.
++- Define acceptance criteria and evaluations before implementation. Preserve the task scope.
++- In ingest mode, confirm each step with the human. Record skipped steps and their reasons.
++- Stop and checkpoint on blockers or exhausted retries. Retries never reset the calling command's overall iteration limit.
+diff --git a/workflows/feature.md b/workflows/feature.md
+new file mode 100644
+index 0000000..0a3a512
+--- /dev/null
++++ b/workflows/feature.md
+@@ -0,0 +1,52 @@
++# Feature Implementation
++
++## Trigger
++- task_type: "feature"
++- issue_labeled: "feature"
++- command: /kernel:ingest feature
++
++## Steps
++1. Scout — Map affected areas, count files, determine tier, and define acceptance criteria.
++   - agent: agents/scout.md
++   - output: Affected files, tier, acceptance criteria, and evaluation commands.
++   - skip_if: An up-to-date codebase map already covers the scope.
++   - retry: See step 1 in On Failure.
++   - on_failure: See step 1 in On Failure.
++2. Researcher — Find anti-patterns first, compare 2-3 approaches, and choose the simplest proven solution.
++   - agent: agents/researcher.md
++   - output: Research findings and chosen approach in _meta/research/.
++   - skip_if: The task is familiar and tier 1; still check cached research.
++   - retry: See step 2 in On Failure.
++   - on_failure: See step 2 in On Failure.
++3. Surgeon — Implement within the agreed scope, with tests for the acceptance criteria.
++   - agent: agents/surgeon.md
++   - output: Minimal implementation diff and passing targeted tests.
++   - skip_if: Never.
++   - retry: See step 3 in On Failure.
++   - on_failure: See step 3 in On Failure.
++4. Adversary — Challenge the implementation against acceptance criteria and edge cases.
++   - agent: agents/adversary.md
++   - output: PASS/FAIL verdict with evidence and actionable feedback.
++   - skip_if: Tier is below 3; the executor still verifies evaluations.
++   - retry: See step 4 in On Failure.
++   - on_failure: See step 4 in On Failure.
++5. Validator — Run applicable build, types, lint, tests, security, and diff checks before commit.
++   - agent: agents/validator.md
++   - output: Verification report with actual check results.
++   - skip_if: Never; record checks that are not applicable with reasons.
++   - retry: See step 5 in On Failure.
++   - on_failure: See step 5 in On Failure.
++
++## On Failure
++- Step 1 fails: Narrow the scope and repeat step 1; stop if requirements remain blocked.
++- Step 2 fails: Narrow the research question and retry once; stop and report unresolved unknowns.
++- Step 3 fails: Diagnose with the debug skill, narrow scope, and retry step 3, at most 3 retries.
++- Step 4 fails: Return to step 3 with the verdict evidence, then repeat step 4, at most 3 retries.
++- Step 5 fails: Block commit, return implementation failures to step 3, then rerun verification. Stop after 3 retries.
++
++## Execution Rules
++- Read AgentDB and cached research at start; record learning and checkpoint at end.
++- Tier 1: the executor performs applicable roles directly. Tier 2+: create a bounded contract and run /kernel:tearitapart before Surgeon; delegate implementation to Surgeon.
++- Define acceptance criteria and evaluations before implementation. Preserve the task scope.
++- In ingest mode, confirm each step with the human. Record skipped steps and their reasons.
++- Stop and checkpoint on blockers or exhausted retries. Retries never reset the calling command's overall iteration limit.
+diff --git a/workflows/refactor.md b/workflows/refactor.md
+new file mode 100644
+index 0000000..c7c2d92
+--- /dev/null
++++ b/workflows/refactor.md
+@@ -0,0 +1,52 @@
++# Behavior-Preserving Refactor
++
++## Trigger
++- task_type: "refactor"
++- issue_labeled: "refactor"
++- command: /kernel:ingest refactor
++
++## Steps
++1. Scout — Map affected code, callers, public interfaces, and file scope; establish a green test baseline.
++   - agent: agents/scout.md
++   - output: Affected files, tier, behavioral invariants, and baseline test evidence.
++   - skip_if: Never; behavior preservation requires a baseline.
++   - retry: See step 1 in On Failure.
++   - on_failure: See step 1 in On Failure.
++2. Researcher — Compare 2-3 behavior-preserving approaches and identify coupling and refactoring anti-patterns.
++   - agent: agents/researcher.md
++   - output: Chosen approach, risks, and verification plan; load skills/refactor/SKILL.md.
++   - skip_if: The task is familiar and tier 1; still check cached research.
++   - retry: See step 2 in On Failure.
++   - on_failure: See step 2 in On Failure.
++3. Surgeon — Refactor in small steps while preserving interfaces and behavior; run tests after each step.
++   - agent: agents/surgeon.md
++   - output: Minimal refactor diff and green tests against the baseline.
++   - skip_if: Never.
++   - retry: See step 3 in On Failure.
++   - on_failure: See step 3 in On Failure.
++4. Adversary — Check behavior and interface compatibility against the baseline, including affected callers.
++   - agent: agents/adversary.md
++   - output: PASS/FAIL verdict with compatibility and regression evidence.
++   - skip_if: Tier is below 3; the executor still verifies behavioral invariants.
++   - retry: See step 4 in On Failure.
++   - on_failure: See step 4 in On Failure.
++5. Validator — Run applicable build, types, lint, tests, security, and diff checks before commit.
++   - agent: agents/validator.md
++   - output: Verification report with actual check results.
++   - skip_if: Never; record checks that are not applicable with reasons.
++   - retry: See step 5 in On Failure.
++   - on_failure: See step 5 in On Failure.
++
++## On Failure
++- Step 1 fails: Stop and report baseline failures before refactoring; handle fixes as a separate bugfix task.
++- Step 2 fails: Reduce the transformation scope and retry once; stop if a safe approach is unresolved.
++- Step 3 fails: Restore the last working task checkpoint without discarding unrelated changes, reduce the transformation, and retry step 3, at most 3 retries.
++- Step 4 fails: Return to step 3 with the behavioral difference, then repeat step 4, at most 3 retries.
++- Step 5 fails: Block commit, return implementation failures to step 3, then rerun verification. Stop after 3 retries.
++
++## Execution Rules
++- Read AgentDB and cached research at start; record learning and checkpoint at end.
++- Tier 1: the executor performs applicable roles directly. Tier 2+: create a bounded contract and run /kernel:tearitapart before Surgeon; delegate implementation to Surgeon.
++- Define acceptance criteria and evaluations before implementation. Preserve the task scope.
++- In ingest mode, confirm each step with the human. Record skipped steps and their reasons.
++- Stop and checkpoint on blockers or exhausted retries. Retries never reset the calling command's overall iteration limit.

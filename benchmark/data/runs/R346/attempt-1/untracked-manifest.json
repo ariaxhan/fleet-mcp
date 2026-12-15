@@ -1,0 +1,21 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "functions/lib/status-page.js",
+   "sha256": "5fa6608b3b4e2a51fb3320fc8c65be06231ba8d0cee026b2708ba54d851efabc",
+   "size": 2202
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/event-lifecycle.test.js",
+   "sha256": "eccff3a5ac2dfd04c95e742240132b22c66337547b355f1f3357105f25cb4549",
+   "size": 3481
+  }
+ ]
+}

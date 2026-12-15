@@ -1,0 +1,100 @@
+diff --git a/docs/rendered-capture-verification-2066.md b/docs/rendered-capture-verification-2066.md
+new file mode 100644
+index 00000000..c3a6cdeb
+--- /dev/null
++++ b/docs/rendered-capture-verification-2066.md
+@@ -0,0 +1,40 @@
++# Rendered-capture fixture repair (#2066)
++
++- Scope: regression discovered during #2054 verification; test fixture only.
++- Cause: installed SDK `0feb36018d22565f521409f71f24afabd22f45c2`
++  adds `host_capture` fallback. Empty lane evidence does not mean missing proof
++  when the host successfully captures the page. No task metadata is needed to
++  reach the generic capture check. Repository requirements still pin SDK
++  `7ef7fed3c07fe0936fd2b38a1276caae4494a61d`, whose verifier has no host fallback.
++- Reproduction: isolated test, successful host-capture subprocess double,
++  no browser/network; exact `VerificationToolError not raised` assertion.
++- Repair: scope `RUNNER_CAPTURE_SCRIPT` to a nonexistent path in a temporary
++  directory for the entire test, including the runner retry. Host capture is
++  explicitly unavailable; the fixture also works with the older pinned SDK.
++- Contract retained: a reachable page without lane or host capture raises
++  `VerificationToolError` containing `no rendered capture`; runner records
++  `verification-tool` and retries without posting. A failed live check returns
++  `site is down` as a work-verification failure.
++- Production verifier, capture requirements, SDK pins, and UI unchanged.
++
++## Validation
++
++- Isolated test passes, including with the reproduction's successful subprocess
++  double still installed: the absent script prevents host capture from running.
++- Isolated test also passes against the exact requirements pin, exported from
++  the local SDK Git object database into the detached worktree; no fetch/install.
++- Full runner discovery attempted with a disposable `RUNNER_HOME`, workspace
++  loading disabled, and `gh`/`agentdb` replaced by local stubs. Initial host
++  installation used a temporary `Path.home()` to avoid chmod of the live log.
++- Environment blocker independently reproduced: the sandbox refuses
++  `ThreadingHTTPServer(('127.0.0.1', 0), ...)` with `PermissionError` in door-auth
++  tests. Repeated installation tests also attempt to chmod the real runner log,
++  which the sandbox refuses. These checks cannot pass in this environment.
++- Full discovery results (549 tests each): installed SDK, 109.417 s,
++  9 failures / 18 errors / 6 skips; pinned SDK, 84.628 s,
++  9 failures / 17 errors / 6 skips. The capture test passes in both.
++  Other failures include SDK/fixture mismatches (retry policy and stall tuple
++  shape in the installed SDK; missing `inbox_wait` in the pin), process-liveness
++  checks, and unavailable host resources. Full-suite acceptance remains unmet;
++  no unrelated tests were weakened or skipped to obtain a passing result.
++- No upstream requests or production/live-ledger mutations.
+diff --git a/runner/tests/test_runner.py b/runner/tests/test_runner.py
+index 7c2de29e..5cfbff96 100644
+--- a/runner/tests/test_runner.py
++++ b/runner/tests/test_runner.py
+@@ -171,25 +171,30 @@ class RunnerTest(unittest.TestCase):
+                 self.assertEqual(store.task(db, 1)['attempts'], 3)  # stopped: no redispatch
+ 
+     def test_missing_capture_is_tool_failure_but_live_failure_is_work_failure(self):
+-        result = {'commit': 'abc', 'live_url': 'https://example.com/', 'expect_text': '', 'evidence': []}
+-        with self.assertRaisesRegex(loop.VerificationToolError, 'no rendered capture'):
+-            loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
+-                        check_live=lambda u, e: (True, False, ''))
+-        why = loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
+-                          check_live=lambda u, e: (False, False, 'site is down'))
+-        self.assertEqual(why, 'site is down')
+-        done = json.dumps({'done': True, **result, 'blocker': ''})
+-        db, r, comments, _ = make([done])
+-        r.verify = lambda *args, **kwargs: loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
+-                                                        check_live=lambda u, e: (True, False, ''))
+-        store.upsert(db, 'github', 'o/a#1', 't', 'h', 'o/a')
+-        db.execute('UPDATE tasks SET deadline=? WHERE ref=?', (time.time() + 3600, 'o/a#1'))
+-        cycle(r)
+-        self.assertEqual(store.last_attempt(db, 1)['outcome'], 'verification-tool')
+-        # Ladder step 2: a missing capture is a tool failure that retries.
+-        self.assertEqual(store.task(db, 1)['state'], 'ready')
+-        self.assertIn('retrying (ladder step 2)', store.task(db, 1)['note'])
+-        self.assertEqual(comments, [])
++        # Empty lane evidence is only missing proof when the host cannot capture
++        # either. Keep this fixture independent of the browser/network and SDK
++        # host-capture fallback; product verification still requires a capture.
++        with tempfile.TemporaryDirectory() as tmp, patch.dict(
++                os.environ, RUNNER_CAPTURE_SCRIPT=str(Path(tmp) / 'absent-capture.mjs')):
++            result = {'commit': 'abc', 'live_url': 'https://example.com/', 'expect_text': '', 'evidence': []}
++            with self.assertRaisesRegex(loop.VerificationToolError, 'no rendered capture'):
++                loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
++                            check_live=lambda u, e: (True, False, ''))
++            why = loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
++                              check_live=lambda u, e: (False, False, 'site is down'))
++            self.assertEqual(why, 'site is down')
++            done = json.dumps({'done': True, **result, 'blocker': ''})
++            db, r, comments, _ = make([done])
++            r.verify = lambda *args, **kwargs: loop.verify({}, result, '/tmp', check_main=lambda p, c: True,
++                                                            check_live=lambda u, e: (True, False, ''))
++            store.upsert(db, 'github', 'o/a#1', 't', 'h', 'o/a')
++            db.execute('UPDATE tasks SET deadline=? WHERE ref=?', (time.time() + 3600, 'o/a#1'))
++            cycle(r)
++            self.assertEqual(store.last_attempt(db, 1)['outcome'], 'verification-tool')
++            # Ladder step 2: a missing capture is a tool failure that retries.
++            self.assertEqual(store.task(db, 1)['state'], 'ready')
++            self.assertIn('retrying (ladder step 2)', store.task(db, 1)['note'])
++            self.assertEqual(comments, [])
+ 
+     def test_sign_in_capture_cannot_complete_task(self):
+         with tempfile.TemporaryDirectory() as tmp:

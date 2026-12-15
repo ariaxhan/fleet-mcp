@@ -1,0 +1,176 @@
+diff --git a/docs/runner-stall-policy-validation.md b/docs/runner-stall-policy-validation.md
+new file mode 100644
+index 00000000..44522e63
+--- /dev/null
++++ b/docs/runner-stall-policy-validation.md
+@@ -0,0 +1,42 @@
++# Runner stall-policy test repair (#2137)
++
++Owner: Nexus Office chat. Scope: tests only; no runtime/configuration/pin changes.
++
++Policy reviewed before edits: main 0459c156 records SDK 1624858 reducing
++inactivity from 20 to 10 minutes. Installed `runner_sdk.loop` defines
++`STALL_S = 10 * 60`: unchanged output plus insufficient owned-tree CPU progress
++stalls at `>= stall_s`; progress resets the mark. Explicit overrides apply;
++the independent 90-minute attempt cap remains.
++
++Coverage:
++- Real owned flock wait: default 599/600/601 seconds; explicit 2-second and
++  1200-second overrides immediately below, at and above each boundary.
++- Recorded publication text, plain and JSONL: stays running at 599 seconds;
++  tree killed, reaped, removed and finished as stalled at 600/601 seconds.
++  Marks come from the SDK instead of assuming its private tuple shape.
++- Descendant-only CPU progress after 601 seconds protects the quiet controller;
++  another 599 seconds stays alive, 600 seconds without progress stalls.
++- Existing real detached-grandchild and 90-minute hard-cap tests retained.
++
++Validation (2026-12-15):
++- Focused descendant/waiting suite: 9 tests, OK (final files).
++- `git diff --check`: passed.
++- `python3.12 -m unittest discover -s runner/tests`: 573 tests, 6 failures,
++  18 errors, 6 skipped.
++- `npm test`: same counts. Both full runs included the new descendant test;
++  final override expansion and consistent mocked attempt start subsequently
++  passed in the focused suite.
++
++Full-suite acceptance remains blocked in this environment:
++- Installed SDK 0.3.3 direct_url revision is
++  `0feb36018d22565f521409f71f24afabd22f45c2`, rather than requirements pin
++  `16248587a1392ab76abf0413071913b87cf34737`.
++- Six failures concern existing liveness/recovery/owner/spawn expectations;
++  installed SDK reports a two-failure recovery budget where tests expect three.
++- Twelve errors are sandbox-denied socket binds; six lack the canonical issue
++  validator under the isolated home.
++- Isolated HOME avoided the host import's attempt to chmod live runner.log.
++  No live service contacted or runtime policy relaxed to force a green suite.
++
++Rerun both required commands with the pinned SDK, canonical validator and
++permission to bind fixture loopback sockets before claiming full acceptance.
+diff --git a/runner/tests/test_descendant_activity.py b/runner/tests/test_descendant_activity.py
+index 6b07fc59..4b8f5156 100644
+--- a/runner/tests/test_descendant_activity.py
++++ b/runner/tests/test_descendant_activity.py
+@@ -31,15 +31,21 @@ class DescendantActivity(unittest.TestCase):
+                     self.addCleanup(db.close)
+                     runner = loop.Runner(db, dict(loop.DEFAULT_CFG), cpu=lambda: {waiter.pid: 0.0})
+                     item = dict(proc=waiter, log=log)
+-                    with mock.patch.object(loop.time, 'time', side_effect=[100, 1290, 1301]):
++                    with mock.patch.object(loop.time, 'time', side_effect=[100, 699, 700, 701]):
+                         self.assertFalse(runner.stalled(item))
+-                        self.assertFalse(runner.stalled(item), 'an owned lock wait under twenty minutes was stalled')
+-                        self.assertTrue(runner.stalled(item), 'default wait must remain bounded at twenty minutes (slice 1)')
+-                    runner.cfg['stall_s'] = 2
+-                    item.pop('mark')
+-                    with mock.patch.object(loop.time, 'time', side_effect=[100, 103]):
+-                        self.assertFalse(runner.stalled(item))
+-                        self.assertTrue(runner.stalled(item), 'explicit stall override must still apply')
++                        self.assertFalse(runner.stalled(item), 'an owned lock wait below ten minutes was stalled')
++                        self.assertTrue(runner.stalled(item), 'default wait must stall at ten minutes')
++                        self.assertTrue(runner.stalled(item), 'default wait must remain bounded after ten minutes')
++                    for stall_s in (2, 1200):
++                        with self.subTest(stall_s=stall_s):
++                            runner.cfg['stall_s'] = stall_s
++                            item.pop('mark')
++                            with mock.patch.object(loop.time, 'time', side_effect=[
++                                    100, 100 + stall_s - 1, 100 + stall_s, 100 + stall_s + 1]):
++                                self.assertFalse(runner.stalled(item))
++                                self.assertFalse(runner.stalled(item))
++                                self.assertTrue(runner.stalled(item), 'explicit override must stall at its boundary')
++                                self.assertTrue(runner.stalled(item), 'explicit override must remain bounded')
+                 finally:
+                     waiter.kill()
+                     waiter.wait(timeout=3)
+@@ -111,6 +117,26 @@ time.sleep(60)
+                         pass
+                 parent.wait(timeout=3)
+ 
++    def test_productive_descendant_resets_default_inactivity_window(self):
++        # Only the descendant advances; the controller and its log stay quiet.
++        snapshots = ['10 1 0:00.00\n20 10 0:00.00\n',
++                     '10 1 0:00.00\n20 10 1:00.00\n']
++        with tempfile.TemporaryDirectory() as d:
++            log = Path(d) / 'agent.log'
++            log.write_text('quiet controller')
++            db = store.connect(Path(d) / 'runner.sqlite')
++            self.addCleanup(db.close)
++            runner = loop.Runner(db, dict(loop.DEFAULT_CFG))
++            item = dict(proc=mock.Mock(pid=10), log=log)
++            with mock.patch.object(loop.subprocess, 'run', side_effect=[
++                    mock.Mock(stdout=x) for x in snapshots]), \
++                 mock.patch.object(loop.time, 'time', side_effect=[100, 701, 1300, 1301]):
++                self.assertFalse(runner.stalled(item))
++                runner._cpu = None
++                self.assertFalse(runner.stalled(item), 'productive descendant must reset the default window')
++                self.assertFalse(runner.stalled(item), '599 seconds since descendant progress')
++                self.assertTrue(runner.stalled(item), '600 seconds without further progress must recover')
++
+     def test_idle_descendants_do_not_disable_stall_recovery(self):
+         # Presence alone is not progress: a quiet tree still reaches the same
+         # existing inactivity threshold, including when it has child processes.
+diff --git a/runner/tests/test_waiting.py b/runner/tests/test_waiting.py
+index 3e710298..1d8c62c9 100644
+--- a/runner/tests/test_waiting.py
++++ b/runner/tests/test_waiting.py
+@@ -5,7 +5,7 @@ import time
+ import unittest
+ from pathlib import Path
+ from unittest import mock
+-from runner_sdk import agent
++from runner_sdk import agent, loop
+ from runner.tests.test_liveness import runner, task
+ 
+ class Waiting(unittest.TestCase):
+@@ -14,7 +14,7 @@ class Waiting(unittest.TestCase):
+         self.addCleanup(self.tmp.cleanup)
+         self.log = Path(self.tmp.name) / 'agent.log'
+         self.log.write_text('Still waiting on lane\nNext check in 15 minutes\nsleep 900\n')
+-        self.item = dict(started=time.time()-3600, log=self.log, result=None)  # an hour in: past the 20m stall window, under the 90m cap
++        self.item = dict(started=time.time()-3600, log=self.log, result=None)  # an hour in: past the 10m stall window, under the 90m cap
+ 
+     def test_prompt(self):
+         with mock.patch.object(agent.workspace, 'call', return_value=''):
+@@ -35,12 +35,12 @@ class Waiting(unittest.TestCase):
+         kill.assert_not_called()
+         self.assertIn(aid, r.running)
+ 
+-    def test_recorded_owned_publication_wait_is_not_killed(self):
++    def test_recorded_owned_publication_wait_obeys_inactivity_boundary(self):
+         # Actual attempt4305 final text, while its owned publishers were live.
+         recorded = ('Waiting on the three lanes.\nStill waiting on lanes.\nWaiting.\n'
+                     'Waiting.\nWaiting.\nHC done. Waiting on LH and MA publishes.\n')
+-        for jsonl in (False, True):
+-            with self.subTest(jsonl=jsonl):
++        for jsonl, quiet_s in ((j, s) for j in (False, True) for s in (599, 600, 601)):
++            with self.subTest(jsonl=jsonl, quiet_s=quiet_s):
+                 self.log.write_text('\n'.join(json.dumps({'item': {'text': x}})
+                     for x in recorded.splitlines()) if jsonl else recorded)
+                 db, r = runner(cpu=lambda: {4242: 100.0})
+@@ -48,12 +48,22 @@ class Waiting(unittest.TestCase):
+                 tid, aid = task(db)
+                 proc = mock.Mock(pid=4242)
+                 proc.poll.return_value = None
+-                item = {**self.item, 'task': tid, 'proc': proc, 'path': Path('/tmp'),
+-                        'mark': (self.log.stat().st_size, 100.0, time.time() - 600)}  # quiet for 10m: inside the 20m stall window
++                item = {**self.item, 'started': 6400, 'task': tid, 'proc': proc, 'path': Path('/tmp')}
++                with mock.patch.object(loop.time, 'time', return_value=10000):
++                    self.assertFalse(r.stalled(item))
+                 r.running[aid] = item
+-                with mock.patch('os.killpg') as kill, mock.patch.object(r, 'finish') as finish:
++                with mock.patch.object(loop.time, 'time', return_value=10000 + quiet_s), \
++                     mock.patch.object(loop.platform, 'kill_tree') as kill, \
++                     mock.patch.object(r, 'finish') as finish:
+                     r.poll(aid, item)
+-                kill.assert_not_called()
+                 proc.kill.assert_not_called()
+-                finish.assert_not_called()
+-                self.assertIn(aid, r.running)
++                if quiet_s < 600:
++                    kill.assert_not_called()
++                    proc.wait.assert_not_called()
++                    finish.assert_not_called()
++                    self.assertIn(aid, r.running)
++                else:
++                    kill.assert_called_once_with(proc.pid)
++                    proc.wait.assert_called_once()
++                    finish.assert_called_once_with(tid, aid, 'stalled', 'stalled: no output/CPU for 10m')
++                    self.assertNotIn(aid, r.running)

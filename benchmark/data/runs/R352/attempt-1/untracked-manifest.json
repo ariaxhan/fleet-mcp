@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/client-type.node.js",
+   "sha256": "2dff05fd932600ec7df820a4aad33fc363ca4677a16b44f3e4bbb4e133254dad",
+   "size": 4530
+  }
+ ]
+}

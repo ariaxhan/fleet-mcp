@@ -1,0 +1,281 @@
+diff --git a/functions/lib/status-page.js b/functions/lib/status-page.js
+new file mode 100644
+index 0000000..0503fc1
+--- /dev/null
++++ b/functions/lib/status-page.js
+@@ -0,0 +1,46 @@
++// Minimal, on-brand status pages. No new fonts/CDNs/colors — plain system stack,
++// neutral ink, matching the booth shell's restraint. Used only for the failure
++// paths; the successful render path is untouched.
++const STATUS_BODY_STYLE = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f0;color:#111;line-height:1.5;";
++const STATUS_CARD_STYLE = "max-width:420px;padding:40px 28px;text-align:center;";
++const STATUS_H1_STYLE = "font-size:20px;font-weight:600;margin:0 0 8px 0;letter-spacing:-0.01em;";
++const STATUS_P_STYLE = "font-size:14px;color:#666;margin:0;";
++
++export function statusPage({ status, title, message, lang = 'en', homeLabel }) {
++  const html = `<!doctype html>
++<html lang="${lang}">
++<head>
++<meta charset="utf-8" />
++<meta name="viewport" content="width=device-width,initial-scale=1" />
++<meta name="robots" content="noindex" />
++<title>${title} · our4cuts</title>
++</head>
++<body style="${STATUS_BODY_STYLE}">
++  <main style="${STATUS_CARD_STYLE}">
++    <h1 style="${STATUS_H1_STYLE}">${title}</h1>
++    <p style="${STATUS_P_STYLE}">${message}</p>
++    ${homeLabel ? `<a href="https://our4cuts.com/" style="display:inline-block;margin-top:24px;padding:12px 20px;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-weight:600;">${homeLabel}</a>` : ''}
++  </main>
++</body>
++</html>`;
++  return new Response(html, {
++    status,
++    headers: {
++      'content-type': 'text/html; charset=utf-8',
++      'cache-control': 'no-store',
++      'x-robots-tag': 'noindex',
++    },
++  });
++}
++
++// Keep this copy aligned with public/v/i18n/{en,ko}.json event_ended.*.
++export function eventEndedPage(defaultLang) {
++  const lang = defaultLang === 'ko' ? 'ko' : 'en';
++  return statusPage({
++    status: 410,
++    lang,
++    title: lang === 'ko' ? '이 이벤트가 종료되었습니다' : 'This event has ended',
++    message: lang === 'ko' ? '함께해 주셔서 감사합니다! 부스가 닫혔습니다.' : 'Thank you for joining! The booth is now closed.',
++    homeLabel: lang === 'ko' ? 'our4cuts.com으로 이동' : 'Go to our4cuts.com',
++  });
++}
+diff --git a/functions/v/[slug]/board.js b/functions/v/[slug]/board.js
+index 09a4b0f..f4f7d80 100644
+--- a/functions/v/[slug]/board.js
++++ b/functions/v/[slug]/board.js
+@@ -15,38 +15,7 @@
+ import { VENUE_RE } from '../../lib/reserved-slugs.js';
+ import { createLogger, requestId } from '../../lib/log.js';
+ 
+-// Minimal, on-brand status pages. No new fonts/CDNs/colors — plain system stack,
+-// neutral ink, matching the booth shell's restraint. Failure paths only.
+-const STATUS_BODY_STYLE = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f0;color:#111;line-height:1.5;";
+-const STATUS_CARD_STYLE = "max-width:420px;padding:40px 28px;text-align:center;";
+-const STATUS_H1_STYLE = "font-size:20px;font-weight:600;margin:0 0 8px 0;letter-spacing:-0.01em;";
+-const STATUS_P_STYLE = "font-size:14px;color:#666;margin:0;";
+-
+-function statusPage({ status, title, message }) {
+-  const html = `<!doctype html>
+-<html lang="en">
+-<head>
+-<meta charset="utf-8" />
+-<meta name="viewport" content="width=device-width,initial-scale=1" />
+-<meta name="robots" content="noindex" />
+-<title>${title} · our4cuts</title>
+-</head>
+-<body style="${STATUS_BODY_STYLE}">
+-  <main style="${STATUS_CARD_STYLE}">
+-    <h1 style="${STATUS_H1_STYLE}">${title}</h1>
+-    <p style="${STATUS_P_STYLE}">${message}</p>
+-  </main>
+-</body>
+-</html>`;
+-  return new Response(html, {
+-    status,
+-    headers: {
+-      "content-type": "text/html; charset=utf-8",
+-      "cache-control": "no-store",
+-      "x-robots-tag": "noindex",
+-    },
+-  });
+-}
++import { statusPage, eventEndedPage } from '../../lib/status-page.js';
+ 
+ const NOT_FOUND_PAGE = () =>
+   statusPage({ status: 404, title: "Not found", message: "This board does not exist or is no longer active." });
+@@ -63,16 +32,21 @@ export const onRequestGet = async ({ params, env, request }) => {
+     return UNAVAILABLE_PAGE();
+   }
+ 
+-  // Resolve to a board-having tenant: a live event, OR a venue that opted into a
++  // Resolve active tenants before finalized events, preserving boards during the
++  // post-expiry grace window and when a slug has been converted to a venue.
++  // A board-having tenant is an event, OR a venue that opted into a
+   // public board (public_board=1). Anything else — including plain venues — 404s.
+   let board;
+   try {
+     board = await env.DB
+       .prepare(
+-        `SELECT 1 FROM events WHERE slug = ?1 AND soft_deleted_at IS NULL
+-         UNION ALL
+-         SELECT 1 FROM venues WHERE slug = ?1 AND public_board = 1 AND soft_deleted_at IS NULL
+-         LIMIT 1`
++        `SELECT default_lang, soft_deleted_at FROM (
++           SELECT default_lang, soft_deleted_at, 0 AS priority FROM events WHERE slug = ?1 AND soft_deleted_at IS NULL
++           UNION ALL
++           SELECT NULL, NULL, 1 FROM venues WHERE slug = ?1 AND public_board = 1 AND soft_deleted_at IS NULL
++           UNION ALL
++           SELECT default_lang, soft_deleted_at, 2 FROM events WHERE slug = ?1 AND soft_deleted_at IS NOT NULL
++         ) ORDER BY priority LIMIT 1`
+       )
+       .bind(slug).first();
+   } catch (err) {
+@@ -81,6 +55,7 @@ export const onRequestGet = async ({ params, env, request }) => {
+     return UNAVAILABLE_PAGE();
+   }
+   if (!board) return NOT_FOUND_PAGE();
++  if (board.soft_deleted_at != null) return eventEndedPage(board.default_lang);
+ 
+   // Load the shared board template and inject this client's slug.
+   const url = new URL(request.url);
+diff --git a/functions/v/[slug]/index.js b/functions/v/[slug]/index.js
+index 1e3e6f9..9da858d 100644
+--- a/functions/v/[slug]/index.js
++++ b/functions/v/[slug]/index.js
+@@ -13,39 +13,7 @@
+ 
+ import { createLogger, requestId } from '../../lib/log.js';
+ 
+-// Minimal, on-brand status pages. No new fonts/CDNs/colors — plain system stack,
+-// neutral ink, matching the booth shell's restraint. Used only for the failure
+-// paths (404 / 503); the successful render path is untouched.
+-const STATUS_BODY_STYLE = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f0;color:#111;line-height:1.5;";
+-const STATUS_CARD_STYLE = "max-width:420px;padding:40px 28px;text-align:center;";
+-const STATUS_H1_STYLE = "font-size:20px;font-weight:600;margin:0 0 8px 0;letter-spacing:-0.01em;";
+-const STATUS_P_STYLE = "font-size:14px;color:#666;margin:0;";
+-
+-function statusPage({ status, title, message }) {
+-  const html = `<!doctype html>
+-<html lang="en">
+-<head>
+-<meta charset="utf-8" />
+-<meta name="viewport" content="width=device-width,initial-scale=1" />
+-<meta name="robots" content="noindex" />
+-<title>${title} · our4cuts</title>
+-</head>
+-<body style="${STATUS_BODY_STYLE}">
+-  <main style="${STATUS_CARD_STYLE}">
+-    <h1 style="${STATUS_H1_STYLE}">${title}</h1>
+-    <p style="${STATUS_P_STYLE}">${message}</p>
+-  </main>
+-</body>
+-</html>`;
+-  return new Response(html, {
+-    status,
+-    headers: {
+-      'content-type': 'text/html; charset=utf-8',
+-      'cache-control': 'no-store',
+-      'x-robots-tag': 'noindex',
+-    },
+-  });
+-}
++import { statusPage, eventEndedPage } from '../../lib/status-page.js';
+ 
+ const NOT_FOUND_PAGE = () =>
+   statusPage({ status: 404, title: 'Not found', message: 'This photobooth link does not exist or is no longer active.' });
+@@ -96,7 +64,7 @@ async function resolveClient(env, slug) {
+ 
+     // Event fallback.
+     const event = await env.DB
+-      .prepare('SELECT event_id, slug, name, title, logo_r2_key, primary_color, default_lang, status, expires_at, text_overlays FROM events WHERE slug = ? AND soft_deleted_at IS NULL')
++      .prepare('SELECT event_id, slug, name, title, logo_r2_key, primary_color, default_lang, status, expires_at, text_overlays, soft_deleted_at FROM events WHERE slug = ?')
+       .bind(slug).first();
+     if (event) {
+       return {
+@@ -109,6 +77,7 @@ async function resolveClient(env, slug) {
+         primary_color: event.primary_color || '#111111',
+         lang: event.default_lang || 'en',
+         status: event.status,
++        soft_deleted_at: event.soft_deleted_at,
+         expires_at: event.expires_at,
+         // B2C config: no contact gate, public board, countdown driven by expires_at.
+         gate: false,
+@@ -141,8 +110,8 @@ export const onRequestGet = async ({ params, env, request }) => {
+   if (!venue) return NOT_FOUND_PAGE();
+ 
+   // An expired event is closed — don't serve the live booth.
+-  if (venue.is_event && venue.status === 'expired') {
+-    return new Response('This event has ended.', { status: 410 });
++  if (venue.is_event && (venue.status === 'expired' || venue.soft_deleted_at != null)) {
++    return eventEndedPage(venue.lang);
+   }
+ 
+   const url = new URL(request.url);
+diff --git a/tests/unit/event-lifecycle.node.js b/tests/unit/event-lifecycle.node.js
+new file mode 100644
+index 0000000..16c95e4
+--- /dev/null
++++ b/tests/unit/event-lifecycle.node.js
+@@ -0,0 +1,71 @@
++// Run with: node --experimental-sqlite --test tests/unit/event-lifecycle.node.js
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { DatabaseSync } from 'node:sqlite';
++import { readFileSync } from 'node:fs';
++import { onRequestGet as booth } from '../../functions/v/[slug]/index.js';
++import { onRequestGet as board } from '../../functions/v/[slug]/board.js';
++
++function context({ event, venue, broken = false } = {}) {
++  const db = new DatabaseSync(':memory:');
++  db.exec(`CREATE TABLE events (event_id, slug, name, title, logo_r2_key, primary_color, default_lang, status, expires_at, text_overlays, soft_deleted_at);
++    CREATE TABLE venues (venue_id, slug, name, title, tz, hashtag, ig_handle, logo_r2_key, primary_color, consent_required, public_board, text_overlays, soft_deleted_at);`);
++  for (const [table, row] of [['events', event], ['venues', venue]]) {
++    if (!row) continue;
++    const values = { slug: 'party', ...row };
++    db.prepare(`INSERT INTO ${table} (${Object.keys(values).join(',')}) VALUES (${Object.keys(values).map(() => '?').join(',')})`).run(...Object.values(values));
++  }
++  let fetches = 0;
++  return {
++    params: { slug: 'party' },
++    request: new Request('https://example.test/v/party/'),
++    env: {
++      DB: { prepare(sql) {
++        if (broken) throw new Error('database offline');
++        return { bind(slug) { return { first: async () => db.prepare(sql).get(slug) }; } };
++      } },
++      ASSETS: { async fetch() { fetches++; return new Response('<head></head><body>{{venue_name}}</body>'); } },
++    },
++    get fetches() { return fetches; },
++  };
++}
++
++for (const lang of ['en', 'ko']) {
++  const copy = JSON.parse(readFileSync(new URL(`../../public/v/i18n/${lang}.json`, import.meta.url)));
++  for (const finalized of [false, true]) {
++    for (const [name, route] of [['booth', booth], ['board', board]]) {
++      test(`${name}: ${lang} ${finalized ? 'finalized' : 'expired'}`, async () => {
++        const ctx = context({ event: { status: 'expired', default_lang: lang, soft_deleted_at: finalized ? '2026-06-08' : null } });
++        const response = await route(ctx);
++        if (name === 'board' && !finalized) {
++          assert.equal(response.status, 200);
++          assert.equal(ctx.fetches, 1);
++          return;
++        }
++        assert.equal(response.status, 410);
++        assert.match(response.headers.get('content-type'), /text\/html/);
++        assert.equal(response.headers.get('cache-control'), 'no-store');
++        assert.equal(response.headers.get('x-robots-tag'), 'noindex');
++        const html = await response.text();
++        for (const key of ['heading', 'body', 'home']) assert.ok(html.includes(copy[`event_ended.${key}`]));
++        assert.ok(html.includes(`<html lang="${lang}">`));
++        assert.ok(html.includes('href="https://our4cuts.com/"'));
++        assert.equal(ctx.fetches, 0);
++      });
++    }
++  }
++}
++
++for (const [name, route] of [['booth', booth], ['board', board]]) {
++  for (const [scenario, fixtures, status] of [
++    ['unknown slug', {}, 404],
++    ['deleted venue', { venue: { soft_deleted_at: '2026-06-08', public_board: 1 } }, 404],
++    ['active event', { event: { status: 'active' } }, 200],
++    ['active venue supersedes finalized event', { event: { status: 'expired', soft_deleted_at: '2026-06-08' }, venue: { public_board: 1 } }, 200],
++    ['database failure', { broken: true }, 503],
++  ]) {
++    test(`${name}: ${scenario}`, async () => {
++      assert.equal((await route(context(fixtures))).status, status);
++    });
++  }
++}

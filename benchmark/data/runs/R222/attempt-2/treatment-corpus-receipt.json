@@ -1,0 +1,17 @@
+{
+ "corpus_sha256": "0b01af0ed22f456558aebaf628f03c4c0c41af6ff88177163a81756a6374da08",
+ "resources": [
+  {
+   "body": {
+    "change_feed_seq": 1,
+    "content_hash": "f810f3d33415ecd3592e705d4b9502a93456614cf18c7a96e3170b5e713365af",
+    "correlation_id": "7920d5c6-c25a-4918-811c-0deaba7bbfa5",
+    "name": "ariaxhan/fleet-mcp/benchmark/fixtures/ariaxhan_nexus-office-2066/corpus/brief.md",
+    "version": 1
+   },
+   "path": "benchmark/fixtures/ariaxhan_nexus-office-2066/corpus/brief.md",
+   "status": 201
+  }
+ ],
+ "source_commit": "a26e21634b378a3d29dd49374a0d576f577ca263"
+}

@@ -1,0 +1,159 @@
+diff --git a/content/en.json b/content/en.json
+index cb17f3c..fdbbee3 100644
+--- a/content/en.json
++++ b/content/en.json
+@@ -382,6 +382,8 @@
+       "colEvent": "Event",
+       "colStatus": "Status",
+       "colEmail": "Email",
++      "colLinkDelivery": "Booth link email",
++      "linkDelivery": {"accepted": "Accepted by email provider", "undelivered": "Paid — link email undelivered; needs attention", "not_applicable": "Not applicable"},
+       "colPaid": "Paid",
+       "colCreated": "Created",
+       "linked": "Linked",
+diff --git a/content/es.json b/content/es.json
+index e7e2f8d..c12f607 100644
+--- a/content/es.json
++++ b/content/es.json
+@@ -382,6 +382,8 @@
+       "colEvent": "Evento",
+       "colStatus": "Estado",
+       "colEmail": "Correo",
++      "colLinkDelivery": "Correo con enlace a la cabina",
++      "linkDelivery": {"accepted": "Aceptado por el proveedor de correo", "undelivered": "Pagado — correo sin enviar; requiere atención", "not_applicable": "No aplica"},
+       "colPaid": "Pagado",
+       "colCreated": "Creado",
+       "linked": "Vinculado",
+diff --git a/content/ko.json b/content/ko.json
+index 7252bb2..3fe3a67 100644
+--- a/content/ko.json
++++ b/content/ko.json
+@@ -382,6 +382,8 @@
+       "colEvent": "이벤트",
+       "colStatus": "상태",
+       "colEmail": "이메일",
++      "colLinkDelivery": "부스 링크 이메일",
++      "linkDelivery": {"accepted": "이메일 제공업체 접수 완료", "undelivered": "결제 완료 — 링크 이메일 미발송; 확인 필요", "not_applicable": "해당 없음"},
+       "colPaid": "결제",
+       "colCreated": "생성일",
+       "linked": "연결됨",
+diff --git a/functions/api/admin/billing.js b/functions/api/admin/billing.js
+index 5a161ad..aeb2220 100644
+--- a/functions/api/admin/billing.js
++++ b/functions/api/admin/billing.js
+@@ -22,7 +22,7 @@ export const onRequestGet = async (context) => {
+       ).all(),
+       env.DB.prepare(
+         `SELECT slug, name, status, customer_email,
+-                (stripe_session_id IS NOT NULL) AS paid, created_at
++                (stripe_session_id IS NOT NULL) AS paid, created_at, link_emailed_at, link_alert_sent_at
+            FROM events WHERE soft_deleted_at IS NULL ORDER BY created_at DESC`
+       ).all(),
+     ]);
+@@ -41,6 +41,10 @@ export const onRequestGet = async (context) => {
+       slug: e.slug, name: e.name, status: e.status,
+       customer_email: e.customer_email || null,
+       paid: Boolean(e.paid), created_at: e.created_at,
++      // Derived from durable order state; remains visible after retries expire.
++      // Provider acceptance is not proof of inbox delivery or absence of a bounce.
++      link_delivery_status: !e.paid ? "not_applicable" : e.link_emailed_at ? "accepted" : "undelivered",
++      link_alert_sent_at: e.link_alert_sent_at || null,
+     })),
+   }, { headers: { "Cache-Control": "no-store" } });
+ };
+diff --git a/functions/lib/email.js b/functions/lib/email.js
+index 036d877..7c1ffdf 100644
+--- a/functions/lib/email.js
++++ b/functions/lib/email.js
+@@ -51,15 +51,16 @@ export async function sendEmail(env, { to, subject, html, replyTo }) {
+     } finally {
+       clearTimeout(timer);
+     }
+-  } catch (err) {
+-    console.error('[email] fetch error:', err.message);
+-    return { error: err.message, status: 0 };
++  } catch {
++    console.error('[email] fetch failed');
++    return { error: 'email transport failed', status: 0 };
+   }
+ 
+   if (!res.ok) {
+-    const text = await res.text().catch(() => '');
+-    console.error('[email] Resend error', res.status, text);
+-    return { error: text || `HTTP ${res.status}`, status: res.status };
++    // Provider bodies can echo the recipient. Keep them out of results too:
++    // callers log result.error, so redacting only this log would still leak PII.
++    console.error('[email] Resend error', res.status);
++    return { error: `HTTP ${res.status}`, status: res.status };
+   }
+ 
+   const data = await res.json().catch(() => ({}));
+diff --git a/public/admin-page/admin.js b/public/admin-page/admin.js
+index 9409830..d01c228 100644
+--- a/public/admin-page/admin.js
++++ b/public/admin-page/admin.js
+@@ -1429,6 +1429,7 @@
+           "<p class='admin-detail-billing__row'><span class='admin-detail-billing__key'>" + esc(t("billing.colStatus", "Status")) + "</span><span class='admin-badge " + statusBadgeClass(order.status) + "'>" + esc(statusLabel) + "</span></p>" +
+           "<p class='admin-detail-billing__row'><span class='admin-detail-billing__key'>" + esc(t("billing.colEmail", "Email")) + "</span><span>" + esc(order.customer_email ?? "—") + "</span></p>" +
+           "<p class='admin-detail-billing__row'><span class='admin-detail-billing__key'>" + esc(t("billing.colPaid", "Paid")) + "</span><span>" + esc(paidLabel) + "</span></p>" +
++          "<p class='admin-detail-billing__row'><span class='admin-detail-billing__key'>" + esc(t("billing.colLinkDelivery", "Booth link email")) + "</span><span>" + esc(t("billing.linkDelivery." + (order.link_delivery_status || "not_applicable"), "—")) + "</span></p>" +
+           "<p class='admin-detail-billing__row'><span class='admin-detail-billing__key'>" + esc(t("billing.colCreated", "Created")) + "</span><span>" + esc(formatDate(order.created_at)) + "</span></p>";
+         orderEl.hidden = false;
+       }
+diff --git a/tests/email-delivery.test.mjs b/tests/email-delivery.test.mjs
+new file mode 100644
+index 0000000..f59e790
+--- /dev/null
++++ b/tests/email-delivery.test.mjs
+@@ -0,0 +1,51 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { sendEmail } from '../functions/lib/email.js';
++import { onRequestGet } from '../functions/api/admin/billing.js';
++import { onRequestGet as media } from '../functions/media/orders/[file].js';
++
++test('provider and transport errors never expose recipient text in results or logs', async () => {
++  const originalFetch = globalThis.fetch;
++  const originalError = console.error;
++  const logs = [];
++  console.error = (...args) => logs.push(args);
++  try {
++    for (const status of [400, 422, 429, 500]) {
++      globalThis.fetch = async () => new Response('invalid recipient private@example.com', { status });
++      assert.deepEqual(await sendEmail({ RESEND_API_KEY: 'test' }, { to: 'private@example.com' }), {
++        error: `HTTP ${status}`, status,
++      });
++    }
++    globalThis.fetch = async () => { throw new Error('private@example.com'); };
++    assert.deepEqual(await sendEmail({ RESEND_API_KEY: 'test' }, { to: 'private@example.com' }), {
++      error: 'email transport failed', status: 0,
++    });
++    assert.ok(!JSON.stringify(logs).includes('private@example.com'));
++  } finally {
++    globalThis.fetch = originalFetch;
++    console.error = originalError;
++  }
++});
++
++test('billing keeps unresolved paid links visible regardless of order age or alert', async () => {
++  const orders = [
++    { slug: 'stuck', paid: 1, created_at: '2020-01-01', link_alert_sent_at: '2020-01-02' },
++    { slug: 'recovered', paid: 1, link_emailed_at: '2020-01-03' },
++    { slug: 'manual', paid: 0 },
++  ];
++  const response = await onRequestGet({
++    data: { user: { email: 'admin@example.com' } },
++    env: { ADMIN_EMAILS: 'admin@example.com', DB: { prepare: (sql) => ({
++      all: async () => ({ results: sql.includes('FROM events') ? orders : [] }),
++    }) } },
++  });
++  assert.equal(response.status, 200);
++  const data = await response.json();
++  assert.deepEqual(data.orders.map(o => o.link_delivery_status), ['undelivered', 'accepted', 'not_applicable']);
++  assert.equal(data.orders[0].link_alert_sent_at, '2020-01-02');
++});
++
++test('legacy SVG order assets cannot be served', async () => {
++  const response = await media({ params: { file: 'aabbccddeeff0011-logo.svg' }, env: {} });
++  assert.equal(response.status, 404);
++});

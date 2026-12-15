@@ -1,0 +1,149 @@
+diff --git a/skills/build/SKILL.md b/skills/build/SKILL.md
+index e5f35a4..ac3975a 100644
+--- a/skills/build/SKILL.md
++++ b/skills/build/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: build
+ description: "Solution exploration and implementation. Generate 2-3 approaches, pick simplest. Never implement first idea. Triggers: build, implement, create, feature, add."
+-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, AskUserQuestion
+ kernel:
+   kind: methodology
+   version: 1
+@@ -22,6 +22,44 @@ field is genuinely unknowable, the feature is underspecified; interview the user
+ write the spec to `_meta/plans/` before implementing. State the DONE-WHEN criteria at
+ the start of the session, not the end.
+ 
++## Interview → spec → commission
++
++Use this recipe when the user asks to be interviewed or material requirements remain
++unknown after reading the request and repository:
++
++> I want to build [X]. Interview me using AskUserQuestion about implementation,
++> UI/UX, edge cases, and tradeoffs. Use structured questions only for bounded
++> choices; discuss open-ended strategy in prose, never polls. Write the agreed
++> spec to `_meta/plans/{feature}.md` and use it to co-write the commission.
++
++1. Recover known answers first. Ask only about gaps that change scope, acceptance,
++   or a consequential tradeoff; skip the interview when the brief already suffices.
++2. For a bounded choice, use `AskUserQuestion` (or the host's available structured
++   question tool). Offer concrete options with their consequences and a reasoned
++   recommendation; allow a free-text answer. Ask a small batch, then adapt to the
++   answers rather than running a fixed questionnaire. If no such tool is available,
++   ask the same focused question in prose.
++3. Cover applicable gaps in implementation (existing stack, integrations, data),
++   UI/UX (users, flows, accessibility), edge cases (empty, error, boundary states),
++   and tradeoffs (scope, complexity, time). Do not ask the user to decide facts the
++   repository can establish or routine implementation details the agent can resolve.
++4. Keep open-ended strategy in prose: “Who is this for, and what should change for
++   them?” is a conversation, never a poll of invented audiences or positioning.
++   Once that conversation establishes real alternatives, a bounded follow-up may
++   use structured choices, e.g. “For submission failure, keep the draft or reset it?”
++5. Write the spec before implementation: GOAL, CONSTRAINTS, INPUTS, OUTPUTS,
++   DONE-WHEN; decisions and rationale; scope/exclusions; observable acceptance
++   criteria including edge cases; and unresolved questions or labeled assumptions.
++   Show the spec for correction. Never record an unanswered question as agreement.
++6. Feed that spec into commission co-writing: carry forward the agreed outcome,
++   constraints, exclusions, acceptance checks, and unresolved decisions, linking to
++   the spec rather than re-interviewing. Resolve material unknowns before executing;
++   reopen the interview only when new evidence changes a boundary decision.
++
++The interview establishes the boundary for autonomous work; it is not approval at
++every implementation step. Preserve the spec as the handoff if execution starts in
++a fresh session. A narrow, already-specified task needs no interview ceremony.
++
+ ## Research cache
+ 
+ Check `ls _meta/research/` for a topic match before any web search. Each cached doc
+@@ -49,7 +87,9 @@ order: minimal code, battle-tested package over novel one, fewest edge cases, ac
+ maintenance, performance only if a bottleneck actually exists.
+ 
+ Write the chosen approach + rejected alternatives to `_meta/plans/{feature}.md`, under
+-50 lines. Skip the plan entirely when the diff can be described in one sentence.
++50 lines. Skip the plan when the diff can be described in one sentence and no interview spec
++is needed. If an interview spec exists, add the approach there rather than replacing
++its decisions and acceptance criteria; the 50-line limit applies to the approach section.
+ 
+ ## Execute
+ 
+diff --git a/skills/ingest/SKILL.md b/skills/ingest/SKILL.md
+index 24a4f89..19e8ff0 100644
+--- a/skills/ingest/SKILL.md
++++ b/skills/ingest/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ingest
+ description: "Unified entry point for new AND resumed work. Research → classify → scope → execute for new tasks; manifest validate → divergence check → bounded context compile → resume for kernel.handoff/v1 / kernel.checkpoint/v1 manifests. Triggers: start, begin, do, implement, build, fix, create, resume, continue."
+ user-invocable: true
+-allowed-tools: Read, Bash, Grep, Glob, Task, WebSearch, WebFetch
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, WebSearch, WebFetch, AskUserQuestion
+ kernel:
+   kind: workflow
+   version: 1
+@@ -182,6 +182,16 @@ tier 2+: spawn kernel:researcher
+ </step>
+ 
+ <step id="3_scope">
++**Commission co-writing:** use `skills/build/SKILL.md` → “Interview → spec → commission”
++when requirements are incomplete or the user requests an interview. Load build for
++this step even for a non-feature task that needs clarification. Recover existing
++answers first; use AskUserQuestion only for bounded choices about implementation,
++UI/UX, edge cases, or tradeoffs. Open-ended strategy stays in prose, never polls.
++Write the agreed spec to `_meta/plans/{feature}.md`; use its outcome, constraints,
++exclusions, acceptance checks, and unresolved questions to co-write the commission.
++Reuse an existing spec instead of repeating the interview. Resolve material unknowns
++before execution; do not treat assumptions or unanswered questions as agreement.
++
+ files:
+   1: {path} - {what changes}
+ count: N
+@@ -226,6 +236,10 @@ strong_assertions: specific values
+ </step>
+ 
+ <step id="4b_spec_completeness" mandatory="true">
++Carry the interview spec and commission decisions from scope into this execution
++spec. Check that technical detail preserves the agreed outcome, exclusions, and
++acceptance criteria; new boundary decisions return to commission co-writing.
++
+ <rule>Spec framing > contract framing. Execution-ready, not goal-shaped.</rule>
+ 
+ Specification prompts with exact code achieve 100% success across all scopes (modelmind H002/H003,
+diff --git a/skills/landing-page/SKILL.md b/skills/landing-page/SKILL.md
+index 877ee91..ed43941 100644
+--- a/skills/landing-page/SKILL.md
++++ b/skills/landing-page/SKILL.md
+@@ -2,7 +2,7 @@
+ name: landing-page
+ description: "Explicit landing-page build and deployment operator. Loads marketing strategy and frontend judgment, scaffolds the smallest suitable site, verifies rendered behavior, and deploys to the user's or project's configured target."
+ user-invocable: true
+-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent, WebSearch, WebFetch
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent, WebSearch, WebFetch, AskUserQuestion
+ disable-model-invocation: true
+ kernel:
+   kind: operator
+@@ -19,13 +19,24 @@ strategy and aesthetics come from the methodology skills it composes.
+ </purpose>
+ 
+ <skill_load>
+-Load `skills/marketing-site/SKILL.md` and `skills/frontend/SKILL.md` before writing.
++Load `skills/build/SKILL.md`, `skills/marketing-site/SKILL.md`, and
++`skills/frontend/SKILL.md` before writing.
+ </skill_load>
+ 
+ <inputs>
+ Use answers already present in the request/repository. Resolve only what materially changes
+ the build: audience, desired action, offer/proof, brand/assets, required content/legal pages,
+ real CTA destination, domain, and deploy target. Never invent brand facts or proof.
++
++For missing decisions, follow build's “Interview → spec → commission” recipe before
++scaffolding. Use AskUserQuestion for bounded choices such as an established CTA
++flow, form failure behavior, or a deployment target among known viable options.
++Discuss audience, offer, positioning, and other open-ended strategy in prose, never
++polls; use marketing-site to develop the page argument. Skip questions already
++answered in the brief. Write the agreed spec to `_meta/plans/{feature}.md` and feed
++its outcome, constraints, exclusions, acceptance checks, and unresolved decisions
++into commission co-writing. Include real CTA destination, proof sources, privacy
++behavior, and deploy scope; resolve material gaps before building.
+ </inputs>
+ 
+ <scaffold>

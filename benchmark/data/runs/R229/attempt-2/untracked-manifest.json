@@ -1,0 +1,28 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "workflows/bugfix.md",
+   "sha256": "fbc1766c765edd6c4b83d86360ef7906f32e4e10d4f8c7417cb75b6fccb278ab",
+   "size": 2993
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "workflows/feature.md",
+   "sha256": "1bea61180522ede029890987fd367b5b6cc32e1033b6ab8e0d7cdd72d0a9cbd7",
+   "size": 2938
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "workflows/refactor.md",
+   "sha256": "fd0e949b279a87e6094966d6c2ebdceedbb96cd88b1ffd8250c610b04a1155dd",
+   "size": 3138
+  }
+ ]
+}

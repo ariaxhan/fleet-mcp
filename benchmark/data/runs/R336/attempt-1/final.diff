@@ -1,0 +1,114 @@
+diff --git a/content/en.json b/content/en.json
+index 55cd17e..0d293ed 100644
+--- a/content/en.json
++++ b/content/en.json
+@@ -139,6 +139,7 @@
+         "admin": "Admin"
+       },
+       "nav": {
++        "try": "Try it free",
+         "primaryAria": "Primary",
+         "menuAria": "Menu",
+         "langAria": "Language",
+diff --git a/content/es.json b/content/es.json
+index ecd3314..81281e5 100644
+--- a/content/es.json
++++ b/content/es.json
+@@ -139,6 +139,7 @@
+         "admin": "Admin"
+       },
+       "nav": {
++        "try": "Pruébalo gratis",
+         "primaryAria": "Principal",
+         "menuAria": "Menú",
+         "langAria": "Idioma",
+diff --git a/content/ko.json b/content/ko.json
+index 91798a2..738a08a 100644
+--- a/content/ko.json
++++ b/content/ko.json
+@@ -139,6 +139,7 @@
+         "admin": "Admin"
+       },
+       "nav": {
++        "try": "무료로 체험하기",
+         "primaryAria": "주요 메뉴",
+         "menuAria": "메뉴",
+         "langAria": "언어",
+diff --git a/src/components/Nav.astro b/src/components/Nav.astro
+index 4647156..b8839a1 100644
+--- a/src/components/Nav.astro
++++ b/src/components/Nav.astro
+@@ -9,7 +9,7 @@ import { SITE } from "../content/config";
+ interface Props {
+   locale: Locale;
+   /** Which primary link gets the active underline. */
+-  current?: "home" | "events" | "business" | "about" | "contact";
++  current?: "home" | "events" | "business" | "about" | "contact" | "try";
+   /** Path on THIS locale for the current page; used to derive each locale's URL. */
+   altPath: string;
+ }
+@@ -19,8 +19,9 @@ const c = t.common.chrome;
+ const r = t.common.routes;
+ const href = (path: string) => localizedHref(locale, path);
+ 
+-// Primary nav: Event Photo Booth, Branded Photo Zone, About, Contact.
++// Primary nav includes the free demo alongside the product pages.
+ const items = [
++  { key: "try",      to: "/try/",       label: c.nav.try },
+   { key: "events",   to: r.events,      label: c.nav.events },
+   { key: "business", to: r.restaurants, label: c.nav.restaurants },
+   { key: "about",    to: r.about,       label: c.nav.about },
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+index 84a0228..1932e41 100644
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -17,7 +17,7 @@ interface Props {
+   title: string;
+   description: string;
+   /** Used by Nav to highlight the active link. */
+-  current?: "home" | "events" | "business" | "about" | "contact";
++  current?: "home" | "events" | "business" | "about" | "contact" | "try";
+   /** Path on this locale (e.g. "/about/"). Used for the language switch link. */
+   path: string;
+   /** Optional override — defaults to scroll-reveal enabled. */
+diff --git a/src/page-sections/Home.astro b/src/page-sections/Home.astro
+index 85c8366..62df35b 100644
+--- a/src/page-sections/Home.astro
++++ b/src/page-sections/Home.astro
+@@ -48,6 +48,7 @@ const jsonLd = [
+         ))}</h1>
+         <p class="lede">{c.hero.lead}</p>
+         <div class="cta">
++          <a class="btn btn-out" href={href("/try/")}>{t.common.chrome.nav.try}</a>
+           <a class="btn btn-fill" href={href(r.events)}>{c.hero.ctaPrimary}</a>
+           <a class="btn btn-out" href={href(r.restaurants)}>{c.hero.ctaSecondary}
+             <svg class="icn" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+diff --git a/src/page-sections/Try.astro b/src/page-sections/Try.astro
+index f89d420..edd9a2a 100644
+--- a/src/page-sections/Try.astro
++++ b/src/page-sections/Try.astro
+@@ -113,7 +113,7 @@ const DEMOS = [
+   { href: EVENT_BOOTH, slug: "test-event", name: c.eventName, body: c.eventBody },
+ ];
+ ---
+-<Base locale={locale} title={c.title} description={c.description} path={path}>
++<Base current="try" locale={locale} title={c.title} description={c.description} path={path}>
+   <section class="px-5 md:px-16 pt-24 pb-12 md:pt-section max-w-site mx-auto text-center">
+     <p class="text-eyebrow font-semibold tracking-widest uppercase text-primary mb-4">{c.eyebrow}</p>
+     <h1 class="font-serif text-display text-charcoal-ink text-balance mx-auto max-w-4xl">{c.heading}</h1>
+diff --git a/src/styles/site.css b/src/styles/site.css
+index b3dc038..b1dcb09 100644
+--- a/src/styles/site.css
++++ b/src/styles/site.css
+@@ -317,6 +317,11 @@ footer.ft .bottom { max-width: 1180px; margin: 32px auto 0; padding: 22px 40px 0
+ .cookie .btn-out:hover { background: rgba(255,255,255,.1); }
+ 
+ /* ---- shared responsive chrome ---- */
++/* Keep the primary links and language switch clear of each other on tablets. */
++@media (max-width: 1100px) {
++  nav.links { display: none; }
++  .hamburger { display: flex; }
++}
+ @media (max-width: 860px) {
+   .wrap { padding: 0 22px; }
+   nav.links, .util .links .hide-sm { display: none; }

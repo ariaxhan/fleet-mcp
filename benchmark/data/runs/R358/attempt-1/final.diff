@@ -1,0 +1,119 @@
+diff --git a/runner/tests/test_descendant_activity.py b/runner/tests/test_descendant_activity.py
+index 6b07fc59..89dbd4a1 100644
+--- a/runner/tests/test_descendant_activity.py
++++ b/runner/tests/test_descendant_activity.py
+@@ -31,15 +31,20 @@ class DescendantActivity(unittest.TestCase):
+                     self.addCleanup(db.close)
+                     runner = loop.Runner(db, dict(loop.DEFAULT_CFG), cpu=lambda: {waiter.pid: 0.0})
+                     item = dict(proc=waiter, log=log)
+-                    with mock.patch.object(loop.time, 'time', side_effect=[100, 1290, 1301]):
++                    with mock.patch.object(loop.time, 'time', side_effect=[100, 699, 700, 701]):
+                         self.assertFalse(runner.stalled(item))
+-                        self.assertFalse(runner.stalled(item), 'an owned lock wait under twenty minutes was stalled')
+-                        self.assertTrue(runner.stalled(item), 'default wait must remain bounded at twenty minutes (slice 1)')
+-                    runner.cfg['stall_s'] = 2
+-                    item.pop('mark')
+-                    with mock.patch.object(loop.time, 'time', side_effect=[100, 103]):
+-                        self.assertFalse(runner.stalled(item))
+-                        self.assertTrue(runner.stalled(item), 'explicit stall override must still apply')
++                        self.assertFalse(runner.stalled(item), 'an owned lock wait under ten minutes was stalled')
++                        self.assertTrue(runner.stalled(item), 'default wait must stall at exactly ten minutes')
++                        self.assertTrue(runner.stalled(item), 'default wait must remain bounded after ten minutes')
++                    for stall_s in (2, 1200):
++                        with self.subTest(stall_s=stall_s):
++                            runner.cfg['stall_s'] = stall_s
++                            item.pop('mark')
++                            with mock.patch.object(loop.time, 'time',
++                                    side_effect=[100, 100 + stall_s - 1, 100 + stall_s]):
++                                self.assertFalse(runner.stalled(item))
++                                self.assertFalse(runner.stalled(item), 'explicit override must allow activity below its boundary')
++                                self.assertTrue(runner.stalled(item), 'explicit stall override must apply at its boundary')
+                 finally:
+                     waiter.kill()
+                     waiter.wait(timeout=3)
+diff --git a/runner/tests/test_waiting.py b/runner/tests/test_waiting.py
+index 3e710298..ff35eee9 100644
+--- a/runner/tests/test_waiting.py
++++ b/runner/tests/test_waiting.py
+@@ -5,7 +5,7 @@ import time
+ import unittest
+ from pathlib import Path
+ from unittest import mock
+-from runner_sdk import agent
++from runner_sdk import agent, loop
+ from runner.tests.test_liveness import runner, task
+ 
+ class Waiting(unittest.TestCase):
+@@ -14,7 +14,7 @@ class Waiting(unittest.TestCase):
+         self.addCleanup(self.tmp.cleanup)
+         self.log = Path(self.tmp.name) / 'agent.log'
+         self.log.write_text('Still waiting on lane\nNext check in 15 minutes\nsleep 900\n')
+-        self.item = dict(started=time.time()-3600, log=self.log, result=None)  # an hour in: past the 20m stall window, under the 90m cap
++        self.item = dict(started=time.time()-3600, log=self.log, result=None)  # an hour in: past the 10m stall window, under the 90m cap
+ 
+     def test_prompt(self):
+         with mock.patch.object(agent.workspace, 'call', return_value=''):
+@@ -35,25 +35,45 @@ class Waiting(unittest.TestCase):
+         kill.assert_not_called()
+         self.assertIn(aid, r.running)
+ 
+-    def test_recorded_owned_publication_wait_is_not_killed(self):
++    def test_recorded_owned_publication_wait_obeys_inactivity_boundary(self):
+         # Actual attempt4305 final text, while its owned publishers were live.
+         recorded = ('Waiting on the three lanes.\nStill waiting on lanes.\nWaiting.\n'
+                     'Waiting.\nWaiting.\nHC done. Waiting on LH and MA publishes.\n')
+         for jsonl in (False, True):
+-            with self.subTest(jsonl=jsonl):
+-                self.log.write_text('\n'.join(json.dumps({'item': {'text': x}})
+-                    for x in recorded.splitlines()) if jsonl else recorded)
+-                db, r = runner(cpu=lambda: {4242: 100.0})
+-                self.addCleanup(db.close)
+-                tid, aid = task(db)
+-                proc = mock.Mock(pid=4242)
+-                proc.poll.return_value = None
+-                item = {**self.item, 'task': tid, 'proc': proc, 'path': Path('/tmp'),
+-                        'mark': (self.log.stat().st_size, 100.0, time.time() - 600)}  # quiet for 10m: inside the 20m stall window
+-                r.running[aid] = item
+-                with mock.patch('os.killpg') as kill, mock.patch.object(r, 'finish') as finish:
+-                    r.poll(aid, item)
+-                kill.assert_not_called()
+-                proc.kill.assert_not_called()
+-                finish.assert_not_called()
+-                self.assertIn(aid, r.running)
++            for elapsed, progress in ((599, None), (600, None), (601, None),
++                                      (600, 'cpu'), (600, 'log')):
++                with self.subTest(jsonl=jsonl, elapsed=elapsed, progress=progress):
++                    self.log.write_text('\n'.join(json.dumps({'item': {'text': x}})
++                        for x in recorded.splitlines()) if jsonl else recorded)
++                    cpu = {4242: 100.0}
++                    db, r = runner(cpu=lambda: cpu)
++                    self.addCleanup(db.close)
++                    tid, aid = task(db)
++                    proc = mock.Mock(pid=4242)
++                    proc.poll.return_value = None
++                    item = {**self.item, 'started': 6400, 'task': tid,
++                            'proc': proc, 'path': Path('/tmp')}
++                    r.running[aid] = item
++                    with mock.patch.object(loop.time, 'time', return_value=10000):
++                        self.assertFalse(r.stalled(item))
++                    if progress == 'cpu':
++                        cpu[4242] += loop.STALL_CPU_S
++                        r._cpu = None
++                    elif progress == 'log':
++                        with self.log.open('a') as log:
++                            log.write('Publisher completed\n')
++                    with mock.patch.object(loop.time, 'time', return_value=10000 + elapsed), \
++                         mock.patch.object(loop.platform, 'kill_tree') as kill, \
++                         mock.patch.object(r, 'finish') as finish:
++                        r.poll(aid, item)
++                    if elapsed >= 600 and progress is None:
++                        kill.assert_called_once_with(proc.pid)
++                        proc.wait.assert_called_once()
++                        finish.assert_called_once_with(tid, aid, 'stalled',
++                                                       'stalled: no output/CPU for 10m')
++                        self.assertNotIn(aid, r.running)
++                    else:
++                        kill.assert_not_called()
++                        proc.kill.assert_not_called()
++                        finish.assert_not_called()
++                        self.assertIn(aid, r.running)

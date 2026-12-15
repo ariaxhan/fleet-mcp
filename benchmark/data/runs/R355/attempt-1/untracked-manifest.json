@@ -1,0 +1,22 @@
+{
+ "ignored_count": 7,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "runner/__pycache__/__init__.cpython-312.pyc",
+  "runner/__pycache__/epic.cpython-312.pyc",
+  "runner/__pycache__/sdk_binding.cpython-312.pyc",
+  "runner/__pycache__/sdk_policy.cpython-312.pyc",
+  "runner/__pycache__/store.cpython-312.pyc",
+  "runner/tests/__pycache__/__init__.cpython-312.pyc",
+  "runner/tests/__pycache__/test_epic_contract.cpython-312.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "runner/tests/test_epic_contract.py",
+   "sha256": "09a66ffff9fc2dd098d6cf1ef02918e1fb5c64f7a92d8e3834e967c1c25a40d3",
+   "size": 3842
+  }
+ ]
+}

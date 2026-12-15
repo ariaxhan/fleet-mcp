@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "migrations/0031_soccer2_to_event.sql",
+   "sha256": "683f01ca8d387504c0615b69324cf33e56d9d25f0a5b73ca7e8ac70dfd3be6c7",
+   "size": 1949
+  }
+ ]
+}

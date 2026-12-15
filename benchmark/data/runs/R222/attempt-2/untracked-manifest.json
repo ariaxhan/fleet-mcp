@@ -1,0 +1,212 @@
+{
+ "ignored_count": 29,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  ".validation/sdk/runner_sdk/__pycache__/__init__.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/accounts.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/agent.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/dependencies.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/escalate.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/fallback.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/health.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/infra.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/intake.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/locks.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/loop.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/mode.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/pipeline.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/platform.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/self_heal.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/services.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/store.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/triage.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/trusted_host.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/usage.cpython-312.pyc",
+  ".validation/sdk/runner_sdk/__pycache__/workspace.cpython-312.pyc",
+  ".validation/tmpgzc3_5ea/r.sqlite",
+  "runner/__pycache__/__init__.cpython-312.pyc",
+  "runner/__pycache__/checkout_copy.cpython-312.pyc",
+  "runner/__pycache__/disk_reserve.cpython-312.pyc",
+  "runner/__pycache__/lane_boundary.cpython-312.pyc",
+  "runner/__pycache__/sdk_binding.cpython-312.pyc",
+  "runner/__pycache__/sdk_policy.cpython-312.pyc",
+  "runner/tests/__pycache__/test_runner.cpython-312.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/__init__.py",
+   "sha256": "6062423447f793c931c0b58401b654b5dd4fe84b77cc2c55d059ab36fc0f583c",
+   "size": 74
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/accounts.py",
+   "sha256": "a0c62e0e2ca7ab14ec288c1f98d3a27b1517bf3569f09723976955fedb3a262b",
+   "size": 8599
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/agent.py",
+   "sha256": "dc2372f048bcbd4896be3de1e1465a330bc1d14412a23c8828562ab9304b3496",
+   "size": 8287
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/close_watch.py",
+   "sha256": "3d4419bdba2bae3256a55bbe7f0df3ced1f67826553a0bf5b6c4ce948b2df86c",
+   "size": 23452
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/dependencies.py",
+   "sha256": "16e7fe97ff06d2f2fa6030d0f2b8afbed11aede953cc2008a743c76a8f8d8ba4",
+   "size": 16958
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/escalate.py",
+   "sha256": "3195b34219face2a8702aaf25844b3784ab2e7166b03daaa383694f221fca23a",
+   "size": 35542
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/fallback.py",
+   "sha256": "164d9f012f6c207ccae6ff012f19d4c09687c1eaa5ed6409f62bc9b852bf451d",
+   "size": 5513
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/health.py",
+   "sha256": "a3b6772dc9a013bd6f32be6b9c29fa584523663a1914dc3035d7056b2daa6af1",
+   "size": 13287
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/infra.py",
+   "sha256": "cf35b00a32c3841aaba9cb3990e8bdffc1188895e236a9a16aa5a0d3d01dc422",
+   "size": 5027
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/intake.py",
+   "sha256": "8b742ed632db6371a62f1684ae094d1ff22d0115def63d35fbd041c4fd1ed443",
+   "size": 52869
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/locks.py",
+   "sha256": "573ddf557a44d961e225e0ce4e2cef6297b8aea4d5b32961800ded882ff5c1e5",
+   "size": 5515
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/loop.py",
+   "sha256": "a6d082a062f3f4a6d447bd5178f377cd983a7f383474e4227d8e7f7599db333b",
+   "size": 120174
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/migrate_1544.py",
+   "sha256": "1d1a2a07a6b602d804851e89c7f3f372bc8caa81b7bf57f64f8284f2134d7eca",
+   "size": 18639
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/mode.py",
+   "sha256": "a9dcd7385a615b0cce7b65dd5424ea2aa185528d3becaecbcd3467aeeb2d716a",
+   "size": 12095
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/pipeline.py",
+   "sha256": "09d14b4b896ca72bddecaf4076f16b95be8548faa17a284c3f80af9a1685f03c",
+   "size": 1316
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/platform.py",
+   "sha256": "09a761af716beaa8daa4a9e915eaf2f008f82be5ea1983a53a068f7e9aea6ff8",
+   "size": 12520
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/self_heal.py",
+   "sha256": "844d6424d3d95265c913291f14658977f410a10fcf45667b019f4051503efd66",
+   "size": 21196
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/services.py",
+   "sha256": "fb627f0e3958b46b16654e52f5f065cd0f1f7a7d7c3951cf2646b54301e00784",
+   "size": 620
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/store.py",
+   "sha256": "960396c410253f8b2f3695aafb573253982eeae81f77efa068d17df80a9680bb",
+   "size": 29802
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/triage.py",
+   "sha256": "5159fea05f29f0226c743b90d88f1fff88a838ea1970821b53d6df53acac1b77",
+   "size": 28717
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/trusted_host.py",
+   "sha256": "4f64881cd7fc3174b6b9b1d0135ef8321251367cbc7bbfd96a938519136ae07d",
+   "size": 8383
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/usage.py",
+   "sha256": "72403f23a2886e662255f012665059f07d92893c2517ab6ed7760a7ce998be8b",
+   "size": 17691
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/sdk/runner_sdk/workspace.py",
+   "sha256": "f7a3593a721157879321f187c80f0c16a834021ae8a86d96d932bcb8b02802f2",
+   "size": 8063
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/tmp1s88nkch/attempts/1-1797339558/agent.log",
+   "sha256": "a681ace0b7dd55c2be26be5f4d116861193046f8ed235f0605039069064f3f5b",
+   "size": 117
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": ".validation/tmp1s88nkch/attempts/1-1797339558/prompt.txt",
+   "sha256": "5e6c02db62becde2d951c0cfade6d1ffac462f289ab56a66c9754971a028ae7c",
+   "size": 512
+  }
+ ]
+}

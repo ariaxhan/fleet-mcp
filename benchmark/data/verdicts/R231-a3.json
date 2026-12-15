@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T13:08:49.517882+00:00",
+ "correct": false,
+ "duration_s": 0.32928391703171656,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R231",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 50,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "05f14e861c17186f671b42a2a7e1c914d3f1f41677a307a577587cec70cb391d",
+ "stdout_tail": "FAIL\n - git does not ignore _meta/.compact-marker\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_33.py"
+ ]
+}

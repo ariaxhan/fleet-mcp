@@ -1,0 +1,116 @@
+{
+ "argv_sha256": "d347f20dae4a49564177ddd56a687b64615214b239740ac92e7f6cb9699dcdd9",
+ "arm": "without",
+ "attempt": 1,
+ "block": 11,
+ "cache_reset": {
+  "applicable": false,
+  "at": "2026-12-15T12:42:32.656564+00:00",
+  "reason": "no server in the control arm"
+ },
+ "codex_bin": {
+  "path": "/Users/slowember/.codex/packages/standalone/releases/0.163.0-aarch64-apple-darwin/bin/codex",
+  "requested": "codex",
+  "sha256": "8813367285524ac798dd96d1b071aea30d58708c7226fd236cd275cf1cfdee31"
+ },
+ "codex_cli_version": "0.163.0",
+ "cohort": "confirmatory",
+ "config_sha256": "ca427d104e2ccce342c32cac2aca020e4efb5c4a749e155f73e3d24a6e2ad013",
+ "cost_usd": null,
+ "end": "2026-12-15T12:43:26.944916+00:00",
+ "error": null,
+ "events_sha256": "acf9f0d528b8d1090b92acff86b48d874f0cf9434d249f65b963044f5e782de4",
+ "exit_code": 0,
+ "model": "gpt-6.1-sol",
+ "outcome_capture": {
+  "complete": true,
+  "diff_sha256": "8b596f368a14fd0e66b537eb515e1b696f95c2df24f769ca069163db110f37a1",
+  "errors": [],
+  "ignored_count": 0,
+  "uncopied": [],
+  "untracked_count": 2
+ },
+ "plan_sha256": "32d603d77ab7e12a259c7fb5ecd4d5decf28634147eb61f9502b2e8fa6cf07e7",
+ "price": null,
+ "prompt_sha256": "6a87d48477c4aec83a417f352a29f4185914b2a3671a8ad82f6216cdc1190f41",
+ "ready_for_scoring": true,
+ "reasoning_effort": "low",
+ "repeat_index": 0,
+ "run_id": "R353",
+ "schema": "fleet-mcp/run/v2",
+ "selftest": false,
+ "server_logs": {},
+ "start": "2026-12-15T12:42:33.279410+00:00",
+ "start_state": {
+  "baseline_learning_count": 0,
+  "codex_home": {
+   "auth_copied": true,
+   "contains": [
+    "auth.json"
+   ],
+   "mode": "per-run-private"
+  },
+  "fixture_overlay_paths": [],
+  "fixtures_sha256": "8b54f22effa21b754bc2d18d63135d7312d02d8857d5c243ec5bd65850679b3b",
+  "global_memory_policy": "AGENTDB_GLOBAL points to a nonexistent per-run path; no ancestor search",
+  "initialized_memory_sha256": "8387d32ca256ee16129ff624d6457f2ebcbdf24e1430f2b1c9ce423f3e08d132",
+  "memory_root_env": "AGENTDB_ROOT",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "tree_head": "3e9e5bd96926bc08cb3eb76f7d880f5effedf7a9"
+ },
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stderr_unrelated_startup_lines": [],
+ "surface_prelaunch": {
+  "argv_sha256": "625bd7c5bfb391cd93d9ab620c2be359f0a6c3dbe000a75d5639adaf2da6b250",
+  "exit_code": 0,
+  "ok": true,
+  "problems": [],
+  "servers": [],
+  "stderr": "",
+  "stdout": "[]\n"
+ },
+ "task_id": "ariaxhan_our4cuts-174",
+ "terminal": true,
+ "terminal_stage": "done",
+ "thread_id": "01a279b9-dbee-71c2-8500-9c95204bdc79",
+ "timed_out": false,
+ "timeout_s": 1800,
+ "tokens": {
+  "cache_read": 186525,
+  "cache_write": 0,
+  "ok": true,
+  "output": 2031,
+  "raw_input": 222172,
+  "raw_output": 2031,
+  "reasoning_output": 42,
+  "total": 224203,
+  "uncached_input": 35647
+ },
+ "tool_calls": {
+  "by_class": {
+   "other": 2,
+   "read": 6,
+   "render": 1,
+   "state_check": 1,
+   "verification": 1
+  },
+  "by_type": {
+   "command": 8
+  },
+  "failed": 2,
+  "mcp_server_calls": 0,
+  "refetch": 0,
+  "total": 8
+ },
+ "turn_completed_events": 1,
+ "usage_raw": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 186525,
+  "input_tokens": 222172,
+  "output_tokens": 2031,
+  "reasoning_output_tokens": 42
+ },
+ "verifier_status": "passed",
+ "wall_s": 53.66532216698397,
+ "worktree": "R353/attempt-1"
+}

@@ -1,0 +1,77 @@
+diff --git a/functions/api/admin/_middleware.js b/functions/api/admin/_middleware.js
+new file mode 100644
+index 0000000..496fb2e
+--- /dev/null
++++ b/functions/api/admin/_middleware.js
+@@ -0,0 +1,21 @@
++// Cookie-authenticated admin writes must originate from this exact origin.
++// SameSite cookies alone do not protect against requests from sibling sites.
++const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
++
++export const onRequest = async (context) => {
++  const { request } = context;
++  if (!SAFE_METHODS.has(request.method)) {
++    // Compare the serialized origin, including scheme and port. Missing and
++    // opaque ("null") origins fail closed; no Referer or host-only fallback.
++    if (request.headers.get("Origin") !== new URL(request.url).origin) {
++      return new Response(JSON.stringify({ error: "forbidden" }), {
++        status: 403,
++        headers: {
++          "Content-Type": "application/json",
++          "Cache-Control": "no-store",
++        },
++      });
++    }
++  }
++  return context.next();
++};
+diff --git a/tests/admin-csrf.node.js b/tests/admin-csrf.node.js
+new file mode 100644
+index 0000000..f9117be
+--- /dev/null
++++ b/tests/admin-csrf.node.js
+@@ -0,0 +1,44 @@
++// Run locally without services: node --test tests/admin-csrf.node.js
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { onRequest } from '../functions/api/admin/_middleware.js';
++
++const origin = 'https://admin.example.test';
++
++for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
++  for (const suppliedOrigin of [undefined, 'null', 'https://foreign.test',
++    'https://sibling.example.test', 'http://admin.example.test',
++    'https://admin.example.test:8443', `${origin}.foreign.test`]) {
++    test(`${method} rejects origin ${suppliedOrigin}`, async () => {
++      let called = false;
++      const response = await onRequest({
++        request: new Request(`${origin}/api/admin/delete?id=abc12345`, {
++          method,
++          headers: suppliedOrigin === undefined ? {} : { Origin: suppliedOrigin },
++        }),
++        next: () => { called = true; throw new Error('handler must not run'); },
++      });
++      assert.equal(response.status, 403);
++      assert.equal(called, false);
++      assert.deepEqual(await response.json(), { error: 'forbidden' });
++    });
++  }
++  test(`${method} allows same-origin writes through to endpoint authorization`, async () => {
++    const expected = new Response('endpoint response', { status: 401 });
++    const response = await onRequest({
++      request: new Request(`${origin}/api/admin/kill`, { method, headers: { Origin: origin } }),
++      next: () => expected,
++    });
++    assert.equal(response, expected);
++  });
++}
++
++for (const method of ['GET', 'HEAD', 'OPTIONS']) {
++  test(`${method} remains available without Origin`, async () => {
++    const expected = new Response(null, { status: 204 });
++    assert.equal(await onRequest({
++      request: new Request(`${origin}/api/admin/me`, { method }),
++      next: () => expected,
++    }), expected);
++  });
++}

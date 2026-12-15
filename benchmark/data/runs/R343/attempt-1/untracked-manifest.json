@@ -1,0 +1,21 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "migrations/0034_event_link_email_failure.sql",
+   "sha256": "8bfd0dde948cecd415fe1f3f8d7b081c31772fec7dd0dd841fcc3e133676a4d4",
+   "size": 275
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/email-delivery.node.js",
+   "sha256": "df31d72cbc724b0e4c8b1481288082b9fdfab866a5a61ed3dcf14541b5bf3480",
+   "size": 5138
+  }
+ ]
+}
