@@ -1,0 +1,21 @@
+diff --git a/_meta/contracts/yaml-skill-unification-2026-07-10.md b/_meta/contracts/yaml-skill-unification-2026-07-10.md
+index 075353e..724d9c4 100644
+--- a/_meta/contracts/yaml-skill-unification-2026-07-10.md
++++ b/_meta/contracts/yaml-skill-unification-2026-07-10.md
+@@ -1,6 +1,6 @@
+ ---
+ type: note
+-status: active
++status: superseded
+ created: 2026-07-10
+ ---
+ 
+@@ -252,4 +252,7 @@ Amendments to this contract are recorded in §13 below as discovered.
+ 
+ ## 13. Amendments
+ 
+-(none yet)
++2026-12-15: Superseded. The commands-layer removal is complete, but JSON won out
++over YAML as the canonical machine-readable runtime state format, as documented
++in `CLAUDE.md`'s `manifest_runtime` block. Retained here as a historical contract;
++the original proposal and acceptance checklist above are not current requirements.
