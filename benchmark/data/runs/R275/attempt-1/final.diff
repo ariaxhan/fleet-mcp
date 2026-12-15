@@ -1,0 +1,142 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index bdd2898..17c8c96 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
+-     source-sha256: f18271799c1c663f7baff59b74cff76cb423810f9bc06ff06bc58a02c4e41d15; adapter: codex -->
++     source-sha256: 0a93ebe80991e59543170487dda587cb8eb837be9da77e61bf50991d3eb0df22; adapter: codex -->
+ <kernel version="9.11.0">
+ 
+ 
+@@ -198,12 +198,8 @@ reviewed the claim.</rule>
+     rows in a table nobody queries.
+   </receipts>
+   <hook_carve_outs>
+-    Two automated hooks call `git commit --no-verify` intentionally:
+-    - hooks/scripts/session-end.sh (SessionEnd batch commit)
+-    - hooks/scripts/pre-compact-commit.sh (PreCompact checkpoint)
+-    Reason: these hooks run inside the hook chain that --verify would re-invoke, so leaving verify
+-    enabled creates an infinite loop. The carve-out is machine-only and limited to these two
+-    scripts. If you find yourself reaching for --no-verify anywhere else, stop and fix the gate.
++    No automated commit-hook exemptions are configured in this checkout.
++    Do not use `git commit --no-verify`; fix the failing gate instead.
+   </hook_carve_outs>
+ </git>
+ 
+@@ -243,9 +239,10 @@ reviewed the claim.</rule>
+     kernel.handoff/v1 · kernel.checkpoint/v1 · kernel.retrospective-result/v1 ·
+     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
+     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
+-    Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
+-    ledgered) | advisory. Enforcement: hooks/scripts/guard-context.sh reads the
+-    activated manifest — the manifest feeds the hooks, the hooks feed the receipts (I0.15).
++    Context policy modes: sealed | bounded | advisory. No registered hook enforces
++    sealed forbidden globs or records bounded extra loads in this checkout. Activating
++    a manifest records state only; runtime reads are not blocked or automatically ledgered.
++    These policies require manual compliance and do not provide I0.15 enforcement.
+     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes
+     reconstruct bounded state from manifests, never inherit whole conversations.
+   </manifest_runtime>
+diff --git a/CLAUDE.md b/CLAUDE.md
+index cc745a8..7b304d6 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,5 +1,5 @@
+ <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
+-     source-sha256: f18271799c1c663f7baff59b74cff76cb423810f9bc06ff06bc58a02c4e41d15; adapter: claude -->
++     source-sha256: 0a93ebe80991e59543170487dda587cb8eb837be9da77e61bf50991d3eb0df22; adapter: claude -->
+ <kernel version="9.11.0">
+ 
+ 
+@@ -198,12 +198,8 @@ reviewed the claim.</rule>
+     rows in a table nobody queries.
+   </receipts>
+   <hook_carve_outs>
+-    Two automated hooks call `git commit --no-verify` intentionally:
+-    - hooks/scripts/session-end.sh (SessionEnd batch commit)
+-    - hooks/scripts/pre-compact-commit.sh (PreCompact checkpoint)
+-    Reason: these hooks run inside the hook chain that --verify would re-invoke, so leaving verify
+-    enabled creates an infinite loop. The carve-out is machine-only and limited to these two
+-    scripts. If you find yourself reaching for --no-verify anywhere else, stop and fix the gate.
++    No automated commit-hook exemptions are configured in this checkout.
++    Do not use `git commit --no-verify`; fix the failing gate instead.
+   </hook_carve_outs>
+ </git>
+ 
+@@ -243,9 +239,10 @@ reviewed the claim.</rule>
+     kernel.handoff/v1 · kernel.checkpoint/v1 · kernel.retrospective-result/v1 ·
+     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
+     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
+-    Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
+-    ledgered) | advisory. Enforcement: hooks/scripts/guard-context.sh reads the
+-    activated manifest — the manifest feeds the hooks, the hooks feed the receipts (I0.15).
++    Context policy modes: sealed | bounded | advisory. No registered hook enforces
++    sealed forbidden globs or records bounded extra loads in this checkout. Activating
++    a manifest records state only; runtime reads are not blocked or automatically ledgered.
++    These policies require manual compliance and do not provide I0.15 enforcement.
+     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes
+     reconstruct bounded state from manifests, never inherit whole conversations.
+   </manifest_runtime>
+diff --git a/agents/adversary.md b/agents/adversary.md
+index 2686277..01b181b 100644
+--- a/agents/adversary.md
++++ b/agents/adversary.md
+@@ -179,8 +179,9 @@ python3 scripts/adjudicate.py findings.json --text --strict
+ ```
+ 
+ Report what it returns. Do not overrule it, and do not restate its verdict in your own words.
+-A PreToolUse gate (`hooks/scripts/verdict-gate.sh`) refuses any verdict whose stated outcome
+-disagrees with adjudication of its own findings, so disagreeing is not available to you anyway.
++No registered hook checks agreement between the reported verdict and adjudication in this
++checkout. Running the command and reporting its result is a manual requirement, not
++hook-enforced safety under I0.15.
+ </adjudicate>
+ 
+ agentdb verdict pass|fail '{"tested":[...],"evidence":"<actual_output>","big5":"pass|fail","cannot_falsify":[...],"quarantined":[...]}'
+diff --git a/governance/kernel.md.tmpl b/governance/kernel.md.tmpl
+index 239a7c8..6257194 100644
+--- a/governance/kernel.md.tmpl
++++ b/governance/kernel.md.tmpl
+@@ -233,12 +233,8 @@ reviewed the claim.</rule>
+     rows in a table nobody queries.
+   </receipts>
+   <hook_carve_outs>
+-    Two automated hooks call `git commit --no-verify` intentionally:
+-    - hooks/scripts/session-end.sh (SessionEnd batch commit)
+-    - hooks/scripts/pre-compact-commit.sh (PreCompact checkpoint)
+-    Reason: these hooks run inside the hook chain that --verify would re-invoke, so leaving verify
+-    enabled creates an infinite loop. The carve-out is machine-only and limited to these two
+-    scripts. If you find yourself reaching for --no-verify anywhere else, stop and fix the gate.
++    No automated commit-hook exemptions are configured in this checkout.
++    Do not use `git commit --no-verify`; fix the failing gate instead.
+   </hook_carve_outs>
+ </git>
+ 
+@@ -278,9 +274,10 @@ reviewed the claim.</rule>
+     kernel.handoff/v1 · kernel.checkpoint/v1 · kernel.retrospective-result/v1 ·
+     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
+     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
+-    Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
+-    ledgered) | advisory. Enforcement: hooks/scripts/guard-context.sh reads the
+-    activated manifest — the manifest feeds the hooks, the hooks feed the receipts (I0.15).
++    Context policy modes: sealed | bounded | advisory. No registered hook enforces
++    sealed forbidden globs or records bounded extra loads in this checkout. Activating
++    a manifest records state only; runtime reads are not blocked or automatically ledgered.
++    These policies require manual compliance and do not provide I0.15 enforcement.
+     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes
+     reconstruct bounded state from manifests, never inherit whole conversations.
+   </manifest_runtime>
+diff --git a/orchestration/manifest/kernel-manifest b/orchestration/manifest/kernel-manifest
+index 0a20add..6f18efe 100755
+--- a/orchestration/manifest/kernel-manifest
++++ b/orchestration/manifest/kernel-manifest
+@@ -12,7 +12,7 @@ Subcommands:
+                     [--safety normal|protected]
+                     [--builder-identity ID] [--verifier-identity ID]
+                                           resolve context selectors, emit kernel.context-receipt/v1 JSON
+-  activate   <file>                       write _meta/.active-manifest.json (arms guard-context hook)
++  activate   <file>                       write _meta/.active-manifest.json (state only; no read enforcement)
+   deactivate [--receipt P]                merge _meta/.context-ledger into receipt, remove state files
+ 
+ Manifests are canonical JSON (.json). Parsed with the stdlib json module only — no

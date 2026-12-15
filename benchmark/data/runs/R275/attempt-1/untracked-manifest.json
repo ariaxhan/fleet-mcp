@@ -1,0 +1,9 @@
+{
+ "ignored_count": 2,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "scripts/__pycache__/governance-sync.cpython-314.pyc",
+  "tests/__pycache__/test_governance.cpython-314.pyc"
+ ],
+ "untracked": []
+}
