@@ -1,0 +1,190 @@
+diff --git a/functions/api/inquiry.js b/functions/api/inquiry.js
+index 0ca1180..0ce14b4 100644
+--- a/functions/api/inquiry.js
++++ b/functions/api/inquiry.js
+@@ -1,6 +1,6 @@
+-// POST /api/inquiry — B2B venue inquiry. B2B is NOT self-serve: a prospect fills
+-// this out and the sales team follows up with a contract + payment link. (Events
+-// are the only self-serve / pay-now flow — see /api/stripe/checkout.)
++// POST /api/inquiry — sales-led B2B venue inquiry. The sales team follows up
++// with a contract + payment link. Events, venues and clubs also support
++// self-serve checkout through /api/stripe/checkout.
+ //
+ // Emails the inquiry to INQUIRY_EMAIL (or ADMIN_EMAILS) and ALWAYS logs it, so an
+ // inquiry is never silently lost even if email delivery is unconfigured.
+diff --git a/functions/api/stripe/checkout.js b/functions/api/stripe/checkout.js
+index b43b015..7e99f3a 100644
+--- a/functions/api/stripe/checkout.js
++++ b/functions/api/stripe/checkout.js
+@@ -1,8 +1,7 @@
+ // POST /api/stripe/checkout, create a Stripe Checkout Session.
+ //
+-// Self-serve checkout for B2C EVENTS only (one-time payment, mode=payment).
+-// B2B venue subscriptions are NOT self-serve, those go through /api/inquiry
+-// (sales follows up with a contract + payment link), so type="venue" is rejected.
++// Self-serve checkout for events (one-time), venues and clubs (subscriptions).
++// Sales-led venue inquiries remain available through /api/inquiry.
+ //
+ // Security: prices are computed server-side from the authoritative catalog in
+ // lib/pricing.js. Any client-supplied "amount" field is IGNORED, this kills
+@@ -291,6 +290,10 @@ async function handleVenue(body, name, lang, params, env) {
+   params["metadata[plan]"] = plan;
+   params["metadata[billing]"] = billing;
+   if (kit) params["metadata[kit]"] = kit;
++  if (kit) params["metadata[kit_qty]"] = "1";
++  if (typeof body.notes === "string" && body.notes.trim()) {
++    params["metadata[notes]"] = body.notes.trim().slice(0, 480);
++  }
+   if (name) params["metadata[venue_name]"] = String(name).slice(0, 200);
+   if (lang) params["metadata[lang]"] = lang === "ko" || lang === "es" ? lang : "en";
+ 
+diff --git a/functions/api/stripe/webhook.js b/functions/api/stripe/webhook.js
+index cfd2601..7500a64 100644
+--- a/functions/api/stripe/webhook.js
++++ b/functions/api/stripe/webhook.js
+@@ -33,7 +33,7 @@ import { stripeConfigured, verifyWebhook } from "../../lib/stripe.js";
+ import { ulid } from "../../lib/ulid.js";
+ import { sendEmail } from "../../lib/email.js";
+ import { purchaseWelcome } from "../../lib/email-templates.js";
+-import { orderSummary } from "../../lib/order-summary.js";
++import { orderSummary, venueOrderSummary } from "../../lib/order-summary.js";
+ import { createLogger, requestId, redactPII } from "../../lib/log.js";
+ 
+ export const onRequestPost = async (context) => {
+@@ -439,11 +439,11 @@ async function provisionVenue(env, session, origin, log) {
+ 
+   const ins = await env.DB.prepare(
+     `INSERT INTO venues
+-       (venue_id, slug, name, salt_secret_name, stripe_customer_id, stripe_subscription_id, plan, subscription_status, created_at)
+-     VALUES (?, ?, ?, ?, ?, ?, ?, 'active', datetime('now'))
++       (venue_id, slug, name, salt_secret_name, stripe_customer_id, stripe_subscription_id, plan, notes, subscription_status, created_at)
++     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', datetime('now'))
+      ON CONFLICT(slug) DO NOTHING`
+   )
+-    .bind(venueId, slug, venueName, saltName, stripeCustomerId, stripeSubscriptionId, plan)
++    .bind(venueId, slug, venueName, saltName, stripeCustomerId, stripeSubscriptionId, plan, session.metadata?.notes || null)
+     .run();
+ 
+   const created = ins.meta && ins.meta.changes === 1;
+@@ -462,6 +462,20 @@ async function provisionVenue(env, session, origin, log) {
+     log.info("venue row already existed; retrying link delivery", { id: session.id, slug });
+   } else {
+     log.info("venue provisioned", { id: session.id, slug, venueId, plan });
++    // Notify fulfillment before customer delivery can return early. Like event
++    // summaries, send only on creation; delivery failures remain recoverable.
++    const summary = venueOrderSummary({ metadata: session.metadata, customerEmail, sessionId: session.id });
++    const teamTo = String(env.ORDER_EMAIL || env.INQUIRY_EMAIL || env.ADMIN_EMAILS || "")
++      .split(/[,\s]+/).filter(Boolean);
++    let teamSent = false;
++    for (const to of teamTo) {
++      const result = await sendEmail(env, { to, ...summary,
++        idempotencyKey: `venue-order/${session.id}/${to}` });
++      if (result && !result.error && !result.skipped) teamSent = true;
++      else log.error("venue order summary email failed", { id: session.id, slug });
++    }
++    if (!teamSent) log.error("venue order summary NOT delivered, recover from saved notes and Stripe session", { id: session.id, slug });
++
+   }
+ 
+   if (!stripeCustomerId || !stripeSubscriptionId) {
+diff --git a/functions/lib/order-summary.js b/functions/lib/order-summary.js
+index a79f5aa..75a390b 100644
+--- a/functions/lib/order-summary.js
++++ b/functions/lib/order-summary.js
+@@ -76,3 +76,24 @@ export function orderSummary({ origin, metadata, customerEmail, sessionId }) {
+ 
+   return { subject, html, missing };
+ }
++
++// Venue kits are charged once, quantity 1, by self-serve checkout.
++export function venueOrderSummary({ metadata, customerEmail, sessionId }) {
++  const m = metadata || {};
++  const rows = [
++    ["Venue", m.venue_name || m.slug || "(unnamed)"],
++    ["Slug", m.slug || "(missing)"],
++    ["Plan", m.plan || "(unknown)"],
++    ["Billing", m.billing || "(unknown)"],
++    ["Customer", customerEmail || "(no email on session)"],
++    ["Setup kit", m.kit ? `${m.kit} x ${m.kit_qty || "1"}` : "none"],
++    ["Order notes / shipping address", m.notes || "MISSING — follow up with the customer"],
++    ["Stripe session", sessionId || "(unknown)"],
++  ];
++  return {
++    subject: `New venue order: ${m.venue_name || m.slug || "(unnamed)"}`,
++    html: '<h2>New venue order</h2><table>' + rows.map(([label, value]) =>
++      `<tr><td><strong>${esc(label)}</strong></td><td style="white-space:pre-wrap">${esc(value)}</td></tr>`
++    ).join('') + '</table>',
++  };
++}
+diff --git a/migrations/0037_venue_order_notes.sql b/migrations/0037_venue_order_notes.sql
+new file mode 100644
+index 0000000..6c08e95
+--- /dev/null
++++ b/migrations/0037_venue_order_notes.sql
+@@ -0,0 +1 @@
++ALTER TABLE venues ADD COLUMN notes TEXT;
+diff --git a/tests/venue-order.test.mjs b/tests/venue-order.test.mjs
+new file mode 100644
+index 0000000..873de71
+--- /dev/null
++++ b/tests/venue-order.test.mjs
+@@ -0,0 +1,59 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createHmac } from 'node:crypto';
++import { onRequestPost as checkout } from '../functions/api/stripe/checkout.js';
++import { onRequestPost as webhook } from '../functions/api/stripe/webhook.js';
++
++test('venue notes reach Stripe, the venue row and team fulfillment email', async () => {
++  const oldFetch = globalThis.fetch;
++  const notes = 'Venue type: Cafe\nLocation: LA\nDevices: 1\nShipping address: Kim, 123 Main St, LA CA 90001\nPayment preference: Card\nPhone: 555-0100\nNotes: <ring bell>';
++  const env = {
++    STRIPE_SECRET_KEY: 'sk_test_local', STRIPE_WEBHOOK_SECRET: 'whsec_local',
++    RESEND_API_KEY: 're_test', ORDER_EMAIL: 'team@example.com',
++  };
++  let metadata;
++  const emails = [];
++  const writes = [];
++  env.DB = { prepare(sql) { return {
++    bind(...args) { this.args = args; return this; },
++    async first() { return null; },
++    async run() { writes.push({ sql, args: this.args }); return { meta: { changes: 1 } }; },
++  }; } };
++  globalThis.fetch = async (url, opts) => {
++    if (String(url).includes('api.stripe.com')) {
++      const params = new URLSearchParams(opts.body);
++      metadata = Object.fromEntries([...params].filter(([k]) => k.startsWith('metadata['))
++        .map(([k, v]) => [k.slice(9, -1), v]));
++      return Response.json({ id: 'cs_venue', url: 'https://checkout.stripe.com/test' });
++    }
++    emails.push(JSON.parse(opts.body));
++    return Response.json({ id: 'email_test' });
++  };
++  try {
++    const response = await checkout({ env, request: new Request('https://our4cuts.com/api/stripe/checkout', {
++      method: 'POST', body: JSON.stringify({ type: 'venue', name: 'Cafe', plan: 'standard',
++        billing: 'monthly', kit: 'premium', notes: `  ${notes}  `, customer_email: 'buyer@example.com' }),
++    }) });
++    assert.equal(response.status, 200);
++    assert.equal(metadata.notes, notes);
++    assert.equal(metadata.kit_qty, '1');
++    const raw = JSON.stringify({ id: 'evt_venue', type: 'checkout.session.completed', data: { object: {
++      id: 'cs_venue', mode: 'subscription', payment_status: 'paid', customer: 'cus_venue',
++      subscription: 'sub_venue', customer_email: 'buyer@example.com', metadata,
++    } } });
++    const t = Math.floor(Date.now() / 1000);
++    const sig = createHmac('sha256', env.STRIPE_WEBHOOK_SECRET).update(`${t}.${raw}`).digest('hex');
++    const result = await webhook({ env, request: new Request('https://our4cuts.com/api/stripe/webhook', {
++      method: 'POST', headers: { 'Stripe-Signature': `t=${t},v1=${sig}` }, body: raw,
++    }) });
++    assert.equal(result.status, 200);
++    const insert = writes.find(w => w.sql.includes('INSERT INTO venues'));
++    assert.match(insert.sql, /plan, notes, subscription_status/);
++    assert.equal(insert.args[7], notes);
++    const team = emails.find(e => e.to === env.ORDER_EMAIL);
++    assert.match(team.html, /premium x 1/);
++    assert.match(team.html, /Shipping address: Kim, 123 Main St, LA CA 90001/);
++    assert.match(team.html, /&lt;ring bell&gt;/);
++    assert.ok(emails.some(e => e.to === 'buyer@example.com'));
++  } finally { globalThis.fetch = oldFetch; }
++});

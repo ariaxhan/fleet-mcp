@@ -1,0 +1,9 @@
+{
+ "argv_sha256": "625bd7c5bfb391cd93d9ab620c2be359f0a6c3dbe000a75d5639adaf2da6b250",
+ "exit_code": 0,
+ "ok": true,
+ "problems": [],
+ "servers": [],
+ "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/Users/slowember/Library/Application Support/runner/attempts/738-1797325431/checkout\" (codex_home: AbsolutePathBuf(\"/Users/slowember/Library/Application Support/runner/attempts/738-1797325431/checkout/benchmark/work/R256/attempt-1/codex-home\"))\n",
+ "stdout": "[]\n"
+}
