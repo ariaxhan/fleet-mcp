@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "src/components/FileUpload.astro",
+   "sha256": "80a522c2c03dd2a51b72f0bf806b9231661c961f76390662892d09a2b8e5fcca",
+   "size": 3586
+  }
+ ]
+}

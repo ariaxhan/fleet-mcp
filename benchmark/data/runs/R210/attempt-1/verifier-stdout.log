@@ -1,0 +1,8 @@
+FAIL
+ - file input #ev-logo missing
+ - file input #ev-cover missing
+ - file input #ev-cover-inc missing
+ - no dashed drop zone styling in site.css
+ - no drag and drop handling (dragover/drop) in EventsOrder.astro
+ - selected filename is not displayed
+ - no clear handler resetting the file input value
