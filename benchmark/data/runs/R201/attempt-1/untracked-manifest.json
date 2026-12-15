@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "migrations/0038_permanent_events.sql",
+   "sha256": "958c7b9ffffd2a7749725a799373d89cd3000cf06eade619b0e2f947448dbd2b",
+   "size": 319
+  }
+ ]
+}
