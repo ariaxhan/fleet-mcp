@@ -1,0 +1,28 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "docs/browser-policy-m2-hook-runs.md",
+   "sha256": "10946cb267c934b57724be037a63f6cbbe73fb9f7709ef56ef3de88f10886487",
+   "size": 3214
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/browser-command-policy.py",
+   "sha256": "f056c952a0065b2864c200bbda2d8adee4c5a3b9a2b4daced9edb740913734d3",
+   "size": 2980
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/browser-policy.test.py",
+   "sha256": "baac92018ae05127f0949097e89ad1f5c990ec16ea221ca3c36bc75ffe7ec595",
+   "size": 3737
+  }
+ ]
+}
