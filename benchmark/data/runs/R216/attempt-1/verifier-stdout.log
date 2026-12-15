@@ -1,0 +1,3 @@
+FAIL
+no Android intent:// deep link for com.instagram.android
+no web fallback (iOS timer) and desktop new-tab open of instagram.com
