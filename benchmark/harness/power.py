@@ -41,7 +41,8 @@ def sd_upper(pilot):
     return stdev(pilot) * math.sqrt((len(pilot)-1)/chi2_ppf(0.05, len(pilot)-1))
 
 
-def primary(pilot, ns=range(30, 101), trials=1000, resamples=10000, seed=SEED):
+def primary(pilot, ns=range(30, 101), trials=1000, resamples=10000, seed=SEED,
+            planning_sd=None, planning_sd_source=None):
     """Normal planning plus variance-matched heavy-tail and skew sensitivity.
 
     N selection uses only normal BCa improvement power. Sensitivities never
@@ -50,6 +51,21 @@ def primary(pilot, ns=range(30, 101), trials=1000, resamples=10000, seed=SEED):
     if trials < 1 or resamples < 2:
         raise ValueError("positive trials and at least two resamples required")
     sigma = sd_upper(pilot)
+    observed_sd = stdev(pilot)
+    if planning_sd is None:
+        if planning_sd_source is not None:
+            raise ValueError("planning SD source requires an explicit planning SD")
+        selected_sd = observed_sd
+        selected_source = "observed pilot sample SD"
+    else:
+        if not math.isfinite(planning_sd) or planning_sd <= 0 or planning_sd < observed_sd:
+            raise ValueError("planning SD must be finite, positive, and at least the observed SD")
+        if not isinstance(planning_sd_source, str) or not planning_sd_source.strip():
+            raise ValueError("explicit planning SD requires a nonempty source")
+        selected_sd = planning_sd
+        selected_source = planning_sd_source
+        # The explicit raw SD changes no observations or original pilot degrees of freedom.
+        sigma = selected_sd * math.sqrt((len(pilot)-1)/chi2_ppf(0.05, len(pilot)-1))
     if sigma <= 0:
         raise ValueError("degenerate pilot SD: planning fails, no fabricated N")
     rows = []
@@ -79,6 +95,13 @@ def primary(pilot, ns=range(30, 101), trials=1000, resamples=10000, seed=SEED):
             rows.append(dict(shape=shape, n=n, trials=trials,
                              **{k: v/trials for k,v in counts.items()},
                              mc_se_max=0.5/math.sqrt(trials)))
+    return primary_result(pilot, ns, trials, resamples, seed, observed_sd, selected_sd,
+                          selected_source, sigma, rows)
+
+
+def primary_result(pilot, ns, trials, resamples, seed, observed_sd, selected_sd,
+                   selected_source, sigma, rows):
+    """Shared result and registered N selection for serial and parallel execution."""
     passing = [r['n'] for r in rows if r['shape']=='normal' and r['bca_improvement']>=0.8]
     required = min(passing) if passing else None
     return dict(kind="synthetic-planning-not-benchmark", seed=seed, pilot_n=len(pilot),
@@ -86,7 +109,8 @@ def primary(pilot, ns=range(30, 101), trials=1000, resamples=10000, seed=SEED):
                                      and resamples == 10000 and len(pilot) == 10 and seed == SEED),
                 simulation_parameters=dict(ns=ns, trials=trials, resamples=resamples,
                                            pilot_n=len(pilot)),
-                pilot_sd=stdev(pilot), sd_upper95=sigma, resamples=resamples,
+                pilot_sd=observed_sd, planning_sd=selected_sd,
+                planning_sd_source=selected_source, sd_upper95=sigma, resamples=resamples,
                 required_n=required, required_n_exceeds_search=None if required else max(ns),
                 selected_n=min(50,max(30,required)) if required else 50,
                 target_claim="UNPROVEN" if required is None or required>50 else "power-planned-only",
@@ -144,7 +168,11 @@ def main():
     parser.add_argument("--ns", help="comma-separated N values; default every N 30..100 primary, 30..500 correctness")
     parser.add_argument("--trials", type=int, default=1000)
     parser.add_argument("--resamples", type=int, default=10000)
+    parser.add_argument("--planning-sd", type=float, help="conservative raw pilot SD, primary only")
+    parser.add_argument("--planning-sd-source", help="traceable source for explicit planning SD")
     args = parser.parse_args()
+    if args.mode != "primary" and (args.planning_sd is not None or args.planning_sd_source is not None):
+        parser.error("planning SD options are primary only")
     ns = [int(n) for n in args.ns.split(',')] if args.ns else list(range(30, 101 if args.mode=='primary' else 501))
     if not ns or min(ns)<2 or ns != sorted(set(ns)):
         parser.error('N values must be unique, increasing, and at least 2')
@@ -153,7 +181,8 @@ def main():
             parser.error("primary requires --pilot")
         with open(args.pilot) as f:
             pilot = json.load(f)
-        result = primary(pilot, ns, args.trials, args.resamples)
+        result = primary(pilot, ns, args.trials, args.resamples,
+                         planning_sd=args.planning_sd, planning_sd_source=args.planning_sd_source)
     else:
         result = correctness(ns, args.trials)
     print(json.dumps(result, sort_keys=True, indent=2))
