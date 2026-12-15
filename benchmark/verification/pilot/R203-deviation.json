@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.pilot-deviation/v1",
+  "observed_at": "2026-12-15T05:07:02.693915+00:00",
+  "run_id": "R203",
+  "attempt": 2,
+  "phase": "pilot",
+  "status": "postlaunch outcome retained; capture incomplete",
+  "protocol_tag": "bench-prereg-v1",
+  "source_head": "c4e2fe8217b9b020f816028a221e5a4da85bd5c1",
+  "record_sha256": "eff02199448d307e48c100168fccbbdff971f80c09a3289bb7abda0a5c5d2970",
+  "events_sha256": "689eb742827c9921c8568735df96ff68aaa022104a15cea379e282fe12ddeec0",
+  "stderr_sha256": "cd9f62632216ead899f4aa6184f7847019b4dcef03b13652468e20b69f253521",
+  "deviations": [
+    "Unrelated Canva MCP startup attempted a live upstream connection and failed authentication despite --ignore-user-config. Successful external access or tool use is not established. Effective schema overhead is unverified.",
+    "Server stdout/stderr were discarded by the harness. This is recorded data loss; no empty server log is reconstructed."
+  ],
+  "independent_adjudication": "pilot_review session reviewed frozen protocol and actual run: postlaunch retry is not allowed; host skill read alone does not establish contamination; no demonstrated untracked-file loss in this run.",
+  "next_issue": "ariaxhan/fleet-mcp#62",
+  "remaining_runs": "not launched pending independently verified repair and dated registration amendment",
+  "confirmatory_outcomes_observed": false
+}

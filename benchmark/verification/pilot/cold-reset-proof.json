@@ -1,0 +1,1530 @@
+{
+  "purpose": "real local personal Worker reset and surface preflight; no benchmark arm or pilot",
+  "at": "2026-12-15T05:04:50.726Z",
+  "pass": true,
+  "published_source": {
+    "repo": "ariaxhan/fleet-mcp",
+    "commit": "c4e2fe8217b9b020f816028a221e5a4da85bd5c1",
+    "path": "AGENTS.md"
+  },
+  "dirty_resource_count": 1,
+  "second_reset": {
+    "schema": "fleet-mcp/cold-reset/v1",
+    "run_id": "readiness-proof-58",
+    "namespace": "isolated-local-readiness-proof-58",
+    "isolation": "dedicated Wrangler D1/KV/R2/DO persist directory per run",
+    "connection_file": "/Users/slowember/Library/Application Support/runner/attempts/737-1797310933/checkout/benchmark/work/stores/readiness-proof-58/connection.json",
+    "kv_entries": 0,
+    "verify_entries": 0,
+    "render_entries": 0,
+    "d1_content_counts": {
+      "computed_results": 0,
+      "verification_runs": 0,
+      "resources": 0,
+      "versions": 0,
+      "blobs": 0,
+      "cache_leases": 0
+    },
+    "kv_list": [],
+    "r2_storage_files": [],
+    "render_storage_files": [],
+    "mcp_url": "http://127.0.0.1:18758/mcp",
+    "at": "2026-12-15T05:04:48.918Z"
+  },
+  "tools": [
+    {
+      "name": "exemplar_get_doc",
+      "description": "Personal-project exemplar_get_doc. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "since_version": {
+            "type": "number"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "doc_what_changed",
+      "description": "Personal-project doc_what_changed. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "since_version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "since_version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "exemplar_get",
+      "description": "Personal-project exemplar_get. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "since_version": {
+            "type": "number"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "exemplar_list",
+      "description": "Personal-project exemplar_list. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "exemplar_what_changed",
+      "description": "Personal-project exemplar_what_changed. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "since_version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "since_version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "exemplar_list_docs",
+      "description": "Personal-project exemplar_list_docs. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ref_publish",
+      "description": "Personal-project ref_publish. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "doc",
+              "exemplar"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "base_version": {
+            "type": "number"
+          },
+          "change_note": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object"
+          },
+          "source_observed_at": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "body",
+          "change_note",
+          "source",
+          "source_observed_at",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "brief_create",
+      "description": "Personal-project brief_create. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array"
+          },
+          "acceptance": {
+            "type": "array"
+          },
+          "constraints": {
+            "type": "array"
+          },
+          "source_ref": {
+            "type": "string"
+          },
+          "source_repo": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object"
+          },
+          "source_observed_at": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "goal",
+          "inputs",
+          "acceptance",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "brief_revise",
+      "description": "Personal-project brief_revise. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brief_id": {
+            "type": "string"
+          },
+          "base_version": {
+            "type": "number"
+          },
+          "changes": {
+            "type": "object"
+          },
+          "change_note": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "brief_id",
+          "base_version",
+          "changes",
+          "change_note",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "brief_record_run",
+      "description": "Personal-project brief_record_run. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brief_id": {
+            "type": "string"
+          },
+          "brief_version": {
+            "type": "number"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "worker": {
+            "type": "string"
+          },
+          "lesson_ids": {
+            "type": "array"
+          },
+          "bench_session": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "brief_id",
+          "brief_version",
+          "outcome",
+          "summary",
+          "duration_s",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "brief_get",
+      "description": "Personal-project brief_get. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "since_version": {
+            "type": "number"
+          },
+          "include_runs": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "brief_list",
+      "description": "Personal-project brief_list. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "brief_get_run",
+      "description": "Personal-project brief_get_run. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "n": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "n"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "issue_get",
+      "description": "Personal-project issue_get. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "include_comments": {
+            "type": "boolean"
+          },
+          "since_version": {
+            "type": "number"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "issue_list",
+      "description": "Personal-project issue_list. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "string"
+          },
+          "assignee": {
+            "type": "string"
+          },
+          "updated_since": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "issue_what_changed",
+      "description": "Personal-project issue_what_changed. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "issue_comment",
+      "description": "Personal-project issue_comment. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "body": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "number",
+          "body",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "pr_get",
+      "description": "Personal-project pr_get. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "since_version": {
+            "type": "number"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "pr_list",
+      "description": "Personal-project pr_list. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "base": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recall_query",
+      "description": "Personal-project recall_query. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "kinds": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "include_quarantined": {
+            "type": "boolean"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recall_learn",
+      "description": "Personal-project recall_learn. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "supersedes": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "machine_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "what",
+          "why"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recall_quarantine",
+      "description": "Personal-project recall_quarantine. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lesson_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "flag",
+              "quarantine",
+              "release"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lesson_id",
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "recall_store_health",
+      "description": "Personal-project recall_store_health. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_get_flight",
+      "description": "Personal-project fleet_get_flight. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_list_flights",
+      "description": "Personal-project fleet_list_flights. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_what_changed_since",
+      "description": "Personal-project fleet_what_changed_since. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_get_job",
+      "description": "Personal-project fleet_get_job. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_list_jobs",
+      "description": "Personal-project fleet_list_jobs. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_preflight",
+      "description": "Personal-project fleet_preflight. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "job_ids": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "account",
+          "needs"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fleet_wait_for",
+      "description": "Personal-project fleet_wait_for. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wait_id": {
+            "type": "string"
+          },
+          "timeout_s": {
+            "type": "number"
+          },
+          "condition": {
+            "type": "object",
+            "properties": {
+              "repo": {
+                "type": "string"
+              },
+              "flight_id": {
+                "type": "string"
+              },
+              "job_id": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "started",
+                  "done",
+                  "failed",
+                  "blocker",
+                  "stalled",
+                  "preempted",
+                  "retired",
+                  "ended",
+                  "queued",
+                  "leased",
+                  "unsupported",
+                  "refused",
+                  "unavailable"
+                ]
+              }
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_start_attempt",
+      "description": "Personal-project handoff_start_attempt. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "worker": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session",
+          "task",
+          "worker",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_save_checkpoint",
+      "description": "Personal-project handoff_save_checkpoint. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string"
+          },
+          "attempt_id": {
+            "type": "string"
+          },
+          "fence": {
+            "type": "number"
+          },
+          "state": {
+            "type": "object"
+          },
+          "pins": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session",
+          "attempt_id",
+          "fence",
+          "state",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_cancel_attempt",
+      "description": "Personal-project handoff_cancel_attempt. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_finish_attempt",
+      "description": "Personal-project handoff_finish_attempt. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": "string"
+          },
+          "fence": {
+            "type": "number"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "fence",
+          "outcome",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_resume",
+      "description": "Personal-project handoff_resume. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_get_run_history",
+      "description": "Personal-project handoff_get_run_history. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "brief_id": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "handoff_list_sessions",
+      "description": "Personal-project handoff_list_sessions. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verify_check",
+      "description": "Personal-project verify_check. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bytes": {
+            "type": "string"
+          },
+          "bytes_base64": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array"
+          },
+          "identity": {
+            "type": "object"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "force": {
+            "type": "boolean"
+          },
+          "gating": {
+            "type": "boolean"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verify_get",
+      "description": "Personal-project verify_get. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "identity": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "Complete identity object or identity hash string"
+          },
+          "identity_hash": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "string"
+          },
+          "bytes_base64": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array"
+          },
+          "force": {
+            "type": "boolean"
+          },
+          "gating": {
+            "type": "boolean"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verify_list_checks",
+      "description": "Personal-project verify_list_checks. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verify_deploy_status",
+      "description": "Personal-project verify_deploy_status. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "type": "object"
+          },
+          "force": {
+            "type": "boolean"
+          },
+          "gating": {
+            "type": "boolean"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deployment"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verify_live_check",
+      "description": "Personal-project verify_live_check. Uses the protected HTTP route and its authorization, freshness and audit rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "type": "object"
+          },
+          "url": {
+            "type": "string"
+          },
+          "expected_text": {
+            "type": "string"
+          },
+          "force": {
+            "type": "boolean"
+          },
+          "gating": {
+            "type": "boolean"
+          },
+          "max_age_s": {
+            "type": "number"
+          },
+          "allow_stale": {
+            "type": "boolean"
+          },
+          "consistency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deployment",
+          "url",
+          "expected_text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resource_templates": [
+    {
+      "uriTemplate": "doc://{name}",
+      "name": "Canonical personal-project document",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "exemplar://{name}",
+      "name": "Personal-project exemplar",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "issue://{repo}/{number}",
+      "name": "Personal issue",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "pr://{repo}/{number}",
+      "name": "Personal pull request",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "brief://{id}",
+      "name": "Personal brief",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "run://{brief-id}/{n}",
+      "name": "Brief run",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "flight://{id}",
+      "name": "Personal-project flight",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "job://{id}",
+      "name": "Personal-project job",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "verification://{identity_hash}",
+      "name": "Exact verification computation",
+      "mimeType": "application/json"
+    }
+  ],
+  "after_reset": {
+    "resources": [],
+    "meta": {
+      "served_at": "2026-12-15T05:04:50.637Z",
+      "source": "d1",
+      "cache_status": "bypass"
+    },
+    "correlation_id": "361b7224-5878-4bea-a3f0-dc00b4725d62"
+  }
+}

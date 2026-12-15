@@ -1,0 +1,12 @@
+{
+  "run_id": "R203",
+  "attempt": 1,
+  "at": "2026-12-15T05:04:25.896960+00:00",
+  "stage": "cache_reset before agent launch",
+  "cause": "spawnSync node_modules/.bin/wrangler ENOENT",
+  "artifacts": "benchmark/data/runs/R203/attempt-1 exists empty, no events or record",
+  "fix": "npm ci: 97 packages installed, zero vulnerabilities",
+  "adjudicator": "independent pilot_review session",
+  "adjudication": "Replacement attempt-2 permitted: prelaunch cache initialization failure, no agent exposure or outcomes. Original attempt directory retained.",
+  "protocol": "benchmark/preregistration.json exclusion_rules"
+}
