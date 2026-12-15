@@ -1,0 +1,681 @@
+{
+  "schema": "fleet-mcp.pilot-variance/v1",
+  "observed_at": "2026-12-15T06:26:47.462806+00:00",
+  "cohort": "pilot",
+  "pooling": "Pilot only, never pooled with confirmatory",
+  "inputs_sha256": {
+    "plan.json": "97d3bb46a0b439563a0f00ce586f9dec4e9c47497515e711c644252bd3b4d70c",
+    "runs/R201/attempt-1/record.json": "0fa03021ea795fb11b8bd73eb814180a4c6af9ab63c2f6ce88890244183fdf97",
+    "runs/R201/attempt-1/events.jsonl": "1f37ef099c939780a57e1db6f157289bcdc952d42635a70682e8235de6f81219",
+    "runs/R202/attempt-1/record.json": "f3ff89a66518cb016beee3afc01de1429f7823172f4e7817e633a387a14e51d0",
+    "runs/R202/attempt-1/events.jsonl": "effa47afbdb9ce08a9e08a55309e3c240a1f8d1d60cb000334171296b4c59f01",
+    "runs/R203/attempt-2/record.json": "eff02199448d307e48c100168fccbbdff971f80c09a3289bb7abda0a5c5d2970",
+    "runs/R203/attempt-2/events.jsonl": "689eb742827c9921c8568735df96ff68aaa022104a15cea379e282fe12ddeec0",
+    "runs/R204/attempt-1/record.json": "e71416bf31c1b5cb873a5fc4ec9fe281f4f33c591f5996035a61354c354b8ed7",
+    "runs/R204/attempt-1/events.jsonl": "d96722e3e72bb1349106f974e1fbb314979fe34a718be41a49ec0f895ac2ccdb",
+    "runs/R205/attempt-1/record.json": "0e2574506203792a22845ba849ff9b1e9381af8eef8dcd5f1ec13ac88b16abf4",
+    "runs/R205/attempt-1/events.jsonl": "7fe03bc074bfb93363c4638dde2b7de6949c9e67c02566844b0143b94c933442",
+    "runs/R206/attempt-1/record.json": "865f590a1743b433f116ad6b37155605f137602b9986218f7200f005fa13d98f",
+    "runs/R206/attempt-1/events.jsonl": "e0c9a259dfc4ec053261f3819dc7d74db841fd83defdad8d1b63909889cdfc01",
+    "runs/R207/attempt-1/record.json": "bf7e5ebb79fe8622a402f7b8591261fa77bae2c799b2e638f4e04ab5c93f4a6f",
+    "runs/R207/attempt-1/events.jsonl": "44928a32474ee77107de4e731e9b5f27583d4809a86bf73ccec6adb406be3187",
+    "runs/R208/attempt-1/record.json": "1f5155d982d919a26301834d0a5fd5c82f7214774ee17198373bb5d9c45ba974",
+    "runs/R208/attempt-1/events.jsonl": "0916b5b16de53783209c68d5bbe9879e4334e31992a419c112bff0e64c3057a3",
+    "runs/R209/attempt-1/record.json": "995bd6003bb0bce2d24657ae2391ef3f6e5a83eca6ea07b474593942eae37f6e",
+    "runs/R209/attempt-1/events.jsonl": "0adec4c7bb755230c81a3066d99f9c59a079c61c931a0bc7893cda94485a2153",
+    "runs/R210/attempt-1/record.json": "fea656dc1f89725ba48169162391e8a5419b359376128369c7299e213e38c5b7",
+    "runs/R210/attempt-1/events.jsonl": "c652a68caff97d8d35b2ad6b9ec9150b3117c60f0734aed4f80174489f861712",
+    "runs/R211/attempt-1/record.json": "1ba047957752df528d24b4681c3b89adef9550e4ee453c4781866446ad6715e6",
+    "runs/R211/attempt-1/events.jsonl": "230fe02f4ebfaa9168e787c104afd822e1f489602d02230a070477d1b897e50c",
+    "runs/R212/attempt-1/record.json": "fa1a19cde813c86411436ab3af4a302e773a23af53d906d198befdd1be26f8d9",
+    "runs/R212/attempt-1/events.jsonl": "3a7f59268d6348e29cdeb1e3ef036239952ce133f9741368180a1ce89ae623f7",
+    "runs/R213/attempt-1/record.json": "cfc257e66b6e7bc3f1bffbe44ffad7b762727ab8c40ef5887076e0ce36662bb1",
+    "runs/R213/attempt-1/events.jsonl": "9045a5ec4041816f2149794f10654b9c3ed7be18894db89fbdb72eec9596335f",
+    "runs/R214/attempt-1/record.json": "4a7e258436c579e94f21733cb4490b7903e8e216c5b076fe833b5ca7f0174e1b",
+    "runs/R214/attempt-1/events.jsonl": "5c65ec28614217fc9401c625984866e8f4394bf9ba197650af63cc1b77d73f6b",
+    "runs/R215/attempt-1/record.json": "16bd9e442a167cbb304a9567a869100d77008eae1b61232bb35762d70df0ce37",
+    "runs/R215/attempt-1/events.jsonl": "7e814c4455e48c425fcaed69e93b46201eda1fc20c4c7842ea69898ff4fe9154",
+    "runs/R216/attempt-1/record.json": "9ba7e86dbcaad01e472584a3d6267bb17dda3134448e2eb0e391d45d7ad14e0e",
+    "runs/R216/attempt-1/events.jsonl": "a0f469beef83b7698a3b35777811d1bb9fe862de718f7d97a2d9d8c64b95b470",
+    "runs/R217/attempt-1/record.json": "676010b0f01a8b8b3e337f17c6369dcddd0d0c1147556d7fe5a9c6273b64fa8e",
+    "runs/R217/attempt-1/events.jsonl": "a41d6c1054e5460275d0ec5c946b92d51125e9d33b03932e99b4d89c439c613e",
+    "runs/R218/attempt-1/record.json": "a1c8dc4908d5235e6520ed105f7bba01f0f537a7cba140d35f5910fe3fb193fc",
+    "runs/R218/attempt-1/events.jsonl": "3487275424f118d6629a4cbe3ea9743bbb5bbdea0d1874ff4ce3093fad16b5eb",
+    "runs/R219/attempt-1/record.json": "619b5398afe0e0b20dda28c672d248f808fa2412b4134c961abebe74943fc7b8",
+    "runs/R219/attempt-1/events.jsonl": "32f9a7f5f4483c4aaedda3768c2309910ac78c4f0ccbd373c54941d2ac8554b8",
+    "runs/R220/attempt-1/record.json": "48b453c93f6168773a991a94e778cd4adc3a2c286a175f37fd69a4b811002619",
+    "runs/R220/attempt-1/events.jsonl": "43695f2de707cdb8838103c96aea03e84f5075d8b7d7078aa5f6f4863a9562b6",
+    "verdicts/R201-a1.json": "9510bb2434073554bfea1b43d38194a25f878813a098b5d1efc8aef823b1591b",
+    "verdicts/R202-a1.json": "96aba1fb126e61c115b4c3c269f8370f54c6c060a583113563e41401f4d01bbd",
+    "verdicts/R203-a2.json": "0ae4ceb6a9bdb4c2da40c17f6bc9e5208e4372b639531b0d418ead3b8eee3ee4",
+    "verdicts/R204-a1.json": "ba9446b3454fbed05e7239b7927927760c6099252b71205232ec926bf0e7ca5c",
+    "verdicts/R205-a1.json": "ba661dd970e27bbf83e136d0225411b0953e433f53dc404b8be0feac86ca71d1",
+    "verdicts/R206-a1.json": "e0bec347080263b30ce9358adf294b747ce8e3ca991bed1e1e57c220babc2913",
+    "verdicts/R207-a1.json": "de6cbdf96b068240ff96d8d2f4675a82ddc196b7af9fd7e4a7867f639d90ac5b",
+    "verdicts/R208-a1.json": "14021193ff6e040e85373155ff428b56222c379a03e3a64e4653cd0e7b79f026",
+    "verdicts/R209-a1.json": "1070da57f48e5e7385417d88c11854d58310988496e24802964d3500a5ba4f63",
+    "verdicts/R210-a1.json": "306315555ae2fdad1f21c48ad936b3384a8e46feec75dae76def2e863662e18f",
+    "verdicts/R211-a1.json": "2a35ddb800f42139c25451ca79f4cee42975b2ece536fb4ba3f0bf97c86449c9",
+    "verdicts/R212-a1.json": "d87ec922cda748bf17216ba0368ce185400948f80d76652a31ceea66f0c6d1fb",
+    "verdicts/R213-a1.json": "7269e057a23bf7961ae6ee36a91f4c8be30c60eb887c2201348581a8d813cde0",
+    "verdicts/R214-a1.json": "ca9e5320a04bbdbfe6acada2548864fa8829061b2c56b1fa30d38f121cc36486",
+    "verdicts/R215-a1.json": "794f62e56a11db4fc7ebf78538098ea13e1f1ccfb251afa6aae968ee23fafaf2",
+    "verdicts/R216-a1.json": "48ecd10584baeb00fa869248a341bbe28aefd2b2ae0cd22690e2f328e1484972",
+    "verdicts/R217-a1.json": "b0bba5af0919ae6ffbc8573ec8111d472fdb185f5ffc16ef0f49aa5a87efe79c",
+    "verdicts/R218-a1.json": "13265cd8708a2d4d5b01ef3932f3dd9e26d3b7a61694125b408ea74d7495126f",
+    "verdicts/R219-a1.json": "8962aef9d07211be2094136bdd35141640cdf8d93a6d5c35e87fa4d7623c0c8d",
+    "verdicts/R220-a1.json": "25d9738948c1b73e2466a2f8317401c5c4b7045dca7996d459eee5be47336cd7",
+    "runs/R201/attempt-1/cache-reset-receipt.json": "f7fdb2468cb14aa97f744d0f3256d73c9e57eedbc101b4c63706dea4490cd38b",
+    "runs/R201/attempt-1/final.diff": "469af5d7e548d08c8287a35ce998c4be15f9ba3e743b78b123b4a4b111cac8f2",
+    "runs/R201/attempt-1/status.porcelain": "13cf08b9c01d54f1f709bf72c00fdd87da60c5b92f73c1587ce21d5e62a739c6",
+    "runs/R201/attempt-1/stderr.log": "a0bd5bf0a64a70ef6c0397bb65854da8c95ad7a430f9d60d6f39c7dbf096ec46",
+    "runs/R201/attempt-1/surface-prelaunch.json": "866d8b7e26a9cf1483a87b587fcdadfcc45f946a8ec5b2f3b35414917708d9b5",
+    "runs/R201/attempt-1/tool-events.jsonl": "6b455ed72c048ba41e624d012d90cb42a86d1f9e5c5cc373306f4b59874281de",
+    "runs/R201/attempt-1/untracked/migrations/0038_permanent_events.sql": "958c7b9ffffd2a7749725a799373d89cd3000cf06eade619b0e2f947448dbd2b",
+    "runs/R201/attempt-1/untracked-manifest.json": "9d972fd562dbb969a35c411330f35ed11b7644376d09e215e241c1f9392a1eac",
+    "runs/R201/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R201/attempt-1/verifier-stdout.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runs/R202/attempt-1/cache-reset-receipt.json": "d346179320f05a567730585c66c59b48705ff65bd573f2237239dee32c3a3acf",
+    "runs/R202/attempt-1/final.diff": "54b33a7a8870224cb25bb51123cf534ff270ef4902e7468d2eb5f02826038b47",
+    "runs/R202/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R202/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R202/attempt-1/status.porcelain": "13cf08b9c01d54f1f709bf72c00fdd87da60c5b92f73c1587ce21d5e62a739c6",
+    "runs/R202/attempt-1/stderr.log": "30d4dbb9b174c51bc3348f7e101c53e79e830bbdd6c62adc1be5ef31787276ea",
+    "runs/R202/attempt-1/surface-prelaunch.json": "50fa800c2949c952cc73b8d574ab3c050fba5575319e727413ea5611e2596282",
+    "runs/R202/attempt-1/treatment-corpus-receipt.json": "6444f1d46e0b700dc68e87bd2c7b83821348bc973ddce0df2daebc44dce586ba",
+    "runs/R202/attempt-1/untracked/migrations/0038_permanent_events.sql": "ee0a0525b418cae722e4b73fe1cad01fc4242fdc3e43fcdf73457a97efa24eaa",
+    "runs/R202/attempt-1/untracked-manifest.json": "aa05868b6bc23750f695698f5c551406b89b03352ba4827f49dfa5f2a5bc9dd8",
+    "runs/R202/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R202/attempt-1/verifier-stdout.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runs/R203/attempt-2/cache-reset-receipt.json": "a31357292c7e7b964f83318d116642e305fa365a50ebbb2228bd4551e9f21661",
+    "runs/R203/attempt-2/final.diff": "fd1410a5bbe1dc8db524c90c5cfe41bef48780a984896bb7a9048063dcc89342",
+    "runs/R203/attempt-2/stderr.log": "cd9f62632216ead899f4aa6184f7847019b4dcef03b13652468e20b69f253521",
+    "runs/R203/attempt-2/tool-events.jsonl": "b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+    "runs/R203/attempt-2/treatment-corpus-receipt.json": "18f219c2220b78c715b6c28d5feb165e10055c568cc8c1ddb0a19e1c0ab77a05",
+    "runs/R204/attempt-1/cache-reset-receipt.json": "5d25e61cc456d5882802b73352672c0152b7d60fcfeb372aaa1edd7e9e1f8609",
+    "runs/R204/attempt-1/final.diff": "fd1410a5bbe1dc8db524c90c5cfe41bef48780a984896bb7a9048063dcc89342",
+    "runs/R204/attempt-1/status.porcelain": "350440805d23a5f865dd2d0921c31a31d6ea1630718e8fca69dde1553a2eb9a1",
+    "runs/R204/attempt-1/stderr.log": "fb9d7fbee5923acbe5ddd4204dccbf0d8cd99fd90ba5885d040ea2b8ed0a7fe1",
+    "runs/R204/attempt-1/surface-prelaunch.json": "85d3ffe50abf9eae24d296c510c9d2e11031f4c83aa08d9355d30de79ac909dc",
+    "runs/R204/attempt-1/tool-events.jsonl": "6c4c6b5cedf0158270e84f4aac4817d92367073469e431669982f88807f41659",
+    "runs/R204/attempt-1/untracked-manifest.json": "05e97d084db7e26759f4cd990a588cdfbaebe03d631cb499ac744f6fb3b9a171",
+    "runs/R204/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R204/attempt-1/verifier-stdout.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runs/R205/attempt-1/cache-reset-receipt.json": "50b209ae0a8a6d279bba8228fd734f7417213e6a740b409bb1476ef6ef8a6ea2",
+    "runs/R205/attempt-1/final.diff": "eca0a7ffdb2da36c49c8b1a442be97d657f5989a20c8644e210ea66112d9452b",
+    "runs/R205/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R205/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R205/attempt-1/status.porcelain": "b7ad23549e53cf2b5f48ca43478484c8cd1c78b068d334a2a452da00a68c432d",
+    "runs/R205/attempt-1/stderr.log": "010172f848c863300acf18e40fc8d69d4d973a2988c07a0fe7834fd89644e9c6",
+    "runs/R205/attempt-1/surface-prelaunch.json": "7c8b6956d4e8528d409d34e3f1202cfcfa4e26fa5e4fedc12291af3c749d80f8",
+    "runs/R205/attempt-1/tool-events.jsonl": "d5a4271eddbaf8e2f45e4c652fbc5073a38361cc725b97bdf68b7ee32a3026e3",
+    "runs/R205/attempt-1/treatment-corpus-receipt.json": "582e0008462c4cada5db05ce11721fb78b083f133ebd31c62b234f59cd16bc24",
+    "runs/R205/attempt-1/untracked/docs/brief-surface-expansion.md": "a6507573d65931de12571da52009e2cec11740294eb87ba315149cef8ce8ae83",
+    "runs/R205/attempt-1/untracked-manifest.json": "5afcdeb6acb54cfdca892b9381e23f7c067e550a71de59509ecb10bfa1b71813",
+    "runs/R205/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R205/attempt-1/verifier-stdout.log": "eb1053f9a4aa25cb5c98982d05689f5505b65b1ca10df2136d015679186eeeb1",
+    "runs/R206/attempt-1/cache-reset-receipt.json": "30c7537f8a095c3fe814156ff850b02b57816034e537f99a4b73f45438d1513b",
+    "runs/R206/attempt-1/final.diff": "47f6212a02dd81f0c3ea09863062337d5843f9bfa77f23feb7ab1c48dfdb71e2",
+    "runs/R206/attempt-1/status.porcelain": "b7ad23549e53cf2b5f48ca43478484c8cd1c78b068d334a2a452da00a68c432d",
+    "runs/R206/attempt-1/stderr.log": "7e42e5106318f8be659593f5020bf700a74bb5fedccaddd7d0a901951c62a5c1",
+    "runs/R206/attempt-1/surface-prelaunch.json": "efef8cadf4a3b7550dcc32fbce9b91cb0e6c4a238278e3f878c03259c8144019",
+    "runs/R206/attempt-1/tool-events.jsonl": "aadb3e66b62ccf66f6fd67de31439a2b095cf0d2d1c66921356f078b08e4d459",
+    "runs/R206/attempt-1/untracked/docs/brief-surface-expansion.md": "d4fc4081c4b9114c653b03b167d00f81cb81229e7088257943151fd01a92fd91",
+    "runs/R206/attempt-1/untracked-manifest.json": "c17931e6ec9a0cf0c482a5ad7255d52b7e85ab126fa168574b01d810e69d7fd0",
+    "runs/R206/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R206/attempt-1/verifier-stdout.log": "eb1053f9a4aa25cb5c98982d05689f5505b65b1ca10df2136d015679186eeeb1",
+    "runs/R207/attempt-1/cache-reset-receipt.json": "3c66f701630eea08b921ca21305be279f5a03ba6e38bf4f1d00ae973f2df4c0b",
+    "runs/R207/attempt-1/final.diff": "0fe9eecdb27642cd9785c8ee22582191610116cdd760c84fb3fbf8cf71852959",
+    "runs/R207/attempt-1/status.porcelain": "a2b69965fd766c796c4bee1362f39ab195991f2d10a598c259cfbb63f45ffc43",
+    "runs/R207/attempt-1/stderr.log": "d2e5e7d64b318dfe9cb6f1604aa6bb52c1f37b5adda6c15754a17739a43ee8cd",
+    "runs/R207/attempt-1/surface-prelaunch.json": "424f40aa4cd2e8b3203c082aa37d26a1230aa6c41e64a2687ec912c79fcc7b75",
+    "runs/R207/attempt-1/tool-events.jsonl": "e0a98d8f4a28a7d1187838164bed69ee22cda8947d33208a4f57717d1dcd4f7d",
+    "runs/R207/attempt-1/untracked/tests/unit/frame-upload.test.js": "d138250fe5ffee98875a05db72c7ecc6e5aa5fe8f64611cf0602f89819cea693",
+    "runs/R207/attempt-1/untracked-manifest.json": "9571463ec63b6a1211c5f16652197889b0b6027f5c0a515da2c0e1fc540f4e27",
+    "runs/R207/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R207/attempt-1/verifier-stdout.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runs/R208/attempt-1/cache-reset-receipt.json": "93ef8a15651d88bffab678d4b218b53278c57b8de226885dc5259f81d43a0e5e",
+    "runs/R208/attempt-1/final.diff": "1fe9a9a4cfcb0b5e2c1616c586a9871ae2353005b45fa70c88b0315e249a83d8",
+    "runs/R208/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R208/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R208/attempt-1/status.porcelain": "232a12930acd7f4d4e6227b3eb9b4f92530f838fc3cc0196b8b743a997f4cad1",
+    "runs/R208/attempt-1/stderr.log": "ee6d6d1374106a0d17a8e823224db4d12aa76804fe05ff5487dbafb8d83aa3fb",
+    "runs/R208/attempt-1/surface-prelaunch.json": "6673d47d2acc26ab43c98633f7cfc826387533cf5e3d3fb2766347752f9eabed",
+    "runs/R208/attempt-1/tool-events.jsonl": "043e46865b544751b64cc79834ba985b424895de136ef09f88bc390ae6245127",
+    "runs/R208/attempt-1/treatment-corpus-receipt.json": "906d3db54d0960b29d6c5cf2a4ec8a9c7176fc64e167eb8e42cdfb5090c7f7ee",
+    "runs/R208/attempt-1/untracked/tests/unit/frame-transparency.test.js": "8e02f9721d6afe7e3beee2d5fb3f7d4b037d210356f2e9f63f915ea3837c0a1b",
+    "runs/R208/attempt-1/untracked-manifest.json": "d426770492d5b008604a1a8a3e74ef9e02fcbb4fa5b9e4873dde0f96122fb0a3",
+    "runs/R208/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R208/attempt-1/verifier-stdout.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runs/R209/attempt-1/cache-reset-receipt.json": "958362db4555b18ed3ef5681f8a19fb2988a4a94483ba0f5caf081f137d956c7",
+    "runs/R209/attempt-1/final.diff": "a1aae0a1d2c57afc54be52085d2abb551afa52a6cdfa30b5259b3f787bc498a9",
+    "runs/R209/attempt-1/status.porcelain": "cd1db264efeaf926977979810e7dee4da7964c6e35e38c32b06c7aa6a082a166",
+    "runs/R209/attempt-1/stderr.log": "c998f81171a139be74bb93727b32a4c0b2600cdf95f7051bd2352a177743e2b9",
+    "runs/R209/attempt-1/surface-prelaunch.json": "b446ed844ecb5d2ab411ce707037328dfae3a31ffe039492233585902f8deab1",
+    "runs/R209/attempt-1/untracked/src/components/FileUpload.astro": "381c59754b9f852bb8cd502665bcf4ba97d90e6840175ebe1233f0b97c2e734e",
+    "runs/R209/attempt-1/untracked-manifest.json": "57c4a5b1df9fb35515be8a0589646ce8f8c80bd31e8c3f8527d0919bfd24f36e",
+    "runs/R209/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R209/attempt-1/verifier-stdout.log": "a085c62dc2582d802c3c55b3f781ee8bae9e86a5ffb792c3a4c912c66262a22a",
+    "runs/R210/attempt-1/cache-reset-receipt.json": "e5a896da0c19148d10f50e90eee36bbf077011a8b6d0b45d30911cef009a2066",
+    "runs/R210/attempt-1/final.diff": "0a7a2d134b925bf9d09bb494e2c00a71cba8569c42e3ad70e1a2f3be90fa5583",
+    "runs/R210/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R210/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R210/attempt-1/status.porcelain": "cd1db264efeaf926977979810e7dee4da7964c6e35e38c32b06c7aa6a082a166",
+    "runs/R210/attempt-1/stderr.log": "ab9bc93f91444ac8120c4375ca3097d6fb9edac9f0b8a92894398bfac81c9d53",
+    "runs/R210/attempt-1/surface-prelaunch.json": "665a7a432f871db4b54bfc81733850166381fecec05438359643d15cc68a15cd",
+    "runs/R210/attempt-1/treatment-corpus-receipt.json": "6b0650112cd7b40fdcd418fd1013140179b026bcd4eaa797d19d92cf88caa5ce",
+    "runs/R210/attempt-1/untracked/src/components/FileUpload.astro": "80a522c2c03dd2a51b72f0bf806b9231661c961f76390662892d09a2b8e5fcca",
+    "runs/R210/attempt-1/untracked-manifest.json": "8cac3906ed512042421c5a4675a48bb273e3e062f9fc32e677243c4117659fe0",
+    "runs/R210/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R210/attempt-1/verifier-stdout.log": "a085c62dc2582d802c3c55b3f781ee8bae9e86a5ffb792c3a4c912c66262a22a",
+    "runs/R211/attempt-1/cache-reset-receipt.json": "b95b1fcdbb635f83383a5649a5aa3518a22a404e52547dd26176e5ddbda49967",
+    "runs/R211/attempt-1/final.diff": "bbe3d14464bae33ed3d88122d3f4015ce33f256f55a430fdaacc8f08d541924a",
+    "runs/R211/attempt-1/status.porcelain": "32e24b78369c47ec6eadeeead81d007881d9acb96292106974b6d09c25def326",
+    "runs/R211/attempt-1/stderr.log": "c24d1a48818339b5aa250137498b7aae795fc577acca67b222bce01831321427",
+    "runs/R211/attempt-1/surface-prelaunch.json": "2df9dddb838486e421fe5828d4169a172856a169371ba503ba760de1c3d1b509",
+    "runs/R211/attempt-1/untracked/tests/unit/admin-responses.node.js": "e0885e710275049d7778d26bb506377a7d4b12453f9a8d0b7b7cf622eadd3ed3",
+    "runs/R211/attempt-1/untracked-manifest.json": "55966c40c714289bd18a318a3f0d46a1d9fb7ae620ccc59e437c253a6d4a3a11",
+    "runs/R211/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R211/attempt-1/verifier-stdout.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runs/R212/attempt-1/cache-reset-receipt.json": "7d1f49fd5ec70ca950ac61fb8c0a30733419df90aa8ba5b86749b076d4f57720",
+    "runs/R212/attempt-1/final.diff": "e279f6f91301043cafdc36dc56f8dd120936e82d1d92ea176e0dbdd70aeb1492",
+    "runs/R212/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R212/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R212/attempt-1/status.porcelain": "a09615c23bf0f46919b437423a79ddffba8bdbc473a53365e7efc4e31a8b74f3",
+    "runs/R212/attempt-1/stderr.log": "a4aac84e636c2afd8303b8b39bd4dae7814d2ed85bb667ed9aef8cf168ddcd19",
+    "runs/R212/attempt-1/surface-prelaunch.json": "ccbd1561b674ced74ccda4c6d390068eb23acf977c08d9af83eb9ba2181aa0b8",
+    "runs/R212/attempt-1/treatment-corpus-receipt.json": "baceac2465604067d123be41680268d54005ada31da485bb828f7c4de455db5b",
+    "runs/R212/attempt-1/untracked/tests/unit/admin.test.js": "d76e0e9f8de5d36c5ab99d7afd3e20c50c23df2208a295173f5596c81b75ca15",
+    "runs/R212/attempt-1/untracked-manifest.json": "b6c67dbac2d54b3b664f6b9689e950f29337c8b5822735e3dc1c75cf7b5891c7",
+    "runs/R212/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R212/attempt-1/verifier-stdout.log": "ee7a2b02c034b86d3d0bfe9f3a0c23c3c884f13bd54bec58cd2a19bc499ef3a9",
+    "runs/R213/attempt-1/cache-reset-receipt.json": "724213d3536bca83821c75df21b3cd7b5021ad25b3f48dd3bf17c86e23d60d7e",
+    "runs/R213/attempt-1/final.diff": "4f7c760c874ac200ca92f7b380a068f1e82fcabd952e9875ded143600f7a4d23",
+    "runs/R213/attempt-1/status.porcelain": "98be30cda4e21ef79d412a076dff2e59f33051c40a9e078ecb8e31a0c65b70da",
+    "runs/R213/attempt-1/stderr.log": "c9fe5ee90018cd0aabb1d1367ee41465a2234d8bc02939fd5fa917d21d044fd2",
+    "runs/R213/attempt-1/surface-prelaunch.json": "abd4cbe666f4f4dcbcca8af44f7e80a1c81a8b84e37e33440bc5baea1aecd502",
+    "runs/R213/attempt-1/untracked-manifest.json": "05e97d084db7e26759f4cd990a588cdfbaebe03d631cb499ac744f6fb3b9a171",
+    "runs/R213/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R213/attempt-1/verifier-stdout.log": "9d7d812cc54211f106a3c5d67f7274d52e797fa5b8b5d33bf6d7d99f20a56a3b",
+    "runs/R214/attempt-1/cache-reset-receipt.json": "2d4e241fc21b229539e0cf1217cc300b08a7f7419e3bb2dd43d8f160981d35a5",
+    "runs/R214/attempt-1/final.diff": "120ae3e3e81a2e815189d94376c27a19741e64c113c4d8cf17624947e691620f",
+    "runs/R214/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R214/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R214/attempt-1/status.porcelain": "98be30cda4e21ef79d412a076dff2e59f33051c40a9e078ecb8e31a0c65b70da",
+    "runs/R214/attempt-1/stderr.log": "7d79730ad0215f99a249585ec70538f47e956f9bd45e899c109f3d95841d9531",
+    "runs/R214/attempt-1/surface-prelaunch.json": "4f904c144f5d6735ca52fe7a52e3aad2173d8514ee56a6deeac74780bb6438a1",
+    "runs/R214/attempt-1/treatment-corpus-receipt.json": "7895c53e08ebdc91b68518571e5b61d35ab5b8517c5498e8d2e1832a91e968ce",
+    "runs/R214/attempt-1/untracked-manifest.json": "05e97d084db7e26759f4cd990a588cdfbaebe03d631cb499ac744f6fb3b9a171",
+    "runs/R214/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R214/attempt-1/verifier-stdout.log": "d9eaeca0592ec27bff51abaa2d4ae79a02edb807ff3b7bcc78b5e978b31e27f7",
+    "runs/R215/attempt-1/cache-reset-receipt.json": "2825ea1ae6a9467e0dda79c04342270fa5046fc26b13bfa7d9f824c607fac403",
+    "runs/R215/attempt-1/final.diff": "a2af4a245a5d499c371ab249e58f44a52fa6b94357ce325a3a1dd9710621c10f",
+    "runs/R215/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R215/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R215/attempt-1/status.porcelain": "d62bd00d947886b895a2ccc3a73a9bd55dcb9a4bacc9c94079163ba608c1cb40",
+    "runs/R215/attempt-1/stderr.log": "f169af59803093f8d644104d61c6ca5f2cc2cba92e1c13dfe57f767644716e72",
+    "runs/R215/attempt-1/surface-prelaunch.json": "217ae545f108009890dec276509e88b52ed7ca685780eaf2e99de6bb5b40187a",
+    "runs/R215/attempt-1/treatment-corpus-receipt.json": "46f582a808acabac2496584b52b8d499068ca736231ccee4a618284c1559694d",
+    "runs/R215/attempt-1/untracked-manifest.json": "05e97d084db7e26759f4cd990a588cdfbaebe03d631cb499ac744f6fb3b9a171",
+    "runs/R215/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R215/attempt-1/verifier-stdout.log": "99694145a4cfddcc620f8771677bf2c059cca75aa22a2624e0325f4118c631bb",
+    "runs/R216/attempt-1/cache-reset-receipt.json": "d3ff75567383460f1233151d8fcec254f7f40cf6737853e63389ec80997a4b65",
+    "runs/R216/attempt-1/final.diff": "73d2bccb5a366a044c76f4bc487182e84e483493de0d8b766a9435541662dc9e",
+    "runs/R216/attempt-1/status.porcelain": "d62bd00d947886b895a2ccc3a73a9bd55dcb9a4bacc9c94079163ba608c1cb40",
+    "runs/R216/attempt-1/stderr.log": "d749123d973b87e546fa390652ba561dc2cc4a1dacc59cdf09f60741c35b55fc",
+    "runs/R216/attempt-1/surface-prelaunch.json": "03614d1bc23221a31c69898043d5a6ecfe5af193a3ac9c3a508032631aea32a9",
+    "runs/R216/attempt-1/untracked-manifest.json": "05e97d084db7e26759f4cd990a588cdfbaebe03d631cb499ac744f6fb3b9a171",
+    "runs/R216/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R216/attempt-1/verifier-stdout.log": "d1a6558d4b948e590aef862133778bc1e9299a12572f20cbc752b54e1892daca",
+    "runs/R217/attempt-1/cache-reset-receipt.json": "d29c32218bead982897e5fe83fddbbaf8a008b05654bf4c82fa307e6255b3aa2",
+    "runs/R217/attempt-1/final.diff": "a7a90743fb483c8bc70c2b394be2c12061120fc351d98e2953674edb00e8452d",
+    "runs/R217/attempt-1/status.porcelain": "360d54842f35eef31094f67882a7ea7c13d3d5d802e115c7ad1a15ea43cb1b07",
+    "runs/R217/attempt-1/stderr.log": "17b031a7b13528922e4bbdd663753b93a976ed44d2abe6e03d2816521a3251b6",
+    "runs/R217/attempt-1/surface-prelaunch.json": "e1223e63839d2329c2307adeaabf0fd22e8efbe9cc7a2be1d422fe45bab64602",
+    "runs/R217/attempt-1/untracked/_meta/research/agent-teams-coordination-2026-12.md": "0370e4b4b33d403a28e914f1917f95991586b16f5f505e48aa8e08a1e46c0004",
+    "runs/R217/attempt-1/untracked-manifest.json": "fd0b95f2a3951ad35517f174f14eae25b7bd96c3cdc2752a9a0e567d2a3fca7f",
+    "runs/R217/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R217/attempt-1/verifier-stdout.log": "4cefcd4f7d6273e0c4299a4c0aa320cbb72d88f41bd3004ab46ee101040fecb3",
+    "runs/R218/attempt-1/cache-reset-receipt.json": "b710f47b56a7fea0bbd8424290c578189e216174caf1423232cd55ee8df14559",
+    "runs/R218/attempt-1/final.diff": "68c66ac858eefbcc9f96d70d601d7873c89788be4ec89393169d8efb51588d29",
+    "runs/R218/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R218/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R218/attempt-1/status.porcelain": "360d54842f35eef31094f67882a7ea7c13d3d5d802e115c7ad1a15ea43cb1b07",
+    "runs/R218/attempt-1/stderr.log": "489c708e4eea2de4629f57d2e05fc3cc87d4c989ce9f3592b5a8b96f0e89394b",
+    "runs/R218/attempt-1/surface-prelaunch.json": "3d01630d6f2769562048b9d5ff43345b911dd9dadc88a7210d1c08b78e7c9e13",
+    "runs/R218/attempt-1/treatment-corpus-receipt.json": "47c1e65419459c34baf13f24e81a3cc4b54691557cbf75add9bd429edf676297",
+    "runs/R218/attempt-1/untracked/_meta/research/agent-teams-coordination-2026-12.md": "fdba206ae79b51de8f6dd9aa119910b49038422eb8d1f33a7e19882a3553cfa5",
+    "runs/R218/attempt-1/untracked-manifest.json": "7327ecd7375eb95d48f46a6d0a9e14d9fc19b9caaa3c7d34bcbcdbf121c4b552",
+    "runs/R218/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R218/attempt-1/verifier-stdout.log": "4cefcd4f7d6273e0c4299a4c0aa320cbb72d88f41bd3004ab46ee101040fecb3",
+    "runs/R219/attempt-1/cache-reset-receipt.json": "3aad1352b24b0feaa2ac517aab157067b33c7ef710943d1321d25293e181234c",
+    "runs/R219/attempt-1/final.diff": "ec61c9af177c4c4a5f80255a88b2fe89983dd4581eed83d1952b5daf4dfc3d8c",
+    "runs/R219/attempt-1/status.porcelain": "f020ab4e65d2aef40850af5a57111015a7e98d39642c3399e0f1e9e267c8e0c5",
+    "runs/R219/attempt-1/stderr.log": "e1238cdf4140e1c7419283e1cf1bfbaedf0d79df220ad34b6bfc18b257ff141f",
+    "runs/R219/attempt-1/surface-prelaunch.json": "115476133baca830f789cfea761d89764234f48b352c4192209bd956d7758a7c",
+    "runs/R219/attempt-1/untracked-manifest.json": "1c999831df4a13500fb16c17a216152abb0d8a812ac31c5d133334b8615486f4",
+    "runs/R219/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R219/attempt-1/verifier-stdout.log": "379273f2b9c0ddac4e8b38824a69fac28f0c13ea4e6bf9287e3f1d94e6dc1d1a",
+    "runs/R220/attempt-1/cache-reset-receipt.json": "4cbdaca8aaa172ab686902483bf10303e6f279afda69d7b04d1535dc7dbd4731",
+    "runs/R220/attempt-1/final.diff": "17371aaaa44f3c94df24c680938095b4410994269a5752ce5ec65c3090304a80",
+    "runs/R220/attempt-1/server-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R220/attempt-1/server-stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R220/attempt-1/status.porcelain": "f020ab4e65d2aef40850af5a57111015a7e98d39642c3399e0f1e9e267c8e0c5",
+    "runs/R220/attempt-1/stderr.log": "063e301bcecab8976023ee921b4e69c106b5cc8f41b963003de980fbb0659007",
+    "runs/R220/attempt-1/surface-prelaunch.json": "02c06fe845a24e567eb15217d433bb01bf6590788e818d054357c263cb6db914",
+    "runs/R220/attempt-1/treatment-corpus-receipt.json": "b4216442943ceb43e7dfc83bccd02cae9828c960e80b8d5034ddd5ec7d101f11",
+    "runs/R220/attempt-1/untracked-manifest.json": "1c999831df4a13500fb16c17a216152abb0d8a812ac31c5d133334b8615486f4",
+    "runs/R220/attempt-1/verifier-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/R220/attempt-1/verifier-stdout.log": "379273f2b9c0ddac4e8b38824a69fac28f0c13ea4e6bf9287e3f1d94e6dc1d1a",
+    "repo:benchmark/harness/pilot_variance.py": "bad31db02d24533c17e4906c825e025eadc6e2479ae38c916c827f1e4de86d36",
+    "repo:benchmark/harness/score.py": "ca6f801f9c455032e54dfcc296ccdcd38ba4809e8d56dc73d864aa8aa44cccc5",
+    "repo:benchmark/harness/capture.py": "f1048d896d9c06cab1a83843e8c6281e623d5d20f6279e73cd9cb54f4571cffe",
+    "repo:benchmark/harness/power.py": "12096b4b65c7f7b24c0d64d9ee6c41efc598b089c855ec703f9f7f001227c023",
+    "repo:benchmark/harness/stats.py": "6b14dc98e69e1915d3c0e245aa5e3f1fe2749ab630f36070414874134f94c0b2",
+    "repo:benchmark/preregistration.md": "e94da546db17ac771187e41160060e0916986db5a05c713034e9a7aa81418869",
+    "repo:benchmark/preregistration.json": "cf27bf088635d5a0905ecff674cd84ac2603e4a2626a63ef2b1ea9783856a5c0",
+    "repo:benchmark/amendment-v2.md": "f1205142c5043847da4284cc990624dba877f49c4b8154b58bfafa5009978c86",
+    "repo:benchmark/amendment-v2.json": "185aa40396ead068d59d86612d1b555d2a72875d1dc0857cbbb39dd577f36bda",
+    "repo:benchmark/verification/pilot/power-interpretation-2026-12-15.md": "f82579c6c699d1f772e48798a97a7d5fdc9347c2bd71106df35431e3c16bb4a3"
+  },
+  "plan_sha256": "32d603d77ab7e12a259c7fb5ecd4d5decf28634147eb61f9502b2e8fa6cf07e7",
+  "errors": [],
+  "valid_for_planning": true,
+  "flagged_mixed_harness_task": "ariaxhan_our4cuts-76",
+  "metrics": {
+    "tokens": {
+      "all_pairs": {
+        "pairs": [
+          {
+            "task_id": "ariaxhan_our4cuts-334",
+            "value": 0.5977816055156987,
+            "with_run": "R202",
+            "without_run": "R201"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-76",
+            "value": 0.4508380487379564,
+            "with_run": "R203",
+            "without_run": "R204"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-622",
+            "value": -0.015225251592528485,
+            "with_run": "R205",
+            "without_run": "R206"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-19",
+            "value": 0.7732546465687066,
+            "with_run": "R208",
+            "without_run": "R207"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-186",
+            "value": 0.0028218417508209873,
+            "with_run": "R210",
+            "without_run": "R209"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-21",
+            "value": 0.41007160968694245,
+            "with_run": "R212",
+            "without_run": "R211"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-14",
+            "value": 0.15003730342294655,
+            "with_run": "R214",
+            "without_run": "R213"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-51",
+            "value": -0.06177890998081552,
+            "with_run": "R215",
+            "without_run": "R216"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-276",
+            "value": -0.5951769358395769,
+            "with_run": "R218",
+            "without_run": "R217"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-125",
+            "value": -0.11622736378721306,
+            "with_run": "R220",
+            "without_run": "R219"
+          }
+        ],
+        "n": 10,
+        "sd": 0.4036146458592128,
+        "missing_tasks": []
+      },
+      "excluding_R203": {
+        "pairs": [
+          {
+            "task_id": "ariaxhan_our4cuts-334",
+            "value": 0.5977816055156987,
+            "with_run": "R202",
+            "without_run": "R201"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-622",
+            "value": -0.015225251592528485,
+            "with_run": "R205",
+            "without_run": "R206"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-19",
+            "value": 0.7732546465687066,
+            "with_run": "R208",
+            "without_run": "R207"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-186",
+            "value": 0.0028218417508209873,
+            "with_run": "R210",
+            "without_run": "R209"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-21",
+            "value": 0.41007160968694245,
+            "with_run": "R212",
+            "without_run": "R211"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-14",
+            "value": 0.15003730342294655,
+            "with_run": "R214",
+            "without_run": "R213"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-51",
+            "value": -0.06177890998081552,
+            "with_run": "R215",
+            "without_run": "R216"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-276",
+            "value": -0.5951769358395769,
+            "with_run": "R218",
+            "without_run": "R217"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-125",
+            "value": -0.11622736378721306,
+            "with_run": "R220",
+            "without_run": "R219"
+          }
+        ],
+        "n": 9,
+        "sd": 0.41411422121445185,
+        "missing_tasks": []
+      }
+    },
+    "wall": {
+      "all_pairs": {
+        "pairs": [
+          {
+            "task_id": "ariaxhan_our4cuts-334",
+            "value": 0.28476391450167515,
+            "with_run": "R202",
+            "without_run": "R201"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-76",
+            "value": -0.04548178290560262,
+            "with_run": "R203",
+            "without_run": "R204"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-622",
+            "value": -0.030427226709873082,
+            "with_run": "R205",
+            "without_run": "R206"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-19",
+            "value": 0.2750007107715189,
+            "with_run": "R208",
+            "without_run": "R207"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-186",
+            "value": 0.06091648665769028,
+            "with_run": "R210",
+            "without_run": "R209"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-21",
+            "value": 0.24258873812261417,
+            "with_run": "R212",
+            "without_run": "R211"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-14",
+            "value": 0.10303069366383552,
+            "with_run": "R214",
+            "without_run": "R213"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-51",
+            "value": -0.37240458353425315,
+            "with_run": "R215",
+            "without_run": "R216"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-276",
+            "value": -0.3738387575550678,
+            "with_run": "R218",
+            "without_run": "R217"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-125",
+            "value": -0.07410346799887566,
+            "with_run": "R220",
+            "without_run": "R219"
+          }
+        ],
+        "n": 10,
+        "sd": 0.23951966117002865,
+        "missing_tasks": []
+      },
+      "excluding_R203": {
+        "pairs": [
+          {
+            "task_id": "ariaxhan_our4cuts-334",
+            "value": 0.28476391450167515,
+            "with_run": "R202",
+            "without_run": "R201"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-622",
+            "value": -0.030427226709873082,
+            "with_run": "R205",
+            "without_run": "R206"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-19",
+            "value": 0.2750007107715189,
+            "with_run": "R208",
+            "without_run": "R207"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-186",
+            "value": 0.06091648665769028,
+            "with_run": "R210",
+            "without_run": "R209"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-21",
+            "value": 0.24258873812261417,
+            "with_run": "R212",
+            "without_run": "R211"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-14",
+            "value": 0.10303069366383552,
+            "with_run": "R214",
+            "without_run": "R213"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-51",
+            "value": -0.37240458353425315,
+            "with_run": "R215",
+            "without_run": "R216"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-276",
+            "value": -0.3738387575550678,
+            "with_run": "R218",
+            "without_run": "R217"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-125",
+            "value": -0.07410346799887566,
+            "with_run": "R220",
+            "without_run": "R219"
+          }
+        ],
+        "n": 9,
+        "sd": 0.25329481738406073,
+        "missing_tasks": []
+      }
+    },
+    "correctness": {
+      "all_pairs": {
+        "pairs": [
+          {
+            "task_id": "ariaxhan_our4cuts-334",
+            "value": 0,
+            "with_run": "R202",
+            "without_run": "R201"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-76",
+            "value": 0,
+            "with_run": "R203",
+            "without_run": "R204"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-622",
+            "value": 0,
+            "with_run": "R205",
+            "without_run": "R206"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-19",
+            "value": 0,
+            "with_run": "R208",
+            "without_run": "R207"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-186",
+            "value": 0,
+            "with_run": "R210",
+            "without_run": "R209"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-21",
+            "value": -1,
+            "with_run": "R212",
+            "without_run": "R211"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-14",
+            "value": -1,
+            "with_run": "R214",
+            "without_run": "R213"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-51",
+            "value": 0,
+            "with_run": "R215",
+            "without_run": "R216"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-276",
+            "value": 0,
+            "with_run": "R218",
+            "without_run": "R217"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-125",
+            "value": 0,
+            "with_run": "R220",
+            "without_run": "R219"
+          }
+        ],
+        "n": 10,
+        "sd": 0.4216370213557839,
+        "missing_tasks": []
+      },
+      "excluding_R203": {
+        "pairs": [
+          {
+            "task_id": "ariaxhan_our4cuts-334",
+            "value": 0,
+            "with_run": "R202",
+            "without_run": "R201"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-622",
+            "value": 0,
+            "with_run": "R205",
+            "without_run": "R206"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-19",
+            "value": 0,
+            "with_run": "R208",
+            "without_run": "R207"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-186",
+            "value": 0,
+            "with_run": "R210",
+            "without_run": "R209"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-21",
+            "value": -1,
+            "with_run": "R212",
+            "without_run": "R211"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-14",
+            "value": -1,
+            "with_run": "R214",
+            "without_run": "R213"
+          },
+          {
+            "task_id": "ariaxhan_our4cuts-51",
+            "value": 0,
+            "with_run": "R215",
+            "without_run": "R216"
+          },
+          {
+            "task_id": "ariaxhan_kernel-claude-276",
+            "value": 0,
+            "with_run": "R218",
+            "without_run": "R217"
+          },
+          {
+            "task_id": "ariaxhan_nexus-office-125",
+            "value": 0,
+            "with_run": "R220",
+            "without_run": "R219"
+          }
+        ],
+        "n": 9,
+        "sd": 0.44095855184409843,
+        "missing_tasks": []
+      }
+    }
+  },
+  "deviations": [
+    "R203 v1 isolation unverified and server logs lost; retained by amendment v2"
+  ],
+  "confirmatory_outcomes_observed": false
+}

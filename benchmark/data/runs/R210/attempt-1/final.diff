@@ -1,0 +1,147 @@
+diff --git a/src/components/FileUpload.astro b/src/components/FileUpload.astro
+new file mode 100644
+index 0000000..6c1a826
+--- /dev/null
++++ b/src/components/FileUpload.astro
+@@ -0,0 +1,65 @@
++---
++interface Props { id: string; accept: string; cta: string; clear: string }
++const { id, accept, cta, clear } = Astro.props;
++---
++<div class="file-upload">
++  <div class="file-upload__zone">
++    <input id={id} type="file" accept={accept} aria-describedby={`${id}-cta`} />
++    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" /></svg>
++    <span id={`${id}-cta`}>{cta}</span>
++  </div>
++  <div class="file-upload__selection" hidden>
++    <span class="file-upload__name" aria-live="polite"></span>
++    <button type="button" class="file-upload__clear">{clear}</button>
++  </div>
++</div>
++
++<style>
++  .file-upload__zone { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 16px; border: 2px dashed var(--color-input-border); border-radius: 12px; background: var(--color-cream-warm); color: var(--color-ink-3); text-align: center; font-size: 14px; transition: border-color .15s, background .15s; }
++  .file-upload__zone:hover, .file-upload__zone:focus-within, .file-upload__zone.is-dragging { border-color: var(--color-coral); background: var(--color-coral-tintbg); }
++  .file-upload__zone:focus-within { outline: 2px solid var(--color-coral); outline-offset: 3px; }
++  .file-upload__zone input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
++  .file-upload__zone .icn { width: 28px; height: 28px; color: var(--color-coral); }
++  .file-upload__selection { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; }
++  .file-upload__selection[hidden] { display: none; }
++  .file-upload__name { min-width: 0; flex: 1; overflow-wrap: anywhere; color: var(--color-slate); }
++  .file-upload__clear { flex: none; padding: 8px 12px; border: 1px solid var(--color-input-border); border-radius: 8px; color: var(--color-slate); background: var(--color-cream-warm); cursor: pointer; font: inherit; }
++  .file-upload__clear:focus-visible { outline: 2px solid var(--color-coral); outline-offset: 2px; }
++</style>
++
++<script>
++  document.querySelectorAll<HTMLElement>('.file-upload').forEach((upload) => {
++    const input = upload.querySelector<HTMLInputElement>('input[type="file"]')!;
++    const zone = upload.querySelector<HTMLElement>('.file-upload__zone')!;
++    const selection = upload.querySelector<HTMLElement>('.file-upload__selection')!;
++    const name = upload.querySelector<HTMLElement>('.file-upload__name')!;
++    const clear = upload.querySelector<HTMLButtonElement>('.file-upload__clear')!;
++    const render = () => {
++      name.textContent = input.files?.[0]?.name || '';
++      selection.hidden = !input.files?.length;
++    };
++    input.addEventListener('change', render);
++    clear.addEventListener('click', () => {
++      input.value = '';
++      input.dispatchEvent(new Event('change', { bubbles: true }));
++      input.focus();
++    });
++    zone.addEventListener('dragover', (event) => {
++      event.preventDefault();
++      zone.classList.add('is-dragging');
++    });
++    zone.addEventListener('dragleave', () => zone.classList.remove('is-dragging'));
++    zone.addEventListener('drop', (event) => {
++      event.preventDefault();
++      zone.classList.remove('is-dragging');
++      const file = event.dataTransfer?.files[0];
++      if (!file) return;
++      const files = new DataTransfer();
++      files.items.add(file);
++      input.files = files.files;
++      input.dispatchEvent(new Event('change', { bubbles: true }));
++    });
++    input.form?.addEventListener('reset', () => setTimeout(render, 0));
++    render();
++  });
++</script>
+diff --git a/src/content/eventsOrder/en.ts b/src/content/eventsOrder/en.ts
+index 8a56f3c..7fca001 100644
+--- a/src/content/eventsOrder/en.ts
++++ b/src/content/eventsOrder/en.ts
+@@ -14,6 +14,7 @@ export interface EventsOrderContent {
+   step2: string;
+   evNameLabel: string; evNamePlaceholder: string; evDateLabel: string;
+   frameLabel: string; frameOptions: string[];
++  uploadCta: string; uploadClear: string;
+   logoLabel: string; logoHint: string; includedTag: string;
+   coverFileIncLabel: string; coverFileIncHint: string;
+   coverDesignIncLabel: string; coverDesignIncPlaceholder: string;
+@@ -48,6 +49,7 @@ export const en: EventsOrderContent = {
+   step2: "02 · Event info",
+   evNameLabel: "Event name", evNamePlaceholder: "e.g. Álvarez Wedding", evDateLabel: "Event date",
+   frameLabel: "Frame style", frameOptions: ["Please select", "Classic — white", "Classic — black", "Film strip", "Minimal", "Brand coral", "Custom (add in notes)"],
++  uploadCta: "Click to choose a file or drag & drop it here", uploadClear: "Clear",
+   logoLabel: "Logo file", logoHint: "For your custom frame — PNG with a transparent background preferred.", includedTag: "included",
+   coverFileIncLabel: "Cover page — your file", coverFileIncHint: "Shown as the standby screen — 1080×1920 (portrait) recommended.",
+   coverDesignIncLabel: "Cover page — design request", coverDesignIncPlaceholder: "Describe the cover you'd like us to design — colors, text, vibe…",
+diff --git a/src/content/eventsOrder/es.ts b/src/content/eventsOrder/es.ts
+index 5c100ff..9dca688 100644
+--- a/src/content/eventsOrder/es.ts
++++ b/src/content/eventsOrder/es.ts
+@@ -18,6 +18,7 @@ export const es: EventsOrderContent = {
+   step2: "02 · Información del evento",
+   evNameLabel: "Nombre del evento", evNamePlaceholder: "ej. Boda Álvarez", evDateLabel: "Fecha del evento",
+   frameLabel: "Estilo de marco", frameOptions: ["Selecciona una opción", "Clásico — blanco", "Clásico — negro", "Tira de película", "Minimalista", "Coral de marca", "Personalizado (indícalo en notas)"],
++  uploadCta: "Haz clic para elegir un archivo o arrástralo aquí", uploadClear: "Quitar",
+   logoLabel: "Archivo de logo", logoHint: "Para tu marco personalizado — PNG con fondo transparente preferible.", includedTag: "incluido",
+   coverFileIncLabel: "Página de portada — tu archivo", coverFileIncHint: "Se muestra como pantalla de espera — 1080×1920 (vertical) recomendado.",
+   coverDesignIncLabel: "Página de portada — solicitud de diseño", coverDesignIncPlaceholder: "Describe la portada que quieres que diseñemos — colores, texto, estilo…",
+diff --git a/src/content/eventsOrder/ko.ts b/src/content/eventsOrder/ko.ts
+index bf01cfc..23bc1fa 100644
+--- a/src/content/eventsOrder/ko.ts
++++ b/src/content/eventsOrder/ko.ts
+@@ -18,6 +18,7 @@ export const ko: EventsOrderContent = {
+   step2: "02 · 이벤트 정보",
+   evNameLabel: "이벤트 이름", evNamePlaceholder: "예: Álvarez Wedding", evDateLabel: "이벤트 날짜",
+   frameLabel: "프레임 스타일", frameOptions: ["선택해 주세요", "클래식 — 화이트", "클래식 — 블랙", "필름 스트립", "미니멀", "브랜드 코랄", "커스텀 (메모에 적어 주세요)"],
++  uploadCta: "클릭하여 파일을 선택하거나 여기에 끌어다 놓으세요", uploadClear: "지우기",
+   logoLabel: "로고 파일", logoHint: "커스텀 프레임에 사용됩니다. 투명 배경 PNG를 권장해요.", includedTag: "포함",
+   coverFileIncLabel: "커버 페이지 — 직접 준비한 파일", coverFileIncHint: "대기 화면으로 표시됩니다. 1080×1920 세로형을 권장해요.",
+   coverDesignIncLabel: "커버 페이지 — 디자인 요청", coverDesignIncPlaceholder: "원하는 커버 디자인을 설명해 주세요 — 색상, 문구, 분위기 등…",
+diff --git a/src/page-sections/EventsOrder.astro b/src/page-sections/EventsOrder.astro
+index ea542fd..d89a3cb 100644
+--- a/src/page-sections/EventsOrder.astro
++++ b/src/page-sections/EventsOrder.astro
+@@ -7,6 +7,7 @@
+ // Server owns price (ignores client amount) + gallery duration (from plan). Gated:
+ // must not ship to prod ahead of miko's catalog PR (the new tier SKUs) on main.
+ import Base from "../layouts/Base.astro";
++import FileUpload from "../components/FileUpload.astro";
+ import { useT, localizedHref, type Locale } from "../i18n";
+ import { useEventsOrder } from "../content/eventsOrder";
+ import { useEvents } from "../content/events";
+@@ -78,8 +79,8 @@ const i18nJson = JSON.stringify({
+             <div class="field"><label for="ev-evdate">{c.evDateLabel} {c.required}</label><input id="ev-evdate" name="event_date" type="date" required /></div>
+           </div>
+           <div class="field"><label for="ev-frame">{c.frameLabel} {c.required}</label><select id="ev-frame" name="frame_style" required>{c.frameOptions.map((o, i) => <option value={i === 0 ? "" : o}>{o}</option>)}</select></div>
+-          <div class="field ev-when-logo" hidden><label for="ev-logo">{c.logoLabel} <span class="oinc">{c.includedTag}</span></label><input id="ev-logo" type="file" accept=".png,.jpg,.jpeg" /><div class="hint" style="font-size:12px;color:var(--color-ink-3);margin-top:5px">{c.logoHint}</div></div>
+-          <div class="field ev-when-branded" hidden><label for="ev-cover-inc">{c.coverFileIncLabel} <span class="oinc">{c.includedTag}</span></label><input id="ev-cover-inc" type="file" accept=".png,.jpg,.jpeg,.pdf" /><div class="hint" style="font-size:12px;color:var(--color-ink-3);margin-top:5px">{c.coverFileIncHint}</div></div>
++          <div class="field ev-when-logo" hidden><label for="ev-logo">{c.logoLabel} <span class="oinc">{c.includedTag}</span></label><FileUpload id="ev-logo" accept=".png,.jpg,.jpeg" cta={c.uploadCta} clear={c.uploadClear} /><div class="hint" style="font-size:12px;color:var(--color-ink-3);margin-top:5px">{c.logoHint}</div></div>
++          <div class="field ev-when-branded" hidden><label for="ev-cover-inc">{c.coverFileIncLabel} <span class="oinc">{c.includedTag}</span></label><FileUpload id="ev-cover-inc" accept=".png,.jpg,.jpeg,.pdf" cta={c.uploadCta} clear={c.uploadClear} /><div class="hint" style="font-size:12px;color:var(--color-ink-3);margin-top:5px">{c.coverFileIncHint}</div></div>
+           <div class="field ev-when-sig" hidden><label for="ev-cover-design-inc">{c.coverDesignIncLabel} <span class="oinc">{c.includedTag}</span></label><textarea id="ev-cover-design-inc" class="sm" placeholder={c.coverDesignIncPlaceholder}></textarea></div>
+           <div class="field ev-when-sig" hidden><label for="ev-eventhub">{c.eventHubLabel} <span class="oinc">{c.includedTag}</span></label><textarea id="ev-eventhub" class="sm" placeholder={c.eventHubPlaceholder}></textarea></div>
+ 
+@@ -91,7 +92,7 @@ const i18nJson = JSON.stringify({
+                 <span class="ax"><span class="at">{a.name} <span class="ap">{a.price}</span></span><span class="ad">{a.desc}</span></span>
+               </label>
+               {a.key === "cover_file" && (
+-                <div class="ereveal" id="ev-cover-file-panel"><label for="ev-cover">{c.coverFilePanelLabel}</label><input id="ev-cover" type="file" accept=".png,.jpg,.jpeg,.pdf" /><div class="hint" style="font-size:12px;color:var(--color-ink-3);margin-top:6px">{c.coverFilePanelHint}</div></div>
++                <div class="ereveal" id="ev-cover-file-panel"><label for="ev-cover">{c.coverFilePanelLabel}</label><FileUpload id="ev-cover" accept=".png,.jpg,.jpeg,.pdf" cta={c.uploadCta} clear={c.uploadClear} /><div class="hint" style="font-size:12px;color:var(--color-ink-3);margin-top:6px">{c.coverFilePanelHint}</div></div>
+               )}
+               {a.key === "cover_design" && (
+                 <div class="ereveal" id="ev-cover-design-panel"><label for="ev-cover-design">{c.coverDesignPanelLabel}</label><textarea id="ev-cover-design" class="sm" placeholder={c.coverDesignPanelPlaceholder}></textarea></div>

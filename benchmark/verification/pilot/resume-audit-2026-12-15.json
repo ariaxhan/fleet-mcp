@@ -1,0 +1,59 @@
+{
+  "schema": "fleet-mcp.pilot-resume-audit/v1",
+  "observed_at": "2026-12-15T05:51:53.321204+00:00",
+  "source_head": "aaf86d3ef49f7bc01b66046952ed6e04e94ab3ea",
+  "arms_launched": 0,
+  "existing_pilot_terminal_records": [
+    "R203/attempt-2"
+  ],
+  "remaining_pilot_assignments": 19,
+  "next_assignment": "R204",
+  "waits_on": "ariaxhan/fleet-mcp#63",
+  "analysis_repair": "ariaxhan/fleet-mcp#64",
+  "independent_review": {
+    "agent": "/root/amendment_review",
+    "verdict": "APPROVE prelaunch readiness with nonblocking analysis defect",
+    "tests": "66 credential-free benchmark tests passed",
+    "findings": "Prior round fixes verified. Minimal terminal fallback causes score.summarize_run KeyError wall_s. Repair dispatched as #64 before analysis.",
+    "limits": [
+      "No model call or benchmark arm launched",
+      "CLI discovery does not prove absence of app connectors",
+      "Agent descendant termination remains limited"
+    ]
+  },
+  "checks": [
+    {
+      "command": "python3.12 -m unittest discover -s tests -p bench_*test.py",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 1,
+      "detail": "194/195 TypeScript tests passed; read-paths.test.ts:37 expected snapshot count 3, observed 2."
+    },
+    {
+      "command": "TMPDIR=/tmp npm test",
+      "exit_code": 0,
+      "detail": "Full TypeScript, migration and archive tests passed on retry; initial failure retained in audit."
+    },
+    {
+      "command": "python3.12 benchmark/harness/build_prereg.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 benchmark/harness/build_amendment.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "OpenSSL 3 ts -verify v2 token against committed message and certificates",
+      "exit_code": 0
+    }
+  ],
+  "archive": {
+    "receipt_recovered_from": "0fb3dec4085de5d2e74f78e33637b74953a8ca7e",
+    "entries_rehashed": 20,
+    "entries_matching": 20,
+    "remote_acknowledgements": "Historical, no new remote audit claimed"
+  },
+  "local_shadow": "Ineligible: authenticated pilot execution and live capture, no isolated credential-free failing implementation test."
+}

@@ -1,0 +1,41 @@
+{
+ "ignored_count": 26,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "nexus/__pycache__/__init__.cpython-312.pyc",
+  "nexus/__pycache__/__main__.cpython-312.pyc",
+  "nexus/__pycache__/claims.cpython-312.pyc",
+  "nexus/__pycache__/cli.cpython-312.pyc",
+  "nexus/__pycache__/coordinator.cpython-312.pyc",
+  "nexus/__pycache__/defects.cpython-312.pyc",
+  "nexus/__pycache__/faults.cpython-312.pyc",
+  "nexus/__pycache__/flights.cpython-312.pyc",
+  "nexus/__pycache__/intake.cpython-312.pyc",
+  "nexus/__pycache__/landing.cpython-312.pyc",
+  "nexus/__pycache__/lanes.cpython-312.pyc",
+  "nexus/__pycache__/lease.cpython-312.pyc",
+  "nexus/__pycache__/ledger.cpython-312.pyc",
+  "nexus/__pycache__/radio.cpython-312.pyc",
+  "nexus/__pycache__/receipt.cpython-312.pyc",
+  "nexus/__pycache__/selfrepair.cpython-312.pyc",
+  "nexus/__pycache__/shadow.cpython-312.pyc",
+  "nexus/__pycache__/stuck.cpython-312.pyc",
+  "nexus/__pycache__/terminal.cpython-312.pyc",
+  "nexus/__pycache__/tower.cpython-312.pyc",
+  "nexus/__pycache__/work.cpython-312.pyc",
+  "scripts/__pycache__/brief_record.cpython-314.pyc",
+  "scripts/__pycache__/lane_protocol.cpython-314.pyc",
+  "tests/__pycache__/test_brief_record.cpython-314.pyc",
+  "tests/crash_tower/__pycache__/__init__.cpython-314.pyc",
+  "tests/crash_tower/__pycache__/test_crash_v0.cpython-312.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "docs/brief-surface-expansion.md",
+   "sha256": "d4fc4081c4b9114c653b03b167d00f81cb81229e7088257943151fd01a92fd91",
+   "size": 1115
+  }
+ ]
+}

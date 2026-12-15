@@ -1,0 +1,103 @@
+diff --git a/commands/ingest.md b/commands/ingest.md
+index d934e65..9bb4975 100644
+--- a/commands/ingest.md
++++ b/commands/ingest.md
+@@ -2,7 +2,7 @@
+ name: kernel:ingest
+ description: "Guided entry point. Research → classify → scope → execute. Human confirms each phase. Triggers: start, begin, do, implement, build, fix, create."
+ user-invocable: true
+-allowed-tools: Read, Bash, Grep, Glob, Task, WebSearch, WebFetch
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, WebSearch, WebFetch
+ ---
+ 
+ <command id="ingest">
+@@ -38,14 +38,14 @@ Workflow steps guide the phase sequence. Human confirms at each step (ingest mod
+ <branch after="classify">
+   IF familiar AND tier_likely_1 → skip to step 3 (scope), mark research="skipped (familiar)"
+   IF unfamiliar OR complex → proceed to step 2 (research)
+-  ALWAYS: check _meta/research/ cache regardless (cache != full research)
++  ALWAYS: check _meta/research/ and _meta/cache/research/ regardless (cache != full research)
+ </branch>
+ 
+ <step id="2_research" mandatory="true">
+ <substeps>
+-1. Check existing: ls _meta/research/, agentdb query
+-2. anti_patterns FIRST: "{tech} not working", "{tech} gotchas"
+-3. Solutions: official docs, GitHub issues, Stack Overflow
++1. Check existing: ls _meta/research/, agentdb query. Load the RESEARCH CACHE policy in skills/build/SKILL.md before any web query; pass it to delegated researchers too.
++2. anti_patterns FIRST: "{tech} not working", "{tech} gotchas". For each query, check _meta/cache/research/ for an exact normalized query match with valid query/date/ttl frontmatter. Reuse results younger than 7 days; ignore stale/invalid entries and search on a miss.
++3. Solutions: official docs, GitHub issues, Stack Overflow. Apply the same cache check before each query (30-day TTL for framework docs, 7 days otherwise). After each successful search, create the cache directory if absent and save findings and source URLs with query, UTC retrieval date, and ttl in days. Missing/empty cache: research normally. Follow the build policy for the entry format and validity rules.
+ 4. Built-in check: framework > stdlib > npm package
+ 5. Write to: _meta/research/{topic}.md
+ </substeps>
+diff --git a/skills/build/SKILL.md b/skills/build/SKILL.md
+index 9c68844..08e924b 100644
+--- a/skills/build/SKILL.md
++++ b/skills/build/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: build
+ description: "Solution exploration and implementation. Generate 2-3 approaches, pick simplest. Never implement first idea. Triggers: build, implement, create, feature, add."
+-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task
++allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Task, WebSearch, WebFetch
+ ---
+ 
+ # PURPOSE
+@@ -27,6 +27,57 @@ DONE-WHEN: [How do we know it's complete?]
+ 
+ ---
+ 
++# RESEARCH CACHE (BEFORE WEB SEARCH)
++
++Check existing `_meta/research/` and AgentDB, then apply this policy before
++every research web query (including queries delegated to a researcher).
++Cache paths are relative to the current project root.
++
++1. Look in `_meta/cache/research/*.md`. Start with exact matching: compare
++   the frontmatter `query` after lowercasing, trimming, and collapsing whitespace.
++   Keep framework/version and other query terms intact; related topics alone
++   are not hits. Embeddings and fuzzy matching are deferred.
++2. Read matching entries' frontmatter and results. `date` is the UTC retrieval
++   timestamp (ISO 8601); `ttl` is an integer number of days: **7 for patterns,
++   anti-patterns, and other research; 30 for framework documentation**. Keep
++   these query types in separate entries; use 7 days for mixed results.
++3. A hit requires complete results with sources and valid metadata, the
++   appropriate TTL above, and `0 <= now_utc - date < ttl * 24 hours`.
++   At exactly the TTL, the entry is stale. Ignore stale entries, future dates,
++   missing/invalid metadata, and empty results. If several valid entries match,
++   use the newest.
++4. On a hit, return the cached findings and source URLs, citing the cache file
++   and retrieval date; skip web search for that query. Reading a hit must not
++   refresh its date. Continue research for any uncovered queries.
++5. On a miss (including a missing/empty cache directory), run normal research:
++   anti-patterns first, then official docs and proven solutions. After a
++   successful search, create `_meta/cache/research/` if needed and write or
++   replace a Markdown entry with the actual query, retrieval timestamp, TTL,
++   findings, and source URLs. Use a filesystem-safe unique filename; verify
++   the stored query before replacing a file. Do not cache failed/empty searches.
++   If the cache cannot be read or written, continue with normal research and
++   return its results.
++
++Cache entry format (replace placeholders with actual research):
++
++```markdown
++---
++query: "{query, including framework/version when relevant}"
++date: "{YYYY-MM-DDTHH:MM:SSZ}"
++ttl: 7
++---
++# Findings
++{Research results, including anti-patterns and fixes where relevant}
++## Sources
++- {source URL}
++```
++
++Continue writing task research to `_meta/research/{topic}.md` on both hits
++and misses. Existing research documents without cache metadata are context,
++not cache hits.
++
++---
++
+ # SOLUTION EXPLORATION (NEVER SKIP)
+ 
+ **Rule: Generate 2-3 approaches minimum. Never implement first idea.**

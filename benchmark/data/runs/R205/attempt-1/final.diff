@@ -1,0 +1,195 @@
+diff --git a/docs/brief-surface-expansion.md b/docs/brief-surface-expansion.md
+new file mode 100644
+index 00000000..ab40808c
+--- /dev/null
++++ b/docs/brief-surface-expansion.md
+@@ -0,0 +1,8 @@
++# Bounded brief surfaces — nexus-office#618
++
++- Generator v3 prunes `.venv`, `venv`, `node_modules`, `__pycache__`, `.git`, `dist`, `build` path components for directory and glob roots; explicit excluded paths also refuse.
++- `derived_from.surface_exclusions` records the policy; `claim_scope_limits` records the limits.
++- Unique derived scope: at most 256 paths and 32 KiB of UTF-8 path text (including one separator byte per path). Limits bound both many short paths and fewer long paths. Overlap counts once.
++- Overflow refuses with rc 2 and a request to narrow roots, before stamping/writing; no partial scope or output record. Roots with no eligible files refuse.
++- Regression: `tests/test_brief_record.py` covers 2,100 excluded files, directory/recursive-glob expansion, recorded exclusions, render size, explicit exclusions, and CLI count/byte overflow with no output file.
++- Validation: 26 brief-record tests pass. Full `npm test` stops in the unrelated crash-tower fault-injection test: 18 injected faults versus minimum 30. No app appearance changes.
+diff --git a/scripts/brief_record.py b/scripts/brief_record.py
+index 6d5e0693..7c307e51 100644
+--- a/scripts/brief_record.py
++++ b/scripts/brief_record.py
+@@ -9,6 +9,7 @@ before dispatch, rendered to prose for the seat, and written back on completion.
+   brief_record.py complete RECORD --status done ...   run the checks, write the result into RECORD
+ """
+ import argparse
++import fnmatch
+ import hashlib
+ from datetime import datetime, timedelta, timezone
+ import json
+@@ -21,7 +22,11 @@ import sys
+ 
+ SCHEMA_ID = 'nexus.brief/v1'
+ GENERATOR_ID = 'scripts/brief_record.py'
+-GENERATOR_VERSION = '2'
++GENERATOR_VERSION = '3'
++# Bound both path count and UTF-8 payload before stamping or writing a record.
++SURFACE_EXCLUSIONS = ('.venv', 'venv', 'node_modules', '__pycache__', '.git', 'dist', 'build')
++MAX_CLAIM_PATHS = 256
++MAX_CLAIM_BYTES = 32 * 1024
+ HASH_PLACEHOLDER = 'receipt-computed'
+ PROSE_FIELD = 'task'
+ SHORT = 400        # every string except the one prose field and verbatim evidence stays short
+@@ -312,26 +317,71 @@ def validate_intake(rec):
+ def expand_surface(base, roots):
+     """Derive allowed paths from declared change-surface roots against the repo tree.
+     A file root stands for itself (it may be a creation target). A directory or glob
+-    root must match at least one existing path, else generation refuses (#609 S2)."""
++    root must match at least one non-excluded file, else generation refuses (#609 S2).
++    Generated/dependency trees are pruned; unique paths and UTF-8 bytes are bounded."""
+     base = Path(base)
+-    derived, missing = [], []
++    derived, missing = set(), []
++    size = 0
++
++    def excluded(path):
++        return any(part in SURFACE_EXCLUSIONS for part in path.parts)
++
++    def files(directory):
++        for parent, dirs, names in os.walk(directory):
++            dirs[:] = sorted(d for d in dirs if d not in SURFACE_EXCLUSIONS)
++            for name in sorted(names):
++                path = Path(parent) / name
++                if path.is_file() and not excluded(path.relative_to(base)):
++                    yield path
++
++    def glob_files(directory, parts):
++        if not parts:
++            if directory.is_file():
++                yield directory
++            return
++        head, *tail = parts
++        if head == '**':
++            yield from glob_files(directory, tail)
++        if not directory.is_dir():
++            return
++        for path in sorted(directory.iterdir()):
++            if excluded(path.relative_to(base)):
++                continue
++            if head == '**':
++                if path.is_dir() and not path.is_symlink():
++                    yield from glob_files(path, parts)
++            elif fnmatch.fnmatchcase(path.name, head):
++                yield from glob_files(path, tail)
++
+     for root in roots:
++        path = Path(root)
++        if excluded(path):
++            missing.append(root)
++            continue
+         if any(ch in root for ch in '*?['):
+-            hits = sorted(p.relative_to(base).as_posix() for p in base.glob(root) if p.is_file())
+-            if hits:
+-                derived += hits
+-            else:
+-                missing.append(root)
++            hits = glob_files(base, path.parts)
+         elif (base / root).is_dir():
+-            derived += sorted(p.relative_to(base).as_posix() for p in (base / root).rglob('*')
+-                              if p.is_file() and '.git' not in p.parts)
+-        elif (base / root).exists() or '.' in Path(root).name:
+-            derived.append(root)
++            hits = files(base / root)
++        elif (base / root).exists() or '.' in path.name:
++            hits = [base / root]
+         else:
++            hits = []
++        found = False
++        for hit in hits:
++            found = True
++            value = hit.relative_to(base).as_posix()
++            if value in derived:
++                continue
++            derived.add(value)
++            size += len(value.encode('utf-8')) + 1
++            if len(derived) > MAX_CLAIM_PATHS or size > MAX_CLAIM_BYTES:
++                raise ValueError(f'derived claim_scope exceeds limits ({MAX_CLAIM_PATHS} paths, '
++                                 f'{MAX_CLAIM_BYTES} UTF-8 bytes); narrow surface roots: {root}')
++        if not found:
+             missing.append(root)
+     if missing:
+-        raise ValueError('surface root(s) match nothing in the repo tree: ' + ', '.join(missing))
+-    return sorted(set(derived))
++        raise ValueError('surface root(s) match nothing outside generated/dependency exclusions: ' + ', '.join(missing))
++    return sorted(derived)
+ 
+ 
+ # --- generation from the issue record ---
+@@ -437,7 +487,8 @@ def from_issue(issue, slug, *, scope='nexus', runner='claude', tier=None, claim=
+         'evidence': parse_evidence(allt),
+         PROSE_FIELD: (issue.get('body') or '').strip() + '\n',
+         'derived_from': {'issue_updated_at': issue.get('updatedAt', ''), 'dispatcher_fields': dispatcher or ['none'],
+-                         'surface': 'expanded' if expand_base else 'declared'},
++                         'surface': 'expanded' if expand_base else 'declared', 'surface_exclusions': list(SURFACE_EXCLUSIONS),
++                         'claim_scope_limits': {'paths': MAX_CLAIM_PATHS, 'bytes': MAX_CLAIM_BYTES}},
+         'simplify': sim,
+     }
+     rec['generated_by'] = stamp_record(rec)
+diff --git a/tests/test_brief_record.py b/tests/test_brief_record.py
+index 6318968e..0cf7dc8a 100644
+--- a/tests/test_brief_record.py
++++ b/tests/test_brief_record.py
+@@ -210,6 +210,56 @@ class BriefUnificationTests(unittest.TestCase):
+             with self.assertRaises(ValueError):
+                 b.expand_surface(base, ['pkg/*.md'])
+ 
++    def test_generated_scope_excludes_dependency_and_build_trees(self):
++        with tempfile.TemporaryDirectory() as d:
++            base = Path(d)
++            (base / 'services').mkdir()
++            (base / 'services/vaults.py').write_text('source')
++            for name in b.SURFACE_EXCLUSIONS:
++                tree = base / 'services' / name / 'nested'
++                tree.mkdir(parents=True)
++                for i in range(300):
++                    (tree / f'{i}.py').touch()
++            issue = dict(ISSUE, body=ISSUE['body'].replace(
++                'nexus/dispatch.py, tests/test_dispatch.py', 'services'))
++            rec = b.from_issue(issue, 'ariaxhan/nexus-office', base=d,
++                               simplify_verdict='exempt', simplify_basis='fixture')
++            self.assertEqual(rec['claim_scope'], ['services/vaults.py'])
++            self.assertEqual(rec['derived_from']['surface_exclusions'], list(b.SURFACE_EXCLUSIONS))
++            self.assertEqual(b.validate_intake(rec), [])
++            self.assertLess(len(b.render(rec).encode()), 16384)
++            self.assertEqual(b.expand_surface(base, ['services/**/*.py']), ['services/vaults.py'])
++            for root in ('services/*/*.py', 'services/.venv/**/*.py',
++                         'services/.venv/nested/0.py'):
++                with self.subTest(root=root), self.assertRaises(ValueError):
++                    b.expand_surface(base, [root])
++
++    def test_oversized_scope_refuses_cli_without_output(self):
++        with tempfile.TemporaryDirectory() as d:
++            base = Path(d)
++            source = base / 'src'
++            source.mkdir()
++            issue = base / 'issue.json'
++            issue.write_text(json.dumps(dict(ISSUE, body=ISSUE['body'].replace(
++                'nexus/dispatch.py, tests/test_dispatch.py', 'src'))))
++            out = base / 'brief.yaml'
++            command = [sys.executable, str(ROOT / 'scripts/brief_record.py'), 'generate',
++                       '--repo', 'ariaxhan/nexus-office', '--issue', '481', '--issue-json', str(issue),
++                       '--base', d, '--out', str(out), '--simplify-verdict', 'exempt',
++                       '--simplify-basis', 'fixture']
++            for count, length in ((b.MAX_CLAIM_PATHS + 1, 8), (180, 200)):
++                with self.subTest(count=count, length=length):
++                    for i in range(count):
++                        (source / (str(i).zfill(length) + '.py')).touch()
++                    result = subprocess.run(command, capture_output=True, text=True)
++                    self.assertEqual(result.returncode, 2, result.stderr)
++                    self.assertIn('derived claim_scope exceeds limits', result.stderr)
++                    self.assertIn('narrow surface roots', result.stderr)
++                    self.assertEqual(result.stdout, '')
++                    self.assertFalse(out.exists())
++                    for path in source.iterdir():
++                        path.unlink()
++
+     def test_generation_refuses_a_surface_root_that_matches_nothing(self):
+         orig = b.repo_path
+         b.repo_path = lambda slug: str(ROOT)

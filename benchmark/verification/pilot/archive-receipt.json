@@ -1,0 +1,216 @@
+{
+  "observed_at": "2026-12-15T05:08:07.596648+00:00",
+  "run_id": "R203",
+  "archive_root": "/Users/slowember/Library/Application Support/fleet-mcp-archive",
+  "artifacts": [
+    {
+      "kind": "raw-transcript",
+      "sha256": "539fa562b2fc0546370d49bc5968c352f7a6f4cd6964be2651818d3e72872613",
+      "object": "objects/539fa562b2fc0546370d49bc5968c352f7a6f4cd6964be2651818d3e72872613",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redacted-transcript",
+      "sha256": "689eb742827c9921c8568735df96ff68aaa022104a15cea379e282fe12ddeec0",
+      "object": "objects/689eb742827c9921c8568735df96ff68aaa022104a15cea379e282fe12ddeec0",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redaction-manifest",
+      "sha256": "c3c8736371f21b17c62a485ccdf89620dcb3d80319d11fd0d18372d3786dae36",
+      "object": "objects/c3c8736371f21b17c62a485ccdf89620dcb3d80319d11fd0d18372d3786dae36",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redacted-transcript",
+      "sha256": "689eb742827c9921c8568735df96ff68aaa022104a15cea379e282fe12ddeec0",
+      "object": "objects/689eb742827c9921c8568735df96ff68aaa022104a15cea379e282fe12ddeec0",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "pilot-run",
+      "sha256": "eff02199448d307e48c100168fccbbdff971f80c09a3289bb7abda0a5c5d2970",
+      "object": "objects/eff02199448d307e48c100168fccbbdff971f80c09a3289bb7abda0a5c5d2970",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "measurement",
+      "sha256": "eff02199448d307e48c100168fccbbdff971f80c09a3289bb7abda0a5c5d2970",
+      "object": "objects/eff02199448d307e48c100168fccbbdff971f80c09a3289bb7abda0a5c5d2970",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "outcome-artifact",
+      "sha256": "fd1410a5bbe1dc8db524c90c5cfe41bef48780a984896bb7a9048063dcc89342",
+      "object": "objects/fd1410a5bbe1dc8db524c90c5cfe41bef48780a984896bb7a9048063dcc89342",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "measurement",
+      "sha256": "a31357292c7e7b964f83318d116642e305fa365a50ebbb2228bd4551e9f21661",
+      "object": "objects/a31357292c7e7b964f83318d116642e305fa365a50ebbb2228bd4551e9f21661",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "measurement",
+      "sha256": "18f219c2220b78c715b6c28d5feb165e10055c568cc8c1ddb0a19e1c0ab77a05",
+      "object": "objects/18f219c2220b78c715b6c28d5feb165e10055c568cc8c1ddb0a19e1c0ab77a05",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "raw-transcript",
+      "sha256": "65f68e59409b757bf462d629756825e91743387029ad4377811299cca6cc9dd7",
+      "object": "objects/65f68e59409b757bf462d629756825e91743387029ad4377811299cca6cc9dd7",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redacted-transcript",
+      "sha256": "cd9f62632216ead899f4aa6184f7847019b4dcef03b13652468e20b69f253521",
+      "object": "objects/cd9f62632216ead899f4aa6184f7847019b4dcef03b13652468e20b69f253521",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redaction-manifest",
+      "sha256": "fbb6fd9bcce587dd2b18ae004947c4cf36e0b20f77ab442443c17a69e1e2842a",
+      "object": "objects/fbb6fd9bcce587dd2b18ae004947c4cf36e0b20f77ab442443c17a69e1e2842a",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redacted-transcript",
+      "sha256": "cd9f62632216ead899f4aa6184f7847019b4dcef03b13652468e20b69f253521",
+      "object": "objects/cd9f62632216ead899f4aa6184f7847019b4dcef03b13652468e20b69f253521",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "failure",
+      "sha256": "b1a77e544f1378742c687551a6bb67c111932b2458c129623484148ebd2f0a67",
+      "object": "objects/b1a77e544f1378742c687551a6bb67c111932b2458c129623484148ebd2f0a67",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "failure",
+      "sha256": "3096961fb84868f1c135608667051b70db93430c5d4a6016c1cd1ef595d1a765",
+      "object": "objects/3096961fb84868f1c135608667051b70db93430c5d4a6016c1cd1ef595d1a765",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "raw-transcript",
+      "sha256": "cc69f51f016e9fd7a6828a8f945c5e3a7fb5169519dcb9c09acf89c259d47a1c",
+      "object": "objects/cc69f51f016e9fd7a6828a8f945c5e3a7fb5169519dcb9c09acf89c259d47a1c",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redacted-transcript",
+      "sha256": "b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+      "object": "objects/b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redaction-manifest",
+      "sha256": "49700bb231e02386c9b7a81bde4a561f082b57b54d71be7328a00011237bcaa3",
+      "object": "objects/49700bb231e02386c9b7a81bde4a561f082b57b54d71be7328a00011237bcaa3",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "redacted-transcript",
+      "sha256": "b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+      "object": "objects/b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    },
+    {
+      "kind": "tool-log",
+      "sha256": "b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+      "object": "objects/b41ae6d4a65698d13bbaf52ddddf008b15c6e20b4466191853015b5a4e35cce6",
+      "checksum_verified_acknowledged_destinations": [
+        "local-mirror",
+        "muse",
+        "r2"
+      ]
+    }
+  ],
+  "capture_status": "incomplete: discarded server log is recorded data loss",
+  "reconcile_R203": [
+    {
+      "run": "R203",
+      "missing_kinds": [
+        "server-log"
+      ]
+    }
+  ]
+}

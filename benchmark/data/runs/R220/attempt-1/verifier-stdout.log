@@ -1,0 +1,1 @@
+FAIL: upgrading the v1 fixture through Ledger() raised IntegrityError('FOREIGN KEY constraint failed')

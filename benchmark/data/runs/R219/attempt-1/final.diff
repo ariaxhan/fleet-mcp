@@ -1,0 +1,78 @@
+diff --git a/tests/test_ledger.py b/tests/test_ledger.py
+index deef8680..18e76af9 100644
+--- a/tests/test_ledger.py
++++ b/tests/test_ledger.py
+@@ -4,6 +4,8 @@ Each test names the rule from docs/foundation.md it proves. A rule with no test
+ here is a rule nothing enforces.
+ """
+ 
++import contextlib
++import json
+ import os
+ import shutil
+ import sqlite3
+@@ -14,6 +16,64 @@ import unittest
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ 
+ from nexus.ledger import Ledger, LedgerError, TRANSITIONS  # noqa: E402
++from tests.ledger_fixture import build as build_v1  # noqa: E402
++
++
++class MigrationParity(unittest.TestCase):
++    def test_live_v1_upgrade_matches_a_fresh_v2_ledger(self):
++        def schema(conn):
++            # Ignore physical page placement, but compare every schema object,
++            # including SQLite's implicit indexes and the full column layout.
++            return [
++                (kind, name, table, " ".join(sql.split()) if sql else None)
++                for kind, name, table, sql in conn.execute(
++                    "SELECT type, name, tbl_name, sql FROM sqlite_master "
++                    "ORDER BY type, name"
++                )
++            ]
++
++        with tempfile.TemporaryDirectory(prefix="nexus-ledger-parity-") as directory:
++            path = os.path.join(directory, "ledger.sqlite")
++            build_v1(path)
++            kinds = {
++                "objectives": "objective",
++                "observations": "observation",
++                "messages": "radio.message",
++                "gates": "gate",
++            }
++            with contextlib.closing(sqlite3.connect(path)) as legacy:
++                counts = {
++                    kind: legacy.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
++                    for table, kind in kinds.items()
++                }
++                delivered = legacy.execute(
++                    "SELECT id FROM messages WHERE delivered_at IS NOT NULL"
++                ).fetchall()
++
++            upgraded = Ledger(path)
++            fresh = Ledger(os.path.join(directory, "fresh.sqlite"))
++            try:
++                with self.subTest("schema parity"):
++                    self.assertEqual(2, upgraded.user_version())
++                    self.assertEqual(schema(fresh.conn), schema(upgraded.conn))
++                for kind, expected in counts.items():
++                    with self.subTest(kind=kind):
++                        self.assertEqual(expected, len(upgraded.events(kind=kind)))
++                with self.subTest("delivered message"):
++                    events = upgraded.events(kind="radio.delivered")
++                    self.assertEqual(1, len(delivered))
++                    self.assertEqual(1, len(events))
++                    self.assertEqual(delivered[0][0], json.loads(events[0]["payload"])["message"])
++                with self.subTest("v1 backup"):
++                    backup = path + ".bak-1"
++                    self.assertTrue(os.path.isfile(backup))
++                    with contextlib.closing(sqlite3.connect(backup)) as original:
++                        self.assertEqual(1, original.execute("PRAGMA user_version").fetchone()[0])
++                with self.subTest("integrity"):
++                    self.assertEqual([], upgraded.integrity_check())
++            finally:
++                fresh.close()
++                upgraded.close()
+ 
+ 
+ class LedgerCase(unittest.TestCase):

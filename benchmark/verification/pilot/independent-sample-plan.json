@@ -1,0 +1,17 @@
+{
+  "schema": "fleet-mcp.pilot-independent-sample/v1",
+  "recorded_at": "2026-12-15T06:09:14.713595+00:00",
+  "reviewer": "/root/pilot_review",
+  "seed": 202612150034,
+  "population": "R201 through R220, ascending",
+  "method": "random.Random(seed).sample(population,5)",
+  "sample": [
+    "R202",
+    "R214",
+    "R220",
+    "R209",
+    "R201"
+  ],
+  "selected_before_complete_pilot": true,
+  "partial_metrics_inspected": false
+}

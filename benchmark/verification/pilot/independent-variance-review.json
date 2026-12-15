@@ -1,0 +1,45 @@
+{
+  "schema": "fleet-mcp.pilot-independent-verification/v1",
+  "observed_at": "2026-12-15T06:29:59.938265+00:00",
+  "reviewer": "/root/pilot_review",
+  "verdict": "APPROVE variance and planning inputs; N and final archive pending",
+  "sample_plan": "benchmark/verification/pilot/independent-sample-plan.json",
+  "method": "Independent standard-library rederivation, no score, capture or power imports",
+  "checks": {
+    "raw_token_totals_matching": 20,
+    "unique_thread_ids": 20,
+    "paired_start_states_matching": 10,
+    "amended_surfaces_valid": 19,
+    "declared_input_hashes_matching": 273,
+    "sampled_archive_entries_matching": 93,
+    "sampled_unique_archive_objects_matching": 70
+  },
+  "sd": {
+    "tokens": {
+      "all10": 0.4036146458592128,
+      "excluding_R203": 0.41411422121445185
+    },
+    "wall": {
+      "all10": 0.23951966117002865,
+      "excluding_R203": 0.25329481738406073
+    },
+    "correctness": {
+      "all10": 0.4216370213557839,
+      "excluding_R203": 0.44095855184409843
+    }
+  },
+  "planning_sd": 0.41411422121445185,
+  "planning_df": 9,
+  "independent_chi_square_quantile": 3.3251128430668158,
+  "sd_upper95": 0.6812997122641682,
+  "pending_archive_objects": 14,
+  "archive_note": "At this check, fourteen sampled objects lacked destination acknowledgements. Uploads active. Final audit must supersede this pending state.",
+  "production_n_verified": false,
+  "confirmatory_outcomes_observed": false,
+  "sources": [
+    "benchmark/data/runs/",
+    "benchmark/data/verdicts/",
+    "benchmark/analysis/pilot/variance.json",
+    "benchmark/analysis/pilot/planning-input.json"
+  ]
+}

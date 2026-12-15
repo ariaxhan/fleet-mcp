@@ -1,0 +1,69 @@
+---
+interface Props {
+  id: string;
+  accept: string;
+  cta: string;
+  clear: string;
+}
+const { id, accept, cta, clear } = Astro.props;
+---
+<div class="file-upload">
+  <div class="file-upload__zone">
+    <input id={id} type="file" accept={accept} aria-describedby={`${id}-selection`} />
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" /></svg>
+    <span class="file-upload__cta">{cta}</span>
+    <span class="file-upload__name" id={`${id}-selection`} aria-live="polite"></span>
+  </div>
+  <button class="file-upload__clear" type="button" hidden>{clear}</button>
+</div>
+
+<style>
+  .file-upload { position: relative; }
+  .file-upload__zone { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 16px; border: 2px dashed var(--color-input-border); border-radius: 12px; background: var(--color-cream-warm); color: var(--color-ink-3); text-align: center; transition: border-color .15s, background .15s; }
+  .file-upload__zone:hover, .file-upload__zone:focus-within, .file-upload__zone.dragging { border-color: var(--color-coral); background: var(--color-coral-tintbg); }
+  .file-upload__zone:focus-within { outline: 2px solid var(--color-coral); outline-offset: 3px; }
+  .file-upload__zone input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .file-upload__zone .icn { width: 26px; height: 26px; color: var(--color-coral); }
+  .file-upload__cta { font-size: 14px; font-weight: 600; }
+  .file-upload__name { max-width: 100%; overflow-wrap: anywhere; font-size: 13px; font-weight: 700; color: var(--color-slate); }
+  .file-upload__name:empty { display: none; }
+  .file-upload__clear { display: block; margin: 8px 0 0 auto; padding: 6px 12px; border: 1px solid var(--color-input-border); border-radius: 8px; background: var(--color-cream-warm); color: var(--color-ink-2); font: inherit; font-size: 13px; cursor: pointer; }
+  .file-upload__clear[hidden] { display: none; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".file-upload").forEach((upload) => {
+    const input = upload.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const zone = upload.querySelector<HTMLElement>(".file-upload__zone")!;
+    const name = upload.querySelector<HTMLElement>(".file-upload__name")!;
+    const clear = upload.querySelector<HTMLButtonElement>(".file-upload__clear")!;
+    const render = () => {
+      name.textContent = input.files?.[0]?.name || "";
+      clear.hidden = !input.files?.length;
+    };
+    input.addEventListener("change", render);
+    clear.addEventListener("click", () => {
+      input.value = "";
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      input.focus();
+    });
+    zone.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      zone.classList.add("dragging");
+    });
+    zone.addEventListener("dragleave", (event) => {
+      if (!zone.contains(event.relatedTarget as Node)) zone.classList.remove("dragging");
+    });
+    zone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      zone.classList.remove("dragging");
+      const file = event.dataTransfer?.files[0];
+      if (!file || !input.accept.split(",").some((ext) => file.name.toLowerCase().endsWith(ext.trim()))) return;
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    input.form?.addEventListener("reset", () => setTimeout(render, 0));
+  });
+</script>

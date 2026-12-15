@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T06:11:46.582077+00:00",
+ "correct": false,
+ "duration_s": 0.18316937499912456,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R214",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 147,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "d9eaeca0592ec27bff51abaa2d4ae79a02edb807ff3b7bcc78b5e978b31e27f7",
+ "stdout_tail": "FAIL: no skill/command file documents a complete research cache protocol\nclosest: commands/ingest.md\n - no cache frontmatter with query, date, ttl\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_14.py"
+ ]
+}

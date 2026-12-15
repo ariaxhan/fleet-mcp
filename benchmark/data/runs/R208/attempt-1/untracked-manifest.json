@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/frame-transparency.test.js",
+   "sha256": "8e02f9721d6afe7e3beee2d5fb3f7d4b037d210356f2e9f63f915ea3837c0a1b",
+   "size": 4398
+  }
+ ]
+}

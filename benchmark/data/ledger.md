@@ -380,3 +380,35 @@ R001-R200 above are retired, never run, and never recycled. These rows are the a
 | R360 | confirmatory | 50 | ariaxhan/kernel-claude#168 | without | 0 | NOT RUN |
 
 Total expected runs after amendment: 360 rows (R001-R200 retired; R201-R360 active: pilot 20, confirmatory 100, repeatability 40).
+
+## Pilot execution dispositions, 2026-12-15 UTC
+
+The original scheduling rows above are retained unchanged. These terminal
+dispositions supersede their historical NOT RUN status for the pilot only.
+No confirmatory or repeatability outcome was launched. The execution journal
+is `benchmark/verification/pilot/completed-runs.jsonl`. R203 is retained under
+amendment v2, with server-log data loss recorded. Pilot data is never pooled
+with confirmatory data.
+
+| Run | Attempt | Terminal record | Capture disposition |
+|---|---|---|---|
+| R201 | 1 | [R201](runs/R201/attempt-1/record.json) | Captured under amendment v2 |
+| R202 | 1 | [R202](runs/R202/attempt-1/record.json) | Captured under amendment v2 |
+| R203 | 2 | [R203](runs/R203/attempt-2/record.json) | Server-log data loss recorded; original outcome retained |
+| R204 | 1 | [R204](runs/R204/attempt-1/record.json) | Captured under amendment v2 |
+| R205 | 1 | [R205](runs/R205/attempt-1/record.json) | Captured under amendment v2 |
+| R206 | 1 | [R206](runs/R206/attempt-1/record.json) | Captured under amendment v2 |
+| R207 | 1 | [R207](runs/R207/attempt-1/record.json) | Captured under amendment v2 |
+| R208 | 1 | [R208](runs/R208/attempt-1/record.json) | Captured under amendment v2 |
+| R209 | 1 | [R209](runs/R209/attempt-1/record.json) | Captured under amendment v2 |
+| R210 | 1 | [R210](runs/R210/attempt-1/record.json) | Captured under amendment v2 |
+| R211 | 1 | [R211](runs/R211/attempt-1/record.json) | Captured under amendment v2 |
+| R212 | 1 | [R212](runs/R212/attempt-1/record.json) | Captured under amendment v2 |
+| R213 | 1 | [R213](runs/R213/attempt-1/record.json) | Captured under amendment v2 |
+| R214 | 1 | [R214](runs/R214/attempt-1/record.json) | Captured under amendment v2 |
+| R215 | 1 | [R215](runs/R215/attempt-1/record.json) | Captured under amendment v2 |
+| R216 | 1 | [R216](runs/R216/attempt-1/record.json) | Captured under amendment v2 |
+| R217 | 1 | [R217](runs/R217/attempt-1/record.json) | Captured under amendment v2 |
+| R218 | 1 | [R218](runs/R218/attempt-1/record.json) | Captured under amendment v2 |
+| R219 | 1 | [R219](runs/R219/attempt-1/record.json) | Captured under amendment v2 |
+| R220 | 1 | [R220](runs/R220/attempt-1/record.json) | Captured under amendment v2 |

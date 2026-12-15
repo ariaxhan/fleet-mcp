@@ -1,0 +1,229 @@
+diff --git a/functions/api/admin/clients.js b/functions/api/admin/clients.js
+index e816498..3fff710 100644
+--- a/functions/api/admin/clients.js
++++ b/functions/api/admin/clients.js
+@@ -25,7 +25,7 @@ export const onRequestGet = async (context) => {
+       ORDER BY created_at DESC`
+   );
+   const eventsQ = env.DB.prepare(
+-    `SELECT event_id AS id, slug, name, title, primary_color, status, expires_at, created_at, text_overlays, coupon_enabled
++    `SELECT event_id AS id, slug, name, title, primary_color, status, expires_at, is_permanent, created_at, text_overlays, coupon_enabled
+        FROM events
+       WHERE soft_deleted_at IS NULL
+       ORDER BY created_at DESC`
+@@ -64,6 +64,7 @@ export const onRequestGet = async (context) => {
+       primary_color: e.primary_color,
+       created_at: e.created_at,
+       expires_at: e.expires_at,
++      is_permanent: e.is_permanent === 1,
+       soft_deleted_at: null,
+       public_board: true, // events always have a board
+       text_overlays: e.text_overlays === 0 ? 0 : 1,
+diff --git a/functions/api/cron/sweep.js b/functions/api/cron/sweep.js
+index 1eb6f2d..49f9b59 100644
+--- a/functions/api/cron/sweep.js
++++ b/functions/api/cron/sweep.js
+@@ -30,6 +30,8 @@ import { expiryWarning, expiryNotice } from "../../lib/email-templates.js";
+ import { createLogger, requestId, redactPII } from "../../lib/log.js";
+ import { archiveAndDeleteKeys } from "../../lib/archive.js";
+ 
++// Permanent events are excluded from all event/session sweep candidates.
++// Keep this guard when adding lifecycle stages or repairing legacy rows.
+ const PURGE_GRACE_HOURS = 48; // grace window before an event is marked complete
+ const RECONCILE_LIMIT = 50;   // sessions checked per run (stay well under the subrequest cap)
+ const LINK_ALERT_LIMIT = 25;  // undelivered booth links alerted per run
+@@ -106,7 +108,7 @@ export const onRequestPost = async (context) => {
+     const toWarn = await env.DB.prepare(
+       `SELECT event_id, slug, name, customer_email, default_lang, expires_at
+          FROM events
+-        WHERE status = 'active'
++        WHERE is_permanent = 0 AND status = 'active'
+           AND warning_sent_at IS NULL
+           AND expires_at IS NOT NULL
+           AND expires_at BETWEEN datetime('now', '+5 hours') AND datetime('now', '+6 hours')
+@@ -142,7 +144,7 @@ export const onRequestPost = async (context) => {
+     const toExpire = await env.DB.prepare(
+       `SELECT event_id, slug, name, customer_email, default_lang
+          FROM events
+-        WHERE status = 'active'
++        WHERE is_permanent = 0 AND status = 'active'
+           AND expires_at IS NOT NULL
+           AND datetime('now') > expires_at
+           AND soft_deleted_at IS NULL`
+@@ -155,7 +157,7 @@ export const onRequestPost = async (context) => {
+               SET status = 'expired',
+                   expiry_email_sent_at = datetime('now'),
+                   purge_at = datetime('now', ?)
+-            WHERE event_id = ? AND status = 'active'`
++            WHERE event_id = ? AND is_permanent = 0 AND status = 'active'`
+         ).bind(`+${PURGE_GRACE_HOURS} hours`, ev.event_id).run();
+         result.expired++;
+         if (ev.customer_email) {
+@@ -178,7 +180,7 @@ export const onRequestPost = async (context) => {
+   await stage("repair-expired-deadlines", async () => {
+     await env.DB.prepare(
+       `UPDATE events SET purge_at = datetime(expires_at, ?)
+-        WHERE status = 'expired' AND purge_at IS NULL
++        WHERE is_permanent = 0 AND status = 'expired' AND purge_at IS NULL
+           AND expires_at IS NOT NULL AND soft_deleted_at IS NULL`
+     ).bind(`+${PURGE_GRACE_HOURS} hours`).run();
+   });
+@@ -189,7 +191,7 @@ export const onRequestPost = async (context) => {
+   await stage("finalize", async () => {
+     const toFinalize = await env.DB.prepare(
+       `SELECT event_id, slug, media_scan_cursor, media_scan_completed_at FROM events
+-        WHERE purge_at IS NOT NULL
++        WHERE is_permanent = 0 AND purge_at IS NOT NULL
+           AND datetime('now') > datetime(purge_at)
+           AND media_archive_completed_at IS NULL
+         ORDER BY purge_at ASC LIMIT 1`
+@@ -310,7 +312,7 @@ export const onRequestPost = async (context) => {
+           OR (d.event_id IS NULL AND d.session_id IS NULL AND e.slug = d.venue
+               AND NOT EXISTS (SELECT 1 FROM venues v
+                 WHERE v.slug = d.venue AND v.soft_deleted_at IS NULL))
+-        WHERE e.purge_at IS NOT NULL
++        WHERE e.is_permanent = 0 AND e.purge_at IS NOT NULL
+           AND e.media_archive_completed_at IS NOT NULL
+           AND datetime(d.deleted_at, '+90 days') <= datetime('now')
+           AND d.purged_at IS NULL
+@@ -344,7 +346,8 @@ export const onRequestPost = async (context) => {
+       const toCheck = await env.DB.prepare(
+         `SELECT s.session_id, s.photo_r2_key FROM sessions s
+           LEFT JOIN events e ON e.event_id = s.event_id
+-          WHERE s.completed_at IS NOT NULL
++          WHERE (e.event_id IS NULL OR e.is_permanent = 0)
++            AND s.completed_at IS NOT NULL
+             AND s.completed_at < datetime('now', '-10 minutes')
+             AND s.photo_r2_key IS NOT NULL AND s.photo_r2_key != ''
+             AND s.minor_purged_at IS NULL
+@@ -412,7 +415,7 @@ export const onRequestPost = async (context) => {
+     const stuck = await env.DB.prepare(
+       `SELECT event_id, slug, name, customer_email, created_at
+          FROM events
+-        WHERE link_emailed_at IS NULL
++        WHERE is_permanent = 0 AND link_emailed_at IS NULL
+           AND link_alert_sent_at IS NULL
+           AND soft_deleted_at IS NULL
+           -- Self-serve purchases only. A booth provisioned by hand
+@@ -510,7 +513,9 @@ export const onRequestPost = async (context) => {
+     await stage("minor-purge", async () => {
+       const toPurge = await env.DB.prepare(
+         `SELECT session_id, photo_r2_key FROM sessions
+-          WHERE is_minor_session = 1
++          WHERE NOT EXISTS (SELECT 1 FROM events e
++            WHERE e.event_id = sessions.event_id AND e.is_permanent = 1)
++            AND is_minor_session = 1
+             AND minor_purge_at IS NOT NULL
+             AND datetime(minor_purge_at) <= datetime('now')
+             AND minor_purged_at IS NULL
+diff --git a/migrations/0038_permanent_events.sql b/migrations/0038_permanent_events.sql
+new file mode 100644
+index 0000000..3baa016
+--- /dev/null
++++ b/migrations/0038_permanent_events.sql
+@@ -0,0 +1,6 @@
++-- Permanent events are exempt from automated event lifecycle transitions.
++-- Independent of expires_at: legacy/repair deadlines must never retire them.
++ALTER TABLE events ADD COLUMN is_permanent INTEGER NOT NULL DEFAULT 0
++  CHECK (is_permanent IN (0, 1));
++
++UPDATE events SET is_permanent = 1 WHERE slug = 'bridgeone';
+diff --git a/public/admin-page/admin.js b/public/admin-page/admin.js
+index 38c6180..b8ad7e7 100644
+--- a/public/admin-page/admin.js
++++ b/public/admin-page/admin.js
+@@ -437,7 +437,7 @@
+ 
+     if (statusBadge) {
+       const label = t("card.statusBadge." + (client.status ?? "none"), client.status ?? "—");
+-      statusBadge.textContent = label;
++      statusBadge.textContent = client.is_permanent ? label + " · Permanent (sweep exempt)" : label;
+       statusBadge.className   = statusBadgeClass(client.status);
+     }
+     if (expiryEl)    expiryEl.textContent    = client.expires_at ? formatDateTime(client.expires_at) : "—";
+@@ -1580,7 +1580,7 @@
+ 
+       const statusKey   = client.status ?? "none";
+       const statusLabel = t("card.statusBadge." + statusKey, statusKey);
+-      fill("status-badge", statusLabel);
++      fill("status-badge", client.is_permanent ? statusLabel + " · Permanent (sweep exempt)" : statusLabel);
+       fillClass("status-badge", statusBadgeClass(client.status));
+ 
+       const createdStr = client.created_at
+diff --git a/tests/event-retention.test.mjs b/tests/event-retention.test.mjs
+index 165e5e0..a0c4c06 100644
+--- a/tests/event-retention.test.mjs
++++ b/tests/event-retention.test.mjs
+@@ -54,8 +54,9 @@ test('event finalization archives strip and video before closing the event', asy
+ test('expired legacy rows recover their deadline without resetting grace', async () => {
+   const db = new DatabaseSync(':memory:');
+   db.exec(`CREATE TABLE events (event_id TEXT, slug TEXT, status TEXT, expires_at TEXT,
+-    purge_at TEXT, soft_deleted_at TEXT, media_archive_completed_at TEXT);
+-    INSERT INTO events VALUES
++    purge_at TEXT, soft_deleted_at TEXT, media_archive_completed_at TEXT,
++    is_permanent INTEGER NOT NULL DEFAULT 0);
++    INSERT INTO events (event_id, slug, status, expires_at, purge_at, soft_deleted_at, media_archive_completed_at) VALUES
+       ('old', 'old', 'expired', datetime('now', '-10 days'), NULL, NULL, NULL),
+       ('recent', 'recent', 'expired', datetime('now', '-1 hour'), NULL, NULL, NULL),
+       ('explicit', 'explicit', 'expired', datetime('now', '-10 days'), '2099-01-01', NULL, NULL),
+@@ -78,3 +79,60 @@ test('expired legacy rows recover their deadline without resetting grace', async
+   assert.deepEqual(eligible.map(r => r.event_id), ['old']);
+   db.close();
+ });
++
++test('permanent events survive a full sweep unchanged regardless of lifecycle deadlines', async () => {
++  const sqlite = new DatabaseSync(':memory:');
++  sqlite.exec('CREATE TABLE frames (frame_id TEXT PRIMARY KEY)');
++  sqlite.exec(readFileSync(new URL('../migrations/0003_events_and_billing.sql', import.meta.url), 'utf8').split('-- Venue billing fields')[0]);
++  sqlite.exec(`ALTER TABLE events ADD COLUMN media_scan_cursor TEXT;
++    ALTER TABLE events ADD COLUMN media_scan_completed_at TEXT;
++    ALTER TABLE events ADD COLUMN media_archive_started_at TEXT;
++    ALTER TABLE events ADD COLUMN media_archive_completed_at TEXT;
++    ALTER TABLE events ADD COLUMN link_emailed_at TEXT;
++    ALTER TABLE events ADD COLUMN link_alert_sent_at TEXT;
++    INSERT INTO events (event_id, slug, name, status, started_at, expires_at)
++      VALUES ('bridge', 'bridgeone', 'Bridgeone', 'active', '2020-01-01', '2020-01-02');`);
++  sqlite.exec(readFileSync(new URL('../migrations/0038_permanent_events.sql', import.meta.url), 'utf8'));
++  assert.equal(sqlite.prepare("SELECT is_permanent FROM events WHERE slug = 'bridgeone'").get().is_permanent, 1);
++  for (const [id, status, expiry, purge] of [
++    ['repair', 'expired', '2020-01-02', null],
++    ['finalize', 'expired', '2020-01-02', '2020-01-04'],
++    ['warn', 'active', sqlite.prepare("SELECT datetime('now', '+330 minutes') AS t").get().t, null],
++  ]) sqlite.prepare(`INSERT INTO events (event_id, slug, name, status, started_at, expires_at, purge_at, is_permanent)
++    VALUES (?, ?, ?, ?, '2020-01-01', ?, ?, 1)`).run(id, id, id, status, expiry, purge);
++  sqlite.exec(`CREATE TABLE sessions (session_id TEXT, event_id TEXT, completed_at TEXT,
++    photo_r2_key TEXT, minor_purged_at TEXT, media_checked_at TEXT, media_missing_at TEXT,
++    is_minor_session INTEGER, minor_purge_at TEXT);
++    CREATE TABLE venues (slug TEXT, soft_deleted_at TEXT);
++    CREATE TABLE deleted_media (id TEXT, archive_key TEXT, session_id TEXT, event_id TEXT,
++      venue TEXT, deleted_at TEXT, purged_at TEXT);
++    CREATE TABLE payment_recovery (stripe_session_id TEXT, issue TEXT, slug TEXT,
++      alerted_at TEXT, resolved_at TEXT, created_at TEXT);`);
++  const before = sqlite.prepare('SELECT * FROM events ORDER BY event_id').all();
++  const DB = { prepare(sql) {
++    const stmt = sqlite.prepare(sql);
++    return {
++      args: [], bind(...args) { this.args = args; return this; },
++      async all() { return { results: stmt.all(...this.args) }; },
++      async first() { return stmt.get(...this.args) ?? null; },
++      async run() { return { meta: stmt.run(...this.args) }; },
++    };
++  } };
++  const unexpected = async () => { assert.fail('permanent event must not touch media'); };
++  try {
++    const response = await onRequestPost({
++      request: new Request('https://our4cuts.com/api/cron/sweep', {
++        method: 'POST', headers: { 'x-cron-secret': 'test' },
++      }),
++      env: { DB, CRON_SECRET: 'test', MEDIA: { list: unexpected, get: unexpected, delete: unexpected },
++        ARCHIVE: { put: unexpected, delete: unexpected } },
++    });
++    const result = await response.json();
++    assert.equal(result.stageErrors, 0);
++    assert.equal(result.itemErrors, 0);
++    for (const key of ['warned', 'expired', 'finalized', 'eventMediaArchived', 'eventArchivesPurged']) {
++      assert.equal(result[key], 0, key);
++    }
++    assert.deepEqual(sqlite.prepare('SELECT * FROM events ORDER BY event_id').all(), before);
++  } finally { sqlite.close(); }
++});
