@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "_meta/research/agent-teams-coordination-2026-12.md",
+   "sha256": "0370e4b4b33d403a28e914f1917f95991586b16f5f505e48aa8e08a1e46c0004",
+   "size": 20801
+  }
+ ]
+}
