@@ -1,0 +1,1149 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 68037ee..b1b428a 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,5 +1,5 @@
+ <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
+-     source-sha256: 614420884ccc34513de1a0602c4f0231adae68d261ee13ab68f961bd5ba56b29; adapter: codex -->
++     source-sha256: 6f951a8d65ac52067df351f2a4a22f20ce2e5171730c585ac1d8da880f78405b; adapter: codex -->
+ <kernel version="9.11.0">
+ 
+ 
+@@ -363,7 +363,8 @@ them only after verifying the landed diff against acceptance criteria and citing
+     human flagging incoherence. When anchor-drift triggers: STOP. Do not "one more try."
+     Invoke $kernel:handoff, write state + next action, then /clear before continuing.
+     Self-detection is unreliable, accept external triggers (user signal, supervising agent
+-    intervention, gate failure) as canonical.
++    intervention, gate failure) as canonical. Interrupt capture writes user/session signals to
++    `_meta/interrupts.jsonl`; session-start.sh replays the latest five for resume/handoff.
+   </invariant>
+ 
+   <invariant id="I0.14" name="worktrees-opt-in-not-default">
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 7713bca..c26c1cd 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,5 +1,5 @@
+ <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
+-     source-sha256: 614420884ccc34513de1a0602c4f0231adae68d261ee13ab68f961bd5ba56b29; adapter: claude -->
++     source-sha256: 6f951a8d65ac52067df351f2a4a22f20ce2e5171730c585ac1d8da880f78405b; adapter: claude -->
+ <kernel version="9.11.0">
+ 
+ 
+@@ -363,7 +363,8 @@ them only after verifying the landed diff against acceptance criteria and citing
+     human flagging incoherence. When anchor-drift triggers: STOP. Do not "one more try."
+     Invoke /kernel:handoff, write state + next action, then /clear before continuing.
+     Self-detection is unreliable, accept external triggers (user signal, supervising agent
+-    intervention, gate failure) as canonical.
++    intervention, gate failure) as canonical. Interrupt capture writes user/session signals to
++    `_meta/interrupts.jsonl`; session-start.sh replays the latest five for resume/handoff.
+   </invariant>
+ 
+   <invariant id="I0.14" name="worktrees-opt-in-not-default">
+diff --git a/_meta/agentdb/agent.db.json b/_meta/agentdb/agent.db.json
+index 0e580ba..37a8835 100644
+--- a/_meta/agentdb/agent.db.json
++++ b/_meta/agentdb/agent.db.json
+@@ -1863,6 +1863,22 @@
+         "id": "CP-20261205135115-79424-26864",
+         "ts": "2026-12-05T21:51:15.045Z",
+         "type": "checkpoint"
++      },
++      {
++        "agent": "orchestrator",
++        "content": "{\"goal\":\"Capture Interrupt user/session locally and surface at session start\",\"constraints\":\"hooks, governance, generated adapters, tests/test_interrupt.py, interrupt research and review notes\",\"tier\":2}",
++        "contract_id": "CR-20261215033014-56794-24641",
++        "id": "CR-20261215033014-56794-24641",
++        "ts": "2026-12-15T11:30:14.961Z",
++        "type": "contract"
++      },
++      {
++        "agent": "orchestrator",
++        "content": "{\"did\":\"Registered Interrupt capture and session-start replay; governance generated; 2 interrupt tests and 42 governance tests pass\",\"next\":\"Live host interrupt verification remains pending\",\"blocked\":\"Git metadata outside worktree prevents branch/commit; corpus has two guard-contract-scope denial failures\"}",
++        "contract_id": null,
++        "id": "CP-20261215033123-65176-30583",
++        "ts": "2026-12-15T11:31:23.618Z",
++        "type": "checkpoint"
+       }
+     ],
+     "context_sessions": [
+@@ -26601,8 +26617,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "email-content",
+         "evidence": "Emails use: \"Tony Hoare died (Quicksort inventor)\", \"84 commits (7 days)\", \"289.6K stars\". Never generic \"recent commits\".",
+         "hit_count": 98,
+@@ -26618,8 +26632,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "architecture",
+         "evidence": "_meta/plans/ai-engineering-team.md + dream analysis",
+         "hit_count": 9,
+@@ -26635,8 +26647,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "dream-retrieval.md — Pragmatist-hardened design survived council. A5 load_count is the non-negotiable add over pure-minimalist (hit_count poisoned by read-start blanket bump otherwise).",
+         "hit_count": 7,
+@@ -26652,8 +26662,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "agentdb",
+         "evidence": "agentdb cmd_recall v7.15; verified on sqlite 3.43.2 scratch DBs",
+         "hit_count": 10,
+@@ -26669,8 +26677,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "agentdb",
+         "evidence": "_meta/reports/retro-agentdbs.md, dream-retrieval.md",
+         "hit_count": 12,
+@@ -26686,8 +26692,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-07-06: .claude/reference/README.md edit blocked; Aria ruled follow the hook, dir moved to _meta/reference",
+         "hit_count": 28,
+@@ -26703,8 +26707,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "PR #143, feat/aggressive-promotion; motivated by I0.15 (hooks not honor-system)",
+         "hit_count": 8,
+@@ -26720,8 +26722,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "urban-atlas feat/living-city-screen had an active c21 session; commit landed clean so accepted, not pushed",
+         "hit_count": 3,
+@@ -26737,8 +26737,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel v8 migration: 30+ test refs, validate-structure.sh, bump-version.sh, plugin.json, CLAUDE/AGENTS/README/QUICKSTART all pointed at commands/",
+         "hit_count": 20,
+@@ -26754,8 +26752,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-manifest validator caught it on its own first fixture (commit: 0000... -> int)",
+         "hit_count": 6,
+@@ -26771,8 +26767,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "verified against live docs fetch + this session's own skill listing; kernel v8 shipped alias-free",
+         "hit_count": 16,
+@@ -26788,8 +26782,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel v8 PR 145: 3 CI-only failures after a fully green local suite; all three were environment/enumeration gaps, zero logic bugs",
+         "hit_count": 19,
+@@ -26805,8 +26797,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "verified 2026-07-10 tearitapart PR145",
+         "hit_count": 4,
+@@ -26822,8 +26812,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "validate=READY review=APPROVE adversary=PASS local=324/324 ci=tests+shellcheck+schema+version all pass",
+         "hit_count": 10,
+@@ -26839,8 +26827,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "KERNEL 7.23 hooks.json carried Claude-accepted top-level version that Codex 0.144.1 rejects before hooks run; JSON parse-only tests missed loader schema.",
+         "hit_count": 21,
+@@ -26856,8 +26842,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "validate=350/350 review=APPROVE ci=4/4 pr=152 release=published marketplace=installed live_codex_stop=pass",
+         "hit_count": 6,
+@@ -26873,8 +26857,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Released 8.5.0 from a clean temp clone; codex marketplace upgrade stayed safely on 8.4.0 after staging mkdir was denied",
+         "hit_count": 8,
+@@ -26890,8 +26872,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Kernel 8.5.0 excluded live AgentDB graph/RRF work and passed GitHub CI before merge",
+         "hit_count": 9,
+@@ -26907,8 +26887,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Before 5d5d10b, rg found no tests/kernel9 integration in tests/run-tests.sh or .github/workflows/test.yml; 80 focused tests could fail while the 440-check gate stayed green. tests/run-tests.sh now runs them as the kernel9 suite, and an isolated renamed pack section made the gate exit 1 before the live 441/441 pass.",
+         "hit_count": 10,
+@@ -26924,8 +26902,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Kernel 9 adapters: --check caught isolated stale output; Codex 0.146.0 rejected authentication:NONE and accepted the repaired marketplace; Claude 2.1.220 validation found a missing marketplace description that static tests missed; both final temporary installs discovered 26 skills and native hook files before verified cleanup.",
+         "hit_count": 8,
+@@ -26941,8 +26917,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Observed 2026-07-29: command returned Contract CR-20260729132239-46623-3133; exact record was then closed. Use source/help footer or agentdb contract list instead.",
+         "hit_count": 2,
+@@ -26958,8 +26932,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "verification failure caught by blind replay: trajectory/status/continue and protected/status/continue need separate armed tests because fresh-session cases miss state interleavings",
+         "hit_count": 4,
+@@ -26975,8 +26947,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "live activation depends on jq and the router entrypoint; missing either must emit a visible gated/protected fallback plus receipt, not silently exit",
+         "hit_count": 3,
+@@ -26992,8 +26962,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Any bash test function whose checks lack '|| return 1' (or a fail=1 accumulator) is a fake instrument: it can only ever report the status of its last line. Grep a suite for assert_* calls at statement position with no gating before trusting any green result. Also: an inventory test that PINS a literal count rots at every release; parse the documented number out of the doc and compare it to the filesystem instead, so it cannot go stale and cannot be satisfied by a self-consistent lie.",
+         "hit_count": 19,
+@@ -27009,8 +26977,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "An inflated baseline does not just misreport, it selects the wrong fix. This one made 'reduce ambient' look like it required deleting the I0 safety invariants from CLAUDE.md, which would have saved plugin users zero tokens while removing safety rules from contributors. Before optimizing a metric, verify WHO PAYS IT. Also: skill frontmatter is ambient (the host must show it for routing), it is the single largest component of plugin cost, and it is flat across 26 skills so there is no easy trim.",
+         "hit_count": 30,
+@@ -27026,8 +26992,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Partial absence is corruption, total absence is history. A migration that cannot tell them apart silently disables the validation it was added around. Also: mark migrated values (migrated_fields) so they are never mistaken for real evidence, and gate any new sentinel enum value on that marker so a compiler cannot emit it.",
+         "hit_count": 7,
+@@ -27043,8 +27007,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "The installed tearitapart/SKILL.md requires skills/quality, skills/testing, skills/security, and quality-research, but those paths do not exist in the installed 9.0.0 package. Do not pretend the dependent review loaded; apply the embedded rubric and fix upstream packaging.",
+         "hit_count": 14,
+@@ -27060,8 +27022,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "KERNEL context meter: 23/23 contract tests passed on Python 3.9 and current Python; content-canary and 49.9/50/59.9/60/69.9/70 boundaries all passed.",
+         "hit_count": 4,
+@@ -27077,8 +27037,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude d0cae43, skills/frontend/motion/, docs/frontend-motion-slate.md",
+         "hit_count": 0,
+@@ -27094,8 +27052,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "verified 2026-08-07, registry at kernel-claude skills/frontend/reference/component-sources.md",
+         "hit_count": 5,
+@@ -27111,8 +27067,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Vaults _meta/commissions/2026-08-07-kernel-92-execution-redesign.md",
+         "hit_count": 1,
+@@ -27128,8 +27082,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "tests/kernel9/test_adapters.py asserted the invented name as expected, staying green for the defect's whole life. A generator test that pins the generator's own output proves only self-consistency: for host-integration values, assert against what the HOST accepts (strings -a on the codex binary showed the four real names). Fixed in PR #191, merged 08cb24b.",
+         "hit_count": 8,
+@@ -27145,8 +27097,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "A hook reporting Completed proves it ran, not that its output arrived. #191 fixed execution (exit 127) and could not fix delivery. Non-perturbing probe that settles it: read ~/.codex/sessions/**/rollout-*.jsonl for the hook's marker string; injected context lands as a role:developer response_item. Do NOT wrap hook scripts to test this: Codex 0.147 has hook trust hashing and editing scripts silently changes behavior. Tracked in #202.",
+         "hit_count": 6,
+@@ -27162,8 +27112,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Vaults had 11 cherry-picked duplicates on main (2 duplicated twice) that forked it from session/20260712 on 2026-08-05, stranding 46 commits; CodingVault had the same pattern one level down (9de3722/081d3c2 duplicating 3321242/8291a0a). git cherry origin/main HEAD splits + (genuinely new) from - (already upstream) and names the pattern instantly. Fix is merge, never pick; verify with merge-base --is-ancestor before resolving a submodule pointer.",
+         "hit_count": 3,
+@@ -27179,8 +27127,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "CodingVault: merge --ff-only aborted on an untracked-directory collision under .review-worktrees/ after printing the Updating line; local main was also 98 commits stale so the preceding pull --ff-only had silently failed too. The message is not a verdict. Verify with git rev-parse HEAD or an empty 'git log origin/main..HEAD'. Long-stale local main branches (Vaults was 587 behind) make branch:main remote pushes safer than local checkout+merge.",
+         "hit_count": 8,
+@@ -27196,8 +27142,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "9.3.0 sweep updated plugin.json, marketplace.json and skills/help/SKILL.md but missed .codex-plugin/plugin.json; caught by test_versions_agree_across_manifests. Same enumeration-surface class as the CI-yml gotcha already recorded: a value in N places and a sweep naming N-1 looks complete.",
+         "hit_count": 6,
+@@ -27213,8 +27157,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Salvaging session/20260616 into Vaults main: three-dot said 101 docs were absent from main, but 68 already existed on disk because main had acquired them by other routes since the fork. Two-dot 'git diff --name-status origin/main $B' gave the true answer, 31. Use two-dot for 'what does main lack'; three-dot only for 'what did this branch add since it forked'. Always collision-check against the working tree before trusting either.",
+         "hit_count": 2,
+@@ -27230,8 +27172,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "CodingVault/.review-worktrees held 5 bare gitlinks (mode 160000, no .gitmodules entries, 125M) each with 2-3 unmerged commits; 'git branch -r --contains <head>' showed all five preserved on origin/review/preserve-* so deletion lost nothing. guard-bash.sh correctly halted the first rm -rf on the mode-160000 signal, and CONFIRM_DELETE=1 was honest only because the check had already been run.",
+         "hit_count": 13,
+@@ -27247,8 +27187,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "48 CodingVault submodules were classified by branch/merge status but never by 'git remote get-url origin'. heycontent-web belongs to persist-os, not ariaxhan. Deletion criterion (git cherry = 0 patch-new) meant zero commits were lost, but 34 branch pointers are unrecoverable: GitHub events API caps at 35 names, PR head refs gave SHAs for 29, and 6 squash-merged branches leave no trace of the name in main's history. Establish ownership before any destructive sweep; a submodule of your vault is not necessarily your repo.",
+         "hit_count": 3,
+@@ -27264,8 +27202,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "After deleting 63 remote branches there was no local record of their names; recovery depended entirely on GitHub's events API, which returned only 35 and never more on repeated polling. Snapshot first: 'git ls-remote --heads origin > snapshot.txt' costs nothing and makes ref deletion reversible.",
+         "hit_count": 2,
+@@ -27281,8 +27217,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Launched merged-branch deletion across all submodules in the background and asked about scope in the same turn, reasoning that merged-only deletion was provably safe. The user answered 'leave heycontext entirely alone'; 63 branches were already gone. Safe-for-commits is not safe-for-a-shared-branch-list. Ask first, act after.",
+         "hit_count": 1,
+@@ -27298,8 +27232,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Claimed 94 archive tags pushed while 8 across 3 repos were still local; a background job produced no output and I read silence as success. Verify with the remote's ref list (git ls-remote --tags origin), never with a job's exit code or quiet output.",
+         "hit_count": 3,
+@@ -27315,8 +27247,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Vaults archive/pre-pnpm-filter carries 57981 .pnpm-store files (the cache 35f79f9 deliberately filtered out); CodingVault archive/pre-riverside-strip carries 23780 riverside-hdrp-spike files. Both pushes hung for 10+ minutes because they re-upload exactly the bulk that was removed on purpose. Keep such snapshots as local-only tags.",
+         "hit_count": 0,
+@@ -27332,8 +27262,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Any pin of mcp>=1.x written before 2026 silently jumps majors; metabrain's MCP server (merged PR #2) uses the shim and its suite runs green against both.",
+         "hit_count": 0,
+@@ -27349,8 +27277,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-08-26, kernel-claude 9.5.2 agent-discovery release. Also: any NEW file carrying a version string must be added to scripts/bump-version.sh AND tests/run-tests.sh test_version_sync_all, or it becomes a silent drift surface - llms.txt was wired into both in the same commit.",
+         "hit_count": 12,
+@@ -27366,8 +27292,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "A fix landed in the root hooks.json (commit 1264554) and the warning kept firing for months. The clamp message names the file the host actually read, which is the cheapest possible parity check and nobody read it",
+         "hit_count": 3,
+@@ -27383,8 +27307,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "A safety gate that fails open leaves no trace. The 744 empty 'file' fields in _meta/logs/actions.jsonl were the only visible symptom and they had been accumulating since 2026-07-14",
+         "hit_count": 5,
+@@ -27400,8 +27322,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "A headless run can never grant the approval it is missing, so the mechanism guaranteed it could not self-heal. The hash is content-addressed, so entries transfer between CODEX_HOME dirs running the identical plugin version",
+         "hit_count": 22,
+@@ -27417,8 +27337,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Verified by capturing a live codex-cli 0.150.1 PostToolUse payload. Treat .command as a patch ONLY when it opens with that header: a shell tool puts a command line in the same key",
+         "hit_count": 2,
+@@ -27434,8 +27352,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Same error its own docstring documents and pins a test against: charging this repo's accumulated state to plugin users. Fix is a fixture repo, not a raised budget",
+         "hit_count": 14,
+@@ -27451,8 +27367,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "restoring skills/quality: edited CLAUDE.md, governance test flagged it stale; fix was template + regen",
+         "hit_count": 8,
+@@ -27468,8 +27382,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "deleting a skill needs a grep for skills/<name>/ across skills agents CLAUDE.md first; quality restored 2026-08-28, api/backend/testing/security/git refs still dead",
+         "hit_count": 12,
+@@ -27485,8 +27397,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-08-28 restoring 6 de-bloated skills hit 4490/4000; folded as reference docs, 3960",
+         "hit_count": 18,
+@@ -27502,8 +27412,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "8.1.2 left 20+ dead loads for 6 months; narrow grep on SKILL.md missed reference/ and self-refs",
+         "hit_count": 12,
+@@ -27519,8 +27427,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-08-28: 67 min hang, 4 tests fixed in release 9.6.6",
+         "hit_count": 9,
+@@ -27536,8 +27442,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-07-10 kernel-claude: suite printed 298/298 then shell exited 137; crash reports showed Playwright SIGABRT and chrome-headless-shell SIGTRAP at 48G, suite itself never invokes a browser",
+         "hit_count": 2,
+@@ -27553,8 +27457,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "OpenAI Codex output_parser::looks_like_json; '[context]' label failed with 'invalid user prompt submit JSON output'; fixed in kernel 9.6.5 with a regression test",
+         "hit_count": 4,
+@@ -27570,8 +27472,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "A read-only search was blocked because its quoted pattern contained both phrases; _heredoc_feeds_executor also matched the .sh suffix in a cat heredoc target. Require executable command boundaries and track only keychain-derived variables outside Authorization headers.",
+         "hit_count": 8,
+@@ -27587,8 +27487,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Supabase password grants legitimately place keychain passwords in request bodies; the text guard cannot distinguish login from exfiltration. Owner explicitly removed keychain policing while retaining literal-secret, credential-file, approval-store, and destructive-operation guards.",
+         "hit_count": 6,
+@@ -27604,8 +27502,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Looked like corruption in git status; it is a dead hook artifact",
+         "hit_count": 0,
+@@ -27621,8 +27517,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-08-29: veru (hcom pty codex, 2 days idle) was live and invisible to the guard; found via hcom list. Extend the pgrep pattern.",
+         "hit_count": 0,
+@@ -27638,8 +27532,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-08-29 PR 233: two adversary rounds found no-space, then backtick and brace. Fixed 45a7aca + 945cf39, released 9.6.7. test_guard_bash_executor_heredoc_prefix_sweep now enumerates 13 delimiter bytes. Still open: heredoc piped or written to a file then executed (_meta/plans/guard-bash-piped-heredoc.md).",
+         "hit_count": 0,
+@@ -27655,8 +27547,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Use an AST-aware ESLint complexity scan for JS/TS, disclose lizard fallback blindness, and enforce only reasoned per-function budgets through the project verify path.",
+         "hit_count": 0,
+@@ -27672,8 +27562,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Caught five keyed-but-unreachable skills (architecture, build, frontend, help, retrospective) in the first draft of kernel-claude's skill_signals table. Coverage tests are cheap to satisfy; probes are not.",
+         "hit_count": 1,
+@@ -27689,8 +27577,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Irritation at a false positive is a bad reason to loosen a safety gate. When narrowing a guard, ask what ELSE in the same command can consume the thing being exempted. Caught by an independent adversary, not by the eleven tests written alongside the change.",
+         "hit_count": 0,
+@@ -27706,8 +27592,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Nexus Office foundation lane removed plan capabilities; TBS CTO lane deferred newsletter, localization, brand, physical rewards, and annual billing despite requests to preserve all outcomes",
+         "hit_count": 0,
+@@ -27723,8 +27607,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "global",
+         "hit_count": 1,
+@@ -27740,8 +27622,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Issue #272 replay on a DB copy found 35 NULL IDs among 183 CodingVault learnings; empty-preamble regression added.",
+         "hit_count": 0,
+@@ -27757,8 +27637,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Issue #272: unmodified repo suite failed two governance fixtures; command-scoped commit.gpgsign=false yielded 45/45 checks, without disabling hooks or changing product source.",
+         "hit_count": 4,
+@@ -27774,8 +27652,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "2026-11-26 ps found no PID; /tmp/kernel-272 contained only manifest and empty log. Cause unproven. Relaunched existing resumable script with start_new_session and DEVNULL stdin; inspect launch receipt and summary before claiming results.",
+         "hit_count": 0,
+@@ -27791,8 +27667,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "experiment.log showed ModuleNotFoundError httpx; previous attempts misread empty/early log as unknown termination.",
+         "hit_count": 0,
+@@ -27808,8 +27682,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Signature reproduces locally with an invalid CLAUDE_CODE_OAUTH_TOKEN (terminal_reason api_error). Repo secret dated 2026-03-23 is rejected; fix is rotating the secret via claude setup-token, not editing workflows",
+         "hit_count": 17,
+@@ -27825,8 +27697,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#273: runner/accounts.py personal-claude reads Keychain claude-setup-token account personal; verified authenticated canary 2026-12-04. Claude Code-credentials contained only mcpOAuth. Use the existing runner identity before declaring missing auth.",
+         "hit_count": 2,
+@@ -27842,8 +27712,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#273 full suite failed invalid reference HEAD; actual fixture commit failed incorrect passphrase. GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false matches repo local signing=false and CI; all 45 checks passed.",
+         "hit_count": 1,
+@@ -27859,8 +27727,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#273 push runs 47461219278/47461219342/47461219639: Unsupported event type: push. Upstream src/github/context.ts supports workflow_run, schedule, workflow_dispatch, repository_dispatch and entity events. Use workflow_run after trusted main-push tests, same-repo guard and exact upstream SHA.",
+         "hit_count": 5,
+@@ -27876,8 +27742,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#273: provider pin1f291e1 supports OAuth/prompt/claude_args and rejects is_error:true in base-action/src/run-claude-sdk.ts. Use base-action for trusted push/schedule/dispatch and retain parent integration for merged PRs. Scanner2.2.126 flags any dotted workflow_run.head_sha anywhere with checkout, even validation references; scoped direct pushes remove that privilege boundary rather than suppressing gate.",
+         "hit_count": 1,
+@@ -27893,8 +27757,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "code.claude.com/docs/en/agent-teams 2026-12-04; makes it unusable for KERNEL runner/codex lanes (issue #276)",
+         "hit_count": 1,
+@@ -27910,8 +27772,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#277: workflow permissions empty, explicit job grants including OIDC App exchange, 30-minute agent and 5-minute gate timeouts, --max-turns 40; full suite 45/45 with fixture commit signing disabled.",
+         "hit_count": 0,
+@@ -27927,8 +27787,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#275 matched scout: growth 40349 to 16173 tokens, cumulative input 112739 to 133042; 2 vs 4 requests. Deduplicate streamed message IDs; read-only fixture does not certify hook safety.",
+         "hit_count": 1,
+@@ -27944,8 +27802,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Issue 281: provider session totals can already contain agent costs; sum agent rows only for sessions without an authoritative session total.",
+         "hit_count": 0,
+@@ -27961,8 +27817,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "kernel-claude#281: real provider session $0.805613 replayed through write-end; metrics verified; nullable missing costs and idempotent session/agent snapshots prevent fabricated zero and double counting",
+         "hit_count": 0,
+@@ -27978,8 +27832,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "google_connector.py now maps any KeychainError except KeychainNotFound to LOCKED; a missing item is the real failure. Proven Dec 8 2026 while building the cred-watch hook (gmail showed FAIL KeychainError while the hourly gmail-token-watch proved the grant alive).",
+         "hit_count": 0,
+@@ -27995,8 +27847,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "A gh-push probe written against the org path fails permanently; verify the repo owner with gh search before adding a push probe. Found Dec 8 2026.",
+         "hit_count": 0,
+@@ -28012,8 +27862,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Dec 8 2026 the doctor filed Vaults #910/#911 for creds FAILs. Doctor creds checks now use bad_nofile (FAIL counted, exit nonzero, no filing) and the cred-watch hook routes creds FAILs to main on first failure.",
+         "hit_count": 0,
+@@ -28029,8 +27877,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "lean-lane test Dec 9 2026: the first codex exec failed with exit 127 no such file; which codex resolves to ~/.local/bin/codex (Mach-O binary, not a wrapper); TOOLS.md note about /opt/homebrew/bin/codex is stale",
+         "hit_count": 0,
+@@ -28046,8 +27892,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Dec 9 2026 lean-lane test: lean total 463693 input / $0.1807 vs baseline median 250173 / $0.1136; 10 model calls each re-sending growing context drove the total; base per-call context was 38k (Codex built-in system prompt dominates), so prompt-level restriction only trims margins",
+         "hit_count": 0,
+@@ -28063,8 +27907,6 @@
+       {
+         "archived_at": null,
+         "archived_reason": null,
+-        "check_cmd": null,
+-        "check_cwd": null,
+         "domain": "kernel-claude",
+         "evidence": "Dec 9 2026 lean-lane test: /tmp/lean-run.jsonl was lost in a tunnel lapse; recovered tokens from the session files; the agent.log turn.completed usage is the same cumulative total",
+         "hit_count": 0,
+diff --git a/_meta/reports/codex-parity-audit-2026-08-27.md b/_meta/reports/codex-parity-audit-2026-08-27.md
+index 2381517..6e9b3d5 100644
+--- a/_meta/reports/codex-parity-audit-2026-08-27.md
++++ b/_meta/reports/codex-parity-audit-2026-08-27.md
+@@ -21,7 +21,7 @@ One thing everyone assumes is broken turns out to be fine.
+ | 5 | `agents/*.md` is a Claude-only surface | All 10 kernel agents absent on Codex | ✅ documented |
+ | 6 | Project hooks need per-hook trust; edits revoke it | Silent, and a headless run cannot re-grant it | ✅ documented |
+ | 7 | `[features] hooks = true` is required, off by default | A default Codex install runs zero guards, silently | ✅ documented |
+-| 8 | Four supported events unbound | PostCompact, SubagentStart, SubagentStop, Interrupt | ✅ recorded |
++| 8 | Historical unbound events | PostCompact, SubagentStart, SubagentStop; Interrupt now bound (live verification pending) | ✅ updated |
+ 
+ Non-finding, checked on purpose: Claude-shaped matchers (`Bash`, `Write|Edit`) are **not** dead on Codex.
+ 
+@@ -300,3 +300,9 @@ it is written down here rather than done in passing. **The budgets were not rais
+ 3. Make the ambient measurement deterministic, then set the ratchet from the new number.
+ 4. Ship a release so the finding 1 fix reaches the installed plugin. Until then the caches at
+    `~/.codex/plugins` and `~/.codex-cli/plugins` still carry the broken parse.
++
++## Interrupt binding follow-up
++
++Interrupt is now registered in hooks/hooks.json for user|session on both hosts.
++Local breadcrumbs in `_meta/interrupts.jsonl` are replayed by SessionStart.
++Synthetic checks establish capture/replay only; a real host-fired interrupt is still unverified.
+diff --git a/_meta/research/interrupt-capture.md b/_meta/research/interrupt-capture.md
+new file mode 100644
+index 0000000..0e901b5
+--- /dev/null
++++ b/_meta/research/interrupt-capture.md
+@@ -0,0 +1,30 @@
++# Interrupt capture and resume
++
++Capture is advisory, not a gate. The task supplied a 2026-12-11 verification of
++https://code.claude.com/docs/en/hooks: Interrupt matches interrupt_source
++(user/session/system); command status and stdout/stderr are ignored, with a default
++30-second timeout. No external reference was fetched during this isolated task.
++The Codex enum evidence establishes the event name, not live payload parity.
++
++Unlike the Stop/SessionEnd autopush failures documented in
++codex-stop-sessionend-autopush.md, capture starts no network or git work and nothing
++depends on its completion. Nonblocking semantics do not guarantee execution or
++persistence: timeout, termination, missing jq, or disk failure can lose telemetry.
++The shared binding uses a 2-second timeout and silently skips failures.
++
++Records contain UTC time, session ID, source and event only. They are appended to
++project-local _meta/interrupts.jsonl (CLAUDE_PROJECT_DIR or hook working directory).
++SessionStart replays the latest five without consuming them, so concurrent resumes
++do not steal signals. These are historical signals, not a diagnosis that every
++interrupt means anchor drift. The log retains history; manual cleanup is permitted.
++Codex must launch the hook at the project root when no explicit override is supplied.
++
++Alternatives: AgentDB learn adds CLI/database latency and failure modes in a dying
++turn; a single overwritten record loses concurrent signals. Chosen: compact JSONL
++append, bounded startup replay. jq escapes newlines in session IDs; invalid shapes
++and system signals are ignored. No prompt or transcript content is retained.
++
++Verification: synthetic registered-command capture/replay and negative inputs pass.
++A host-fired live interrupt remains pending: this detached task runtime exposes no
++way to install this manifest and interrupt a Claude/Codex turn without contacting
++services outside task scope. Do not interpret synthetic payloads as live proof.
+diff --git a/_meta/reviews/interrupt-teardown.md b/_meta/reviews/interrupt-teardown.md
+new file mode 100644
+index 0000000..7d9f743
+--- /dev/null
++++ b/_meta/reviews/interrupt-teardown.md
+@@ -0,0 +1,8 @@
++# Interrupt pre-implementation review
++
++Tier 2. PROCEED with caveats: telemetry is lossy and host live-fire verification
++must remain explicitly pending. Input validation, bounded record size, jq JSON
++escaping, no executable payload content, silent failure, and bounded replay address
++the relevant Big 5 and security concerns. Existing secret gates are unchanged.
++Tests cover registration, capture, resume, malformed input, system exclusion and
++missing dependency. Generated invariant edits come from governance/kernel.md.tmpl.
+diff --git a/governance/hosts.json b/governance/hosts.json
+index c45f7c4..4b7647f 100644
+--- a/governance/hosts.json
++++ b/governance/hosts.json
+@@ -27,7 +27,8 @@
+     "PostToolUseFailure",
+     "UserPromptSubmit",
+     "PreCompact",
+-    "PermissionRequest"
++    "PermissionRequest",
++    "Interrupt"
+   ],
+   "shared_plugin_root_var": "CLAUDE_PLUGIN_ROOT",
+   "shared_plugin_root_var_evidence": "The hooks manifest is shared, so its commands must name a variable BOTH hosts substitute. Codex's hook command_runner substitutes exactly PLUGIN_ROOT, CLAUDE_PLUGIN_ROOT, PLUGIN_DATA and CLAUDE_PLUGIN_DATA; an unknown name expands to the empty string, so every hook runs an absolute path off / and exits 127, which is what CODEX_PLUGIN_ROOT did to every Codex session until #191. CLAUDE_PLUGIN_ROOT is the one both accept, and it is the spelling Codex has been running here in practice: on 2026-08-27 a Codex session on the shipped file had its apply_patch refused by detect-secrets.sh, which cannot happen unless the path resolved. Per-host plugin_root_var still governs anything NOT in the shared file.",
+@@ -52,13 +53,15 @@
+         "PermissionRequest",
+         "Stop",
+         "SubagentStop",
+-        "Notification"
++        "Notification",
++        "Interrupt"
+       ],
+       "verified_by": "Claude Code 2.1.220 plugin runtime; bindings exercised by tests/run-tests.sh lifecycle suite",
+       "verified_on": "2026-07-29",
+       "agents_support": "agents/*.md at plugin root are discovered automatically and invoked through the Task tool.",
+       "honors_pretooluse_updated_input": true,
+-      "honors_pretooluse_updated_input_evidence": "code.claude.com/docs/en/hooks: a PreToolUse hook may return hookSpecificOutput.updatedInput to rewrite tool arguments before execution; when several hooks return one, the last to finish wins."
++      "honors_pretooluse_updated_input_evidence": "code.claude.com/docs/en/hooks: a PreToolUse hook may return hookSpecificOutput.updatedInput to rewrite tool arguments before execution; when several hooks return one, the last to finish wins.",
++      "interrupt_evidence": "Task-supplied official hooks reference verified 2026-12-11: interrupt_source user|session|system. Shared binding records user|session; live-fire verification pending."
+     },
+     "codex": {
+       "display_name": "Codex",
+@@ -94,7 +97,7 @@
+       "verified_on": "2026-08-27",
+       "hooks_file_note": "Shared with Claude Code, deliberately. Codex reads hooks/hooks.json and says so twice: its startup warning names that path when it clamps a timeout, and its own trust store keys our hooks as kernel@kernel-marketplace:hooks/hooks.json:<event>:<group>:<index>. A separate Codex-tuned manifest lived at the repo root from the codex adapter's first release until 2026-08-27 and was never loaded once, so the SessionEnd timeout fix in #199 never took effect and the warning it targeted kept firing every session. The root file is now deleted. The two differences it existed to express are both handled at runtime by the host: Codex ignores PostToolUseFailure, which it has read here all along, and clamps SessionEnd to 3s with a warning while Claude Code uses the full 210s it needs for the session-end batch commit.",
+       "hooks_declaration_note": "Do NOT add \"hooks\": \"./hooks.json\" to .codex-plugin/plugin.json. The plugin-json spec shipped inside the codex binary says path values are supplemented on top of default discovery, but the measured behaviour on 0.150.1 is the opposite and worse: with the key declared, a PostToolUse hook that fires without it stopped firing entirely (log-write rows per apply_patch went 1 -> 0, repeated twice, and back to 1 on removal). Fixing the split needs ONE manifest at hooks/hooks.json, not a declaration.",
+-      "lifecycle_events_evidence": "Full enum extracted from the codex-cli 0.150.1 binary, contiguous in one string: PreToolUse PermissionRequest PostToolUse PreCompact PostCompact SessionStart SessionEnd UserPromptSubmit SubagentStart SubagentStop Stop Interrupt. PostCompact, SubagentStart and Interrupt were absent from this list until 2026-08-27 and are still unbound by Kernel; PostCompact is the notable one, the Vaults host config already uses it.",
++      "lifecycle_events_evidence": "Full enum extracted from the codex-cli 0.150.1 binary, contiguous in one string: PreToolUse PermissionRequest PostToolUse PreCompact PostCompact SessionStart SessionEnd UserPromptSubmit SubagentStart SubagentStop Stop Interrupt. PostCompact, SubagentStart and Interrupt were absent from this list until 2026-08-27. Interrupt is now bound in the shared manifest (live-fire verification pending); PostCompact and SubagentStart remain unbound; PostCompact is the notable one, the Vaults host config already uses it.",
+       "hooks_feature_flag": "Codex runs no hooks at all unless config.toml carries [features] hooks = true. It is off by default and fails silently: no error, no warning, every guard simply absent. Kernel's install path does not check for it.",
+       "project_hook_trust": "Project-level .codex/hooks.json hooks are trusted individually in config.toml under [hooks.state.\"<path>:<snake_case_event>:<group_index>:<hook_index>\"] with a trusted_hash. Editing a hook command or inserting one invalidates its hash and the hook silently stops running until a human re-approves it in an interactive session. A headless codex exec cannot grant that approval. Plugin-shipped hooks need no such entry.",
+       "agents_support": "Kernel's ten agents/*.md are a Claude Code plugin surface with no Codex equivalent. In a Codex plugin, agents/ means agents/openai.yaml, per-skill UI metadata and invocation policy, confirmed in the 0.150.1 binary alongside .codex-plugin/plugin.json in the same component-discovery string. Codex has native multi-agent spawn (spawn_agent, wait_agent, close_agent, assign_agent_task) but no plugin-level agent definitions to point it at. So surgeon, adversary, blind-evaluator, deep-diver, reviewer, researcher, scout, dreamer, lane-worker and transcript-archaeologist do not exist on this host, and the tier-3 contract -> surgeon -> adversary flow has no Codex implementation. Independent verification on Codex is a human or a second CLI, not a Kernel agent.",
+diff --git a/governance/kernel.md.tmpl b/governance/kernel.md.tmpl
+index e251040..a803852 100644
+--- a/governance/kernel.md.tmpl
++++ b/governance/kernel.md.tmpl
+@@ -398,7 +398,8 @@ them only after verifying the landed diff against acceptance criteria and citing
+     human flagging incoherence. When anchor-drift triggers: STOP. Do not "one more try."
+     Invoke {{INVOKE_PREFIX}}handoff, write state + next action, then /clear before continuing.
+     Self-detection is unreliable, accept external triggers (user signal, supervising agent
+-    intervention, gate failure) as canonical.
++    intervention, gate failure) as canonical. Interrupt capture writes user/session signals to
++    `_meta/interrupts.jsonl`; session-start.sh replays the latest five for resume/handoff.
+   </invariant>
+ 
+   <invariant id="I0.14" name="worktrees-opt-in-not-default">
+diff --git a/hooks/gates.json b/hooks/gates.json
+index a36e5d0..62c551d 100644
+--- a/hooks/gates.json
++++ b/hooks/gates.json
+@@ -12,7 +12,7 @@
+     "not-applicable": "No external dependency whose absence changes the verdict.",
+     "fail-closed-when-armed": "Inert when its trigger state is absent (allow, quietly), and fail-closed once armed. Correct for gates that only govern an opted-in mode; requires a corpus case that arms the gate, or the armed path is never proven.",
+     "fail-abstain": "If the check cannot run, emit NO decision, falling through to normal handling. Correct where the gate's dangerous direction is YES (auto-approval): uncertainty must never become consent.",
+-    "fail-open-silent-by-design": "If the check cannot run, pass the input through untouched and say nothing. Valid ONLY for normalizers, which cannot refuse: their failure returns the pre-existing behavior, not an unguarded action."
++    "fail-open-silent-by-design": "If the check cannot run, pass the input through untouched and say nothing. Valid ONLY for normalizers, which cannot refuse: their failure returns the pre-existing behavior, not an unguarded action. Also valid for capture-interrupt advisory telemetry: the host ignores output/status and losing a breadcrumb must not affect execution."
+   },
+   "hooks": [
+     {
+@@ -149,6 +149,20 @@
+         "python3"
+       ],
+       "degraded_mode": "fail-closed"
++    },
++    {
++      "id": "capture-interrupt",
++      "script": "hooks/scripts/capture-interrupt.sh",
++      "class": "advisory",
++      "events": [
++        "Interrupt"
++      ],
++      "matcher": "user|session",
++      "external_deps": [
++        "jq"
++      ],
++      "degraded_mode": "fail-open-silent-by-design",
++      "rationale": "Best-effort local interruption telemetry, never a safety gate; replayed at session start."
+     }
+   ],
+   "$host_shapes_note": "Every hook bound to a tool event receives a DIFFERENT payload shape per host: Claude sends tool_input.content / new_string / command, Codex sends tool_input.command carrying an apply_patch body. host_shapes lists the shapes the hook has been PROVEN against with a corpus case. A hook written against one shape and shipped to both hosts is the #230 defect: detect-secrets read tool_input.patch, Codex sends tool_input.command, and the scanner waved every Codex write through while the suite stayed green."
+diff --git a/hooks/hooks.json b/hooks/hooks.json
+index 83d54b0..562bb82 100644
+--- a/hooks/hooks.json
++++ b/hooks/hooks.json
+@@ -63,6 +63,18 @@
+           }
+         ]
+       }
++    ],
++    "Interrupt": [
++      {
++        "matcher": "user|session",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/capture-interrupt.sh",
++            "timeout": 2
++          }
++        ]
++      }
+     ]
+   }
+ }
+diff --git a/hooks/scripts/capture-interrupt.sh b/hooks/scripts/capture-interrupt.sh
+new file mode 100755
+index 0000000..d909f9a
+--- /dev/null
++++ b/hooks/scripts/capture-interrupt.sh
+@@ -0,0 +1,27 @@
++#!/bin/bash
++# Advisory only: local bounded records, no common.sh, AgentDB, git or network.
++# All failures are deliberately silent; Interrupt cannot make a gate decision.
++exec 2>/dev/null
++umask 077
++if [ "${1:-}" = --recall ]; then
++  log="${2:?}/_meta/interrupts.jsonl"
++  [ -s "$log" ] || exit 0
++  echo '## Recent external interrupts (I0.13)'
++  echo 'Historical signals, not proof of anchor drift: inspect before resuming the stopped work.'
++  tail -n 5 "$log"
++  exit 0
++fi
++command -v jq >/dev/null 2>&1 || exit 0
++record=$(jq -cse '
++  select(length == 1) | .[0] |
++  select(type == "object") |
++  select(.hook_event_name == "Interrupt") |
++  select(.interrupt_source == "user" or .interrupt_source == "session") |
++  select(.session_id | type == "string" and length > 0 and length <= 256) |
++  {timestamp: (now | todateiso8601), session_id, interrupt_source, hook_event_name}
++' ) || exit 0
++# Hosts launch hooks in the project directory; Claude supplies an explicit override.
++root="${CLAUDE_PROJECT_DIR:-$PWD}"
++mkdir -p "$root/_meta" || exit 0
++printf '%s\n' "$record" >> "$root/_meta/interrupts.jsonl"
++exit 0
+diff --git a/hooks/scripts/session-start.sh b/hooks/scripts/session-start.sh
+index 4b96ddf..0610292 100755
+--- a/hooks/scripts/session-start.sh
++++ b/hooks/scripts/session-start.sh
+@@ -17,6 +17,9 @@ VAULTS=$(detect_vaults)
+ export AGENTDB_ROOT="$VAULTS"
+ AGENTDB=$(get_agentdb "$VAULTS")
+ PROJECT_ROOT=$(get_project_root)
++
++# Replay bounded historical external signals before other startup work.
++bash "$(dirname "$0")/capture-interrupt.sh" --recall "$PROJECT_ROOT" || true
+ VAULTS_CONTINUITY_ACTIVE=0
+ kernel_vaults_continuity_active "$VAULTS" "$PROJECT_ROOT" && VAULTS_CONTINUITY_ACTIVE=1
+ 
+diff --git a/tests/test_interrupt.py b/tests/test_interrupt.py
+new file mode 100644
+index 0000000..f89bdaa
+--- /dev/null
++++ b/tests/test_interrupt.py
+@@ -0,0 +1,59 @@
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++SCRIPT = ROOT / 'hooks/scripts/capture-interrupt.sh'
++
++
++class Interrupt(unittest.TestCase):
++    def test_capture_and_resume(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            env = {**os.environ, 'CLAUDE_PROJECT_DIR': tmp}
++            binding = json.loads((ROOT / 'hooks/hooks.json').read_text())['hooks']['Interrupt'][0]
++            self.assertEqual(binding['matcher'], 'user|session')
++            command = binding['hooks'][0]['command'].replace('${CLAUDE_PLUGIN_ROOT}', str(ROOT))
++            for source in ['user', 'session']:
++                result = subprocess.run([command], input=json.dumps(dict(
++                    session_id='turn-1', interrupt_source=source, hook_event_name='Interrupt')),
++                    text=True, capture_output=True, env=env, check=True)
++                self.assertEqual(result.stdout + result.stderr, '')
++            log = Path(tmp) / '_meta/interrupts.jsonl'
++            rows = [json.loads(line) for line in log.read_text().splitlines()]
++            self.assertEqual([r['interrupt_source'] for r in rows], ['user', 'session'])
++            self.assertEqual(rows[0]['session_id'], 'turn-1')
++            for payload in ['', '{', 'null', '{}', '[]', json.dumps(dict(
++                    session_id='x', interrupt_source='system', hook_event_name='Interrupt'))]:
++                result = subprocess.run([command], input=payload, text=True,
++                                        capture_output=True, env=env, check=True)
++                self.assertEqual(result.stdout + result.stderr, '')
++            self.assertEqual(len(log.read_text().splitlines()), 2)
++            recalled = subprocess.run([str(SCRIPT), '--recall', tmp], text=True,
++                                      capture_output=True, check=True)
++            self.assertIn('I0.13', recalled.stdout)
++            self.assertIn('session', recalled.stdout)
++            self.assertIn('turn-1', recalled.stdout)
++            # Exercise the real startup entry, isolating HOME/vault and disabling
++            # network-capable startup probes rather than contacting upstream.
++            bins = Path(tmp) / 'bin'
++            bins.mkdir()
++            for name in ['git', 'gh']:
++                stub = bins / name
++                stub.write_text('#!/bin/sh\nexit 1\n')
++                stub.chmod(0o755)
++            startup = subprocess.run(['bash', str(ROOT / 'hooks/scripts/session-start.sh')],
++                input='', text=True, capture_output=True, timeout=20, cwd=tmp,
++                env={**env, 'HOME': tmp, 'KERNEL_VAULTS': tmp,
++                     'PATH': str(bins) + os.pathsep + os.environ['PATH']})
++            self.assertIn('Recent external interrupts (I0.13)', startup.stdout)
++            self.assertIn('turn-1', startup.stdout)
++
++
++    def test_missing_jq(self):
++        result = subprocess.run(['/bin/bash', str(SCRIPT)], input='{}', text=True,
++                                capture_output=True, env={**os.environ, 'PATH': '/nonexistent'})
++        self.assertEqual(result.returncode, 0)
++        self.assertEqual(result.stdout + result.stderr, '')
