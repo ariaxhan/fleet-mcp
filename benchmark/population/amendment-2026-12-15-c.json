@@ -1,0 +1,25 @@
+{
+ "schema": "fleet-mcp.population-amendment-c/v1",
+ "date": "2026-12-15",
+ "owner": "ariaxhan/fleet-mcp#61",
+ "status": "frozen before any source-C row is collected, counted or reviewed; not a preregistration; no arm, pilot or freeze authorized",
+ "parent": "benchmark/population/amendment-2026-12-15.json (frame, allowlist, TBS filter, treatment-building exclusion, safety rule v2 and seed 20261215 are inherited unchanged)",
+ "reason": "fleet-mcp#59 recovered 53 of the 67 reviewed safe rows; 7 more exact executable rows are required to reach 60. The frame is expanded by objective source and window only; no row is chosen by any benchmark effect or by the identity of the missing rows.",
+ "source_c1": {
+  "kind": "later completed work: same sources A (runner ledger done tasks) and B (closed completed issues) of the parent amendment",
+  "window": "completed after 2026-12-15T00:00:00Z (epoch 1797292800) and at or before cutoff_c_utc",
+  "cutoff_c_utc": "2026-12-15T02:30:00Z",
+  "cutoff_c_epoch": 1797301800
+ },
+ "source_c2": {
+  "kind": "merged work: merged pull requests of the unchanged allowlist repos",
+  "source": "GitHub pulls API, state closed with merged_at set and merged_at at or before cutoff_c_utc, repos of the parent allowlist (fleet-mcp excluded)",
+  "linked_issue": "an issue number N in the same repo named by a closing keyword (close[sd]?, fix(e[sd])?, resolve[sd]?) followed by #N in the PR title or body; one identity per issue, and an issue with several PRs uses the PR with the latest merged_at",
+  "brief": "the linked issue body byte for byte (issue only, never a pull request), empty body excluded",
+  "reference_commit": "the PR merge_commit_sha, which must resolve in the canonical local checkout; otherwise the row is excluded as unrecoverable",
+  "dedup": "a row whose ref is already in the 349-row inventory-v1 or a source-C1 row is not duplicated"
+ },
+ "same_filters": "TBS pattern in title or brief excluded, empty brief excluded, fleet-mcp excluded, treatment_building and safety rule v2 (rule_v2.py LIVE_MARKERS) applied identically; every row judged by independent reviewers blind to the mechanical class, then adjudicated by the same final rule as apply_review.py",
+ "no_substitution": "a row whose exact live effect cannot be replayed is excluded, never rewritten; no row is added to reach a count",
+ "redraw": "unchanged: seed 20261215, benchmark/pool/redraw.py, after at least 60 rows are recovered"
+}
