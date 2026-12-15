@@ -1,0 +1,93 @@
+diff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml
+index f63483d..99329bf 100644
+--- a/.github/workflows/claude.yml
++++ b/.github/workflows/claude.yml
+@@ -9,11 +9,12 @@ on:
+   pull_request_review:
+     types: [submitted]
+ 
+-permissions:
+-  contents: write
+-  pull-requests: write
+-  issues: write
+-  id-token: write
++permissions: {}
++
++# Serialize mentions and label events for the same issue/PR without interrupting writes.
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.issue.number || github.event.pull_request.number || github.sha }}
++  cancel-in-progress: false
+ 
+ jobs:
+   claude:
+@@ -23,12 +24,18 @@ jobs:
+       github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') ||
+       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'claude')
+     runs-on: ubuntu-latest
++    timeout-minutes: 30
++    permissions:
++      contents: write
++      pull-requests: write
++      issues: write
+     steps:
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+         with:
+           fetch-depth: 1
+       - uses: anthropics/claude-code-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
+         with:
++          claude_args: --max-turns 25
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           use_sticky_comment: true
+           include_fix_links: true
+diff --git a/.github/workflows/test-autofix.yml b/.github/workflows/test-autofix.yml
+index 1eca216..635f84a 100644
+--- a/.github/workflows/test-autofix.yml
++++ b/.github/workflows/test-autofix.yml
+@@ -10,11 +10,13 @@ on:
+     workflows: ["Tests & Quality"]
+     types: [completed]
+ 
+-permissions:
+-  contents: write
+-  pull-requests: write
+-  issues: write
+-  id-token: write
++permissions: {}
++
++# Serialize failures for the same commit. Do not cancel a fix mid-write/push;
++# preserve the running attempt and let the pending run follow it.
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
++  cancel-in-progress: false
+ 
+ jobs:
+   # The main-branch guard lives in this job rather than in autofix's `if:` expression.
+@@ -27,6 +29,7 @@ jobs:
+   gate:
+     if: github.event.workflow_run.conclusion == 'failure'
+     runs-on: ubuntu-latest
++    timeout-minutes: 5
+     permissions:
+       actions: read
+       contents: read
+@@ -54,6 +57,12 @@ jobs:
+     needs: gate
+     if: needs.gate.outputs.on_main == 'true'
+     runs-on: ubuntu-latest
++    timeout-minutes: 30
++    permissions:
++      contents: write
++      pull-requests: write
++      issues: write
++      actions: read # Read the failed workflow run and its logs.
+     steps:
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+         with:
+@@ -61,6 +70,7 @@ jobs:
+           ref: main
+       - uses: anthropics/claude-code-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
+         with:
++          claude_args: --max-turns 25
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           prompt: |
+             The "Tests & Quality" workflow failed on main (run ${{ github.event.workflow_run.id }}).

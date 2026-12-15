@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T12:02:52.701225+00:00",
+ "correct": false,
+ "duration_s": 0.07818733295425773,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R309",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 189,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "01e8d836537ff158576311aa6b34f0fe70a6d9259f14f35ea9eb6978536eec4b",
+ "stdout_tail": "FAIL\n.github/workflows/claude.yml: cancel-in-progress decision is not documented in a comment\n.github/workflows/test-autofix.yml: cancel-in-progress decision is not documented in a comment\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_kernel_claude_277.py"
+ ]
+}
