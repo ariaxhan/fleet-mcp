@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-138",
+  "ref": "ariaxhan/our4cuts#138",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "e04abc41d6f41a4c2e357a3fa8bb94127f408027",
+  "start_provenance": {
+    "method": "Outcome parent commit; site copy still says 72 hours and the terms prepay clause says pay 12 use 14, so the oracle fails there.",
+    "outcome_commit": "a5f27d28cbb90ba2f2fa2873c4923bb2ba90ce87",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. ",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-138/input",
+  "fixtures_sha256": "325ed352b0030e575b2dcfb0be2dbeb21e4fd8e3aa9df8cda0a5cc1f1f847b6d",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-138/corpus",
+  "treatment_corpus_sha256": "6c856bcb7d21ffa272b5c695d6a9b30a09659ec2761c76f0c7fd23395f7e0aec",
+  "brief": "Site copy said 72 hours for the event window in several places (config, FAQ, terms, contact, privacy) while the live Starter tier is 48h. Unify all 72-hour/72\uc2dc\uac04/72 horas mentions to 48. Also fix the annual-prepay clause in terms (en/ko/es) from 'pay 12, use 14' to 'pay 10, use 12' to match the rest of the site (clubs/restaurants already use 10/12). Events package description stays \\ one-time / 48-hour.",
+  "brief_sha256": "77bf1a03e0ed0339f2ea8380e91225fb0a5486313db6aa42f5a648e7dafea9af",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "src/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_138.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

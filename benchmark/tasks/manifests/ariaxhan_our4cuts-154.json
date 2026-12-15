@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-154",
+  "ref": "ariaxhan/our4cuts#154",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "c466adbae436d4be6828298ca14750bfaccf8ca6",
+  "start_provenance": {
+    "method": "Outcome parent commit; migrations stop at 0028 and no soccer2 venue row exists.",
+    "outcome_commit": "ce175efd26cf4a998d6bdcfcf0df0e22953bd0ea",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle derived from the brief's acceptance clauses only; fails on start, passes on outcome.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-154/input",
+  "fixtures_sha256": "fc509341d5cecda2eea24d62f7a5d3e16b6ea0348dffabab16e0e421a1d35ad4",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-154/corpus",
+  "treatment_corpus_sha256": "932a0cc96e7ae7d5bad6c2930d67f79e86b34c9e5691900500e89569018d7b17",
+  "brief": "New client 'soccer2' for a soccer-frame gathering of strangers: nobody should see each other's photos on a public board \u2014 only the admin reviews them. Events always expose a public board (hardcoded), so this is created as a venue with public_board=0 (admin-only moderation board) and consent_required=0 (gate-free, event-like). Frames will be registered separately via the admin panel.",
+  "brief_sha256": "a1115a28e621da29f115c948d59eb4baa24db486a43b5c2ead0d9282962057a0",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "migrations/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_154.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

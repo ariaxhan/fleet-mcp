@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-160",
+  "ref": "ariaxhan/our4cuts#160",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "8ea2704b327e9bb407d833209fe466a77198ec76",
+  "start_provenance": {
+    "method": "The row's parent 8ea2704 is the pre-fix state: the server already injects public_board (false for board-private events) into window.__VENUE__, but booth-v.js gates the See-board link, board href and QR slug on is_event only, so the oracle fails there.",
+    "outcome_commit": "a31438c5cdd926d21ae83e86994faed844f10e49",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle models the server contract public_board === false for board-private events (the DB value 0 is normalized by functions/v/[slug]/index.js).",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-160/input",
+  "fixtures_sha256": "c434300fcc3c653543daf6135c2509d0cab807a8c064c97469e01c0f70f4f94e",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-160/corpus",
+  "treatment_corpus_sha256": "cfa006dcf31717af63149e498b68b9e2a2b7dd2d37de1aa9361d213f4b607c0d",
+  "brief": "The booth shows the 'See board' button for all events, but events with public_board=0 (e.g. soccer2) have no public board (the route 404s). Gate the booth's board link/QR on public_board so it's hidden for board-private events.",
+  "brief_sha256": "19ab7cb7b7f989e3a878aea1c9d99ac2e833ef8584d31d6bedc0df24835e4f93",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "public/v/assets/booth-v.js",
+      "public/v/_shell.html"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_160.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

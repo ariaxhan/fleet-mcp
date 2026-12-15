@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-198",
+  "ref": "ariaxhan/our4cuts#198",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "5328ffbf1b1589d84c86a63f4be18343b2520af3",
+  "start_provenance": {
+    "method": "Outcome parent commit; the kit thumbnail is 92x115 there.",
+    "outcome_commit": "b1c303c5c973e1fce3dfb73e496cd86657d27b9c",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle checks both the .hwimg CSS size and the img width/height attributes.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-198/input",
+  "fixtures_sha256": "7b80667e9736b02d98ad05d91b8ad77f830c0ab03096e7609a2f4dd01a438283",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-198/corpus",
+  "treatment_corpus_sha256": "0a46b8e57bfc2d146d7cb8d8a4c1e014fd6d7aaebc69544222e93ddd5a0518d0",
+  "brief": "The Basic/Premium kit photos on /restaurants/#plans were too small (92x115). Enlarge the thumbnail to 150x190.",
+  "brief_sha256": "25df2f7f3c0ba4c50f43c5d6641480c91d5fd47fee6a0cb2c8437909bda4ebd3",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "src/styles/site.css",
+      "src/page-sections/Restaurants.astro"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_198.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

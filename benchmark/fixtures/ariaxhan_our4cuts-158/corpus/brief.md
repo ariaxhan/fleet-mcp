@@ -1,0 +1,1 @@
+Per request, give soccer2 an event-style time limit. Using the new per-event public_board flag (#156), convert soccer2 from venue to event with public_board=0 and duration_hrs=48 (status pending — admin presses Start on event day; 48h countdown then auto-expire). Photos stay admin-only.

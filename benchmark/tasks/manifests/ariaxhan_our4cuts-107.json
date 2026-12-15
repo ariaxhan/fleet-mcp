@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-107",
+  "ref": "ariaxhan/our4cuts#107",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "3b50e08cbc04ae5a3a3a76c05ff38e883cc96be6",
+  "start_provenance": {
+    "method": "Outcome parent commit; client-type.js flips the live row without re-keying frames, so custom frames orphan.",
+    "outcome_commit": "83fa6b976b8e173b7e0499078d048d6c9eb3949d",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle is behavioural (node:sqlite in-memory D1 shim) and covers the survive and globals-untouched criteria; the regression-test criterion is checked only as a tests/ file referencing client-type and frames.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-107/input",
+  "fixtures_sha256": "373cc4165ae508087dc3a2dd4772000cec4352243fbbb30329a6af4536964f6f",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-107/corpus",
+  "treatment_corpus_sha256": "a8b43c76389c1980a477f32d3c5d5fad012155074c5c85371ec52d6c3309ea1e",
+  "brief": "## Symptom\nConverting a client from **event \u2192 venue** (or vice versa) makes the booth show the **global default frames** instead of the client's uploaded custom frames. Re-converting back **restores** them \u2014 so nothing is actually deleted.\n\n## Root cause\nCustom frames are owned by `frames.venue_id` **XOR** `frames.event_id`. The booth's frame query (`functions/api/frames.js:69-76`) resolves the **live** owner id and selects `WHERE venue_id = ?1 OR event_id = ?1 OR (both NULL = global)`.\n\n`/api/admin/client-type` (`functions/api/admin/client-type.js`) flips which table holds the live row but **never re-keys the frames**. After event\u2192venue the booth resolves the *new* `venue_id`, the custom frame still holds the old `event_id` \u2192 matches nothing \u2192 falls back to globals. The frame is **orphaned, not overwritten** (hence reconvert restores it).\n\nPrecedent: migration `0017_church_to_event.sql` repointed church's frames (`event_id` SET, `venue_id` NULL) **by hand** \u2014 the toggle should do this automatically.\n\n## Fix\nOn conversion, re-key this client's custom frames onto the new owner id (concrete source id only, so globals \u2014 both ids NULL \u2014 are never touched). Regression test: seed an event with a custom frame, convert to venue, assert the frame still resolves via `/api/frames`.\n\n## Acceptance\n- [ ] Custom frames survive event\u2192venue and venue\u2192event conversions\n- [ ] Global default frames are never re-keyed or altered\n- [ ] Regression test fails before / passes after",
+  "brief_sha256": "09c1dfe81d2f37cc5b2142bacef552f81cd22fb5a9f26f08bb2355168bec7103",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/",
+      "tests/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_107.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

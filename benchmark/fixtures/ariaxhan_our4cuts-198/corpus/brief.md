@@ -1,0 +1,1 @@
+The Basic/Premium kit photos on /restaurants/#plans were too small (92x115). Enlarge the thumbnail to 150x190.

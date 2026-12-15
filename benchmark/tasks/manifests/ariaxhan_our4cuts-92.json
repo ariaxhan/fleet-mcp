@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-92",
+  "ref": "ariaxhan/our4cuts#92",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "51ce0caad54369a4f51ed32a0a7fcbfa87ad1a5a",
+  "start_provenance": {
+    "method": "Outcome parent commit; booth returns bare/plain 410 or 404 for ended events and statusPage is duplicated in both routes.",
+    "outcome_commit": "6d596efd6f839dff5716aef73128241e2c2471d6",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle reads event_ended copy from the tree's public/v/i18n json and runs both routes under node with an in-memory node:sqlite D1 shim.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-92/input",
+  "fixtures_sha256": "0ebb4d2d856924d1ec49091a0ab850454c1d81e2a9e1b9bef3e70cffcbf7dd11",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-92/corpus",
+  "treatment_corpus_sha256": "5dc66f58e28ccc27e1c3d0f0bc586df93e172d8c2f126e2f2e183961cb490dab",
+  "brief": "## Problem\n\nWhen an event reaches the end of its lifecycle, the booth and board don't close \u2014 they vanish or fail rudely:\n\n- `/v/<slug>/` for an **expired** event returns a bare plain-text `410 This event has ended.` (no styling, no way out) \u2014 `functions/v/[slug]/index.js`.\n- `/v/<slug>/` for a **finalized** event (sweep sets `soft_deleted_at`) returns the generic 404 \"does not exist\", as if the event never happened.\n- `/v/<slug>/board` for a finalized event also 404s.\n\nGuests who saved/shared the link (QR codes, group chats) hit a dead end. This is how the `bridgeone` board \"disappeared\" on 2026-06-08.\n\n## Fix\n\nTreat lifecycle end as **closed**, not **gone**:\n\n- Server-render a graceful \"This event has ended\" page (HTTP 410) with the same copy as the existing client-side `#screen-event-ended` (en/ko via the event's `default_lang`) and a \"Go to our4cuts.com\" button linking to the homepage.\n- Serve it from both the booth route (expired OR finalized) and the board route (finalized; the board stays live through the 48h post-expiry grace window as today).\n- Keep true 404 for slugs that never existed; keep B2B venue soft-delete = 404.\n- Share the status-page renderer between the two routes (currently duplicated).",
+  "brief_sha256": "886fa7e375dde13884623ee8a2f9b849c9d8350d6ae03620a1f55cf4597224fc",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "functions/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_92.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

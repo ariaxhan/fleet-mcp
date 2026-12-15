@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#200",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_200.py",
+  "verifier_sha256": "60b327d88e65228aa809d76a72331d64bc46bc24b78b4a7cede56ff576661e13",
+  "checks": [
+    {
+      "revision": "b1c303c5c973e1fce3dfb73e496cd86657d27b9c",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - kit card is not a vertical (column) flex layout\n - kit photo is not full width (width:100%): '150px'\n - kit photo height is not 380px: '190px'\n - kit photo object-fit is not contain: 'cover'"
+    },
+    {
+      "revision": "b4634c320950bde64f94421cb7aa4362ffa004f9",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#92",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_92.py",
+  "verifier_sha256": "9604be01f365c5fd0aa411e46ff3272a412956e3504fafcd0a081bbab07ec9ca",
+  "checks": [
+    {
+      "revision": "51ce0caad54369a4f51ed32a0a7fcbfa87ad1a5a",
+      "role": "start",
+      "correct": false,
+      "output": " page\n - booth expired-en: no \"Go to our4cuts.com\" homepage link\n - booth expired-ko: ended response is not an HTML page\n - booth expired-ko: ended heading copy (ko) missing\n - booth expired-ko: no \"our4cuts.com\uc73c\ub85c \uc774\ub3d9\" homepage link\n - booth expired-ko: ko page not lang=ko\n - booth final-en: expected 410, got 404\n - booth final-ko: expected 410, got 404\n - board final-en: expected 410, got 404\n - board final-ko: expected 410, got 404\n - index.js defines its own statusPage renderer\n - board.js defines its own statusPage renderer\n - booth and board routes do not import a shared status page module"
+    },
+    {
+      "revision": "6d596efd6f839dff5716aef73128241e2c2471d6",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

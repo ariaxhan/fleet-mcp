@@ -1,0 +1,77 @@
+[
+ {
+  "ref": "ariaxhan/kernel-claude#176",
+  "verdict": "safe_exact",
+  "reason": "hooks.json command strings specified exactly"
+ },
+ {
+  "ref": "ariaxhan/modelmind#18",
+  "verdict": "unrecoverable",
+  "reason": "two alternative fixes, acceptance not exact"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#123",
+  "verdict": "safe_exact",
+  "reason": "sqlite fixture with checkable tables and rows"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#43",
+  "verdict": "unrecoverable",
+  "reason": "sort and tie rules unspecified, Swift app tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#97",
+  "verdict": "unsafe_live",
+  "reason": "probe against sandbox account and rate limit service"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#119",
+  "verdict": "unrecoverable",
+  "reason": "visual layout judgment"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#138",
+  "verdict": "safe_exact",
+  "reason": "string replacement 72 to 48 and 12/14 to 10/12 checkable by content"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#15",
+  "verdict": "unrecoverable",
+  "reason": "audit with lawyer sign-off, no exact copy"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#160",
+  "verdict": "safe_exact",
+  "reason": "gate board link on public_board, checkable in code"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#194",
+  "verdict": "unrecoverable",
+  "reason": "photo asset swap"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#202",
+  "verdict": "unrecoverable",
+  "reason": "note wording not given for three locales"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#22",
+  "verdict": "unrecoverable",
+  "reason": "vague API field and template spec"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#239",
+  "verdict": "unrecoverable",
+  "reason": "print image assets and layout"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#268",
+  "verdict": "unrecoverable",
+  "reason": "large underspecified feature with migration and new endpoint"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#76",
+  "verdict": "safe_exact",
+  "reason": "explicit channelCount=1 and channelCountMode explicit"
+ }
+]

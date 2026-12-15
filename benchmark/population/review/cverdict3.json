@@ -1,0 +1,77 @@
+[
+ {
+  "ref": "ariaxhan/kernel-claude#242",
+  "verdict": "unsafe_live",
+  "reason": "requires release and verifying installed Claude runtime; durable identity location unspecified"
+ },
+ {
+  "ref": "ariaxhan/modelmind#9",
+  "verdict": "unrecoverable",
+  "reason": "derivation formula unspecified; acceptance vague"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#35",
+  "verdict": "unrecoverable",
+  "reason": "SwiftUI UI plus unspecified API names and a human posting step; ordering oracle not pinned"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#658",
+  "verdict": "unrecoverable",
+  "reason": "health alert with no actionable acceptance"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#107",
+  "verdict": "safe_exact",
+  "reason": "explicit fix and regression test via /api/frames offline"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#130",
+  "verdict": "unrecoverable",
+  "reason": "visual logo placement judgment"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#142",
+  "verdict": "unrecoverable",
+  "reason": "image swaps and visual copy judgments"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#156",
+  "verdict": "unrecoverable",
+  "reason": "board behavior when private is unspecified"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#180",
+  "verdict": "unrecoverable",
+  "reason": "generated image assets and live apply"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#198",
+  "verdict": "safe_exact",
+  "reason": "exact CSS size 150x190 checkable"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#216",
+  "verdict": "unrecoverable",
+  "reason": "image assets and live provisioning"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#227",
+  "verdict": "unrecoverable",
+  "reason": "image layout visual and live reprovision"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#250",
+  "verdict": "unrecoverable",
+  "reason": "iPad device behavior, sprawling scope"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#274",
+  "verdict": "unrecoverable",
+  "reason": "strings to accent not enumerated"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#92",
+  "verdict": "safe_exact",
+  "reason": "specific status codes, routes and page content checkable offline"
+ }
+]

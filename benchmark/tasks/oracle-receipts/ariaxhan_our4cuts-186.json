@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#186",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_186.py",
+  "verifier_sha256": "4526cf8ab19b245989887f61ec08e1968d4021d1e90846bf1f6d31e12b476d6c",
+  "checks": [
+    {
+      "revision": "e69f6a6382fa39e6e35814f974a853082103a808",
+      "role": "start",
+      "correct": false,
+      "output": "- #ev-cover native input is not visually replaced by CSS\n - no dashed drop zone styling in site.css\n - no drag and drop handling (dragover/drop) in EventsOrder.astro\n - selected filename is not displayed\n - no clear handler resetting the file input value\n - en.ts lacks non-empty uploadCta\n - en.ts lacks non-empty uploadClear\n - ko.ts lacks non-empty uploadCta\n - ko.ts lacks non-empty uploadClear\n - es.ts lacks non-empty uploadCta\n - es.ts lacks non-empty uploadClear\n - page does not render uploadCta\n - page does not render uploadClear\n - EventsOrderContent interface lacks uploadCta/uploadClear"
+    },
+    {
+      "revision": "8c77e44ece328fff8a53132c258955c799d07232",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

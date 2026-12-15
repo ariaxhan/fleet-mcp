@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#123",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_123.py",
+  "verifier_sha256": "3823a99c1f284fe21b5558deba4b49bcfa7643b24b86230a9343dca410b08c3c",
+  "checks": [
+    {
+      "revision": "3811ee34172002d461dfd871de4ba596b2afd27b",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: cannot import tests.ledger_fixture.build: ModuleNotFoundError(\"No module named 'tests.ledger_fixture'\")"
+    },
+    {
+      "revision": "495040030865ec821fe10cc085cd2291e2d7a0c5",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

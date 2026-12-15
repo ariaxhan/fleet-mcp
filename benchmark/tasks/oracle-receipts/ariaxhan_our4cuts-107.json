@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#107",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_107.py",
+  "verifier_sha256": "6fae07d38d16ef7ce5020e3d0d86be31ca5844a182ef53e88d1d661a469d12f4",
+  "checks": [
+    {
+      "revision": "3b50e08cbc04ae5a3a3a76c05ff38e883cc96be6",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - e2v afterFirst: custom frame CUSTOM1 no longer resolves under live owner\n - e2v afterFirst: custom frame CUSTOM2 no longer resolves under live owner\n - v2e afterFirst: custom frame CUSTOM1 no longer resolves under live owner\n - v2e afterFirst: custom frame CUSTOM2 no longer resolves under live owner\n - no regression test under tests/ exercising client-type conversion with frames"
+    },
+    {
+      "revision": "83fa6b976b8e173b7e0499078d048d6c9eb3949d",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

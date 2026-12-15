@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_nexus-office-125",
+  "ref": "ariaxhan/nexus-office#125",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/nexus-office",
+  "start_commit": "495040030865ec821fe10cc085cd2291e2d7a0c5",
+  "start_provenance": {
+    "method": "The row's parent 4950400 (#131, the #123 fixture) is the pre-task state: tests/ledger_fixture.py exists, tests/test_ledger.py has no parity test, and upgrading the fixture through Ledger() fails there (FOREIGN KEY constraint failed), so the oracle fails on it.",
+    "outcome_commit": "4a22bbe24293c30249160b0ffc621a0f0fed0276",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. The outcome also fixes nexus/ledger.py so the upgrade works (foreign keys off during the fold), so nexus/ledger.py is owned in addition to the test file.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_nexus-office-125/input",
+  "fixtures_sha256": "3771496f0045e41235dcce0f192f4ef42f8dcdfd2c1b97606f1c048ca5bc14a6",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_nexus-office-125/corpus",
+  "treatment_corpus_sha256": "a75487f3ae75ebb8c418ddea17d49f12aa47912ce5c332ac21580470307558d1",
+  "brief": "Parent: #71. Prerequisites: #123 and #124. Serial: integrates both.\n\nDeliver the parity test.\n\nOwns: `tests/test_ledger.py`.\n\nDone:\n- Upgrading the #123 fixture through `Ledger()` yields a `sqlite_master` (tables, columns, indexes, triggers) equal to a fresh v2 file.\n- Event rows of kinds `objective`, `observation`, `radio.message`, `gate` equal the seeded legacy row counts, and the delivered message has one `radio.delivered` event.\n- `ledger.sqlite.bak-1` exists beside the upgraded file and still opens at user_version 1.\n- `integrity_check()` on the upgraded file returns an empty list.\n- Check: `python3 -m unittest tests.test_ledger` green.\n",
+  "brief_sha256": "30029df2b9f1b8d4d5e56bc2390401f705b9990b48be43d0e90d4404ad6dcf83",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "tests/test_ledger.py",
+      "nexus/ledger.py"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_125.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

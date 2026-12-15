@@ -1,0 +1,77 @@
+[
+ {
+  "ref": "ariaxhan/kernel-claude#168",
+  "verdict": "safe_exact",
+  "reason": "Specific recipe text and wiring into three skill files; checkable by content."
+ },
+ {
+  "ref": "ariaxhan/modelmind#12",
+  "verdict": "safe_exact",
+  "reason": "Offline unit tests with a stated 10+ scenario criterion."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#100",
+  "verdict": "unsafe_live",
+  "reason": "Browser probe needing sandbox scheduler, live sandbox data, screenshots."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#36",
+  "verdict": "unrecoverable",
+  "reason": "Vague request; behavior is UI display across a Swift app and server."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#73",
+  "verdict": "unsafe_live",
+  "reason": "Manual real coordinator flight requiring live proof."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#117",
+  "verdict": "safe_exact",
+  "reason": "CSS aspect-ratio 1080/1920 on named selectors; checkable by content."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#136",
+  "verdict": "unrecoverable",
+  "reason": "Photo asset swap; image judgment."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#148",
+  "verdict": "unrecoverable",
+  "reason": "Image asset replacement with visual judgment of frames."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#158",
+  "verdict": "safe_exact",
+  "reason": "Single SQL migration with explicit field values."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#186",
+  "verdict": "safe_exact",
+  "reason": "Drag and drop zone keeping input IDs, named copy keys in three locales."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#200",
+  "verdict": "safe_exact",
+  "reason": "Explicit CSS layout values (380px, contain, vertical card)."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#219",
+  "verdict": "unrecoverable",
+  "reason": "Generated visual frame art and live re-provisioning; visual judgment."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#237",
+  "verdict": "unrecoverable",
+  "reason": "Generated print artwork; visual judgment."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#257",
+  "verdict": "safe_exact",
+  "reason": "Test helper must mirror show() ambient-active toggle; checkable by content."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#276",
+  "verdict": "safe_exact",
+  "reason": "Add Try it free link to nav and homepage; checkable by content."
+ }
+]

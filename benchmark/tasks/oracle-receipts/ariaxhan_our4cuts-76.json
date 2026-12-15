@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#76",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_76.py",
+  "verifier_sha256": "a0f5e84c00ca0413f41d863eef737d3da39e2fc13708afffab4aa42cfd78e067",
+  "checks": [
+    {
+      "revision": "5b31b35fd619532f4844a4627beed5c099da8e26",
+      "role": "start",
+      "correct": false,
+      "output": "FAILURES:\n - destination channelCount is 2, need 1\n - destination channelCountMode is 'max', need 'explicit'"
+    },
+    {
+      "revision": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

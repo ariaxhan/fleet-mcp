@@ -1,0 +1,1 @@
+The mic-boost graph (mono mic source → gain → limiter → createMediaStreamDestination()) feeds a destination that defaults to STEREO; mono up-mix lands in channel 0 only, so the muxed clip carries a stereo track with a silent right channel. Fix: force the destination to explicit mono (channelCount=1, channelCountMode='explicit') — mono tracks downmix to both speakers at playback.

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#138",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_138.py",
+  "verifier_sha256": "b084f3f493243d8b38852f03a79fd92a72db90cc92cac72e3095b1e4ac06f2d3",
+  "checks": [
+    {
+      "revision": "e04abc41d6f41a4c2e357a3fa8bb94127f408027",
+      "role": "start",
+      "correct": false,
+      "output": "indow\n - src/content/qa/es.ts:45 still mentions a 72-hour window\n - src/content/qa/es.ts:51 still mentions a 72-hour window\n - src/content/qa/es.ts:55 still mentions a 72-hour window\n - src/content/qa/es.ts:128 still mentions a 72-hour window\n - src/content/qa/ko.ts:33 still mentions a 72-hour window\n - src/content/qa/ko.ts:44 still mentions a 72-hour window\n - src/content/qa/ko.ts:50 still mentions a 72-hour window\n - src/content/qa/ko.ts:54 still mentions a 72-hour window\n - src/content/qa/ko.ts:127 still mentions a 72-hour window\n - src/content/terms/en.ts:39 still mentions a 72-hour window"
+    },
+    {
+      "revision": "a5f27d28cbb90ba2f2fa2873c4923bb2ba90ce87",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

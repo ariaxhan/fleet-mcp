@@ -1,0 +1,1 @@
+The booth shows the 'See board' button for all events, but events with public_board=0 (e.g. soccer2) have no public board (the route 404s). Gate the booth's board link/QR on public_board so it's hidden for board-private events.

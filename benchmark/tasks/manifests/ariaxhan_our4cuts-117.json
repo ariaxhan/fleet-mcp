@@ -1,0 +1,44 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-117",
+  "ref": "ariaxhan/our4cuts#117",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "94df6811b3fe6548206e3e0037b706c2219ce3fb",
+  "start_provenance": {
+    "method": "Outcome parent commit; the four strip selectors still use fixed pixel heights and no aspect-ratio.",
+    "outcome_commit": "f5e1d8992d675c58c20091264b7348176139be0a",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Oracle checks the four CSS selectors named in the brief.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-117/input",
+  "fixtures_sha256": "b37e0ff5903a28b1788e5d99ec10e5c355e2fd92d8ce1c2fc6ccc4b97ef81c6a",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-117/corpus",
+  "treatment_corpus_sha256": "69b189d160afe553ef0ae1afde92ce73d0d193bc3c5395f2b63e47ae88d6bd5e",
+  "brief": "Sample strip images are cropped on the homepage 'Sample strips' cards, /events/ 'Any occasion' cards, and the /restaurants/ hero. Cause: fixed-height `object-fit: cover` on the strip containers (.scard .simg, .pcard .pimg, .stcard .stimg, .rhero .art img) clips the 9:16 strips.\n\nThe strips are standardized 1080\u00d71920. Fix: lock every strip container to `aspect-ratio: 1080/1920` so a full strip always shows, never cropped, at any width. Verified all 5 strip assets are exactly 9:16.",
+  "brief_sha256": "0dd5f1f29910f9ef9f552062c0623d3bfc7454c290fc4204767c53a9534bad2e",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "src/styles/site.css",
+      "src/page-sections/Events.astro",
+      "src/page-sections/Home.astro",
+      "src/page-sections/Restaurants.astro"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_117.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

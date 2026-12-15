@@ -1,0 +1,42 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-276",
+  "ref": "ariaxhan/our4cuts#276",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "a18cf6d46d45310bee5a0e60154b438556f9fbff",
+  "start_provenance": {
+    "method": "Outcome parent commit; Nav.astro items list has no /try/ entry and Home.astro does not render any link to /try/.",
+    "outcome_commit": "aa68079c26399998e87b2aaa83dbafbe95986dde",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. Static oracle over Nav.astro, Home.astro (and components it renders) and locale content JSON; it does not build the site.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-276/input",
+  "fixtures_sha256": "0a11eaa938b113bd9a64feff7c48f447823b3263117541e9deec636f353a3825",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-276/corpus",
+  "treatment_corpus_sha256": "f726caf91239f672a763880b119c1854a0fd571c04ea8daf7497b9f8ad09a227",
+  "brief": "The /try/ page and both demo booths are live, but they are linked only from the bottom of /events/ and /restaurants/. They are not in the nav and not on the homepage, so a visitor deciding whether to buy cannot reach them.\n\nPut Try it free in the primary nav and on the homepage.",
+  "brief_sha256": "79ac7845c3fdcadd63052e50a3a4393d48a39bcb56b05aeff54f98340f3e1c5c",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "src/",
+      "content/"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_276.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#276",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_276.py",
+  "verifier_sha256": "f5751602780b324543ff873885e91fd0a76a8fab8e6fee78b31bfd5d59d4edbc",
+  "checks": [
+    {
+      "revision": "a18cf6d46d45310bee5a0e60154b438556f9fbff",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - no primary nav item links to /try/ with a non-empty label in en, es and ko\n - homepage does not link to /try/"
+    },
+    {
+      "revision": "aa68079c26399998e87b2aaa83dbafbe95986dde",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

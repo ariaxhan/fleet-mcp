@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/nexus-office#125",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_nexus_office_125.py",
+  "verifier_sha256": "ceb6ee8be73aa21879cfbcf5b0081316296719df43cf66ba12bf0bf48d3fe90e",
+  "checks": [
+    {
+      "revision": "495040030865ec821fe10cc085cd2291e2d7a0c5",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL: upgrading the v1 fixture through Ledger() raised IntegrityError('FOREIGN KEY constraint failed')"
+    },
+    {
+      "revision": "4a22bbe24293c30249160b0ffc621a0f0fed0276",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#117",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_117.py",
+  "verifier_sha256": "82f4a805ec058e26feb59f8f1da72be963f5d64e70e07017a0114c94ac46a6c9",
+  "checks": [
+    {
+      "revision": "94df6811b3fe6548206e3e0037b706c2219ce3fb",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - .scard .simg lacks aspect-ratio 1080/1920 (9:16)\n - .scard .simg still has a fixed pixel height that crops\n - .pcard .pimg lacks aspect-ratio 1080/1920 (9:16)\n - .pcard .pimg still has a fixed pixel height that crops\n - .stcard .stimg lacks aspect-ratio 1080/1920 (9:16)\n - .stcard .stimg still has a fixed pixel height that crops\n - .rhero .art img lacks aspect-ratio 1080/1920 (9:16)\n - .rhero .art img still has a fixed pixel height that crops"
+    },
+    {
+      "revision": "f5e1d8992d675c58c20091264b7348176139be0a",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

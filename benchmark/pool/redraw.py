@@ -21,6 +21,9 @@ def load_draw():
 
 def recovered_rows(root=ROOT):
     safe = json.loads((root / 'benchmark/population/reviewed-safe-set-v1.json').read_text())['rows']
+    c = root / 'benchmark/population/reviewed-safe-set-c.json'  # amendment C (fleet-mcp#61)
+    if c.is_file():
+        safe = safe + json.loads(c.read_text())['rows']
     out = []
     for r in safe:
         name = r['ref'].replace('/', '_').replace('#', '-')

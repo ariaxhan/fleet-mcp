@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-mcp.executable-task/v1",
+  "task_id": "ariaxhan_our4cuts-76",
+  "ref": "ariaxhan/our4cuts#76",
+  "repo": "/Users/slowember/VaultsInternal/CodingVault/our4cuts",
+  "start_commit": "5b31b35fd619532f4844a4627beed5c099da8e26",
+  "start_provenance": {
+    "method": "The row's parent 5b31b35 is the pre-fix state: booth-v.js buildRecordStream creates the destination with createMediaStreamDestination() and leaves it at the stereo default, so the oracle fails there.",
+    "outcome_commit": "a41a34a8d96e5a6f9f4976974d671ae31bb0c9d4",
+    "claim": "Recovered pre-task input state validated by an oracle that fails on it; not proof of the historical agent checkout. The outcome commit also bundles the unrelated #75 sticky-TTS change in ada.js, which the oracle does not check.",
+    "outcome_is_not_oracle": true
+  },
+  "fixtures": "benchmark/fixtures/ariaxhan_our4cuts-76/input",
+  "fixtures_sha256": "168fc7dfa2d04aaa00fec650eb8263b770764eb07c019ae553d892cf2ed12a01",
+  "memory_snapshot": "benchmark/fixtures/records-index/memory",
+  "memory_sha256": "eca213b94dcf6f6a15b1604cb0b2de3575cab3bab41d21c9d18dc18d42efe775",
+  "memory_policy": "Fresh zero-row AgentDB export-json snapshot shared by both arms. Restore with AGENTDB_ROOT=<copied-memory> agentdb init; never use global recall or a host DB.",
+  "treatment_corpus": "benchmark/fixtures/ariaxhan_our4cuts-76/corpus",
+  "treatment_corpus_sha256": "420e1423ae0093c19064d5c405bd2663b87870dbb33a72740222bce58e4a1e0d",
+  "brief": "The mic-boost graph (mono mic source \u2192 gain \u2192 limiter \u2192 createMediaStreamDestination()) feeds a destination that defaults to STEREO; mono up-mix lands in channel 0 only, so the muxed clip carries a stereo track with a silent right channel. Fix: force the destination to explicit mono (channelCount=1, channelCountMode='explicit') \u2014 mono tracks downmix to both speakers at playback.",
+  "brief_sha256": "96d9dcb4ed5db402129804789bfa914381d27064bef6077bcfad7b5bfaf250e5",
+  "treatment_prompt_delta": "Fleet MCP is available as additional tools. Use only this task's isolated namespace and the pinned personal-project task corpus. Do not contact live upstream services or modify files outside this detached task worktree.",
+  "timeout_s": 1800,
+  "verifier_timeout_s": 60,
+  "limits": {
+    "network": "forbidden",
+    "live_mutation": "forbidden",
+    "owned_paths": [
+      "public/v/assets/booth-v.js"
+    ],
+    "wall_s": 1800,
+    "token_limit": "Not enforced by current Codex CLI; wall timeout is hard bound"
+  },
+  "verifier_argv": [
+    "python3",
+    "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_76.py"
+  ],
+  "role": "confirmatory",
+  "max_attempts": 1,
+  "memory_format": "agentdb-export-json/v1"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#198",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_198.py",
+  "verifier_sha256": "1e3b4d0681d850dddea6dd7260ad6acfa15952398d402c4a94729173cc96ba4f",
+  "checks": [
+    {
+      "revision": "5328ffbf1b1589d84c86a63f4be18343b2520af3",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - .hwimg css is not 150x190: flex: none; width: 92px; height: 115px; object-fit: cover; border-radius: 12px; background: var(--color-cream); border: \n - hwimg img attributes are not width=150 height=190"
+    },
+    {
+      "revision": "b1c303c5c973e1fce3dfb73e496cd86657d27b9c",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

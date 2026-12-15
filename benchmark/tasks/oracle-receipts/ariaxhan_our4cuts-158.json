@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#158",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_158.py",
+  "verifier_sha256": "3ea6ca5ee1fdae31ea8bd4d6be00c2b3e50cba844504bc326c1528d0996277bc",
+  "checks": [
+    {
+      "revision": "fb1c128394cfe58077aba4e59e6de6aa39eb2f04",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - expected exactly one soccer2 event, found 0\n - soccer2 is still a live venue"
+    },
+    {
+      "revision": "8ea2704b327e9bb407d833209fe466a77198ec76",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

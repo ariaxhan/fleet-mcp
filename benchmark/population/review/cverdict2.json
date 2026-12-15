@@ -1,0 +1,77 @@
+[
+ {
+  "ref": "ariaxhan/kernel-claude#217",
+  "verdict": "unrecoverable",
+  "reason": "Rewrite rules R1-R8 and hook behaviors not specified in brief; acceptance not derivable"
+ },
+ {
+  "ref": "ariaxhan/modelmind#43",
+  "verdict": "unrecoverable",
+  "reason": "Vague: no exact component API, boundary placement or retry behavior specified"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#125",
+  "verdict": "safe_exact",
+  "reason": "Explicit offline unittest parity criteria with concrete checks"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#50",
+  "verdict": "unrecoverable",
+  "reason": "Screen capture on macOS, visual verification of pictures, human confirmation"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#101",
+  "verdict": "unsafe_live",
+  "reason": "Provisioned live booth, art assets baked in"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#125",
+  "verdict": "unrecoverable",
+  "reason": "Prose chronicle doc, no checkable content oracle"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#140",
+  "verdict": "unrecoverable",
+  "reason": "Image asset swap, plus vague price removal"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#154",
+  "verdict": "safe_exact",
+  "reason": "Single migration with explicit slug and column values public_board=0, consent_required=0"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#176",
+  "verdict": "unsafe_live",
+  "reason": "Live provisioning and generated image frame, verified live"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#196",
+  "verdict": "unrecoverable",
+  "reason": "Photo asset replacement, visual judgment"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#204",
+  "verdict": "unrecoverable",
+  "reason": "Many copy edits across languages with unspecified exact text plus image asset"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#225",
+  "verdict": "unrecoverable",
+  "reason": "Visual color judgment of generated frames, re-provisioned live"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#241",
+  "verdict": "unrecoverable",
+  "reason": "Print layout visual output, image assets"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#272",
+  "verdict": "unrecoverable",
+  "reason": "Email template change with unspecified web-version URL and exact behavior"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#86",
+  "verdict": "unrecoverable",
+  "reason": "Human verification runbook document, no checkable oracle"
+ }
+]

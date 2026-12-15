@@ -1,0 +1,1 @@
+Kit photos still too small as small side thumbnails. Restructure the Setup-kit cards to a vertical layout with a large full-width photo on top (380px, object-fit contain on cream) and the name/desc/price below.

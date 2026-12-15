@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#154",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_154.py",
+  "verifier_sha256": "a63c1c9bd87f0c6e41aef9fb337127697b23a88cd0a0f3a066ad94b36c2dc077",
+  "checks": [
+    {
+      "revision": "c466adbae436d4be6828298ca14750bfaccf8ca6",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - expected exactly one venue with slug soccer2, found 0"
+    },
+    {
+      "revision": "ce175efd26cf4a998d6bdcfcf0df0e22953bd0ea",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

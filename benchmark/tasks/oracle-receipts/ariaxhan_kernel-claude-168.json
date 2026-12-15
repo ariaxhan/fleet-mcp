@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/kernel-claude#168",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_kernel_claude_168.py",
+  "verifier_sha256": "8e15c07c27367e56bf57b507a2132347cd1038a1ed41f639233ed2dc05a9bee2",
+  "checks": [
+    {
+      "revision": "0b85bc20358c80d33276cbb6a9ebe23f2be25724",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - build: no AskUserQuestion interview recipe\n - build: interview does not cover UI/UX\n - build: interview does not cover tradeoffs\n - build: interview recipe is not a developed section\n - build: boundary rule (bounded choices only; open-ended strategy stays prose, never polls) missing\n - ingest: interview not wired in (needs AskUserQuestion interview reference)\n - landing-page: interview not wired in (needs AskUserQuestion interview reference)\n - landing-page: boundary rule not stated\n - ingest: interview output not tied to the commission"
+    },
+    {
+      "revision": "dd99e7d1e15e2c180af8bed27763896a04ef0107",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

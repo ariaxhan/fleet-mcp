@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#160",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_160.py",
+  "verifier_sha256": "ff5d1289722173a18c385c0c9bec9ecdb63bdd0827443cbdfb7c5e3f83fb0e85",
+  "checks": [
+    {
+      "revision": "8ea2704b327e9bb407d833209fe466a77198ec76",
+      "role": "start",
+      "correct": false,
+      "output": "FAILURES:\n - private: result-screen board href still set: '/v/soccer2/board'\n - private: QR board slug still set: 'soccer2'\n - private: landing See-board link still revealed"
+    },
+    {
+      "revision": "a31438c5cdd926d21ae83e86994faed844f10e49",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

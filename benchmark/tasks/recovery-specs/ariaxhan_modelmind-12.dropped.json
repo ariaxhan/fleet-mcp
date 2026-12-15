@@ -1,0 +1,1 @@
+{"ref":"ariaxhan/modelmind#12","reason":"Brief requires mergeProgress tests covering version mismatches (UserProgress has storageVersion); the outcome test file has 15 scenarios but none touches version or storageVersion, so the outcome does not satisfy the exact brief."}

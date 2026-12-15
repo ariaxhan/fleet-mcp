@@ -1,0 +1,21 @@
+{
+  "schema": "fleet-mcp.oracle-validation/v1",
+  "ref": "ariaxhan/our4cuts#257",
+  "method": "Independent brief-derived oracle run on exported start and outcome trees; outcome is a candidate solution only; no agent, network or live effect",
+  "verifier": "benchmark/tasks/verifiers/ariaxhan_our4cuts_257.py",
+  "verifier_sha256": "66552c7121da5bb2a7d1b90557dc544bde0b0bf1f777b9f8595235fe0f732a2a",
+  "checks": [
+    {
+      "revision": "9408a67115e7996b5f7ed30a9e7fef94e3b5118a",
+      "role": "start",
+      "correct": false,
+      "output": "FAIL\n - landing: body.ambient-active left set after forceScreen\n - uploading: body.ambient-active left set after forceScreen\n - ambient: body.ambient-active not set for the ambient screen"
+    },
+    {
+      "revision": "0d1f1c4a7f0dd9f5c03e13120c4218d9f3c3451b",
+      "role": "candidate-solution",
+      "correct": true,
+      "output": "PASS"
+    }
+  ]
+}

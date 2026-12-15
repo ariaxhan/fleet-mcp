@@ -1,0 +1,1 @@
+{"ref":"ariaxhan/kernel-claude#176","reason":"Brief also requires releasing as 9.1.2 so both host caches pick it up; the outcome commit only edits hooks/hooks.json and leaves every version file at 9.1.1, so the outcome does not satisfy the exact brief."}
