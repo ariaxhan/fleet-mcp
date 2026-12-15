@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-15T07:11:46.632423+00:00",
+  "private_codex_homes_remaining": 0,
+  "interpretation_commit": "5571e09",
+  "interpretation_recorded_at": "2026-12-15T05:55:13Z",
+  "next_treatment_R205_end": "2026-12-15T05:56:34.163325+00:00",
+  "sources": [
+    "benchmark/data/runs/R205/attempt-1/record.json",
+    "benchmark/verification/pilot/power-interpretation-2026-12-15.md"
+  ]
+}

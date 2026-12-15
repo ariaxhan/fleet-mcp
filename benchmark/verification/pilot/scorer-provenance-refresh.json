@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-15T07:24:59.643276+00:00",
+  "cause": "Main scorer repair 8a89a1f landed after initial variance generation",
+  "changed_sources": {
+    "repo:benchmark/harness/score.py": {
+      "old": "ca6f801f9c455032e54dfcc296ccdcd38ba4809e8d56dc73d864aa8aa44cccc5",
+      "new": "503cedbd3338470a46a301f3e27e6ee30e00588e27b36715c02c840f211ce851"
+    }
+  },
+  "all_metrics_identical": true,
+  "token_input_identical": true,
+  "planning_inputs_identical_except_variance_hash": true,
+  "original_receipts_preserved": [
+    "benchmark/analysis/pilot/variance-initial.json",
+    "benchmark/analysis/pilot/planning-input-initial.json"
+  ],
+  "command": "python3.12 benchmark/harness/pilot_variance.py",
+  "power_input_key_unchanged": "dfbaa00d5d3de10faeead551d2e2c35b9d157e1545adbadf944de8f8b58f6248",
+  "no_benchmark_arm_launched": true
+}
