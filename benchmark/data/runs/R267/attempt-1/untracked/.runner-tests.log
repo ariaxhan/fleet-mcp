@@ -1,0 +1,792 @@
+................./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 49504 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 2 as test
+.........refused: below floor attempt checkout attempt volume=/ free=1067178495 reserved=67178496 floor=1000000000 (25%); largest owner unknown (no owner cache) 0.0GiB
+..........................launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50246 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+woke ariaxhan/fleet-mcp#17
+launched ariaxhan/fleet-mcp#17 attempt 2 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50253 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50287 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50297 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+wake_holds unlabel ariaxhan/fleet-mcp#17 (runner:waiting): offline
+woke ariaxhan/fleet-mcp#17
+.launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50317 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+woke ariaxhan/fleet-mcp#17
+.launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50338 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched ariaxhan/fleet-mcp#17 attempt 2 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50349 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched ariaxhan/fleet-mcp#17 attempt 3 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50363 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..self-heal: unblock:ariaxhan/fleet-mcp#17 repair not filed: ledger is not the live runner database
+launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50399 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+self-heal: unblock:ariaxhan/fleet-mcp#17 repair not filed: ledger is not the live runner database
+needs person declined, waiting ariaxhan/fleet-mcp#17: ladder exhausted (steps 1-10 tried, not an emergency, no other resolver); unblock fix filing retried next pass; re-triable when fixed
+.launched ariaxhan/fleet-mcp#17 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331870/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50427 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+woke ariaxhan/fleet-mcp#17
+.....F...refused: below floor attempt checkout 1442-1 volume=/System/Volumes/Data free=273804165120 reserved=7516192768 floor=268435456000 (25%); largest owner /Users/x/Library/Application Support/runner 200.0GiB
+..refused: below floor attempt checkout 1442-1 volume=/System/Volumes/Data free=273804165120 reserved=7516192768 floor=268435456000 (25%); largest owner x 0.0GiB
+refused: below floor attempt checkout 1442-1 volume=/System/Volumes/Data free=273804165120 reserved=7516192768 floor=268435456000 (25%); largest owner x 0.0GiB
+refused: below floor attempt checkout 1442-1 volume=/System/Volumes/Data free=273804165120 reserved=7516192768 floor=268435456000 (25%); largest owner x 0.0GiB
+.E.EEEEEEEE......runner handover: completed=1 preserved=0 killed=0
+adopted attempt 1 pid 50458 lane FLEET-1
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50464 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+done o/a#1: commit abc on main, live https://github.com/o/a/commit/abc
+.runner handover: completed=0 preserved=0 killed=0
+.adopted attempt 1 pid 50474 lane FLEET-1
+runner serving: pid=49491 restart=preserve engine=runner_sdk
+runner handover: completed=0 preserved=1 killed=0
+.runner handover: completed=1 preserved=1 killed=0
+adopted attempt 1 pid 50489 lane FLEET-1
+adopted attempt 2 pid 50490 lane FLEET-2
+adoption held: attempt 2 pid 50490 identity unknown; no cancellation or redispatch until observed process exits
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 50500 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+done o/a#1: commit abc on main, live https://github.com/o/a/commit/abc
+.runner handover: completed=0 preserved=1 killed=0
+adopted attempt 1 pid 50507 lane FLEET-1
+.job a started
+..runner serving: pid=49491 restart=preserve engine=runner_sdk
+..runner handover: completed=0 preserved=1 killed=0
+.sincomplete custody: 'object' object has no attribute 'execute'
+.......ss............propose refused: a.txt is staged in the shared index (another lane, or a git add). Leave exam edits unstaged.
+propose refused: a.txt differs between HEAD and origin/main (a local commit). Exam work is never committed to main; an unlanded commit would carry it there.
+.propose failed: the named paths do not differ from origin/main
+.propose refused: an exam PR for ariaxhan/nexus-office#9 is already open for review: https://github.com/ariaxhan/nexus-office/pull/3. One PR per task; report that PR instead of opening another.
+.propose refused: thinking-brain-school/tbs-www is TBS; TBS never uses a PR, land it with `runner land`
+..EE.........................EEException in thread Thread-1 (install):
+Traceback (most recent call last):
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_install_walk.py", line 32, in install
+    sdk_binding.install()
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/sdk_binding.py", line 122, in install
+    runner_log.chmod(0o600)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/pathlib.py", line 1327, in chmod
+    os.chmod(self, mode, follow_symlinks=follow_symlinks)
+PermissionError: [Errno 1] Operation not permitted: '/Users/slowember/Library/Logs/runner.log'
+F........................lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+lane base: canonical HEAD (cannot determine origin default branch)
+.lane base: canonical HEAD (cannot determine origin default branch)
+..lane base: canonical HEAD (cannot determine origin default branch)
+.....land refused: fresh main no longer descends from the recorded lane base (main was rewritten; git exit 1)
+.....land refused: remote default is not an ancestor of the selected commit snapshot, or ancestry could not be read. Local commits and working files are retained. Reconcile committed histories explicitly after preserving unrelated work; landing never rebases or stashes a shared checkout. (git exit 1)
+land refused: remote default is not an ancestor of the selected commit snapshot, or ancestry could not be read. Local commits and working files are retained. Reconcile committed histories explicitly after preserving unrelated work; landing never rebases or stashes a shared checkout. (git exit 1)
+land refused: remote default is not an ancestor of the selected commit snapshot, or ancestry could not be read. Local commits and working files are retained. Reconcile committed histories explicitly after preserving unrelated work; landing never rebases or stashes a shared checkout. (git exit 1)
+.land failed at git -c submodule.recurse=false push --recurse-submodules=no origin 0cb0254cce356e9b8a65d728a9bb9ab6528334ec:main (git exit 1)
+land failed at git -c submodule.recurse=false push --recurse-submodules=no origin 05b3ca21f4a6f9effbb4d5a41ab33379ddd7fa08:main (git exit 1)
+land failed at git -c submodule.recurse=false push --recurse-submodules=no origin 8745eb37313d795aab970e5ebc25402f3617dbc6:main (git exit 1)
+............land refused: recorded base must be a full immutable SHA
+land refused: recorded base must be a full immutable SHA
+land refused: recorded base must be a full immutable SHA
+.land refused: fresh main no longer descends from the recorded lane base (main was rewritten; git exit 1)
+..............land refused: remote default is not an ancestor of the selected commit snapshot, or ancestry could not be read. Local commits and working files are retained. Reconcile committed histories explicitly after preserving unrelated work; landing never rebases or stashes a shared checkout. (git exit 1)
+.land failed at git -c submodule.recurse=false push --recurse-submodules=no origin 5327b418c0e9d0c6c56454c855a1d678c754edcc:main (git exit 1)
+..../private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_lane_resume.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmpstwawx1f/1-1.json' mode='w' encoding='UTF-8'>
+  json.dump(r(state='ended', rc=1, resume_count=MAX_RESUMES), open(path, 'w'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/fb-work2/R267/attempt-1/tree/runner/lane_resume.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmpstwawx1f/1-1.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+https://github.com/ariaxhan/nexus-office/pull/7
+dde4eb684ce26ee5b81dc8d1f533760b4e431bdc
+https://github.com/ariaxhan/nexus-office/pull/7
+c166f07487d26ad2baa0266f851c377f2b58a065
+4de8db8ebd98ad69042586e105a0e319f4ab86fa
+40565f928867eb94250b85c5fc7f8e34a7ff9902
+c6a8d313deb06302410525a586c69d0d25d4be50
+beddc736eb2c86e0cad90c8bdacad31aaa9ea652
+1e2f8c4f9748b021106e693f7dfc691686544143
+281daad9eb242af441c9587653fea4b8908f8aae
+71c432b1aefe6f37dc5112d36a226e35343427ce
+62440b189f90eaa649530b6d8ad7597a7747ef68
+c46340067b31d8d15bfa4e09f82538cbc8140be8
+64f42e8af2cdd06885ef678fd23ef2a6de278cdc
+724644eecbafcf88863d0f06da1754a4ceb2f515
+5a1df1ed52e74743f2aa5b8dde0d57b37e680279
+66ac5be6de6cb267738aa1c27e36d9cc6e1a7e47
+6ced455856441a2f7897ba5a9d5c72ca357ef2ef
+86d2bab83cd1c4fae57bdc84b34b70d614d302d8
+228a25b7e359d8daf555927b280d93c48269ee97
+386fa7139cb1c00008a0150608a7d4e482933cbb
+b69259fea85f86a5ea293d6833844befd4f42dd9
+{"ts": "2026-12-15T02:51:46-0800", "receipt": "1-1.json", "detected": "lane 100 died mid-turn (rc 1) after 2 resumes; dispatching a fix turn", "action": "dispatch_failed", "session_id": "abc", "error": "OSError('down')"}
+/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_lane_resume.py:49: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmpstwawx1f/1-1.json' mode='r' encoding='UTF-8'>
+  self.assertNotIn('resolved', json.load(open(path)))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/fb-work2/R267/attempt-1/tree/runner/lane_resume.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmpstwawx1f/1-1.json' mode='w' encoding='UTF-8'>
+  json.dump(r, open(path, 'w'), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+{"ts": "2026-12-15T02:51:46-0800", "receipt": "1-1.json", "detected": "lane 100 died mid-turn (rc 1) after 2 resumes; dispatching a fix turn", "action": "give_up", "session_id": "abc", "proof": "fix turn dispatched: reply rep-1"}
+/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_lane_resume.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmpstwawx1f/1-1.json' mode='r' encoding='UTF-8'>
+  self.assertIn('rep-1', json.load(open(path))['resolved']['proof'])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............................50357e269aafbae6aa32767a7645d527a8dc0290
+2179f46b2881f12de8ff525e4c2cfec64b20c5ce
+a3e4e82415f7923c1d8b2e6d41727cbeb8a57b95
+f032ebabbcc520f434d2fb8eebc40c285821c07d
+403781c9dd28830c332fb0708dd22beaa94156b6
+6118ac82efac773ca653a4a0b71ff9d282f52ed7
+903dbaf378dc29a62e52db626b74ed7798dc3970
+54d5e763bca2fc999af471df7f9ba36c6a32ce57
+e6a046017fd44ebb99f818dfbf65d824789242bc
+attempt commit feeb4f8a04a76ac4583a5a3427768fe88c559718 preserved as refs/runner/wip/740 in /Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmpe5fhm42h/canonical
+.attempt commit eba0d6c69572b1405c44d1470fe6671c4d9f8254 preserved as refs/runner/wip/740 in /Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmphtipomjs/canonical
+../Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 59713 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...ALERT k s: t
+..launched o/r#1 attempt 1 as a2
+../private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_liveness.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name=13 encoding='UTF-8'>
+  ok, why = loop.claude_canary(['/bin/sh', '-c', 'trap "" TERM; sleep 30 >/dev/null 2>&1'])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 59751 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....F/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 59765 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............................................launched ariaxhan/fleet-mcp#32 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331930/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 59792 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...launched ariaxhan/fleet-mcp#32 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331930/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 59808 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......[office-summary] build_failed key=alarms error=CalledProcessError status=error age_s=never-built
+[office-summary] build_failed key=care error=CalledProcessError status=error age_s=never-built
+............................................../Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60560 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60562 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60567 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60584 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60596 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60631 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60661 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60672 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60679 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60709 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60716 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60739 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60754 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60797 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60827 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60835 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60856 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60878 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60883 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 60912 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........F..64b4054ae2794d83c7ba3595f91940f12604dbb5
+self-heal: unblock:ariaxhan/thinking-brain-school#2096 repair not filed: ledger is not the live runner database
+self-heal: unblock:ariaxhan/thinking-brain-school#2045 repair not filed: ledger is not the live runner database
+self-heal: unblock:ariaxhan/thinking-brain-school#2045 repair not filed: ledger is not the live runner database
+self-heal: unblock:ariaxhan/thinking-brain-school#2045 repair not filed: ledger is not the live runner database
+self-heal: unblock:ariaxhan/thinking-brain-school#2045 repair not filed: ledger is not the live runner database
+harvest 1 failed (1/3): fixture commit check could not execute
+done o/r#2: commit abc123 on main, live https://github.com/o/r/commit/abc123
+ALERT self_test_failed runner repairing, work continues: o/r#2: commit abc123 is no longer on origin/main
+self-heal: self-test repair not filed: ledger is not the live runner database
+harvest 1 failed (2/3): fixture commit check could not execute
+harvest 1 failed (3/3): fixture commit check could not execute
+self-heal: unblock:o/r#1 repair not filed: ledger is not the live runner database
+needs person declined, waiting o/r#1: ladder exhausted (steps 1-10 tried, not an emergency, no other resolver); unblock fix filing retried next pass; re-triable when fixed
+.......F....E........self-heal: unblock:ariaxhan/thinking-brain-school#2096 repair not filed: ledger is not the live runner database
+self-heal: unblock:ariaxhan/thinking-brain-school#2096 repair not filed: ledger is not the live runner database
+self-heal: unblock:ariaxhan/thinking-brain-school#2045 repair not filed: ledger is not the live runner database
+launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61033 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 2 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61039 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 3 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61050 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+self-heal: unblock:o/a#1 repair not filed: ledger is not the live runner database
+launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61086 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 2 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61099 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 3 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61112 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+self-heal: unblock:o/a#1 repair not filed: ledger is not the live runner database
+launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61145 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 2 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61160 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 3 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61171 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.self-heal: unblock:o/a#1 repair not filed: ledger is not the live runner database
+launched o/a#1 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331936/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61207 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+launched o/a#1 attempt 2 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331936/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61220 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.launched o/a#1 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331936/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61245 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Flaunched o/a#1 attempt 1 as personal-codex
+...land failed: cannot determine origin default branch for /private/tmp
+land failed: cannot determine origin default branch for /private/tmp
+land failed: cannot determine origin default branch for /private/tmp
+land failed: cannot determine origin default branch for /private/tmp
+.launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61286 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61306 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61316 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Fself-heal: unblock:o/a#1 repair not filed: ledger is not the live runner database
+launched o/a#1 attempt 1 as personal-codex
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331937/boundary.json'
+incomplete custody: [Errno 2] No such file or directory: '/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/runner-tests-6h0zk04f/attempts/1-1797331937/boundary.json'
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61340 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+woke o/a#1
+.launched o/a#1 attempt 1 as personal-codex
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61360 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+split o/a#1 into 2
+.....job headless-stop started
+/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 61395 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................launched o/r#1 attempt 1 as personal-codex
+.needs person declined, retrying o/r#1: retry: failure may be transient; budget not spent
+not started o/r#1: no personal account: no brokered credential for personal-claude (claude-setup-token missing from keychain)
+Flaunched o/r#1 attempt 1 as personal-codex
+.launched o/r#1 attempt 1 as personal-codex
+.Fholding sleep assertion: caffeinate pid <Mock name='mock.pid' id='4444779776'>
+holding sleep assertion: caffeinate pid <Mock name='mock.pid' id='4447077584'>
+................E..E............................not started o/r#1: no personal account: no brokered credential for personal-claude (claude-setup-token missing from keychain)
+.../Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 62008 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.job tbs-test exited -9
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 62016 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 62031 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............EE..
+======================================================================
+ERROR: test_pull_and_local_spawn_with_connect_rejected (test_dispatch_no_connect.DispatchNoConnectTest.test_pull_and_local_spawn_with_connect_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_dispatch_no_connect.py", line 35, in test_pull_and_local_spawn_with_connect_rejected
+    proxy = http.server.ThreadingHTTPServer(('127.0.0.1', 0), RejectConnect)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_authenticated_exec_is_disabled_even_with_confirmation (test_door_auth.DoorAuthTests.test_authenticated_exec_is_disabled_even_with_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_cross_origin_auth_exchange_refused_and_secure_tailnet_cookie (test_door_auth.DoorAuthTests.test_cross_origin_auth_exchange_refused_and_secure_tailnet_cookie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_health_is_minimal_and_page_requires_credential (test_door_auth.DoorAuthTests.test_health_is_minimal_and_page_requires_credential)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_owner_tailnet_identity_reaches_app_routes_only_through_trusted_host (test_door_auth.DoorAuthTests.test_owner_tailnet_identity_reaches_app_routes_only_through_trusted_host)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_resource_capability_cannot_read_other_paths_or_mutate (test_door_auth.DoorAuthTests.test_resource_capability_cannot_read_other_paths_or_mutate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_session_exchange_bearer_and_cookie_have_distinct_purposes (test_door_auth.DoorAuthTests.test_session_exchange_bearer_and_cookie_have_distinct_purposes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_socket_ticket_is_authenticated_single_use_and_not_cookie (test_door_auth.DoorAuthTests.test_socket_ticket_is_authenticated_single_use_and_not_cookie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_unauthenticated_routes_refused_before_any_dispatch (test_door_auth.DoorAuthTests.test_unauthenticated_routes_refused_before_any_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_door_auth.py", line 20, in setUp
+    self.server = ThreadingHTTPServer(('127.0.0.1', 0), serve.Handler)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_forged_tailnet_identity_cannot_read_snapshot (test_fallback_auth.FallbackAuth.test_forged_tailnet_identity_cannot_read_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_fallback_auth.py", line 53, in test_forged_tailnet_identity_cannot_read_snapshot
+    self.exercise('fallback.example.invalid', 'owner@example.invalid')
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_fallback_auth.py", line 23, in exercise
+    server = fallback_serve.make_server(0, snapshot, trusted_host, login)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/client/fallback_serve.py", line 142, in make_server
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_loopback_needs_real_credential (test_fallback_auth.FallbackAuth.test_loopback_needs_real_credential)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_fallback_auth.py", line 50, in test_loopback_needs_real_credential
+    self.exercise()
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_fallback_auth.py", line 23, in exercise
+    server = fallback_serve.make_server(0, snapshot, trusted_host, login)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/client/fallback_serve.py", line 142, in make_server
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_cli_read_skips_walk (test_install_walk.InstallWalkTest.test_cli_read_skips_walk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_install_walk.py", line 21, in test_cli_read_skips_walk
+    self.assertEqual(self.run_install(['-m', 'usage', 'status']), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_install_walk.py", line 17, in run_install
+    sdk_binding.install()
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/sdk_binding.py", line 122, in install
+    runner_log.chmod(0o600)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/pathlib.py", line 1327, in chmod
+    os.chmod(self, mode, follow_symlinks=follow_symlinks)
+PermissionError: [Errno 1] Operation not permitted: '/Users/slowember/Library/Logs/runner.log'
+
+======================================================================
+ERROR: test_serve_walks (test_install_walk.InstallWalkTest.test_serve_walks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_install_walk.py", line 24, in test_serve_walks
+    self.assertEqual(self.run_install(['-m', 'serve']), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_install_walk.py", line 17, in run_install
+    sdk_binding.install()
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/sdk_binding.py", line 122, in install
+    runner_log.chmod(0o600)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/pathlib.py", line 1327, in chmod
+    os.chmod(self, mode, follow_symlinks=follow_symlinks)
+PermissionError: [Errno 1] Operation not permitted: '/Users/slowember/Library/Logs/runner.log'
+
+======================================================================
+ERROR: test_wire_attacks_are_refused_before_gate_runtime (test_redteam_boundaries.DoorAttacks.test_wire_attacks_are_refused_before_gate_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_redteam_boundaries.py", line 95, in test_wire_attacks_are_refused_before_gate_runtime
+    server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_headless_live_during_close_still_closes_default_profile_tabs (test_tab_tidy.TidyTest.test_headless_live_during_close_still_closes_default_profile_tabs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_tab_tidy.py", line 70, in test_headless_live_during_close_still_closes_default_profile_tabs
+    receipt = tab_tidy.tidy(read=lambda: tab_tidy.instances(PS), chrome=act, sleep=lambda _: None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tab_tidy.py", line 144, in tidy
+    with tempfile.NamedTemporaryFile('w', dir=WORK, suffix='.json', delete=False) as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/tempfile.py", line 582, in NamedTemporaryFile
+    file = _io.open(dir, mode, buffering=buffering,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/tempfile.py", line 579, in opener
+    fd, name = _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/tempfile.py", line 256, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/Users/slowember/.tab-cleanup/tmp58epilrt.json'
+
+======================================================================
+ERROR: test_notfound_fails_the_receipt (test_tab_tidy.TidyTest.test_notfound_fails_the_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_tab_tidy.py", line 91, in test_notfound_fails_the_receipt
+    receipt = tab_tidy.tidy(read=lambda: tab_tidy.instances(PS), chrome=act, sleep=lambda _: None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tab_tidy.py", line 144, in tidy
+    with tempfile.NamedTemporaryFile('w', dir=WORK, suffix='.json', delete=False) as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/tempfile.py", line 582, in NamedTemporaryFile
+    file = _io.open(dir, mode, buffering=buffering,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/tempfile.py", line 579, in opener
+    fd, name = _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/tempfile.py", line 256, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/Users/slowember/.tab-cleanup/tmpmxkxgaiu.json'
+
+======================================================================
+ERROR: test_recorded_owned_publication_wait_is_not_killed (test_waiting.Waiting.test_recorded_owned_publication_wait_is_not_killed) (jsonl=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_waiting.py", line 55, in test_recorded_owned_publication_wait_is_not_killed
+    r.poll(aid, item)
+  File "/Users/slowember/.local/lib/python3.12/site-packages/runner_sdk/loop.py", line 1945, in poll
+    if not self.stalled(item):
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/lib/python3.12/site-packages/runner_sdk/loop.py", line 1453, in stalled
+    if not mark or size != mark[0] or abs(cpu - mark[1]) >= STALL_CPU_S or tree != mark[3]:
+                                                                                   ~~~~^^^
+IndexError: tuple index out of range
+
+======================================================================
+ERROR: test_recorded_owned_publication_wait_is_not_killed (test_waiting.Waiting.test_recorded_owned_publication_wait_is_not_killed) (jsonl=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_waiting.py", line 55, in test_recorded_owned_publication_wait_is_not_killed
+    r.poll(aid, item)
+  File "/Users/slowember/.local/lib/python3.12/site-packages/runner_sdk/loop.py", line 1945, in poll
+    if not self.stalled(item):
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/slowember/.local/lib/python3.12/site-packages/runner_sdk/loop.py", line 1453, in stalled
+    if not mark or size != mark[0] or abs(cpu - mark[1]) >= STALL_CPU_S or tree != mark[3]:
+                                                                                   ~~~~^^^
+IndexError: tuple index out of range
+
+======================================================================
+FAIL: test_real_owned_flock_wait_gets_bounded_default_and_explicit_override (test_descendant_activity.DescendantActivity.test_real_owned_flock_wait_gets_bounded_default_and_explicit_override)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_descendant_activity.py", line 36, in test_real_owned_flock_wait_gets_bounded_default_and_explicit_override
+    self.assertFalse(runner.stalled(item), 'an owned lock wait under twenty minutes was stalled')
+AssertionError: True is not false : an owned lock wait under twenty minutes was stalled
+
+======================================================================
+FAIL: test_slow_history_walk_does_not_block_recovery (test_install_walk.InstallWalkTest.test_slow_history_walk_does_not_block_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_install_walk.py", line 43, in test_slow_history_walk_does_not_block_recovery
+    self.assertTrue(returned.wait(1), 'history walk blocked runner startup')
+AssertionError: False is not true : history walk blocked runner startup
+
+======================================================================
+FAIL: test_real_silent_zero_cpu_tree_is_killed_and_retried (test_liveness.Stall.test_real_silent_zero_cpu_tree_is_killed_and_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1396, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_liveness.py", line 42, in test_real_silent_zero_cpu_tree_is_killed_and_retried
+    self.assertNotIn(aid, r.running)
+AssertionError: 1 unexpectedly found in {1: {'task': 1, 'proc': <Popen: returncode: None args: ['sleep', '600']>, 'result': None, 'log': PosixPath('/Users/slowember/Library/Application Support/runner/attempts/738-1797330856/checkout/tmph36w5mkf/agent.log'), 'path': PosixPath('/tmp'), 'started': 1797331929.37217}}
+
+======================================================================
+FAIL: test_all_technical_outcomes_stop_with_history (test_recovery_safeguards.RecoverySafeguards.test_all_technical_outcomes_stop_with_history) (outcome='machine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_recovery_safeguards.py", line 95, in test_all_technical_outcomes_stop_with_history
+    self.assertIn('Stopped after 3 identical consecutive failures',
+AssertionError: 'Stopped after 3 identical consecutive failures' not found in 'Stopped after 2 identical consecutive failures. Signature: machine: "verification failed: exact pack mismatch". What would change the result: fix the cause named in that summary (or change the issue so the work is different), then move the task back to queued. Root-cause issue: pending filing [ladder: ladder exhausted (steps 1-10 tried, not an emergency, no other resolver); unblock fix filing retried next pass; re-triable when fixed]'
+
+======================================================================
+FAIL: test_technical_failure_retries_without_resetting_history (test_recovery_safeguards.RecoverySafeguards.test_technical_failure_retries_without_resetting_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_recovery_safeguards.py", line 67, in test_technical_failure_retries_without_resetting_history
+    self.assertEqual(row['state'], 'ready')
+AssertionError: 'waiting' != 'ready'
+- waiting
++ ready
+
+
+======================================================================
+FAIL: test_blocker_owner_tim_is_not_needs_you (test_runner.RunnerTest.test_blocker_owner_tim_is_not_needs_you)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_runner.py", line 257, in test_blocker_owner_tim_is_not_needs_you
+    self.assertEqual((t['state'], t['owner']), ('needs-human', 'caleb'))
+AssertionError: Tuples differ: ('waiting', 'caleb') != ('needs-human', 'caleb')
+
+First differing element 0:
+'waiting'
+'needs-human'
+
+- ('waiting', 'caleb')
++ ('needs-human', 'caleb')
+
+======================================================================
+FAIL: test_verify_rejects_missing_commit (test_runner.RunnerTest.test_verify_rejects_missing_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_runner.py", line 136, in test_verify_rejects_missing_commit
+    self.assertEqual(store.task(db, 1)['state'], 'ready')
+AssertionError: 'waiting' != 'ready'
+- waiting
++ ready
+
+
+======================================================================
+FAIL: test_spawn_failure_retries_once_then_readies_with_traceback_on_record (test_spawn_boundary.SpawnBoundary.test_spawn_failure_retries_once_then_readies_with_traceback_on_record) (stage='launch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_spawn_boundary.py", line 59, in test_spawn_failure_retries_once_then_readies_with_traceback_on_record
+    self.assertIn('spawn failed (1/2)', trace)
+AssertionError: 'spawn failed (1/2)' not found in ''
+
+======================================================================
+FAIL: test_job_can_import_its_wrapper_from_its_working_directory (test_stay_awake.StayAwakeTest.test_job_can_import_its_wrapper_from_its_working_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fb-work2/R267/attempt-1/tree/runner/tests/test_stay_awake.py", line 14, in test_job_can_import_its_wrapper_from_its_working_directory
+    self.assertEqual(probe.returncode, 0, probe.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/slowember/VaultsInternal/CodingVault/nexus-office/runner/__init__.py", line 3, in <module>
+    _install()
+  File "/Users/slowember/VaultsInternal/CodingVault/nexus-office/runner/sdk_binding.py", line 176, in install
+    runner_log.chmod(0o600)
+  File "/Users/slowember/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/pathlib.py", line 1327, in chmod
+    os.chmod(self, mode, follow_symlinks=follow_symlinks)
+PermissionError: [Errno 1] Operation not permitted: '/Users/slowember/Library/Logs/runner.log'
+
+
+----------------------------------------------------------------------
+Ran 541 tests in 77.438s
+
+FAILED (failures=9, errors=18, skipped=3)
