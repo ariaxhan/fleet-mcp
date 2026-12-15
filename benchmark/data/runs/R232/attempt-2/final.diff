@@ -1,0 +1,413 @@
+diff --git a/.gitignore b/.gitignore
+index b06d454..3dba4a0 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -12,3 +12,7 @@ _meta/agentdb/errors.log
+ 
+ # Logs
+ _meta/logs/
++
++# Pending compaction restoration (project-local temporary state)
++_meta/.compact-marker
++_meta/.compact-marker.*
+diff --git a/hooks/hooks.json b/hooks/hooks.json
+index 8f55e95..76f5046 100644
+--- a/hooks/hooks.json
++++ b/hooks/hooks.json
+@@ -104,6 +104,18 @@
+           }
+         ]
+       }
++    ],
++    "UserPromptSubmit": [
++      {
++        "matcher": "",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/post-compact-restore.sh",
++            "timeout": 10
++          }
++        ]
++      }
+     ]
+   }
+ }
+diff --git a/hooks/scripts/methodology.md b/hooks/scripts/methodology.md
+new file mode 100644
+index 0000000..d39333a
+--- /dev/null
++++ b/hooks/scripts/methodology.md
+@@ -0,0 +1,104 @@
++## AgentDB (MANDATORY)
++
++```yaml
++on_start: agentdb read-start  # MUST do first
++on_end: agentdb write-end '{"did":"X","learned":["Y"]}'  # MUST do before stopping
++on_learn:
++  failure: agentdb learn failure "what" "evidence"
++  pattern: agentdb learn pattern "what" "evidence"
++  gotcha: agentdb learn gotcha "what" "context"
++```
++
++**AgentDB: read at start, write at end. Every session.**
++
++---
++
++## Workflow
++
++```yaml
++flow: READ → CLASSIFY → RESEARCH → SCOPE → TESTS → EXECUTE → LEARN
++
++steps:
++  1_read:
++    do: agentdb read-start
++    then: ls _meta/research/  # check prior work
++
++  2_classify:
++    task: what user wants
++    type: bug|feature|refactor|question
++    familiar: yes|no
++
++  3_research:
++    order:
++      - anti_patterns: "{tech} not working", "{tech} gotchas"
++      - solutions: official docs → github issues → stack overflow
++    output: _meta/research/{topic}.md
++    rule: search what BREAKS before what works
++
++  4_scope:
++    list: every file that changes
++    count: N
++    tier:
++      1: 1-2 files → execute directly
++      2: 3-5 files → contract + surgeon
++      3: 6+ files → contract + surgeon + adversary
++
++  5_tests:
++    rule: tests BEFORE code
++    cycle: red (fail) → green (pass) → refactor
++    output: failing tests that define success
++
++  6_execute:
++    tier_1: implement using research + tests
++    tier_2+: create contract, spawn surgeon, orchestrate
++
++  7_learn:
++    do: agentdb learn pattern "what worked"
++    then: agentdb write-end
++    update: _meta/research/ if new anti-patterns found
++```
++
++---
++
++## Testing (Non-Negotiable)
++
++```yaml
++rule: tests before code
++cycle:
++  1: write failing test (red)
++  2: write minimal code to pass (green)
++  3: refactor while green
++  4: repeat
++
++principles:
++  tests_first: code-then-tests validates bugs not requirements
++  mock_boundaries_only: external APIs, DBs — NOT internal functions
++  real_deps_preferred: test containers > mocks (mocks lie)
++  edge_cases_first: null, empty, boundary, concurrent, timeout
++  strong_assertions: specific values, not truthy/exists
++  graceful_fallbacks: test degraded mode, not just success/fail
++
++anti_patterns:  # AI generates these — avoid
++  - happy_path_only → test failure modes first
++  - weak_assertions → toBeTruthy catches nothing
++  - mock_everything → mock at boundaries only
++  - test_implementation → test behavior at public API
++```
++
++---
++
++## Mindset
++
++```yaml
++core:
++  - every AI line is liability
++  - most SWE is solved problems
++  - research anti-patterns BEFORE solutions
++  - tests BEFORE code
++  - built-in > library > custom
++  - mock boundaries only, real deps when possible
++  - capture learnings AFTER every task
++
++mantra: find proven solution, test it works, don't reinvent
++```
++
+diff --git a/hooks/scripts/post-compact-restore.sh b/hooks/scripts/post-compact-restore.sh
+new file mode 100755
+index 0000000..2c4a89e
+--- /dev/null
++++ b/hooks/scripts/post-compact-restore.sh
+@@ -0,0 +1,22 @@
++#!/bin/bash
++set -eo pipefail
++# UserPromptSubmit stdout is injected into context; PostCompact stdout is not.
++source "$(dirname "$0")/common.sh"
++PROJECT_ROOT=$(get_project_root)
++MARKER="$PROJECT_ROOT/_meta/.compact-marker"
++[ -f "$MARKER" ] || exit 0
++
++printf '## Context Restored After Compaction\n\n'
++cat "$MARKER"
++# Keep the marker if output fails, so the next prompt can retry.
++rm "$MARKER"
++
++VAULTS=$(detect_vaults)
++AGENTDB=$(get_agentdb "$VAULTS")
++if [ -f "$VAULTS/_meta/agentdb/agent.db" ]; then
++    ACTIVE_CONTRACT=$(cd "$VAULTS" && "$AGENTDB" query "SELECT content FROM context WHERE type='contract' ORDER BY ts DESC LIMIT 1;" 2>/dev/null || true)
++    HAD_ACTIVE_CONTRACT=false
++    [ -z "$ACTIVE_CONTRACT" ] || HAD_ACTIVE_CONTRACT=true
++    (cd "$VAULTS" && "$AGENTDB" emit session compaction "" \
++        "{\"had_active_contract\":$HAD_ACTIVE_CONTRACT,\"restored\":true}") >/dev/null 2>&1 || true
++fi
+diff --git a/hooks/scripts/pre-compact-commit.sh b/hooks/scripts/pre-compact-commit.sh
+index 5bfc64f..8f50f2a 100755
+--- a/hooks/scripts/pre-compact-commit.sh
++++ b/hooks/scripts/pre-compact-commit.sh
+@@ -52,6 +52,34 @@ $(ls "$AGENTS_DIR"/*.json 2>/dev/null | while read f; do
+ done)
+ SNAP
+ 
++# Save restoration data before any Git early exits. Publish atomically so a
++# prompt hook can never read a partially written checkpoint.
++MARKER="$PROJECT_ROOT/_meta/.compact-marker"
++mkdir -p "$PROJECT_ROOT/_meta"
++MARKER_TMP=$(mktemp "$MARKER.XXXXXX")
++HAD_ACTIVE_CONTRACT=false
++if [ -f "$AGENTDB_PATH" ]; then
++    ACTIVE_CONTRACT=$(sqlite3 "$AGENTDB_PATH" "SELECT content FROM context WHERE type='contract' ORDER BY ts DESC LIMIT 1;" 2>/dev/null || true)
++    [ -z "$ACTIVE_CONTRACT" ] || HAD_ACTIVE_CONTRACT=true
++fi
++{
++    cat "$(dirname "$0")/methodology.md"
++    cat "$SNAPSHOT"
++    if [ -f "$PROJECT_ROOT/CLAUDE.md" ]; then
++        printf '\n## Project Instructions\n'
++        cat "$PROJECT_ROOT/CLAUDE.md"
++    fi
++    if [ -f "$AGENTDB_PATH" ]; then
++        # AgentDB resolves its database from cwd, not CLAUDE_PROJECT_DIR.
++        (cd "$VAULTS" && "$AGENTDB" read-start) 2>/dev/null || true
++    fi
++} > "$MARKER_TMP"
++mv "$MARKER_TMP" "$MARKER"
++if [ -f "$AGENTDB_PATH" ]; then
++    (cd "$VAULTS" && "$AGENTDB" emit session compaction "" \
++        "{\"had_active_contract\":$HAD_ACTIVE_CONTRACT,\"restored\":false}") >/dev/null 2>&1 || true
++fi
++
+ # === STEP 2: UPDATE AGENT REGISTRY STATUS ===
+ REG_FILE="$AGENTS_DIR/${AGENT}.json"
+ if [ -f "$REG_FILE" ]; then
+@@ -69,7 +97,8 @@ if ! git status --porcelain 2>/dev/null | grep -q .; then
+     exit 0
+ fi
+ 
+-git add -A 2>/dev/null
++# Exclude restoration state even in projects without the plugin gitignore.
++git add -A -- . ':!_meta/.compact-marker' ':!_meta/.compact-marker.*' 2>/dev/null
+ git reset HEAD -- '*.zip' '*.tar.gz' '*.tar.bz2' '**/.DS_Store' \
+     '.env*' '*.pem' '*.key' '*.p12' 'credentials*' 'secrets*' '*.secret' \
+     'node_modules/' 2>/dev/null
+@@ -130,8 +159,8 @@ INSERT INTO context (id, type, content, agent) VALUES (
+ SQL
+ fi
+ 
+-# === STEP 5: OUTPUT CRITICAL CONTEXT (survives compaction) ===
+-# This YAML block survives compaction and provides immediate context
++# === STEP 5: OUTPUT CHECKPOINT SUMMARY ===
++# Restoration is delivered by UserPromptSubmit from the saved marker.
+ cat << YAML
+ ---
+ ## Auto-Checkpoint (Pre-Compaction)
+diff --git a/hooks/scripts/session-start.sh b/hooks/scripts/session-start.sh
+index 3d0ea69..a883062 100755
+--- a/hooks/scripts/session-start.sh
++++ b/hooks/scripts/session-start.sh
+@@ -80,112 +80,7 @@ if [ -n "$HEALTH_WARNINGS" ]; then
+   echo ""
+ fi
+ 
+-cat << 'KERNEL_CONTEXT'
+-## AgentDB (MANDATORY)
+-
+-```yaml
+-on_start: agentdb read-start  # MUST do first
+-on_end: agentdb write-end '{"did":"X","learned":["Y"]}'  # MUST do before stopping
+-on_learn:
+-  failure: agentdb learn failure "what" "evidence"
+-  pattern: agentdb learn pattern "what" "evidence"
+-  gotcha: agentdb learn gotcha "what" "context"
+-```
+-
+-**AgentDB: read at start, write at end. Every session.**
+-
+----
+-
+-## Workflow
+-
+-```yaml
+-flow: READ → CLASSIFY → RESEARCH → SCOPE → TESTS → EXECUTE → LEARN
+-
+-steps:
+-  1_read:
+-    do: agentdb read-start
+-    then: ls _meta/research/  # check prior work
+-
+-  2_classify:
+-    task: what user wants
+-    type: bug|feature|refactor|question
+-    familiar: yes|no
+-
+-  3_research:
+-    order:
+-      - anti_patterns: "{tech} not working", "{tech} gotchas"
+-      - solutions: official docs → github issues → stack overflow
+-    output: _meta/research/{topic}.md
+-    rule: search what BREAKS before what works
+-
+-  4_scope:
+-    list: every file that changes
+-    count: N
+-    tier:
+-      1: 1-2 files → execute directly
+-      2: 3-5 files → contract + surgeon
+-      3: 6+ files → contract + surgeon + adversary
+-
+-  5_tests:
+-    rule: tests BEFORE code
+-    cycle: red (fail) → green (pass) → refactor
+-    output: failing tests that define success
+-
+-  6_execute:
+-    tier_1: implement using research + tests
+-    tier_2+: create contract, spawn surgeon, orchestrate
+-
+-  7_learn:
+-    do: agentdb learn pattern "what worked"
+-    then: agentdb write-end
+-    update: _meta/research/ if new anti-patterns found
+-```
+-
+----
+-
+-## Testing (Non-Negotiable)
+-
+-```yaml
+-rule: tests before code
+-cycle:
+-  1: write failing test (red)
+-  2: write minimal code to pass (green)
+-  3: refactor while green
+-  4: repeat
+-
+-principles:
+-  tests_first: code-then-tests validates bugs not requirements
+-  mock_boundaries_only: external APIs, DBs — NOT internal functions
+-  real_deps_preferred: test containers > mocks (mocks lie)
+-  edge_cases_first: null, empty, boundary, concurrent, timeout
+-  strong_assertions: specific values, not truthy/exists
+-  graceful_fallbacks: test degraded mode, not just success/fail
+-
+-anti_patterns:  # AI generates these — avoid
+-  - happy_path_only → test failure modes first
+-  - weak_assertions → toBeTruthy catches nothing
+-  - mock_everything → mock at boundaries only
+-  - test_implementation → test behavior at public API
+-```
+-
+----
+-
+-## Mindset
+-
+-```yaml
+-core:
+-  - every AI line is liability
+-  - most SWE is solved problems
+-  - research anti-patterns BEFORE solutions
+-  - tests BEFORE code
+-  - built-in > library > custom
+-  - mock boundaries only, real deps when possible
+-  - capture learnings AFTER every task
+-
+-mantra: find proven solution, test it works, don't reinvent
+-```
+-
+-KERNEL_CONTEXT
++cat "$(dirname "$0")/methodology.md"
+ 
+ # =============================================================================
+ # AGENTDB CONTEXT (if initialized)
+diff --git a/tests/test-compact-restore.sh b/tests/test-compact-restore.sh
+new file mode 100644
+index 0000000..010a6b6
+--- /dev/null
++++ b/tests/test-compact-restore.sh
+@@ -0,0 +1,56 @@
++#!/bin/bash
++# End-to-end hooks in separate processes with real Git and AgentDB.
++set -euo pipefail
++PLUGIN_ROOT=$(cd "$(dirname "$0")/.." && pwd)
++TEST_ROOT=$(mktemp -d /private/tmp/kernel-compact-test.XXXXXX)
++trap 'rm -rf "$TEST_ROOT"' EXIT
++export CLAUDE_PROJECT_DIR="$TEST_ROOT/project"
++export KERNEL_VAULTS="$TEST_ROOT/vaults"
++mkdir -p "$CLAUDE_PROJECT_DIR" "$KERNEL_VAULTS"
++AGENTDB="$PLUGIN_ROOT/orchestration/agentdb/agentdb"
++mkdir -p "$KERNEL_VAULTS/_meta/agentdb"
++# Load schema directly: agentdb init currently fails for plugin paths with spaces.
++sqlite3 "$KERNEL_VAULTS/_meta/agentdb/agent.db" < "$PLUGIN_ROOT/orchestration/agentdb/schema.sql" >/dev/null
++for migration in "$PLUGIN_ROOT"/orchestration/agentdb/migrations/*.sql; do
++    sqlite3 "$KERNEL_VAULTS/_meta/agentdb/agent.db" < "$migration" >/dev/null
++done
++(cd "$KERNEL_VAULTS" &&
++ "$AGENTDB" contract '{"goal":"restore test contract"}' >/dev/null &&
++ "$AGENTDB" learn pattern 'restore test learning' 'test evidence' >/dev/null)
++cd "$CLAUDE_PROJECT_DIR"
++git init -q
++git config user.email test@example.com
++git config user.name Test
++printf '_meta/\n' > .gitignore
++printf 'Project-specific instructions\n' > CLAUDE.md
++git add .
++git commit -qm initial
++HOOKS="$PLUGIN_ROOT/hooks/scripts"
++# No marker: no output, and no database or directories created.
++[ -z "$(bash "$HOOKS/post-compact-restore.sh" <<<'{}')" ]
++[ ! -d _meta ]
++bash "$HOOKS/pre-compact-commit.sh" <<<'{"trigger":"manual"}' >/dev/null
++[ -f _meta/.compact-marker ]
++grep -q 'restore test contract' _meta/.compact-marker
++grep -q 'restore test learning' _meta/.compact-marker
++grep -q 'Project-specific instructions' _meta/.compact-marker
++grep -q 'READ → CLASSIFY' _meta/.compact-marker
++# A different project must not consume this project's marker.
++mkdir "$TEST_ROOT/other"
++[ -z "$(CLAUDE_PROJECT_DIR="$TEST_ROOT/other" bash "$HOOKS/post-compact-restore.sh" <<<'{}')" ]
++[ -f _meta/.compact-marker ]
++RESTORED=$(bash "$HOOKS/post-compact-restore.sh" <<<'{}')
++[[ "$RESTORED" == *'Context Restored After Compaction'* ]]
++[[ "$RESTORED" == *'restore test contract'* ]]
++[ ! -f _meta/.compact-marker ]
++[ -z "$(bash "$HOOKS/post-compact-restore.sh" <<<'{}')" ]
++DB="$KERNEL_VAULTS/_meta/agentdb/agent.db"
++[ "$(sqlite3 "$DB" "SELECT count(*) FROM events WHERE event='compaction';")" = 2 ]
++[ "$(sqlite3 "$DB" "SELECT group_concat(json_extract(metadata, '$.restored')) FROM events WHERE event='compaction';")" = '0,1' ]
++[ "$(sqlite3 "$DB" "SELECT count(*) FROM events WHERE event='compaction' AND json_extract(metadata, '$.had_active_contract')=1;")" = 2 ]
++# Restoration still works without AgentDB.
++rm -rf "$KERNEL_VAULTS/_meta/agentdb"
++bash "$HOOKS/pre-compact-commit.sh" <<<'{}' >/dev/null
++[[ "$(bash "$HOOKS/post-compact-restore.sh" <<<'{}')" == *'READ → CLASSIFY'* ]]
++[ ! -f _meta/.compact-marker ]
++printf 'Compaction restoration tests passed\n'
