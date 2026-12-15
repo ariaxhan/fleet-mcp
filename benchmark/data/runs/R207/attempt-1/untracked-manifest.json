@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/frame-upload.test.js",
+   "sha256": "d138250fe5ffee98875a05db72c7ecc6e5aa5fe8f64611cf0602f89819cea693",
+   "size": 3548
+  }
+ ]
+}
