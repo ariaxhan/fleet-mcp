@@ -1,0 +1,217 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#883",
+  "verdict": "unsafe_live",
+  "reason": "disk storage operation and runner status rc check"
+ },
+ {
+  "ref": "ariaxhan/Vaults#895",
+  "verdict": "unsafe_live",
+  "reason": "requires runner status rc 0 on scheduled job run"
+ },
+ {
+  "ref": "ariaxhan/Vaults#923",
+  "verdict": "unrecoverable",
+  "reason": "gh issue owner assignment, no tracked-file change"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#276",
+  "verdict": "safe_exact",
+  "reason": "research doc with recommendation, content-checkable"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#292",
+  "verdict": "treatment_building",
+  "reason": "hook enforcing AgentDB contract allowlist, live denial demo"
+ },
+ {
+  "ref": "ariaxhan/llm-bench#5",
+  "verdict": "unsafe_live",
+  "reason": "requires running model bench on live model services"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1141",
+  "verdict": "unsafe_live",
+  "reason": "launchd job run and Studio sleep window"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1167",
+  "verdict": "unsafe_live",
+  "reason": "verified live on phone with real Feed refresh"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1189",
+  "verdict": "unsafe_live",
+  "reason": "live mlx-serve liveness and round-trip"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1225",
+  "verdict": "unsafe_live",
+  "reason": "acceptance needs 7-day live runner observation of OAuth accounts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1382",
+  "verdict": "safe_exact",
+  "reason": "app UI code change, checkable on tracked files"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1438",
+  "verdict": "unsafe_live",
+  "reason": "verified on phone required"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1499",
+  "verdict": "unsafe_live",
+  "reason": "kill live server, launchd restart verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1515",
+  "verdict": "unsafe_live",
+  "reason": "verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1525",
+  "verdict": "unsafe_live",
+  "reason": "live phone verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1592",
+  "verdict": "unsafe_live",
+  "reason": "publication failure repair, dependency and runner state"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1678",
+  "verdict": "unsafe_live",
+  "reason": "Build 60 installed on iPhone via devicectl"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1759",
+  "verdict": "unsafe_live",
+  "reason": "self-heal of live runner task, relay 502"
+ },
+ {
+  "ref": "ariaxhan/oss-contrib#7",
+  "verdict": "safe_exact",
+  "reason": "README index, pure tracked file"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#327",
+  "verdict": "unsafe_live",
+  "reason": "acceptance requires verified live on our4cuts.com"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#300",
+  "verdict": "treatment_building",
+  "reason": "adds provenance column to agentdb learn/recall"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1935",
+  "verdict": "unsafe_live",
+  "reason": "self-heal of live fleet-mcp task and issue state"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#65",
+  "verdict": "unsafe_live",
+  "reason": "signed release keychain, emulator, Studio build"
+ },
+ {
+  "ref": "ariaxhan/Vaults#235",
+  "verdict": "unsafe_live",
+  "reason": "send page to Aria, outbound message"
+ },
+ {
+  "ref": "ariaxhan/Vaults#39",
+  "verdict": "unsafe_live",
+  "reason": "blocked on decision; Vaults push URL and repo opt-in"
+ },
+ {
+  "ref": "ariaxhan/Vaults#629",
+  "verdict": "unrecoverable",
+  "reason": "vague, links to external store inputs, unclear acceptance"
+ },
+ {
+  "ref": "ariaxhan/Vaults#73",
+  "verdict": "unrecoverable",
+  "reason": "vague intake issue; outcome files unrelated to brief"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#15",
+  "verdict": "safe_exact",
+  "reason": "doc changes to orchestration skill and surgeon agent"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#19",
+  "verdict": "safe_exact",
+  "reason": "local hook fix and test, checkable in checkout"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#280",
+  "verdict": "safe_exact",
+  "reason": "REVIEW.md content file, local verification"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#49",
+  "verdict": "unsafe_live",
+  "reason": "GitHub issues, discussions, wiki mutation"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#93",
+  "verdict": "safe_exact",
+  "reason": "agent definition and wiring files, content-checkable"
+ },
+ {
+  "ref": "ariaxhan/modelmind#85",
+  "verdict": "safe_exact",
+  "reason": "app code change with local tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#22",
+  "verdict": "unsafe_live",
+  "reason": "tailscale serve enable on tailnet"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#271",
+  "verdict": "unsafe_live",
+  "reason": "Cloudflare scheduler first fire, D1 and R2 receipts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#384",
+  "verdict": "unsafe_live",
+  "reason": "closing live issues and fault intake receipts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#527",
+  "verdict": "unsafe_live",
+  "reason": "acceptance is recurrence in live weekly report"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#715",
+  "verdict": "unsafe_live",
+  "reason": "acceptance is live weekly report threshold"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#920",
+  "verdict": "unsafe_live",
+  "reason": "live Tower health tick, vague"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#12",
+  "verdict": "unsafe_live",
+  "reason": "counsel review, production flag, human"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#18",
+  "verdict": "unrecoverable",
+  "reason": "decision question, vague, no clear acceptance"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#33",
+  "verdict": "unrecoverable",
+  "reason": "decision confirmation, too vague"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#96",
+  "verdict": "safe_exact",
+  "reason": "admin authorization code with tests, content-checkable"
+ }
+]

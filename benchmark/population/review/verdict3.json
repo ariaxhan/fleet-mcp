@@ -1,0 +1,222 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#874",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance requires doctor job clean on next scheduled run; disk state"
+ },
+ {
+  "ref": "ariaxhan/Vaults#889",
+  "verdict": "unsafe_live",
+  "reason": "Requires scheduled launchd job to run rc 0"
+ },
+ {
+  "ref": "ariaxhan/Vaults#905",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance is GitHub issue #904 owner mutation"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#272",
+  "verdict": "treatment_building",
+  "reason": "Modifies agentdb recall ranking and prune"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#284",
+  "verdict": "unsafe_live",
+  "reason": "Dispatches GitHub workflow runs against live issues"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#297",
+  "verdict": "safe_exact",
+  "reason": "Single frontmatter status edit; checkable by file content"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1129",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance via live phone path HTTP endpoint"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1160",
+  "verdict": "unsafe_live",
+  "reason": "Must be verified against live runner, not mock"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1178",
+  "verdict": "unsafe_live",
+  "reason": "Needs live Ollama liveness cycle on host"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1213",
+  "verdict": "safe_exact",
+  "reason": "Runner loop/prompt logic change testable with unit tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1263",
+  "verdict": "unsafe_live",
+  "reason": "Smoke runs through live runner and intake registration"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1430",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance verified on the app with demo issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1492",
+  "verdict": "unsafe_live",
+  "reason": "Requires real Ask reply through live account"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1510",
+  "verdict": "safe_exact",
+  "reason": "Credential-free unittest file, check command local"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1520",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance recorded in GitHub issue itself"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1534",
+  "verdict": "unsafe_live",
+  "reason": "Requires scheduling sync-clean job and hook registration on host"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1658",
+  "verdict": "unsafe_live",
+  "reason": "Live /api/world and Cloudflare traffic telemetry"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1727",
+  "verdict": "unsafe_live",
+  "reason": "Staging worker calling Cloudflare Workers AI against live data"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#774",
+  "verdict": "unsafe_live",
+  "reason": "Evidence comment on issue; logs, proxy lapse simulation"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#322",
+  "verdict": "unsafe_live",
+  "reason": "Requires finalizing live event row and media archive"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#67",
+  "verdict": "unsafe_live",
+  "reason": "TestFlight/simulator share-sheet verification with screenshots"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1907",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance: another live runner task unblocks and runs to done"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2137",
+  "verdict": "safe_exact",
+  "reason": "Runner test expectation reconcile; unittest and npm test local"
+ },
+ {
+  "ref": "ariaxhan/Vaults#212",
+  "verdict": "unrecoverable",
+  "reason": "Vague copy rejection; outcome files unrelated to brief"
+ },
+ {
+  "ref": "ariaxhan/Vaults#31",
+  "verdict": "unrecoverable",
+  "reason": "Decision-needed issue; outcome file does not match brief"
+ },
+ {
+  "ref": "ariaxhan/Vaults#5",
+  "verdict": "unrecoverable",
+  "reason": "Cross-vault moves not in repo; outcome is unrelated findings file"
+ },
+ {
+  "ref": "ariaxhan/Vaults#661",
+  "verdict": "safe_exact",
+  "reason": "Add prior-solution search step to CLAUDE.md; content check"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#103",
+  "verdict": "treatment_building",
+  "reason": "Modifies agentdb errors table population"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#173",
+  "verdict": "unrecoverable",
+  "reason": "Broad guard scope; outcome only a DAG doc, no checkable change"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#229",
+  "verdict": "safe_exact",
+  "reason": "Change run_test in tests/run-tests.sh; seeded-defect checkable"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#33",
+  "verdict": "safe_exact",
+  "reason": "Hook scripts and hooks.json with simulated compaction test"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#90",
+  "verdict": "treatment_building",
+  "reason": "Adds agentdb execution traces schema and commands"
+ },
+ {
+  "ref": "ariaxhan/modelmind#111",
+  "verdict": "safe_exact",
+  "reason": "New exercise type with local tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1527",
+  "verdict": "unsafe_live",
+  "reason": "Local-model backfill of live library and live verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#25",
+  "verdict": "unsafe_live",
+  "reason": "Mac GUI control, screenshots, Claude API, hotkey"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#306",
+  "verdict": "safe_exact",
+  "reason": "Code gates with seeded refusals, checkable by tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#474",
+  "verdict": "safe_exact",
+  "reason": "Test race fix in tests/test_serve.py, local"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#688",
+  "verdict": "unrecoverable",
+  "reason": "Brief has no content; triage disposition not judgeable"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#906",
+  "verdict": "unrecoverable",
+  "reason": "Alert text only; no defined fix or acceptance"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#994",
+  "verdict": "unsafe_live",
+  "reason": "Upgrade cloudflared on hosts and staging tunnel tests"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#173",
+  "verdict": "safe_exact",
+  "reason": "Dedupe and cap addons in checkout.js; testable"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#26",
+  "verdict": "unrecoverable",
+  "reason": "Open decision between options; no single oracle"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#58",
+  "verdict": "safe_exact",
+  "reason": "Spec doc at named path, no live changes"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#60",
+  "verdict": "unsafe_live",
+  "reason": "Simulator build, CI lanes, release path push"
+ }
+]

@@ -1,0 +1,15 @@
+Defect: the Office door answers HTTP 503 `{"ok": false, "snapshot_fresh": true}` on every path, and the fault survives supervisor restarts. The snapshot builder is NOT wedged (snapshot age 68-269s, rebuilding every ~300s), so this is a section error or coordinator error inside the snapshot, not staleness and not a refused loopback.
+
+Evidence (door-hook run, incident 2026-12-11-2, 2026-12-11 07:44-07:48 PT / 15:44-15:48Z):
+- Loopback `curl http://127.0.0.1:8790/api/health` repeatedly: HTTP 503, `{"ok": false, "snapshot_fresh": true, "snapshot_age_s": 252, 257, 269, 68, 137}` across the run. Listener alive throughout (python3.1 on 127.0.0.1:8790), launchctl PID alive, LastExitStatus 0. No EADDRINUSE crash loop in the err log; no connection refusal at any point.
+- Phone path (Tailscale Serve, https://office.tail4f309a.ts.net/api/health): same 503 `ok:false` via the MacBook peer and via a Studio-side curl through the tailnet name. Serve binding is healthy; the 503 comes from the door itself. (VM-proxy curl gives empty reply / curl 52, the known VM-side tailnet-path artifact, not a Serve fault.)
+- Supervisor restarts did NOT restore ok: jobrun restarts at 15:39:33Z, 15:45:15Z, and ~15:47Z (launchctl PID 8980 -> 37506, listener 9188 -> 37669). Each new listener rebuilds a fresh snapshot within ~60s and still reports ok:false. A kickstart was NOT attempted: the loopback_down repair trigger (connection refused / no PID / EADDRINUSE crash loop) does not hold, and the supervisor already restarted the same process three times with no improvement.
+- Disk healthy: 206 GiB free on / (above the 200 GiB floor). The `WAIT: disk 2% free` lines in the err log are historical (lines 408-409 of 448), not current.
+- Poller: 3 consecutive checks, persistent, signature loopback_down. Prior same-signature incidents (2026-12-09-1, 2026-12-10-1, 2026-12-11-1) were transient 503 windows that self-recovered; this one reproduced on re-verification and is sustained.
+- Next diagnostic for the fix lane: the public health shape hides the cause. The private health shape (`snapshot_error`, `section_errors`) needs the door credential; the lane should read it to name the failing section/coordinator. Note: nexus-office #1563 [watchdog-fix:snapshot-builder-spin] is CLOSED (2026-12-09T20:35:49Z) and is a different defect (wedged builder, stale snapshot) - not this one.
+
+Owner: Nexus Office chat - Studio fix lane (door / Serve / client surfaces).
+
+Completion surface: the door's health endpoint answers ok:true with a fresh snapshot through the phone path (https://office.tail4f309a.ts.net/api/health), and stays ok across two consecutive snapshot rebuilds.
+
+Stall: no fix dispatched - the all-issues hygiene watch (every 4h) verifies this issue on its surface and acts in the run that finds it stalled.

@@ -1,0 +1,1 @@
+Client punch bypassable via direct POST. Validate server-side in venue-frames.js + png.js.

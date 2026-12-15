@@ -1,0 +1,162 @@
+[
+ {
+  "ref": "ariaxhan/kernel-claude#276",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#286",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#296",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#298",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1040",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1213",
+  "verdict": "unsafe_live",
+  "reason": "Runner hold/requeue behavior and live fleet-mcp#37 state in acceptance."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1382",
+  "verdict": "unsafe_live",
+  "reason": "SwiftUI tab needing simulator/screenshots and live all_open data."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1404",
+  "verdict": "unsafe_live",
+  "reason": "SwiftUI restyle with behavior checks needing simulator/UI tests."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1510",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1533",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#319",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2036",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2137",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/Vaults#661",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/Vaults#663",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#16",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#19",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#229",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#280",
+  "verdict": "unsafe_live",
+  "reason": "Requires running live /code-review session to confirm rules surface."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#290",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#35",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#54",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#92",
+  "verdict": "treatment_building",
+  "reason": "Modifies orchestration/agentdb and stores classifications in AgentDB."
+ },
+ {
+  "ref": "ariaxhan/modelmind#111",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/modelmind#62",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/nexus-office#306",
+  "verdict": "unsafe_live",
+  "reason": "Gmail send path gates demonstrated on real path; files GitHub comment."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#170",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#173",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#24",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#58",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/our4cuts#96",
+  "verdict": "safe_exact",
+  "reason": "Text/code edits checkable in isolated checkout; keyword is background or edited text only."
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#38",
+  "verdict": "unsafe_live",
+  "reason": "Native iOS selection behavior verified on device."
+ }
+]

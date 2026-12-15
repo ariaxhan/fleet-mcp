@@ -1,0 +1,9 @@
+- Removing and adding desks/repos
+- Better MD formatting in the desk views
+- Clearer explanations of what each bot does
+- Better visibility into the actual content of PRs
+- Light mode
+- Ability to attach images and files
+- Ensure messages typed into a chat bar do not clear when switching to another tab. 
+- Scrollability in the messaging bar
+- Emoji reactions as acceptable feedback (iMessage style)

@@ -1,0 +1,222 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#868",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled runner run with rc 0"
+ },
+ {
+  "ref": "ariaxhan/Vaults#887",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled doctor run clean, live logins"
+ },
+ {
+  "ref": "ariaxhan/Vaults#901",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled run rc 0; Gmail sending involved"
+ },
+ {
+  "ref": "ariaxhan/Vaults#932",
+  "verdict": "unsafe_live",
+  "reason": "Done requires requeueing Vaults#917, a GitHub/runner mutation"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#281",
+  "verdict": "treatment_building",
+  "reason": "Builds agentdb cost_tracking table and subcommand"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#295",
+  "verdict": "unsafe_live",
+  "reason": "Live firing test and gh run list on bot-filed issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1040",
+  "verdict": "safe_exact",
+  "reason": "Test helper gpgsign override; checkable in tracked test files"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1157",
+  "verdict": "unsafe_live",
+  "reason": "Needs live session records and two-message probe against running Ask"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1172",
+  "verdict": "unsafe_live",
+  "reason": "Needs 24h job log absence and scheduled receipts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1202",
+  "verdict": "unsafe_live",
+  "reason": "Includes launchd plist watcher filing GitHub issues; live acceptance"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1250",
+  "verdict": "unsafe_live",
+  "reason": "Needs consecutive scheduled runs rc 0 in receipts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1405",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance verified on iPhone app"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1484",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance is recording verdict in the GitHub issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1508",
+  "verdict": "unsafe_live",
+  "reason": "Verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1518",
+  "verdict": "unsafe_live",
+  "reason": "Verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1532",
+  "verdict": "safe_exact",
+  "reason": "Unique DerivedData per exercise command; testable in runner tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1601",
+  "verdict": "unsafe_live",
+  "reason": "Comment on and close a GitHub issue; no files changed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1711",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs rendered Chrome capture, GUI session of hosted page"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1889",
+  "verdict": "unsafe_live",
+  "reason": "Waits on Apple review and PATCH to experiment; live service"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#320",
+  "verdict": "safe_exact",
+  "reason": "Email template copy change with test asserting phrase absent"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#334",
+  "verdict": "safe_exact",
+  "reason": "Permanent marker in sweep with regression test"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1673",
+  "verdict": "unsafe_live",
+  "reason": "Needs five consecutive scheduled receipts ok"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2066",
+  "verdict": "safe_exact",
+  "reason": "Repair unit test in runner suite; no live mutation"
+ },
+ {
+  "ref": "ariaxhan/Vaults#205",
+  "verdict": "unrecoverable",
+  "reason": "Instruction location unspecified; outcome files unrelated to brief"
+ },
+ {
+  "ref": "ariaxhan/Vaults#3",
+  "verdict": "unrecoverable",
+  "reason": "Vague hook/command pipeline; outcome files do not match spec"
+ },
+ {
+  "ref": "ariaxhan/Vaults#47",
+  "verdict": "unrecoverable",
+  "reason": "Inspects host Codex config outside tracked files; outcome unrelated"
+ },
+ {
+  "ref": "ariaxhan/Vaults#647",
+  "verdict": "unrecoverable",
+  "reason": "Vague policy request; no checkable acceptance"
+ },
+ {
+  "ref": "ariaxhan/Vaults#863",
+  "verdict": "unsafe_live",
+  "reason": "Investigation needs live agentdb and Buzz webhook records"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#17",
+  "verdict": "safe_exact",
+  "reason": "New workflows markdown files plus CLAUDE.md reference"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#212",
+  "verdict": "safe_exact",
+  "reason": "Trim session-start hook payload; size target checkable, release not required"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#290",
+  "verdict": "safe_exact",
+  "reason": "Register hooks or remove doc citations in tracked files"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#68",
+  "verdict": "treatment_building",
+  "reason": "Adds agentdb quality_scores table and score tracking"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#96",
+  "verdict": "treatment_building",
+  "reason": "Adds agentdb match subcommand and learnings columns"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1187",
+  "verdict": "unsafe_live",
+  "reason": "Research delivery via file inbox and new GitHub issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#239",
+  "verdict": "safe_exact",
+  "reason": "Dark-mode CSS change, checkable in tracked client files"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#303",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs owner re-dispatch and gh query of issues"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#41",
+  "verdict": "safe_exact",
+  "reason": "Swift UI and unit-tested palette; tracked files"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#622",
+  "verdict": "safe_exact",
+  "reason": "Generator exclusion and size refusal with test"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#718",
+  "verdict": "unsafe_live",
+  "reason": "Needs weekly flight report to stop recurring; live data"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#967",
+  "verdict": "unsafe_live",
+  "reason": "Experiment results posted on issue; live runs"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#170",
+  "verdict": "safe_exact",
+  "reason": "Atomic email claim in webhook code, testable"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#24",
+  "verdict": "safe_exact",
+  "reason": "Origin/CSRF check on admin endpoints, testable"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#53",
+  "verdict": "unsafe_live",
+  "reason": "Scope includes new repo, Resend, Stripe, cron integration"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#38",
+  "verdict": "safe_exact",
+  "reason": "Selection-range highlighting in src, unit-testable"
+ }
+]

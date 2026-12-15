@@ -1,0 +1,1 @@
+Church event has default_lang=ko in D1. Confirm if EN boot preferred.

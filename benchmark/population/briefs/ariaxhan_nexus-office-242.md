@@ -1,0 +1,1 @@
+Purpose-built test issue for the Nexus Office issue-comment loop (Aria directive 2026-10-14). A comment will be posted here through the new Send path to verify: GitHub post + owner alert record + visible delivery state. Not a real work item. Will be closed with a final comment noting it was the loop test.

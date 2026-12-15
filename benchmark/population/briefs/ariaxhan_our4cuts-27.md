@@ -1,0 +1,1 @@
+ctx.filter ignored on OffscreenCanvas in iPad Safari. Fix: real canvas or manual pixel pass in frames-v.js. Ref: MASTER-FIX-PLAN L1.

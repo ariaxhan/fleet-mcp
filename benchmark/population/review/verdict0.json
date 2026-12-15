@@ -1,0 +1,222 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#866",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled launchd run clean (runner status rc 0)"
+ },
+ {
+  "ref": "ariaxhan/Vaults#886",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled launchd run clean (runner status rc 0)"
+ },
+ {
+  "ref": "ariaxhan/Vaults#898",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled launchd run clean (runner status rc 0)"
+ },
+ {
+  "ref": "ariaxhan/Vaults#927",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled launchd run clean (runner status rc 0)"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#279",
+  "verdict": "unsafe_live",
+  "reason": "Requires live /autocompact and /context output pasted from the environment"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#294",
+  "verdict": "unsafe_live",
+  "reason": "CHECK requires gh workflow run and gh run list on GitHub"
+ },
+ {
+  "ref": "ariaxhan/llm-bench#7",
+  "verdict": "unsafe_live",
+  "reason": "Needs scheduled weekly run completed with live model calls"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1154",
+  "verdict": "unsafe_live",
+  "reason": "Needs labeled test issue and live Muse reply within an hour"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1169",
+  "verdict": "unsafe_live",
+  "reason": "Requires iPhone widget verification and cleaning live Ask history"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1201",
+  "verdict": "unsafe_live",
+  "reason": "Requires live door restart and killed probe worker verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1244",
+  "verdict": "unsafe_live",
+  "reason": "Requires test email send via Cloudflare and posting evidence on issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1404",
+  "verdict": "safe_exact",
+  "reason": "Swift restyle checkable by file content (hex values, fonts removed)"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1466",
+  "verdict": "unsafe_live",
+  "reason": "Requires real Ask reply through live account"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1505",
+  "verdict": "unsafe_live",
+  "reason": "Requires live planner split of real issue and fresh agent run"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1517",
+  "verdict": "unsafe_live",
+  "reason": "Requires verification live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1530",
+  "verdict": "unsafe_live",
+  "reason": "Requires fresh live capture of the Papers library"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1595",
+  "verdict": "unsafe_live",
+  "reason": "Keychain, GUI daemon lane and ElevenLabs key read"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1706",
+  "verdict": "unsafe_live",
+  "reason": "Needs ollama probe passing on runner host"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1888",
+  "verdict": "unsafe_live",
+  "reason": "Needs live runner publication unblock of another task"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#319",
+  "verdict": "safe_exact",
+  "reason": "Stripe checkout notes passthrough, email, tests; all code-level"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#332",
+  "verdict": "unsafe_live",
+  "reason": "Needs parents posting cadence and verification live on our4cuts.com"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1652",
+  "verdict": "unsafe_live",
+  "reason": "Needs live itinerator.org generations in headed Chrome"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2036",
+  "verdict": "safe_exact",
+  "reason": "Fix test fixture committer identity; run unit test locally"
+ },
+ {
+  "ref": "ariaxhan/Vaults#16",
+  "verdict": "unsafe_live",
+  "reason": "Job scout uses Gmail, live job boards, scheduled briefings, launchd"
+ },
+ {
+  "ref": "ariaxhan/Vaults#29",
+  "verdict": "unsafe_live",
+  "reason": "CHECK needs live phone capture, mailbox email, issue creation"
+ },
+ {
+  "ref": "ariaxhan/Vaults#418",
+  "verdict": "unrecoverable",
+  "reason": "Vague do-it-or-close intake item; no clear acceptance"
+ },
+ {
+  "ref": "ariaxhan/Vaults#646",
+  "verdict": "unrecoverable",
+  "reason": "Vague build parallelization as code; no concrete acceptance"
+ },
+ {
+  "ref": "ariaxhan/Vaults#76",
+  "verdict": "unrecoverable",
+  "reason": "Review copy ask; outcome files unrelated to the brief"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#169",
+  "verdict": "unsafe_live",
+  "reason": "Restoring issue-per-commission posts GitHub issues; outcome only a docs DAG"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#21",
+  "verdict": "treatment_building",
+  "reason": "Adds agentdb telemetry and agentdb health breaker status"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#29",
+  "verdict": "safe_exact",
+  "reason": "Add key patterns to detect-secrets.sh, testable locally"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#55",
+  "verdict": "unsafe_live",
+  "reason": "Done-when requires merging #54 via PR and GitHub rulesets"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#95",
+  "verdict": "treatment_building",
+  "reason": "Adds agentdb autonomy_scores table and agentdb autonomy subcommand"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#10",
+  "verdict": "unrecoverable",
+  "reason": "UI feature brief; sole outcome file is unrelated self-heal doc"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#235",
+  "verdict": "unsafe_live",
+  "reason": "Benchmarks local models, dogfood on real work, disk cleanup invariants"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#29",
+  "verdict": "unrecoverable",
+  "reason": "Outcome files do not match brief; acceptance depends on live app approvals"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#408",
+  "verdict": "unsafe_live",
+  "reason": "Requires live before/after token measurements posted on issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#531",
+  "verdict": "unrecoverable",
+  "reason": "Vague recurring-class fix judged by weekly report; no concrete acceptance"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#717",
+  "verdict": "unrecoverable",
+  "reason": "Vague recurring-class fix judged by weekly report; no concrete acceptance"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#966",
+  "verdict": "unsafe_live",
+  "reason": "Runs live lanes in two arms and posts rates on issue"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#16",
+  "verdict": "safe_exact",
+  "reason": "Grep audit of functions for PII in logs; fixes checkable by content"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#21",
+  "verdict": "safe_exact",
+  "reason": "Consistent 401/403 in admin lib; code content oracle"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#51",
+  "verdict": "safe_exact",
+  "reason": "Instagram share button in result.js with named files; code-level"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#31",
+  "verdict": "safe_exact",
+  "reason": "Hook logic and lint test, runnable locally with recorded hook runs"
+ }
+]

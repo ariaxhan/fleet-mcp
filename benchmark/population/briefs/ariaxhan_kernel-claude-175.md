@@ -1,0 +1,1 @@
+Pilot finding (paper-rooms burn): guard-bash blocks safe 'git branch -d' (lowercase, merge-checked) reporting it as -D, even for a single branch. A fence crying wolf trains humans to override - the exact failure mode #173 exists to prevent. Fix the pattern match; add both -d (allowed) and -D (guarded) cases to the violation corpus when #173 lands.

@@ -1,0 +1,222 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#875",
+  "verdict": "unsafe_live",
+  "reason": "disk offload, comment, scheduled launchd runs"
+ },
+ {
+  "ref": "ariaxhan/Vaults#890",
+  "verdict": "unsafe_live",
+  "reason": "disk offload and scheduled run rc"
+ },
+ {
+  "ref": "ariaxhan/Vaults#912",
+  "verdict": "unsafe_live",
+  "reason": "ollama service restart, launchd supervisor run"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#273",
+  "verdict": "unsafe_live",
+  "reason": "requires GitHub CI runs green and secrets"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#286",
+  "verdict": "safe_exact",
+  "reason": "label fix in SKILL.md, validator runs locally"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#298",
+  "verdict": "safe_exact",
+  "reason": "hook script, hooks.json and docs; local content checks"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1135",
+  "verdict": "safe_exact",
+  "reason": "intake code and unit test"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1163",
+  "verdict": "unsafe_live",
+  "reason": "verified live on phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1183",
+  "verdict": "unsafe_live",
+  "reason": "acceptance needs live snapshot"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1216",
+  "verdict": "unsafe_live",
+  "reason": "live runner.sqlite query acceptance"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1265",
+  "verdict": "unsafe_live",
+  "reason": "live /v1/summary and GitHub API"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1431",
+  "verdict": "unsafe_live",
+  "reason": "verified on the app"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1493",
+  "verdict": "unsafe_live",
+  "reason": "real Ask reply via account"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1513",
+  "verdict": "unsafe_live",
+  "reason": "verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1523",
+  "verdict": "unsafe_live",
+  "reason": "runner session test, result recorded in GitHub issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1536",
+  "verdict": "unsafe_live",
+  "reason": "red-team probes against live door"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1662",
+  "verdict": "unsafe_live",
+  "reason": "build installed on iPhone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1728",
+  "verdict": "unsafe_live",
+  "reason": "GitHub issue owner mutation"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#987",
+  "verdict": "unsafe_live",
+  "reason": "live Chrome and scheduled receipt"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#324",
+  "verdict": "unsafe_live",
+  "reason": "draft posted on GitHub issue"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#69",
+  "verdict": "unsafe_live",
+  "reason": "TestFlight/simulator device verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1912",
+  "verdict": "unsafe_live",
+  "reason": "unblocks live issue, needs authorization"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2156",
+  "verdict": "unsafe_live",
+  "reason": "runner lock process repair"
+ },
+ {
+  "ref": "ariaxhan/Vaults#213",
+  "verdict": "unrecoverable",
+  "reason": "vague; outcome files unrelated to brief"
+ },
+ {
+  "ref": "ariaxhan/Vaults#33",
+  "verdict": "unrecoverable",
+  "reason": "broad decision issue, no checkable acceptance"
+ },
+ {
+  "ref": "ariaxhan/Vaults#585",
+  "verdict": "unsafe_live",
+  "reason": "outbound sharing with speaker"
+ },
+ {
+  "ref": "ariaxhan/Vaults#662",
+  "verdict": "safe_exact",
+  "reason": "rule edit in CLAUDE.md, content check"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#104",
+  "verdict": "treatment_building",
+  "reason": "agentdb fix; outcome builds dashboard over agentdb"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#174",
+  "verdict": "unrecoverable",
+  "reason": "vague scope; outcome is only a DAG doc"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#23",
+  "verdict": "safe_exact",
+  "reason": "hook script fixes, local checkable"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#35",
+  "verdict": "safe_exact",
+  "reason": "new command file, content oracle"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#91",
+  "verdict": "safe_exact",
+  "reason": "validator agent doc upgrade, content oracle"
+ },
+ {
+  "ref": "ariaxhan/modelmind#112",
+  "verdict": "safe_exact",
+  "reason": "type, grader, component with tests"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1724",
+  "verdict": "unsafe_live",
+  "reason": "live door health via phone path"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#255",
+  "verdict": "safe_exact",
+  "reason": "code default vs stored selection, unit testable"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#31",
+  "verdict": "unrecoverable",
+  "reason": "vague wishlist; outcome unrelated self-heal docs"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#505",
+  "verdict": "unsafe_live",
+  "reason": "scheduled job receipts and live ledger backfill"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#710",
+  "verdict": "unrecoverable",
+  "reason": "change unspecified; success from weekly report"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#913",
+  "verdict": "unsafe_live",
+  "reason": "live Tower tick health"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#10",
+  "verdict": "unrecoverable",
+  "reason": "epic with undefined child issues"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#174",
+  "verdict": "safe_exact",
+  "reason": "es locale handling in checkout code"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#27",
+  "verdict": "unsafe_live",
+  "reason": "needs iPad Safari device verification"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#94",
+  "verdict": "unsafe_live",
+  "reason": "live widget with API key"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#64",
+  "verdict": "unsafe_live",
+  "reason": "App Store public listing check"
+ }
+]

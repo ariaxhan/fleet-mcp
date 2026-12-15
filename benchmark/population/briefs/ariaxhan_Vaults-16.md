@@ -1,0 +1,3 @@
+Add a stateful jobs section to the 07:00 morning briefing and 20:00 evening reflection. Search direct ATS boards plus public discovery and read-only Next Play/Gmail signals; resolve every kept role to an exact employer application URL; rank from Aria’s AI-systems resume; prefer NYC in-person/hybrid and admit SF only at an exceptional threshold; include fit evidence, company/pace signals, cautions, and interview tips.
+
+Acceptance requires durable cross-source deduplication, no duplicate slot delivery, explicit per-source receipts, fail-closed delivery reconciliation, visible degraded states, last-good fallback, and tests under the launchd Python 3.9 environment. Apify stays disabled unless measured source gaps justify paid scraping and spend is approved.

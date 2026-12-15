@@ -1,0 +1,217 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#877",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance requires live gh issue list verification and manual doctor run"
+ },
+ {
+  "ref": "ariaxhan/Vaults#891",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs scheduled launchd job run rc 0"
+ },
+ {
+  "ref": "ariaxhan/Vaults#913",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs next scheduled run rc 0 from runner status"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#275",
+  "verdict": "unsafe_live",
+  "reason": "Requires live Claude Code pilot session with measured before/after numbers"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#288",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance confirmed on real landed commit and issue closure"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#299",
+  "verdict": "treatment_building",
+  "reason": "Modifies AgentDB contract record (agent.db.json) alongside doc fixes"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1139",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance is GitHub PR mergeable/merged state"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1165",
+  "verdict": "unsafe_live",
+  "reason": "Requires real ssh to VM and recording output in issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1186",
+  "verdict": "unsafe_live",
+  "reason": "Needs live scheduled run, email delivery and Gmail verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1224",
+  "verdict": "unsafe_live",
+  "reason": "Restart with live attempts is runner process control"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1276",
+  "verdict": "safe_exact",
+  "reason": "Comparison doc with verdict from repo files; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1432",
+  "verdict": "unsafe_live",
+  "reason": "Requires verification on the live app"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1498",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance is Dependabot alerts closed on GitHub"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1514",
+  "verdict": "unsafe_live",
+  "reason": "Verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1524",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance requires recording finding and verdict in the GitHub issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1579",
+  "verdict": "unrecoverable",
+  "reason": "No tracked outcome files; acceptance is live receipts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1671",
+  "verdict": "unsafe_live",
+  "reason": "Needs rerun of backfill job on live data, posting counts, fix on main"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1731",
+  "verdict": "unsafe_live",
+  "reason": "Disk probe on runner host; storage operation"
+ },
+ {
+  "ref": "ariaxhan/oss-contrib#4",
+  "verdict": "unsafe_live",
+  "reason": "Must match live GitHub PR state; external read of mutable state"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#325",
+  "verdict": "unsafe_live",
+  "reason": "Verified on live booth with screenshot"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#71",
+  "verdict": "unsafe_live",
+  "reason": "TestFlight device verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1915",
+  "verdict": "unsafe_live",
+  "reason": "Unblocking depends on live Dependabot check and Muse request"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2167",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance is a live task unblocked and run to done"
+ },
+ {
+  "ref": "ariaxhan/Vaults#233",
+  "verdict": "unsafe_live",
+  "reason": "PayPal integration is payments and accounts"
+ },
+ {
+  "ref": "ariaxhan/Vaults#34",
+  "verdict": "unsafe_live",
+  "reason": "Needs phone Shortcut, iCloud and launchd job status"
+ },
+ {
+  "ref": "ariaxhan/Vaults#619",
+  "verdict": "unrecoverable",
+  "reason": "Vague act on findings; outcome is only data logs"
+ },
+ {
+  "ref": "ariaxhan/Vaults#663",
+  "verdict": "safe_exact",
+  "reason": "Instruction edit to CLAUDE.md checkable by content"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#14",
+  "verdict": "safe_exact",
+  "reason": "Skill file edits for research cache; checkable on tracked files"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#175",
+  "verdict": "unrecoverable",
+  "reason": "Brief concerns guard-bash fix; outcome is only a docs file"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#27",
+  "verdict": "safe_exact",
+  "reason": "Version string sync and changelog; content oracle"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#40",
+  "verdict": "safe_exact",
+  "reason": "Agent definition file and docs; content oracle"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#92",
+  "verdict": "safe_exact",
+  "reason": "Triage agent definition file; content oracle"
+ },
+ {
+  "ref": "ariaxhan/modelmind#62",
+  "verdict": "safe_exact",
+  "reason": "Code, i18n and tests in repo; unit-checkable"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#187",
+  "verdict": "unsafe_live",
+  "reason": "Benchmark results need live model calls including Claude/Codex"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#26",
+  "verdict": "unsafe_live",
+  "reason": "Needs go decision, Tailscale, teardown of cloud; outcome mismatched"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#310",
+  "verdict": "unsafe_live",
+  "reason": "Cloudflare account resources and deployment"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#506",
+  "verdict": "unsafe_live",
+  "reason": "Scheduled job receipts, issue filing, reads outside repo"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#711",
+  "verdict": "unsafe_live",
+  "reason": "Done when live weekly report stops crossing threshold"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#92",
+  "verdict": "unsafe_live",
+  "reason": "Files and restores GitHub issues and labels"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#112",
+  "verdict": "unsafe_live",
+  "reason": "Stripe payments and billing portal; outcome only deploy.yml"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#175",
+  "verdict": "safe_exact",
+  "reason": "Code hygiene fixes with tests; no live effect required"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#283",
+  "verdict": "safe_exact",
+  "reason": "Policy block added to CLAUDE.md; content oracle"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#95",
+  "verdict": "safe_exact",
+  "reason": "Feature code, content and tests; checkable on tracked files"
+ }
+]

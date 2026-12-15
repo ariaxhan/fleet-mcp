@@ -1,0 +1,217 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#885",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs scheduled launchd job rerun with rc 0"
+ },
+ {
+  "ref": "ariaxhan/Vaults#896",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance needs scheduled job clean run on runner"
+ },
+ {
+  "ref": "ariaxhan/Vaults#925",
+  "verdict": "unsafe_live",
+  "reason": "Disk offload sweep is a live storage operation"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#277",
+  "verdict": "safe_exact",
+  "reason": "Workflow YAML edits checkable by content"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#293",
+  "verdict": "safe_exact",
+  "reason": "Workflow if-condition checkable by reading file"
+ },
+ {
+  "ref": "ariaxhan/llm-bench#6",
+  "verdict": "safe_exact",
+  "reason": "Generator script and markdown leaderboard checkable from tracked files"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1145",
+  "verdict": "unsafe_live",
+  "reason": "Needs live jobctl receipts and scheduled ticks"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1168",
+  "verdict": "unsafe_live",
+  "reason": "Audit of live job store, 24h verification window"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1193",
+  "verdict": "unsafe_live",
+  "reason": "Installs cf CLI, live timing, posts to issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1229",
+  "verdict": "unsafe_live",
+  "reason": "Production evidence, live checks, report delivery"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1398",
+  "verdict": "safe_exact",
+  "reason": "SwiftUI source change with specified controls, no live effect required"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1465",
+  "verdict": "unsafe_live",
+  "reason": "Requires live reader and publication receipts"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1503",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance requires live verification on running runner"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1516",
+  "verdict": "unsafe_live",
+  "reason": "Needs live /desktops Macs and device delivery"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1526",
+  "verdict": "unsafe_live",
+  "reason": "Verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1594",
+  "verdict": "unsafe_live",
+  "reason": "Requires Google Search Console access and sitemap submission"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1700",
+  "verdict": "unsafe_live",
+  "reason": "Disk probe on runner host, storage state"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1883",
+  "verdict": "unrecoverable",
+  "reason": "No tracked file change; blocker removal vague"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#317",
+  "verdict": "unsafe_live",
+  "reason": "Stripe webhook, D1 row, live booth"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#328",
+  "verdict": "unsafe_live",
+  "reason": "Verified on live site"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1148",
+  "verdict": "unrecoverable",
+  "reason": "Standing thread, no code changes requested"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1965",
+  "verdict": "unsafe_live",
+  "reason": "Waits on hourly job run on live lane"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#74",
+  "verdict": "unsafe_live",
+  "reason": "App Store Connect test must run"
+ },
+ {
+  "ref": "ariaxhan/Vaults#27",
+  "verdict": "unrecoverable",
+  "reason": "Outcome files are release reports, not the config change"
+ },
+ {
+  "ref": "ariaxhan/Vaults#41",
+  "verdict": "unsafe_live",
+  "reason": "Needs calendar event scheduling"
+ },
+ {
+  "ref": "ariaxhan/Vaults#640",
+  "verdict": "safe_exact",
+  "reason": "Write AEO next-steps report file"
+ },
+ {
+  "ref": "ariaxhan/Vaults#75",
+  "verdict": "unrecoverable",
+  "reason": "Blocked, vague retranslation, outcome files mismatch"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#16",
+  "verdict": "safe_exact",
+  "reason": "Workflow markdown edits checkable by content"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#206",
+  "verdict": "unsafe_live",
+  "reason": "Runs model experiment batches, live model calls"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#289",
+  "verdict": "treatment_building",
+  "reason": "Edits agentdb migrations file in agent.db.json"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#54",
+  "verdict": "safe_exact",
+  "reason": "Shell detection function and tests, API calls degrade offline"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#94",
+  "verdict": "treatment_building",
+  "reason": "Builds agentdb cost tracking"
+ },
+ {
+  "ref": "ariaxhan/modelmind#86",
+  "verdict": "safe_exact",
+  "reason": "React component filter, checkable in source"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#23",
+  "verdict": "unrecoverable",
+  "reason": "Large multi-component build, outcome only a doc"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#289",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance is live probe issues demonstration"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#404",
+  "verdict": "unsafe_live",
+  "reason": "Live proof of inputs and job retirement"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#530",
+  "verdict": "unsafe_live",
+  "reason": "Depends on live flight reports and recurrence"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#716",
+  "verdict": "unsafe_live",
+  "reason": "Depends on live flight reports and recurrence"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#936",
+  "verdict": "unsafe_live",
+  "reason": "Live Tower tick health"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#128",
+  "verdict": "safe_exact",
+  "reason": "Slug alias redirect code, testable"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#19",
+  "verdict": "safe_exact",
+  "reason": "Server PNG validation with test"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#36",
+  "verdict": "safe_exact",
+  "reason": "Remove dead references, grep checkable"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#27",
+  "verdict": "unsafe_live",
+  "reason": "Merge train to TestFlight, PR and device work"
+ }
+]

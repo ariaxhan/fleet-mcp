@@ -1,0 +1,222 @@
+[
+ {
+  "ref": "ariaxhan/Vaults#873",
+  "verdict": "unsafe_live",
+  "reason": "Needs doctor runner rc 0 and disk offload sweep"
+ },
+ {
+  "ref": "ariaxhan/Vaults#888",
+  "verdict": "unsafe_live",
+  "reason": "Vaults logins check and runner status rc 0"
+ },
+ {
+  "ref": "ariaxhan/Vaults#902",
+  "verdict": "unsafe_live",
+  "reason": "Needs scheduled runner run clean"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#271",
+  "verdict": "safe_exact",
+  "reason": "Static audit docs of skills, judged by content"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#283",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance requires filing a real GitHub issue and workflow run"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#296",
+  "verdict": "safe_exact",
+  "reason": "Local YAML and unittest CHECK, tracked workflow files"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1128",
+  "verdict": "unsafe_live",
+  "reason": "Requires inspecting and stopping a live run, closing issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1159",
+  "verdict": "unsafe_live",
+  "reason": "Verified live on phone app"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1173",
+  "verdict": "unsafe_live",
+  "reason": "Needs live receipts and scheduled run rc=0"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1204",
+  "verdict": "unsafe_live",
+  "reason": "jobctl sync, live touch fire test"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1259",
+  "verdict": "unsafe_live",
+  "reason": "Needs live receipts ok-rate over runs"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1407",
+  "verdict": "unsafe_live",
+  "reason": "Live GitHub data verified on the app"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1488",
+  "verdict": "unsafe_live",
+  "reason": "Recorded in the GitHub issue, mutation"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1509",
+  "verdict": "safe_exact",
+  "reason": "Doc checked against runner/epic.py locally"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1519",
+  "verdict": "unsafe_live",
+  "reason": "Verified live on door and phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1533",
+  "verdict": "safe_exact",
+  "reason": "Local script exit code under PYTHONOPTIMIZE"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1655",
+  "verdict": "unsafe_live",
+  "reason": "Live proof on GitHub issue comment and close"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1712",
+  "verdict": "unsafe_live",
+  "reason": "GitHub issue owner/contract edit"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1951",
+  "verdict": "unsafe_live",
+  "reason": "GitHub issue owner assignment"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#321",
+  "verdict": "unsafe_live",
+  "reason": "Pricing decision recorded on issue, owner call"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#41",
+  "verdict": "unsafe_live",
+  "reason": "iOS Simulator screenshot, decision on issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1858",
+  "verdict": "unsafe_live",
+  "reason": "Runner health check on live stuck process"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2080",
+  "verdict": "unsafe_live",
+  "reason": "GitHub issue owner assignment"
+ },
+ {
+  "ref": "ariaxhan/Vaults#210",
+  "verdict": "unrecoverable",
+  "reason": "Vague; only a chronicle file changed"
+ },
+ {
+  "ref": "ariaxhan/Vaults#30",
+  "verdict": "unsafe_live",
+  "reason": "Two GitHub account auth and gh identities"
+ },
+ {
+  "ref": "ariaxhan/Vaults#48",
+  "verdict": "unrecoverable",
+  "reason": "Granola sync job not in outcome; only a skill doc changed"
+ },
+ {
+  "ref": "ariaxhan/Vaults#652",
+  "verdict": "unsafe_live",
+  "reason": "Needs live chat and request history, commits"
+ },
+ {
+  "ref": "ariaxhan/Vaults#926",
+  "verdict": "unsafe_live",
+  "reason": "Disk free and doctor run rc 0"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#170",
+  "verdict": "unrecoverable",
+  "reason": "Outcome only a planning doc; brief far broader"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#221",
+  "verdict": "safe_exact",
+  "reason": "Test that skill_load targets exist, local"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#30",
+  "verdict": "treatment_building",
+  "reason": "Builds agentdb telemetry and health"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#89",
+  "verdict": "treatment_building",
+  "reason": "Stores verdicts in AgentDB, modifies agentdb"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#97",
+  "verdict": "treatment_building",
+  "reason": "Adds agentdb decay and migrations"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1502",
+  "verdict": "unsafe_live",
+  "reason": "Live door restart, health through phone"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#242",
+  "verdict": "unsafe_live",
+  "reason": "Posts comment and closes GitHub issue"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#304",
+  "verdict": "unsafe_live",
+  "reason": "Shadow-run against live watchdog cycles"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#44",
+  "verdict": "safe_exact",
+  "reason": "Swift settings with isolated tests, offscreen shoot"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#650",
+  "verdict": "unsafe_live",
+  "reason": "Deployed release and live API verification"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#719",
+  "verdict": "unsafe_live",
+  "reason": "Recurrence judged in live weekly report"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#968",
+  "verdict": "unrecoverable",
+  "reason": "No tracked file change; results posted on issue"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#171",
+  "verdict": "safe_exact",
+  "reason": "Webhook recovery code with local tests"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#25",
+  "verdict": "safe_exact",
+  "reason": "Constant dedupe, checkable in tracked files"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#57",
+  "verdict": "safe_exact",
+  "reason": "Per-shot countdown in booth-v.js"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#58",
+  "verdict": "unsafe_live",
+  "reason": "Needs GitHub Actions dispatch run and comment"
+ }
+]

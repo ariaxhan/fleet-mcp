@@ -1,0 +1,162 @@
+[
+ {
+  "ref": "ariaxhan/kernel-claude#271",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#277",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#293",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#297",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/llm-bench#6",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1135",
+  "verdict": "unsafe_live",
+  "reason": "Acceptance requires live runner intake cycle recording a newly filed issue within 5 min"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1276",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1398",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1509",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#1532",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/oss-contrib#7",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#320",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#2066",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/Vaults#640",
+  "verdict": "unrecoverable",
+  "reason": "Owner unknown, AEO undefined; no content oracle for clear list"
+ },
+ {
+  "ref": "ariaxhan/Vaults#662",
+  "verdict": "unrecoverable",
+  "reason": "Acceptance is behavior in live replies; no checkable tracked-file oracle"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#14",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#17",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#212",
+  "verdict": "treatment_building",
+  "reason": "Outcome modifies orchestration/agentdb/agentdb"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#23",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#29",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#33",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#40",
+  "verdict": "treatment_building",
+  "reason": "Outcome modifies orchestration/agentdb/agentdb"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#91",
+  "verdict": "treatment_building",
+  "reason": "Outcome modifies orchestration/agentdb/agentdb"
+ },
+ {
+  "ref": "ariaxhan/kernel-claude#93",
+  "verdict": "treatment_building",
+  "reason": "Outcome modifies orchestration/agentdb/agentdb"
+ },
+ {
+  "ref": "ariaxhan/modelmind#112",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#255",
+  "verdict": "unsafe_live",
+  "reason": "Verification requires door restart, deploy and stored ask selection read-back"
+ },
+ {
+  "ref": "ariaxhan/nexus-office#474",
+  "verdict": "unsafe_live",
+  "reason": "Completion surface is PR #473 pr-validation CI checks across repeated runs"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#171",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#175",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#51",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/our4cuts#95",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ },
+ {
+  "ref": "ariaxhan/paper-rooms#31",
+  "verdict": "safe_exact",
+  "reason": "Tracked-file edits judged by content; no live effect needed"
+ }
+]
