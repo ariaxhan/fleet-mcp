@@ -68,9 +68,57 @@ def load_raw(root, include_selftest=False):
     return plan, attempts, verdicts, costs, faults, inputs
 
 
+class UnscorableRunsError(RuntimeError):
+    """Required runs retain only a minimal terminal record (data loss). Analysis and N freeze must not proceed."""
+
+
+REQUIRED_RECORD_FIELDS = ("wall_s", "tokens", "tool_calls", "price", "cache_reset", "model", "start_state", "worktree", "timed_out")
+
+
+def _is_minimal(rec):
+    """fleetbench.py's fallback terminal record (record_construction_error) or any record missing required scoring fields."""
+    return bool(rec.get("record_construction_error")) or any(k not in rec for k in REQUIRED_RECORD_FIELDS)
+
+
+def _unscorable_summary(run_id, atts, lost):
+    """Explicit data-loss entry: identity, failure and provenance kept; every missing metric stays None (never fabricated)."""
+    first = atts[0][0]
+    return {"run_id": run_id, "arm": first.get("arm"), "unscorable": True, "tokens": None, "wall_s": None, "cost_usd": None,
+            "calls": None, "attempts": len(atts), "timed_out": None, "threads": [], "mismatches": [],
+            "cache_condition": {}, "model": None, "cli": None, "recall_used": None, "sleeps": None, "state_checks": None,
+            "data_loss": [{"attempt": r.get("attempt"), "terminal_stage": r.get("terminal_stage"), "error": r.get("error"),
+                           "record_construction_error": r.get("record_construction_error"),
+                           "record_serialization_error": r.get("record_serialization_error"),
+                           "plan_sha256": r.get("plan_sha256"), "schema": r.get("schema"),
+                           "ready_for_scoring": r.get("ready_for_scoring"),
+                           "missing_metrics": [k for k in REQUIRED_RECORD_FIELDS if k not in r]} for r in lost]}
+
+
+def unscorable_runs(summ):
+    return sorted(rid for rid, s in summ.items() if s.get("unscorable"))
+
+
+def pilot_log_ratios(rows, getter=lambda s: s["tokens"]["total"] if s["tokens"] else None):
+    """Paired pilot log ratios (with/without) for power.py. Fails clearly if any required pair is unscorable or missing."""
+    out, bad = [], []
+    for r in rows:
+        a = getter(r["with"]) if r["with"] and not r["with"].get("unscorable") else None
+        b = getter(r["without"]) if r["without"] and not r["without"].get("unscorable") else None
+        if a is None or b is None or a <= 0 or b <= 0:
+            bad.append(r["task_id"])
+        else:
+            out.append(math.log(a / b))
+    if bad:
+        raise UnscorableRunsError("pilot SD and N freeze refused: unscorable or missing pairs " + ",".join(bad))
+    return out
+
+
 def summarize_run(run_id, atts):
     """Aggregate attempts of one run from the raw event streams. Missing capture stays None."""
-    atts = sorted(atts, key=lambda a: a[0]["attempt"])
+    atts = sorted(atts, key=lambda a: a[0].get("attempt", 0))
+    lost = [a[0] for a in atts if _is_minimal(a[0])]
+    if lost:
+        return _unscorable_summary(run_id, atts, lost)
     tot = {"uncached_input": 0, "cache_read": 0, "cache_write": 0, "output": 0, "reasoning_output": 0, "total": 0}
     ok, cost, cost_ok = True, 0.0, True
     wall = 0.0
@@ -170,6 +218,9 @@ def count_outcome(rows, getter):
 def score(root, scored_path, include_selftest=False):
     plan, attempts, verdicts, costs, faults, inputs = load_raw(root, include_selftest)
     summ = {rid: summarize_run(rid, a) for rid, a in attempts.items()}
+    lost = unscorable_runs(summ)
+    if lost:
+        raise UnscorableRunsError("analysis refused: runs retain only a minimal terminal record (data loss, raw records preserved): " + ",".join(lost))
     scored = _load(scored_path)
     scored["inputs_sha256"] = inputs
     scored["plan_sha256"] = plan["plan_sha256"]
