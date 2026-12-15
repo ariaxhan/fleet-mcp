@@ -1,0 +1,8 @@
+{
+ "ignored_count": 1,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "tests/__pycache__/test_claude_dispatch.cpython-314.pyc"
+ ],
+ "untracked": []
+}
