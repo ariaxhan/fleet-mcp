@@ -1,0 +1,13 @@
+{
+ "checked_at": "2026-12-15T15:34:22.198493+00:00",
+ "snapshot_sha256": "f8ffacdeb474eda9c08a9981d0de3af98d5b050542b5aee1d6d37b26f87f09b8",
+ "objects_verified": 3573,
+ "chains_verified": [
+  "index.jsonl",
+  "expected-runs.jsonl",
+  "acknowledgements.jsonl",
+  "destinations.jsonl"
+ ],
+ "raw_transcripts_decrypted": 161,
+ "result": "PASS"
+}

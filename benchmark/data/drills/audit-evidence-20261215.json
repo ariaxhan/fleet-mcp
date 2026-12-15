@@ -1,0 +1,44 @@
+{
+ "schema": "fleet-mcp/archive-audit-evidence/v1",
+ "observed_at": "2026-12-15",
+ "host": "Studio",
+ "tool_sha256": "cc975aeb71bd4eda2e5438428280dc3e31513acd93607c1f20e51d10a46cb9c4",
+ "index_rows": 3574,
+ "unique_objects": 2236,
+ "index_head_event_sha256": "3f4e2f777767c799600a22e791dbfe39fa404b0452cfffecf322ba592548ee68",
+ "acknowledged_ok": {
+  "muse": 2236,
+  "r2": 2236,
+  "local-mirror": 2236
+ },
+ "verify": {
+  "command": "fleet_archive.py verify (deep: primary, muse batch sha256, local-mirror, r2 download+hash)",
+  "result": "OK",
+  "rc": 0,
+  "wall": "10m59.554s"
+ },
+ "reconcile": {
+  "expected": 360,
+  "retired": 200,
+  "incomplete_runs": [],
+  "documented_gaps": [
+   {
+    "run": "R203",
+    "kinds": [
+     "server-log"
+    ]
+   }
+  ],
+  "orphan_runs": [],
+  "inputs": [
+   "benchmark/data/run-dispositions.json",
+   "benchmark/data/archive-gaps.json"
+  ]
+ },
+ "restore_drill": "benchmark/data/drills/drill-20261215-mirror.json",
+ "notes": [
+  "Producer evidence, not the independent #41 audit.",
+  "Confirmatory tool logs are derived from events.jsonl (tool-events.derived-from-events.jsonl); pilot tool-events.jsonl match the same filter in 19 of 20 attempts.",
+  "Committed expected-runs.jsonl and the live ledger hold the same 360 rows by content; 200 live rows carry later timestamps, so the chains differ."
+ ]
+}
