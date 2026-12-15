@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T12:12:18.823001+00:00",
+ "correct": false,
+ "duration_s": 0.19820229202741757,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R325",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 44,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "0cf7896a7f7f5a1b63486476bfa7e21fc6e2f7da94f1ad76a41a71c58549b558",
+ "stdout_tail": "FAIL\nno view offers a layout preset control\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_nexus_office_41.py"
+ ]
+}

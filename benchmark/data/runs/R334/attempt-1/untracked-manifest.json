@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "README.md",
+   "sha256": "c17acccb8c8948381a1611f7f5f289ad6c2600039191626b903009678b3ea75d",
+   "size": 6434
+  }
+ ]
+}

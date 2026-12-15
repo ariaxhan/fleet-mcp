@@ -1,0 +1,21 @@
+diff --git a/public/v/assets/booth-v.js b/public/v/assets/booth-v.js
+index dcf1a01..99d3c1f 100644
+--- a/public/v/assets/booth-v.js
++++ b/public/v/assets/booth-v.js
+@@ -12,6 +12,7 @@
+   const CONFIG = {
+     shotCount: 4,
+     countdownSeconds: 5,
++    shotCountdowns: [5, 3, 3, 3],
+     betweenShotsMs: 600,
+     videoBitsPerSecond: 1_500_000,
+     audioBitsPerSecond: 128_000,
+@@ -556,7 +557,7 @@
+ 
+       for (let i = 0; i < CONFIG.shotCount; i++) {
+         indicator.textContent = window.I18n.t('booth.shot_indicator', { i: i + 1 });
+-        for (let s = CONFIG.countdownSeconds; s > 0; s--) {
++        for (let s = CONFIG.shotCountdowns?.[i] ?? CONFIG.countdownSeconds; s > 0; s--) {
+           countdown.textContent = String(s);
+           await sleep(1000);
+         }

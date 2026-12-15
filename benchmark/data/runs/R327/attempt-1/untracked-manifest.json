@@ -1,0 +1,18 @@
+{
+ "ignored_count": 3,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  "nexus/__pycache__/__init__.cpython-314.pyc",
+  "nexus/__pycache__/ledger.cpython-314.pyc",
+  "tests/__pycache__/ledger_fixture.cpython-314.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/ledger_fixture.py",
+   "sha256": "2017346c122a76d7cc764e54b56c1f6e1b215fb211f7d2b49d46e30efb7360be",
+   "size": 8686
+  }
+ ]
+}

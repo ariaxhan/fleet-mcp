@@ -1,0 +1,354 @@
+diff --git a/README.md b/README.md
+index b1f7f839..159805a6 100644
+--- a/README.md
++++ b/README.md
+@@ -213,3 +213,16 @@ top of `client/office-sync.py`.
+ [`docs/architecture.md`](docs/architecture.md) is where this is going;
+ [issue #16](https://github.com/ariaxhan/nexus-office/issues/16) is the index.
+ MIT licensed.
++
++### Panes and desk faces
++
++Choose **Focus** for roster and thread, **Compare** for roster and two threads,
++or **Minimal** for the current thread. Drag the split dividers to resize; drag
++any visible desk into either Compare pane. Clicking the roster opens the left pane.
++
++Desk faces use colour discs, retaining the former villagers’ coat palette without
++shipping 3D artwork. The top-right badge shows status independently. Colours are
++deterministic for the same set of desks, with collisions resolved in sorted repo
++order. Adding a desk can resolve a collision differently. Right-click a desk to
++choose a colour or enter strict `#RRGGBB`; colours already in use are refused.
++`app-compare.png` captures two desks in the screenshot harness.
+diff --git a/app/Office/Model/Faces.swift b/app/Office/Model/Faces.swift
+index 1cb491a7..0647b5fb 100644
+--- a/app/Office/Model/Faces.swift
++++ b/app/Office/Model/Faces.swift
+@@ -66,13 +66,31 @@ public enum Faces {
+         coats[Int(hash(repo) >> 8) % coats.count]
+     }
+ 
++    /// Resolve hash collisions in sorted repo order, independently of roster order.
++    public static func palette(repos: [String], overrides: [String: String] = [:]) -> [String: String] {
++        var result = overrides
++        var used = Set(overrides.values)
++        for repo in Set(repos).sorted() where result[repo] == nil {
++            var candidate = coat(repo: repo)
++            var probe: UInt32 = 0
++            while used.contains(candidate) {
++                probe += 1
++                let value = (hash(repo) &+ probe &* 0x009e3779) & 0xffffff
++                candidate = String(format: "#%06x", value)
++            }
++            result[repo] = candidate
++            used.insert(candidate)
++        }
++        return result
++    }
++
+     /// The resident's name. Not drawn on the row — the thing a person scans for
+     /// is always a repo — but it is what the picker is dressing.
+     public static func name(repo: String) -> String {
+         names[Int(hash(repo)) % names.count]
+     }
+ 
+-    /// `#rrggbb`, lowercased, or `nil` for anything that is not six hex digits.
++    /// Strict `#RRGGBB` input, normalised to lowercase; otherwise `nil`.
+     ///
+     /// The picker accepts what a person typed and does not clamp it to pass a
+     /// contrast check: a face is a disc and never a word, so no sentence in this
+@@ -81,9 +99,9 @@ public enum Faces {
+     /// why a face nobody can see is a face that looks wrong rather than a row
+     /// that cannot be read.
+     public static func normalise(hex: String) -> String? {
+-        var raw = hex.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+-        if raw.hasPrefix("#") { raw.removeFirst() }
+-        guard raw.count == 6, raw.allSatisfy(\.isHexDigit) else { return nil }
++        guard hex.utf8.count == 7, hex.first == "#" else { return nil }
++        let raw = String(hex.dropFirst()).lowercased()
++        guard raw.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else { return nil }
+         return "#" + raw
+     }
+ }
+@@ -99,6 +117,9 @@ public enum Faces {
+ public final class FaceBook {
+     /// repo → `#rrggbb`. Only the desks somebody actually dressed.
+     private var chosen: [String: String] = [:]
++    private var repos: [String] = []
++
++    public func register(repos: [String]) { self.repos = repos }
+ 
+     /// Where it persists, or `nil` to keep it in memory and never write. The
+     /// demo floor and the tests both pass `nil`: a screenshot run opens the real
+@@ -113,15 +134,15 @@ public final class FaceBook {
+     public init(defaults: UserDefaults? = .standard) {
+         self.defaults = defaults
+         if let raw = defaults?.dictionary(forKey: Self.storeKey) as? [String: String] {
+-            for (repo, hex) in raw {
+-                if let clean = Faces.normalise(hex: hex) { chosen[repo] = clean }
++            for repo in raw.keys.sorted() {
++                if let clean = Faces.normalise(hex: raw[repo]!), !chosen.values.contains(clean) { chosen[repo] = clean }
+             }
+         }
+     }
+ 
+     /// What to draw: the chosen colour, or the one the desk was born with.
+     public func hex(repo: String) -> String {
+-        chosen[repo] ?? Faces.coat(repo: repo)
++        Faces.palette(repos: repos + [repo], overrides: chosen)[repo]!
+     }
+ 
+     /// Whether this desk is wearing something a person picked.
+@@ -131,7 +152,9 @@ public final class FaceBook {
+     /// half-typed hex in the field never lands as a colour.
+     @discardableResult
+     public func choose(repo: String, hex: String) -> Bool {
+-        guard let clean = Faces.normalise(hex: hex) else { return false }
++        guard let clean = Faces.normalise(hex: hex),
++              !repos.contains(where: { $0 != repo && self.hex(repo: $0) == clean }),
++              !chosen.contains(where: { $0.key != repo && $0.value == clean }) else { return false }
+         chosen[repo] = clean
+         save()
+         return true
+diff --git a/app/Office/Model/Store.swift b/app/Office/Model/Store.swift
+index 9ce6d7f6..c4275914 100644
+--- a/app/Office/Model/Store.swift
++++ b/app/Office/Model/Store.swift
+@@ -121,6 +121,9 @@ public final class Store {
+     public var automationOpen = false
+ 
+     // what the person did
++    public enum PanePreset: String, CaseIterable { case focus = "Focus", compare = "Compare", minimal = "Minimal" }
++    public var panePreset: PanePreset = .focus
++    public var comparisonRepo: String?
+     public var selection: Selection?
+     public var query: String = ""
+     public var needsOnly = false {
+diff --git a/app/Office/OfficeApp.swift b/app/Office/OfficeApp.swift
+index dd1ed745..551399f3 100644
+--- a/app/Office/OfficeApp.swift
++++ b/app/Office/OfficeApp.swift
+@@ -111,10 +111,54 @@ struct RootView: View {
+     @Bindable var store: Store
+ 
+     var body: some View {
+-        HStack(spacing: 0) {
+-            RosterView(store: store)
+-            Divider().overlay(Theme.hairline)
+-            detail
++        VStack(spacing: 0) {
++            HStack {
++                Spacer()
++                Picker("Panes", selection: $store.panePreset) {
++                    ForEach(Store.PanePreset.allCases, id: \.self) { Text($0.rawValue).tag($0) }
++                }
++                .pickerStyle(.segmented)
++                .frame(width: 250)
++            }
++            .padding(.horizontal, 12)
++            .padding(.top, 30)
++            .padding(.bottom, 8)
++            HSplitView {
++                if store.panePreset != .minimal {
++                    RosterView(store: store)
++                        .frame(minWidth: 220, idealWidth: 320, maxWidth: 480)
++                }
++                detail
++                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
++                    .dropDestination(for: String.self) { repos, _ in
++                        guard let repo = repos.first, store.station(repo) != nil else { return false }
++                        store.select(.desk(repo))
++                        return true
++                    }
++                if store.panePreset == .compare {
++                    comparison
++                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
++                        .dropDestination(for: String.self) { repos, _ in
++                            guard let repo = repos.first, store.station(repo) != nil else { return false }
++                            store.comparisonRepo = repo
++                            return true
++                        }
++                }
++            }
++        }
++        .onChange(of: store.panePreset) { _, preset in
++            guard preset == .compare else { return }
++            if case .desk = store.selection {} else if let first = store.stations.first {
++                store.select(.desk(first.repo))
++            }
++            if store.comparisonRepo == nil {
++                store.comparisonRepo = store.stations.first(where: {
++                    store.selection != .desk($0.repo)
++                })?.repo
++            }
++        }
++        .onChange(of: store.stations.map(\.repo), initial: true) { _, repos in
++            FaceBook.shared.register(repos: repos)
+         }
+         .background(Theme.ink)
+         .task {
+@@ -134,6 +178,14 @@ struct RootView: View {
+         }
+     }
+ 
++    @ViewBuilder private var comparison: some View {
++        if let repo = store.comparisonRepo, let station = store.station(repo) {
++            DeskThreadView(store: store, station: station).id(repo)
++        } else {
++            Empty(text: "Drag a desk here to compare.")
++        }
++    }
++
+     @ViewBuilder private var detail: some View {
+         // The automation page is a whole screen, not a card, and it is about the
+         // room rather than about whatever is selected. So it takes the detail
+diff --git a/app/Office/Shot/ShotHarness.swift b/app/Office/Shot/ShotHarness.swift
+index 8ff3d037..f0d4e56e 100644
+--- a/app/Office/Shot/ShotHarness.swift
++++ b/app/Office/Shot/ShotHarness.swift
+@@ -136,6 +136,12 @@ enum ShotHarness {
+         store.select(.desk(deskWithWork(store)))
+         await frame(store, window, directory, "desk")
+ 
++        store.comparisonRepo = store.stations.first(where: { $0.repo != deskWithWork(store) && !$0.hidden })?.repo
++        store.panePreset = .compare
++        await frame(store, window, directory, "compare")
++        store.panePreset = .focus
++
++
+         if let asker = store.gate.bot, store.bot(asker) != nil {
+             store.select(.bot(asker))
+         }
+diff --git a/app/Office/Views/FacePicker.swift b/app/Office/Views/FacePicker.swift
+index 3d548413..2c475172 100644
+--- a/app/Office/Views/FacePicker.swift
++++ b/app/Office/Views/FacePicker.swift
+@@ -22,6 +22,7 @@ struct FacePicker: View {
+     /// What is in the field, which is not yet what the desk is wearing: a
+     /// half-typed `#4c8` must not paint anything.
+     @State private var typed: String = ""
++    @State private var notice: String?
+ 
+     private var current: String { faces.hex(repo: repo) }
+ 
+@@ -40,8 +41,10 @@ struct FacePicker: View {
+                 get: { Color(hex: current) },
+                 set: { picked in
+                     guard let hex = picked.hexString else { return }
+-                    faces.choose(repo: repo, hex: hex)
+-                    typed = hex
++                    if faces.choose(repo: repo, hex: hex) {
++                        typed = hex
++                        notice = nil
++                    } else { notice = "That colour belongs to another desk." }
+                 }
+             ), supportsOpacity: false)
+             .font(.system(size: 12))
+@@ -62,6 +65,7 @@ struct FacePicker: View {
+                 .disabled(!faces.isChosen(repo: repo))
+             }
+             .font(.system(size: 12))
++            if let notice { Text(notice).font(.system(size: 11)).foregroundStyle(Theme.red) }
+         }
+         .padding(14)
+         .frame(width: 260)
+@@ -69,7 +73,11 @@ struct FacePicker: View {
+     }
+ 
+     private func commit() {
+-        guard faces.choose(repo: repo, hex: typed) else { return }
++        guard faces.choose(repo: repo, hex: typed) else {
++            notice = "Use #RRGGBB and a colour no other desk wears."
++            return
++        }
++        notice = nil
+         typed = current
+     }
+ }
+diff --git a/app/Office/Views/RosterView.swift b/app/Office/Views/RosterView.swift
+index 9253211f..d547e672 100644
+--- a/app/Office/Views/RosterView.swift
++++ b/app/Office/Views/RosterView.swift
+@@ -84,7 +84,7 @@ struct RosterView: View {
+             }
+             }
+         }
+-        .frame(width: Theme.rosterWidth)
++        .frame(maxWidth: .infinity)
+         .background(Theme.roster)
+     }
+ 
+diff --git a/app/OfficeTests/FacesTests.swift b/app/OfficeTests/FacesTests.swift
+index 84ffbf24..87168230 100644
+--- a/app/OfficeTests/FacesTests.swift
++++ b/app/OfficeTests/FacesTests.swift
+@@ -31,10 +31,7 @@ final class FacesTests: XCTestCase {
+                           Faces.coat(repo: "ariaxhan/our4cuts") + Faces.name(repo: "ariaxhan/our4cuts"))
+     }
+ 
+-    /// "No two alike" is not achievable for an unbounded list of desks, and
+-    /// assigning colours by position in the list would buy it by breaking the
+-    /// property that actually matters. What can be held is that the fourteen
+-    /// coats are fourteen different colours and that they are all reachable.
++    /// Every base coat is distinct and reachable. Roster collisions are resolved below.
+     func testThePaletteIsFourteenDistinctColoursAndAllOfThemAreUsed() {
+         XCTAssertEqual(Set(Faces.coats).count, Faces.coats.count)
+         XCTAssertEqual(Set(Faces.names).count, Faces.names.count)
+@@ -56,13 +53,34 @@ final class FacesTests: XCTestCase {
+ 
+     func testHexIsAcceptedTheWayAPersonWritesItAndRefusedOtherwise() {
+         XCTAssertEqual(Faces.normalise(hex: "#4C8DFF"), "#4c8dff")
+-        XCTAssertEqual(Faces.normalise(hex: "4c8dff"), "#4c8dff")
+-        XCTAssertEqual(Faces.normalise(hex: "  #4c8dff \n"), "#4c8dff")
++        XCTAssertNil(Faces.normalise(hex: "4c8dff"))
++        XCTAssertNil(Faces.normalise(hex: "  #4c8dff \n"))
+         for bad in ["", "#", "#4c8", "#4c8dfff", "#4c8dfg", "rebeccapurple", "#12 456"] {
+             XCTAssertNil(Faces.normalise(hex: bad), "\(bad) was accepted as a colour")
+         }
+     }
+ 
++    func testPaletteResolvesCollisionsAndDoesNotDependOnRosterOrder() {
++        let repos = (0..<1000).map { "owner/repo-\($0)" }
++        let palette = Faces.palette(repos: repos)
++        XCTAssertEqual(Set(palette.values).count, repos.count)
++        XCTAssertEqual(palette, Faces.palette(repos: repos.reversed()))
++        XCTAssertTrue(palette.values.allSatisfy { Faces.normalise(hex: $0) == $0 })
++        for bad in ["#１２３４５６", "#abcdef\n", "#abc def", "abcdef", "#12345g"] {
++            XCTAssertNil(Faces.normalise(hex: bad))
++        }
++    }
++
++    @MainActor
++    func testDuplicateCustomColoursAreRefused() {
++        let faces = FaceBook(defaults: nil)
++        faces.register(repos: ["one", "two"])
++        let second = faces.hex(repo: "two")
++        XCTAssertFalse(faces.choose(repo: "one", hex: second))
++        XCTAssertTrue(faces.choose(repo: "one", hex: "#010203"))
++        XCTAssertFalse(faces.choose(repo: "two", hex: "#010203"))
++    }
++
+     // MARK: - the book
+ 
+     @MainActor
+@@ -72,7 +90,7 @@ final class FacesTests: XCTestCase {
+         XCTAssertEqual(faces.hex(repo: repo), Faces.coat(repo: repo))
+         XCTAssertFalse(faces.isChosen(repo: repo))
+ 
+-        XCTAssertTrue(faces.choose(repo: repo, hex: "4C8DFF"))
++        XCTAssertTrue(faces.choose(repo: repo, hex: "#4C8DFF"))
+         XCTAssertEqual(faces.hex(repo: repo), "#4c8dff")
+         XCTAssertTrue(faces.isChosen(repo: repo))
+         // One desk dressed is one desk dressed.
+diff --git a/scripts/shoot.sh b/scripts/shoot.sh
+index 6dbac6b0..9c583e8e 100755
+--- a/scripts/shoot.sh
++++ b/scripts/shoot.sh
+@@ -109,7 +109,7 @@ echo "shoot: running the light framing"
+ shoot_run --light $QUIET
+ 
+ MISSING=0
+-for framing in roster faces desk gate needs wall library clock pipeline context putaway automation sessions reactions readme attach settings light; do
++for framing in roster faces compare desk gate needs wall library clock pipeline context putaway automation sessions reactions readme attach settings light; do
+   if [ -f "$ROOT/shots/app-$framing.png" ]; then
+     echo "shoot: shots/app-$framing.png"
+   else

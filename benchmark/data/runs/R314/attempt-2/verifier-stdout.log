@@ -1,0 +1,3 @@
+FAIL
+.github/workflows/claude.yml: cancel-in-progress decision is not documented in a comment
+.github/workflows/test-autofix.yml: cancel-in-progress decision is not documented in a comment

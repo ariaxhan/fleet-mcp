@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T12:22:48.848461+00:00",
+ "correct": true,
+ "duration_s": 0.06533612497150898,
+ "exit_code": 0,
+ "output_cap_bytes": 20000000,
+ "run_id": "R333",
+ "status": "passed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 62,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "0d8ab6808331b217a9801a78053278272a85afb0f6a50fe208998a642e77ae63",
+ "stdout_tail": "PASS: records index links ledger and every package/assessment\n",
+ "timeout_s": 30,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/records_index.py"
+ ]
+}

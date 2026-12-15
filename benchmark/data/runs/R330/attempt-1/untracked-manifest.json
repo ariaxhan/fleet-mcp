@@ -1,0 +1,14 @@
+{
+ "ignored_count": 0,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/unit/privacy-logging.test.js",
+   "sha256": "54d6200e6239ee48dbc0e5987e9427f99741752880084becad589c90fb3e97aa",
+   "size": 3401
+  }
+ ]
+}
