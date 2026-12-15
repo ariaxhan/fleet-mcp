@@ -1,0 +1,399 @@
+diff --git a/README.md b/README.md
+index 0a6ffa1..0ca120d 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ A phone-first photo booth — like 인생네컷 (life four-cuts). Someone opens a link, takes four poses, and gets a photo strip + short video + QR code to share.
+ 
+-**What it is today:** a small business platform, not just a one-off church event. Restaurants and venues run booths year-round. People throwing parties buy a 72-hour event pass. You manage clients, frames, and live sessions from an admin panel — no code changes per customer.
++**What it is today:** a small business platform, not just a one-off church event. Restaurants and venues run booths year-round. People throwing parties buy a 48-hour event pass. You manage clients, frames, and live sessions from an admin panel — no code changes per customer.
+ 
+ Live site: [our4cuts.com](https://our4cuts.com)
+ 
+@@ -24,7 +24,7 @@ When a guest finishes photos, their files land in **cloud storage** (Cloudflare
+ 
+ | | **Venue** (restaurant, shop) | **Event** (birthday, wedding) |
+ |--|------------------------------|-------------------------------|
+-| How long it runs | Always on (subscription) | ~72 hours after you start it |
++| How long it runs | Always on (subscription) | ~48 hours after you start it |
+ | Guest contact info | Usually required before photos | Never collected |
+ | Public photo wall | No — admin moderation only | Yes — anyone with the link |
+ | "See board" in booth | Hidden | Shown |
+diff --git a/scripts/gen-og.mjs b/scripts/gen-og.mjs
+index 33feae9..02d94a6 100644
+--- a/scripts/gen-og.mjs
++++ b/scripts/gen-og.mjs
+@@ -45,21 +45,21 @@ const LOCALES = {
+     eyebrow: "Custom Event Frame · no app, just a link",
+     headline: "Every moment,\nfour frames.",
+     sub: "A shared 4-cut photo booth from one link.",
+-    price: "$49 · 72 hours",
++    price: "$49 · 48 hours",
+     htmlLang: "en",
+   },
+   ko: {
+     eyebrow: "이벤트 커스텀 프레임 · 앱 없이 링크 하나로",
+     headline: "소중한 순간을\n네 칸에.",
+     sub: "링크 하나로 시작하는 우리만의 네컷 사진첩.",
+-    price: "$49 · 72시간",
++    price: "$49 · 48시간",
+     htmlLang: "ko",
+   },
+   es: {
+     eyebrow: "Marco para eventos · sin app, solo un link",
+     headline: "Cada momento,\ncuatro tomas.",
+     sub: "Una cabina de fotos de 4 tomas desde un solo enlace.",
+-    price: "$49 · 72 horas",
++    price: "$49 · 48 horas",
+     htmlLang: "es",
+   },
+ };
+diff --git a/src/content/config.ts b/src/content/config.ts
+index 619ea59..453cefc 100644
+--- a/src/content/config.ts
++++ b/src/content/config.ts
+@@ -1,7 +1,7 @@
+ // Single source of truth for cross-page constants.
+ //
+ // Anything that appears on more than one page — contact email, phone, the event
+-// price, the 72-hour window — lives here ONCE. Pages and Base.astro import from
++// price, the 48-hour window — lives here ONCE. Pages and Base.astro import from
+ // this module; changing a value is a one-line edit that propagates everywhere.
+ // Enforced: the design-system gate forbids these literals from being inlined in
+ // pages (see .claude/hooks/check-design-system.sh).
+@@ -19,9 +19,9 @@ export const EVENT = {
+   /** Single Event Pass price. */
+   price: "$49",
+   /** The post-start gallery window, as a number (for logic) and per-locale text. */
+-  durationHours: 72,
+-  duration: { en: "72 hours", ko: "72시간", es: "72 horas" } satisfies Record<Locale, string>,
++  durationHours: 48,
++  duration: { en: "48 hours", ko: "48시간", es: "48 horas" } satisfies Record<Locale, string>,
+ } as const;
+ 
+-/** Localized "72 hours" string. */
++/** Localized "48 hours" string. */
+ export const eventDuration = (locale: Locale): string => EVENT.duration[locale];
+diff --git a/src/content/contact/en.ts b/src/content/contact/en.ts
+index 7d681a2..9fccc17 100644
+--- a/src/content/contact/en.ts
++++ b/src/content/contact/en.ts
+@@ -124,7 +124,7 @@ export const en: ContactContent = {
+           {
+             p: [
+               "The ",
+-              { strong: "event package ($49 · 72 hours)" },
++              { strong: "event package ($49 · 48 hours)" },
+               " is a one-time service for weddings, birthdays, and similar occasions. One link, everyone shoots, one shared gallery.",
+             ],
+           },
+@@ -146,7 +146,7 @@ export const en: ContactContent = {
+             p: [
+               "After purchase, your custom link will be emailed to you within ",
+               { strong: "1–2 business days" },
+-              ". You choose when to press Start — 72 hours begin from that moment.",
++              ". You choose when to press Start — 48 hours begin from that moment.",
+             ],
+           },
+         ],
+diff --git a/src/content/contact/es.ts b/src/content/contact/es.ts
+index 07393e7..f90ea92 100644
+--- a/src/content/contact/es.ts
++++ b/src/content/contact/es.ts
+@@ -74,7 +74,7 @@ export const es: ContactContent = {
+           {
+             p: [
+               "El ",
+-              { strong: "paquete para eventos ($49 · 72 horas)" },
++              { strong: "paquete para eventos ($49 · 48 horas)" },
+               " es un servicio para eventos únicos como bodas o primeros cumpleaños. Con un solo enlace, cualquiera puede tomar y compartir fotos.",
+             ],
+           },
+@@ -96,7 +96,7 @@ export const es: ContactContent = {
+             p: [
+               "Tras el pago del paquete para eventos, te enviamos el enlace exclusivo por correo en ",
+               { strong: "1 o 2 días hábiles" },
+-              ". Cuando pulsas el botón de inicio a la hora que prefieras, comienzan las 72 horas.",
++              ". Cuando pulsas el botón de inicio a la hora que prefieras, comienzan las 48 horas.",
+             ],
+           },
+         ],
+diff --git a/src/content/contact/ko.ts b/src/content/contact/ko.ts
+index a29ea76..c792c3a 100644
+--- a/src/content/contact/ko.ts
++++ b/src/content/contact/ko.ts
+@@ -73,7 +73,7 @@ export const ko: ContactContent = {
+         a: [
+           {
+             p: [
+-              { strong: "행사 패키지($49 · 72시간)" },
++              { strong: "행사 패키지($49 · 48시간)" },
+               "는 결혼식, 돌잔치 등 1회성 이벤트를 위한 서비스입니다. 링크 하나로 누구나 사진을 찍고 공유할 수 있습니다.",
+             ],
+           },
+@@ -94,7 +94,7 @@ export const ko: ContactContent = {
+             p: [
+               "행사 패키지 결제 후 ",
+               { strong: "1~2 영업일 내" },
+-              "에 전용 링크를 이메일로 보내드립니다. 원하는 시간에 직접 시작 버튼을 누르면 72시간이 시작됩니다.",
++              "에 전용 링크를 이메일로 보내드립니다. 원하는 시간에 직접 시작 버튼을 누르면 48시간이 시작됩니다.",
+             ],
+           },
+         ],
+diff --git a/src/content/privacy/en.ts b/src/content/privacy/en.ts
+index 5acf672..21ac180 100644
+--- a/src/content/privacy/en.ts
++++ b/src/content/privacy/en.ts
+@@ -36,7 +36,7 @@ export const en: PolicyContent = {
+             ],
+             [
+               { strong: "Event guest photos & video:" },
+-              " 4-cut photo strips and a short video clip (which records audio) taken at your event. Automatically deleted after the session expires (72 hours) plus a buffer period.",
++              " 4-cut photo strips and a short video clip (which records audio) taken at your event. Automatically deleted after the session expires (48 hours) plus a buffer period.",
+             ],
+             [
+               { strong: "Event guest contact info (optional):" },
+@@ -55,7 +55,7 @@ export const en: PolicyContent = {
+         { h3: "Retention" },
+         {
+           ul: [
+-            ["Event guest photos & video clips: deleted after 72-hour session expiry + buffer"],
++            ["Event guest photos & video clips: deleted after 48-hour session expiry + buffer"],
+             [
+               "Host account information: retained up to 1 year after service ends, then deleted",
+             ],
+diff --git a/src/content/privacy/es.ts b/src/content/privacy/es.ts
+index da0301e..32550ef 100644
+--- a/src/content/privacy/es.ts
++++ b/src/content/privacy/es.ts
+@@ -36,7 +36,7 @@ export const es: PolicyContent = {
+             ],
+             [
+               { strong: "Fotos y video de los asistentes al evento:" },
+-              " las fotos de cuatro tomas y un video corto (que graba audio) que toman los asistentes se eliminan automáticamente tras la expiración de la sesión (72 horas) más un período de margen.",
++              " las fotos de cuatro tomas y un video corto (que graba audio) que toman los asistentes se eliminan automáticamente tras la expiración de la sesión (48 horas) más un período de margen.",
+             ],
+             [
+               { strong: "Contactos de los asistentes (opcional):" },
+@@ -55,7 +55,7 @@ export const es: PolicyContent = {
+         { h3: "Período de conservación de los datos" },
+         {
+           ul: [
+-            ["Fotos y videos de los asistentes: eliminados tras las 72 horas de expiración de la sesión más el margen"],
++            ["Fotos y videos de los asistentes: eliminados tras las 48 horas de expiración de la sesión más el margen"],
+             ["Datos de la cuenta del organizador: conservados hasta 1 año tras finalizar el servicio y luego eliminados"],
+           ],
+         },
+diff --git a/src/content/privacy/ko.ts b/src/content/privacy/ko.ts
+index 68b63e7..c6c0e4c 100644
+--- a/src/content/privacy/ko.ts
++++ b/src/content/privacy/ko.ts
+@@ -36,7 +36,7 @@ export const ko: PolicyContent = {
+             ],
+             [
+               { strong: "행사 참가자 사진 및 영상:" },
+-              " 행사 참가자가 촬영한 4컷 사진과 소리가 녹음되는 짧은 영상은 세션 만료(72시간) 후 버퍼 기간 포함하여 자동 삭제됩니다.",
++              " 행사 참가자가 촬영한 4컷 사진과 소리가 녹음되는 짧은 영상은 세션 만료(48시간) 후 버퍼 기간 포함하여 자동 삭제됩니다.",
+             ],
+             [
+               { strong: "행사 참가자 연락처(선택):" },
+@@ -55,7 +55,7 @@ export const ko: PolicyContent = {
+         { h3: "데이터 보존 기간" },
+         {
+           ul: [
+-            ["행사 참가자 사진 및 영상: 세션 만료 72시간 + 버퍼 기간 후 삭제"],
++            ["행사 참가자 사진 및 영상: 세션 만료 48시간 + 버퍼 기간 후 삭제"],
+             ["주최자 계정 정보: 서비스 종료 후 최대 1년 보존 후 삭제"],
+           ],
+         },
+diff --git a/src/content/qa/en.ts b/src/content/qa/en.ts
+index 0e2e2ed..5a46b86 100644
+--- a/src/content/qa/en.ts
++++ b/src/content/qa/en.ts
+@@ -30,7 +30,7 @@ export const en: FAQContent = {
+             {
+               p: [
+                 "After payment, we'll email you a dedicated link. On event day, start the link whenever you're ready and it runs for ",
+-                { strong: "72 hours" },
++                { strong: "48 hours" },
+                 ". Guests scan a QR code with their own smartphone to take 4-cut photos and share instantly — no iPad or extra hardware needed.",
+               ],
+             },
+@@ -41,13 +41,13 @@ export const en: FAQContent = {
+           a: [
+             {
+               p: [
+-                "Your link is sent by email after payment is confirmed. Purchase ahead of your event date and press the start button on the day — your 72-hour window begins from that moment.",
++                "Your link is sent by email after payment is confirmed. Purchase ahead of your event date and press the start button on the day — your 48-hour window begins from that moment.",
+               ],
+             },
+           ],
+         },
+         {
+-          q: "What happens when the 72 hours are up?",
++          q: "What happens when the 48 hours are up?",
+           a: [
+             {
+               p: [
+@@ -124,7 +124,7 @@ export const en: FAQContent = {
+               ul: [
+                 [
+                   { strong: "Events package ($49, one-time):" },
+-                  " A 72-hour digital service for weddings, parties, and pop-ups. No hardware required.",
++                  " A 48-hour digital service for weddings, parties, and pop-ups. No hardware required.",
+                 ],
+                 [
+                   { strong: "Business rental:" },
+diff --git a/src/content/qa/es.ts b/src/content/qa/es.ts
+index 1d58673..61ebedc 100644
+--- a/src/content/qa/es.ts
++++ b/src/content/qa/es.ts
+@@ -31,7 +31,7 @@ export const es: FAQContent = {
+             {
+               p: [
+                 "Tras el pago, emitimos el enlace exclusivo por correo. El día del evento, cuando inicias el enlace a la hora que quieras, durante ",
+-                { strong: "72 horas" },
++                { strong: "48 horas" },
+                 " cualquier asistente puede escanear el QR con su teléfono para tomar fotos de cuatro tomas y compartirlas al instante. Se puede usar sin un iPad dedicado ni equipo aparte.",
+               ],
+             },
+@@ -42,17 +42,17 @@ export const es: FAQContent = {
+           a: [
+             {
+               p: [
+-                "Te emitimos el enlace por correo tras completar el pago. Paga con anticipación según la fecha de tu evento y, el día del evento, cuando pulsas tú mismo el botón de inicio, comienza la cuenta regresiva de 72 horas.",
++                "Te emitimos el enlace por correo tras completar el pago. Paga con anticipación según la fecha de tu evento y, el día del evento, cuando pulsas tú mismo el botón de inicio, comienza la cuenta regresiva de 48 horas.",
+               ],
+             },
+           ],
+         },
+         {
+-          q: "¿Qué pasa después de las 72 horas?",
++          q: "¿Qué pasa después de las 48 horas?",
+           a: [
+             {
+               p: [
+-                "Tras las 72 horas, el enlace se cierra automáticamente y las fotos tomadas se eliminan automáticamente tras un período de margen. Antes de que termine el evento, recuérdales a los asistentes que guarden sus fotos.",
++                "Tras las 48 horas, el enlace se cierra automáticamente y las fotos tomadas se eliminan automáticamente tras un período de margen. Antes de que termine el evento, recuérdales a los asistentes que guarden sus fotos.",
+               ],
+             },
+           ],
+@@ -125,7 +125,7 @@ export const es: FAQContent = {
+               ul: [
+                 [
+                   { strong: "Paquete para eventos ($49, única vez):" },
+-                  " servicio de 72 horas para eventos únicos como bodas o primeros cumpleaños. No requiere equipo aparte.",
++                  " servicio de 48 horas para eventos únicos como bodas o primeros cumpleaños. No requiere equipo aparte.",
+                 ],
+                 [
+                   { strong: "Zona de fotos con tu marca:" },
+diff --git a/src/content/qa/ko.ts b/src/content/qa/ko.ts
+index 1f780ff..3e5bd37 100644
+--- a/src/content/qa/ko.ts
++++ b/src/content/qa/ko.ts
+@@ -30,7 +30,7 @@ export const ko: FAQContent = {
+             {
+               p: [
+                 "결제 후 전용 링크를 이메일로 발급해 드립니다. 행사 당일 원하는 시간에 링크를 시작하면 ",
+-                { strong: "72시간" },
++                { strong: "48시간" },
+                 " 동안 행사 참가자 누구나 스마트폰으로 QR을 스캔해 4컷 사진을 촬영하고 바로 공유할 수 있습니다. 전용 iPad나 별도 장비 없이도 이용 가능합니다.",
+               ],
+             },
+@@ -41,17 +41,17 @@ export const ko: FAQContent = {
+           a: [
+             {
+               p: [
+-                "결제 완료 후 이메일을 통해 링크를 발급해 드립니다. 행사 날짜에 맞춰 미리 결제하시고, 행사 당일 직접 시작 버튼을 누르면 72시간 카운트다운이 시작됩니다.",
++                "결제 완료 후 이메일을 통해 링크를 발급해 드립니다. 행사 날짜에 맞춰 미리 결제하시고, 행사 당일 직접 시작 버튼을 누르면 48시간 카운트다운이 시작됩니다.",
+               ],
+             },
+           ],
+         },
+         {
+-          q: "72시간이 지나면 어떻게 되나요?",
++          q: "48시간이 지나면 어떻게 되나요?",
+           a: [
+             {
+               p: [
+-                "72시간 후 링크가 자동으로 종료되고, 촬영된 사진은 버퍼 기간 이후 자동 삭제됩니다. 행사 종료 전 참가자들이 사진을 각자 저장하도록 안내해 주세요.",
++                "48시간 후 링크가 자동으로 종료되고, 촬영된 사진은 버퍼 기간 이후 자동 삭제됩니다. 행사 종료 전 참가자들이 사진을 각자 저장하도록 안내해 주세요.",
+               ],
+             },
+           ],
+@@ -124,7 +124,7 @@ export const ko: FAQContent = {
+               ul: [
+                 [
+                   { strong: "행사 패키지($49, 1회):" },
+-                  " 결혼식·돌잔치 등 1회성 행사를 위한 72시간 서비스. 별도 장비 불필요.",
++                  " 결혼식·돌잔치 등 1회성 행사를 위한 48시간 서비스. 별도 장비 불필요.",
+                 ],
+                 [
+                   { strong: "브랜드 커스텀 포토존:" },
+diff --git a/src/content/terms/en.ts b/src/content/terms/en.ts
+index 3ef5ccc..51d5c04 100644
+--- a/src/content/terms/en.ts
++++ b/src/content/terms/en.ts
+@@ -36,7 +36,7 @@ export const en: PolicyContent = {
+       body: [
+         {
+           p: [
+-            "The Custom Event Frame is a one-time service for weddings, birthday parties, baby showers, pop-ups, and similar occasions. After payment, we issue a dedicated link. Once you start the session, anyone at your event can take and share 4-cut photos and a short video clip (which records audio) via QR code for 72 hours.",
++            "The Custom Event Frame is a one-time service for weddings, birthday parties, baby showers, pop-ups, and similar occasions. After payment, we issue a dedicated link. Once you start the session, anyone at your event can take and share 4-cut photos and a short video clip (which records audio) via QR code for 48 hours.",
+           ],
+         },
+       ],
+@@ -129,7 +129,7 @@ export const en: PolicyContent = {
+             ],
+             [
+               { strong: "Annual prepay = 2 months free" },
+-              " (pay 12 months, use 14 months).",
++              " (pay 10 months, use 12 months).",
+             ],
+             [
+               "You may cancel anytime. Cancellation takes effect at the end of the current billing period; no partial-month refunds.",
+diff --git a/src/content/terms/es.ts b/src/content/terms/es.ts
+index 1c4688f..1d05702 100644
+--- a/src/content/terms/es.ts
++++ b/src/content/terms/es.ts
+@@ -36,7 +36,7 @@ export const es: PolicyContent = {
+       body: [
+         {
+           p: [
+-            'El marco personalizado para eventos es un servicio para eventos únicos como bodas, primeros cumpleaños, fiestas de cumpleaños o pop-ups. Cuando tú ("el usuario") pagas, emitimos un enlace exclusivo, y durante las 72 horas posteriores al inicio del enlace cualquier asistente puede tomar y compartir fotos de cuatro tomas y un video corto (que graba audio) por QR.',
++            'El marco personalizado para eventos es un servicio para eventos únicos como bodas, primeros cumpleaños, fiestas de cumpleaños o pop-ups. Cuando tú ("el usuario") pagas, emitimos un enlace exclusivo, y durante las 48 horas posteriores al inicio del enlace cualquier asistente puede tomar y compartir fotos de cuatro tomas y un video corto (que graba audio) por QR.',
+           ],
+         },
+       ],
+@@ -128,7 +128,7 @@ export const es: PolicyContent = {
+             [
+               "Con el ",
+               { strong: "pago anual por adelantado se obtienen 2 meses gratis" },
+-              " (14 meses de uso por la tarifa de 12 meses).",
++              " (12 meses de uso por la tarifa de 10 meses).",
+             ],
+             [
+               "Puedes cancelar en cualquier momento. La cancelación surte efecto al final del período de facturación en curso y no se ofrecen reembolsos por el tiempo restante.",
+diff --git a/src/content/terms/ko.ts b/src/content/terms/ko.ts
+index 0ae6760..dc562ee 100644
+--- a/src/content/terms/ko.ts
++++ b/src/content/terms/ko.ts
+@@ -36,7 +36,7 @@ export const ko: PolicyContent = {
+       body: [
+         {
+           p: [
+-            "이벤트 커스텀 프레임는 결혼식, 돌잔치, 생일파티, 팝업 이벤트 등 1회성 행사를 위한 서비스입니다. 귀하(\"이용자\")가 결제하면 전용 링크를 발급하며, 링크 시작 후 72시간 동안 행사 참가자 누구나 QR로 4컷 사진과 소리가 녹음되는 짧은 영상을 촬영하고 공유할 수 있습니다.",
++            "이벤트 커스텀 프레임는 결혼식, 돌잔치, 생일파티, 팝업 이벤트 등 1회성 행사를 위한 서비스입니다. 귀하(\"이용자\")가 결제하면 전용 링크를 발급하며, 링크 시작 후 48시간 동안 행사 참가자 누구나 QR로 4컷 사진과 소리가 녹음되는 짧은 영상을 촬영하고 공유할 수 있습니다.",
+           ],
+         },
+       ],
+@@ -125,7 +125,7 @@ export const ko: PolicyContent = {
+             ],
+             [
+               { strong: "연간 선납 시 2개월 무료" },
+-              "가 적용됩니다(12개월 요금으로 14개월 이용).",
++              "가 적용됩니다(10개월 요금으로 12개월 이용).",
+             ],
+             [
+               "언제든지 취소할 수 있습니다. 취소는 현재 청구 기간 종료 시점에 효력이 발생하며, 잔여 기간에 대한 환불은 제공되지 않습니다.",
