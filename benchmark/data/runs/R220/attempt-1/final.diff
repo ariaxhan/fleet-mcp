@@ -1,0 +1,99 @@
+diff --git a/tests/test_ledger.py b/tests/test_ledger.py
+index deef8680..fcc8cadb 100644
+--- a/tests/test_ledger.py
++++ b/tests/test_ledger.py
+@@ -4,6 +4,7 @@ Each test names the rule from docs/foundation.md it proves. A rule with no test
+ here is a rule nothing enforces.
+ """
+ 
++import json
+ import os
+ import shutil
+ import sqlite3
+@@ -14,6 +15,7 @@ import unittest
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ 
+ from nexus.ledger import Ledger, LedgerError, TRANSITIONS  # noqa: E402
++from tests.ledger_fixture import build  # noqa: E402
+ 
+ 
+ class LedgerCase(unittest.TestCase):
+@@ -62,6 +64,78 @@ class Schema(LedgerCase):
+             Ledger(self.path)
+ 
+ 
++class MigrationParity(unittest.TestCase):
++    def setUp(self):
++        directory = tempfile.TemporaryDirectory(prefix="nexus-ledger-parity-")
++        self.addCleanup(directory.cleanup)
++        self.path = os.path.join(directory.name, "ledger.sqlite")
++        build(self.path)
++        legacy = sqlite3.connect(self.path)
++        try:
++            self.counts = {
++                kind: legacy.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
++                for kind, table in (
++                    ("objective", "objectives"), ("observation", "observations"),
++                    ("radio.message", "messages"), ("gate", "gates"),
++                )
++            }
++            self.delivered = legacy.execute(
++                "SELECT id, delivered_to_flight FROM messages "
++                "WHERE delivered_at IS NOT NULL ORDER BY id"
++            ).fetchall()
++        finally:
++            legacy.close()
++        self.upgraded = Ledger(self.path)
++        self.addCleanup(self.upgraded.close)
++        self.fresh = Ledger(os.path.join(directory.name, "fresh.sqlite"))
++        self.addCleanup(self.fresh.close)
++
++    def test_upgraded_schema_equals_fresh_v2(self):
++        def schema(conn):
++            # Ignore formatting, but retain every table, column, index and trigger.
++            return [
++                (kind, name, table, " ".join(sql.split()) if sql else None)
++                for kind, name, table, sql in conn.execute(
++                    "SELECT type, name, tbl_name, sql FROM sqlite_master "
++                    "ORDER BY type, name"
++                )
++            ]
++
++        self.assertEqual(2, self.upgraded.user_version())
++        self.assertEqual(2, self.fresh.user_version())
++        self.assertEqual(schema(self.fresh.conn), schema(self.upgraded.conn))
++
++    def test_legacy_rows_become_events(self):
++        for kind, count in self.counts.items():
++            with self.subTest(kind=kind):
++                self.assertEqual(count, self.upgraded.conn.execute(
++                    "SELECT count(*) FROM events WHERE kind=?", (kind,)
++                ).fetchone()[0])
++        delivered = [
++            json.loads(row[0]) for row in self.upgraded.conn.execute(
++                "SELECT payload FROM events WHERE kind='radio.delivered'"
++            )
++        ]
++        self.assertEqual(1, len(self.delivered))
++        self.assertCountEqual(
++            [{"message": message, "flight": flight}
++             for message, flight in self.delivered],
++            delivered,
++        )
++
++    def test_backup_remains_v1(self):
++        backup_path = self.path + ".bak-1"
++        self.assertTrue(os.path.isfile(backup_path))
++        backup = sqlite3.connect(f"file:{backup_path}?mode=ro", uri=True)
++        try:
++            self.assertEqual(1, backup.execute("PRAGMA user_version").fetchone()[0])
++        finally:
++            backup.close()
++
++    def test_upgraded_integrity_is_clean(self):
++        self.assertEqual([], self.upgraded.integrity_check())
++
++
+ class AppendOnlyHistory(LedgerCase):
+     def test_updating_an_event_raises(self):
+         self.led.event("thing.happened", "s", {"a": 1}, "tower")
