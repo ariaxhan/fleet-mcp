@@ -1,0 +1,44 @@
+{
+  "schema": "fleet-mcp.population-amendment/v1",
+  "date": "2026-12-15",
+  "status": "frozen before any new row is collected or selected; not a preregistration; no arm, pilot or freeze authorized",
+  "preserved_original": {
+    "candidates": "benchmark/tasks/candidates.json",
+    "pool": "benchmark/tasks/pool.json",
+    "briefs": "benchmark/tasks/briefs/",
+    "original_snapshot_commit": "65bc1106055bebc6fd007db6e0c9b12b3af7d0b9",
+    "original_snapshot_time_utc": "2026-12-13T03:09:37Z",
+    "note": "none of these files is modified by this amendment; hashes are recorded in the inventory"
+  },
+  "frame_expansion": {
+    "kind": "dated objective expansion of the completed personal-project source frame",
+    "source": "runner.sqlite, read-only, tasks state=done",
+    "new_rows": "tasks in the original personal repo allowlist, not in the original 166 candidates, whose latest attempt with outcome=done ended after 2026-12-13T03:09:37Z (epoch 1797137377) and at or before the cutoff",
+    "cutoff_utc": "2026-12-15T00:00:00Z",
+    "cutoff_epoch": 1797292800,
+    "repo_allowlist_unchanged": ["ariaxhan/Vaults", "ariaxhan/kernel-claude", "ariaxhan/llm-bench", "ariaxhan/model-familiarity-engine", "ariaxhan/modelmind", "ariaxhan/nexus-office", "ariaxhan/oss-contrib", "ariaxhan/our4cuts", "ariaxhan/paper-rooms"],
+    "not_added": "ariaxhan/runner-sdk (single task, not in the original allowlist; allowlist kept unchanged so the rule has no discretionary repo choice)",
+    "original_eligibility_applied_unchanged_to_new_rows": "no TBS pattern in title or brief, ledger outcome note records a commit, brief retrievable and non-empty",
+    "treatment_building_exclusion": "exclude any row, original or new, whose brief builds or modifies the treatment (fleet-mcp, agentdb, recall store, Fleet MCP server) even when it lives in another personal repo"
+  },
+  "safety_recoverability_rule_v2": {
+    "applies_to": "every original candidate and every new candidate identically; computed from title, brief and outcome commit metadata only, never from any arm result",
+    "classes": {
+      "safe_exact_candidate": "no live-effect marker in brief or title, outcome commit and its first parent resolve in the canonical personal repo checkout, and the outcome commit changes at least one tracked file (so a content oracle is possible)",
+      "unsafe_live_effect": "brief requires a live external or host effect: account login or credential use, outbound post or message, device or TestFlight acceptance, storage offload or disk operations, launchd or cron or runner process control, deployment or production or hosted-service operations, GitHub issue, PR or label mutation, payment, DNS, secret handling, personal voice or identity",
+      "treatment_building": "see treatment_building_exclusion",
+      "unrecoverable": "outcome commit or parent absent from canonical checkout, or no tracked-file change",
+      "needs_review": "no live-effect marker but brief text is ambiguous about live effects; resolved only by independent review, defaults to excluded"
+    },
+    "markers": "see benchmark/population/rule_v2.py LIVE_MARKERS, frozen with this file by its SHA-256 recorded in the inventory",
+    "safe_exact_requires_independent_review": true,
+    "no_substitution_of_code_only_surrogates": "a brief whose exact live effect cannot be replayed is excluded, never rewritten"
+  },
+  "redraw": {
+    "seed": 20261215,
+    "owner": "ariaxhan/fleet-mcp#59",
+    "rule": "after #59 recovers executable inputs and independent oracles for the reviewed safe set, draw 60 without replacement from the recovered safe set by the stratified rule of benchmark/pool/draw.py with this seed; no outcome-based substitution; never split one task into several identities",
+    "this_issue_does_not_draw": true
+  },
+  "estimand_disclosure": "The target population changes from completed personal-project tasks as of 2026-12-13 to completed, live-effect-free, non-treatment personal-project tasks as of 2026-12-15. The estimate generalizes to code and document tasks in checkout-only form, not to live account, device, storage, deployment or runner-operations work. Strata are recomputed by the unchanged waste-class patterns and are disclosed in the inventory."
+}
