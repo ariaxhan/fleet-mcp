@@ -1,0 +1,41 @@
+diff --git a/public/v/assets/booth-v.js b/public/v/assets/booth-v.js
+index 3a31f68..df629f0 100644
+--- a/public/v/assets/booth-v.js
++++ b/public/v/assets/booth-v.js
+@@ -950,15 +950,15 @@
+       const v = venue();
+       window.__shareId__ = Session.shortId;
+       window.__makeAnotherHref__ = location.pathname; // restart same venue
+-      // "See board" — EVENTS only (a board is a per-gathering live wall). Venues
+-      // never link to a board. Church keeps one only as a migrated event.
+-      window.__boardHref__ = v.is_event
++      // Only public-board events expose board navigation on the result screen.
++      const hasPublicBoard = v.is_event && v.public_board;
++      window.__boardHref__ = hasPublicBoard
+         ? '/v/' + encodeURIComponent(v.slug) + '/board'
+         : null;
+       // Carry the event slug through the QR (→ /r/<id>?v=slug → /result) so a
+-      // phone that scans the strip can also reach the board. Events only — their
+-      // board route is /v/<slug>/board; venues have none, church is separate.
+-      window.__shareVenue__ = v.is_event ? v.slug : '';
++      // phone that scans the strip can also reach the board. Private events
++      // keep the photo-sharing QR without adding a board link.
++      window.__shareVenue__ = hasPublicBoard ? v.slug : '';
+       // Show the strip instantly from the in-memory blob (no wait on the R2
+       // round-trip); init() re-points it at the uploaded URL and wires actions.
+       const stripImg = $('#strip-img');
+@@ -1364,12 +1364,9 @@
+       // English defaults already painted; keep booting so capture still works.
+       console.warn('[our4cuts] i18n/a11y bootstrap failed, continuing in English:', err && err.message);
+     }
+-    // Board link shows for EVENTS only. Venues never show "See board" — a board
+-    // is an event concept (a shared live wall for one gathering). Church keeps a
+-    // board only because it is being migrated to a (non-expiring) event; once it
+-    // is an event this still reveals its board. (Per Aria: kill see-board for venues.)
++    // Only events with a public board show "See board".
+     const boardLink = $('#board-link');
+-    if (boardLink && venue().is_event) {
++    if (boardLink && venue().is_event && venue().public_board) {
+       boardLink.href = '/v/' + encodeURIComponent(venue().slug) + '/board';
+       boardLink.hidden = false;
+     }

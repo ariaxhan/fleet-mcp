@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T09:08:09.081822+00:00",
+ "correct": false,
+ "duration_s": 0.15113729098811746,
+ "exit_code": 1,
+ "output_cap_bytes": 20000000,
+ "run_id": "R236",
+ "status": "failed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 565,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "b8babc06e2e5fa191410523786405b8568337afabb22f97d264ce5c88ab382a6",
+ "stdout_tail": "ferenceError: hasPublicBoard is not defined'\n - private: QR board slug still set: 'ERR ReferenceError: hasPublicBoard is not defined'\n - venue: result-screen board href still set: 'ERR ReferenceError: hasPublicBoard is not defined'\n - venue: QR board slug still set: 'ERR ReferenceError: hasPublicBoard is not defined'\n - public event lost its board href: 'ERR ReferenceError: hasPublicBoard is not defined'\n - public event lost its QR board slug: 'ERR ReferenceError: hasPublicBoard is not defined'\n",
+ "timeout_s": 60,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/ariaxhan_our4cuts_160.py"
+ ]
+}
