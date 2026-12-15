@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-15T11:49:22.132594+00:00",
+ "correct": true,
+ "duration_s": 0.07139745895983651,
+ "exit_code": 0,
+ "output_cap_bytes": 20000000,
+ "run_id": "R297",
+ "status": "passed",
+ "stderr_bytes": 0,
+ "stderr_file": "verifier-stderr.log",
+ "stderr_hit_cap": false,
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_bytes": 85,
+ "stdout_file": "verifier-stdout.log",
+ "stdout_hit_cap": false,
+ "stdout_sha256": "ccb8c9f3988791bda9f012e295dbdad80b5215632a7b9a6e9c4046b9a091e03f",
+ "stdout_tail": "PASS: both schema labels are v1 and the real validator accepts a synthetic v1 report\n",
+ "timeout_s": 30,
+ "verifier": [
+  "python3",
+  "{harness_root}/benchmark/tasks/verifiers/retrospective_schema.py"
+ ]
+}
