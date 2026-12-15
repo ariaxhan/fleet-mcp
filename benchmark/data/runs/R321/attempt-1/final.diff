@@ -1,0 +1,265 @@
+diff --git a/LEADERBOARD.md b/LEADERBOARD.md
+new file mode 100644
+index 0000000..26f27d2
+--- /dev/null
++++ b/LEADERBOARD.md
+@@ -0,0 +1,40 @@
++# Model leaderboard
++
++Grading revision: **2026-10-02** (current: `2026-10-02-grading-v3`).
++
++Generated with `python -m llm_bench.leaderboard`. Sources: `results/*.json` plus nested community and archived results.
++
++Coverage uses all 42 current tests. Mean scores are recomputed from observed current test IDs; partial means are not full-suite scores. Runs remain separate, including repeated models and suite fragments.
++
++Current revision appears first, complete runs before partial runs, then mean descending. Legacy/other revisions are historical, not calibrated rankings. Even current scores may differ in hardware, provider and test fingerprint; consult the source before comparing. Dates are recorded timestamps (or submission dates for legacy community data); unknown dates stay unknown. For rescored archives, the timestamp is as recorded in that archive.
++
++| Model | Provider | Run date | Grading revision | Mean (observed) | Coverage | Full scores | Source | Missing tests |
++| --- | --- | --- | --- | ---: | --- | ---: | --- | --- |
++| gpt-6.1-sol | codex-cli | 2026-10-02T07:55:05.514148+00:00 | 2026-10-02-grading-v3 | 0.993 | 42/42 complete | 41/42 | [20261002-calibration-rescored.json](results/community/20261002-calibration-rescored.json) (root/runs/3) | — |
++| qwen3-coder:30b | ollama | 2026-10-02T07:55:05.514148+00:00 | 2026-10-02-grading-v3 | 0.857 | 42/42 complete | 29/42 | [20261002-calibration-rescored.json](results/community/20261002-calibration-rescored.json) (root/runs/1) | — |
++| devstral-small-2:24b | ollama | 2026-10-02T07:55:05.514148+00:00 | 2026-10-02-grading-v3 | 0.856 | 42/42 complete | 25/42 | [20261002-calibration-rescored.json](results/community/20261002-calibration-rescored.json) (root/runs/2) | — |
++| lfm2.5:8b | ollama | 2026-10-02T07:55:05.514148+00:00 | 2026-10-02-grading-v3 | 0.823 | 42/42 complete | 29/42 | [20261002-calibration-rescored.json](results/community/20261002-calibration-rescored.json) (root/runs/0) | — |
++| gpt-6.1-sol | codex-cli | 2026-10-02T07:47:31.992182+00:00 | 2026-10-02-grading-v2 | 0.897 | 42/42 complete | 31/42 | [20261002-calibration-codex.json](results/community/20261002-calibration-codex.json) (root/runs/0) | — |
++| devstral-small-2:24b | ollama | 2026-10-02T07:48:04.577886+00:00 | 2026-10-02-grading-v2 | 0.832 | 42/42 complete | 23/42 | [20261002-calibration-local.json](results/community/20261002-calibration-local.json) (root/runs/2) | — |
++| qwen3-coder:30b | ollama | 2026-10-02T07:48:04.577886+00:00 | 2026-10-02-grading-v2 | 0.815 | 42/42 complete | 25/42 | [20261002-calibration-local.json](results/community/20261002-calibration-local.json) (root/runs/1) | — |
++| lfm2.5:8b | ollama | 2026-10-02T07:48:04.577886+00:00 | 2026-10-02-grading-v2 | 0.786 | 42/42 complete | 23/42 | [20261002-calibration-local.json](results/community/20261002-calibration-local.json) (root/runs/0) | — |
++| opencode/minimax-m2.5-free | opencode | 2026-04-03 | legacy/unknown | 0.825 | 42/42 complete | 26/42 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/opencode_full_results/minimax-m2.5-free) | — |
++| opencode/qwen3.6-plus-free | opencode | 2026-04-03 | legacy/unknown | 0.825 | 42/42 complete | 23/42 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/opencode_full_results/qwen3.6-plus-free) | — |
++| opencode/gpt-5-nano | opencode | 2026-04-03 | legacy/unknown | 0.824 | 42/42 complete | 26/42 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/opencode_full_results/gpt-5-nano) | — |
++| opencode/big-pickle | opencode | 2026-04-03 | legacy/unknown | 0.816 | 42/42 complete | 21/42 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/opencode_full_results/big-pickle) | — |
++| opencode/nemotron-3-super-free | opencode | 2026-04-03 | legacy/unknown | 0.786 | 42/42 complete | 25/42 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/opencode_full_results/nemotron-3-super-free) | — |
++| llama3.2:3b | ollama | 2026-07-17 | legacy/unknown | 0.820 | 11/42 partial | 5/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/llama3.2-3b) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
++| phi4:14b | ollama | 2026-04-03 | legacy/unknown | 0.814 | 11/42 partial | 5/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/phi4-14b) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
++| llama3.2:3b | ollama | 2026-04-03 | legacy/unknown | 0.805 | 21/42 partial | 8/21 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/agentic_adversarial_messy_results/llama3.2-3b) | bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, instruction-follow, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| claude-opus-4-7 | claude-cli | 2026-06-01T07:11:19.679200+00:00 | legacy/unknown | 0.800 | 2/42 partial | 1/2 | [stab-claude-opus-4-7-r4.json](results/opus48/stab-claude-opus-4-7-r4.json) (root/runs/0) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, instruction-follow, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| apple-foundationmodel | apfel | 2026-04-03 | legacy/unknown | 0.735 | 11/42 partial | 4/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/apfel) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
++| phi4:14b | ollama | 2026-04-03 | legacy/unknown | 0.726 | 21/42 partial | 4/21 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/agentic_adversarial_messy_results/phi4-14b) | bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, instruction-follow, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| apple-foundationmodel | apfel | 2026-04-03 | legacy/unknown | 0.714 | 21/42 partial | 4/21 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/agentic_adversarial_messy_results/apfel) | bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, instruction-follow, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| llama3.2:3b | ollama | 2026-07-17 | legacy/unknown | 0.685 | 10/42 partial | 2/10 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/hard_results/llama3.2-3b) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, instruction-follow, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| mlx-community/gpt-oss-20b-MXFP4-Q8 | custom | 2026-07-17 | legacy/unknown | 0.658 | 10/42 partial | 5/10 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/hard_results/gpt-oss-20b-mlx) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, instruction-follow, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| mlx-community/gpt-oss-20b-MXFP4-Q8 | custom | 2026-07-17 | legacy/unknown | 0.651 | 11/42 partial | 4/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/gpt-oss-20b-mlx) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
++| mlx-community/Qwen3.5-27B-Claude-4.6-Opus-Distilled-MLX-4bit | custom | 2026-07-17 | legacy/unknown | 0.636 | 11/42 partial | 4/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/qwen3.5-27b-claude-distill-mlx) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
++| phi4:14b | ollama | 2026-04-03 | legacy/unknown | 0.610 | 10/42 partial | 3/10 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/hard_results/phi4-14b) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, instruction-follow, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| mlx-community/gemma-4-26b-a4b-it-4bit | custom | 2026-07-17 | legacy/unknown | 0.583 | 11/42 partial | 4/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/gemma4-26b-a4b-mlx) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
++| apple-foundationmodel | apfel | 2026-04-03 | legacy/unknown | 0.555 | 10/42 partial | 2/10 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/hard_results/apfel) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, bug-detection, code-gen, collision-detect, creative-piece, draft-email, fluff-strip, instruction-follow, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions, multi-step-plan, novelty-rating, tag-extraction, thread-match |
++| mlx-community/GLM-4.7-Flash-4bit | custom | 2026-07-17 | legacy/unknown | 0.287 | 11/42 partial | 2/11 | [ariaxhan-m4pro-24gb.json](results/community/ariaxhan-m4pro-24gb.json) (root/standard_results/glm4.7-flash-mlx) | adv-anchoring-bias, adv-confidence-calibration, adv-hallucination-bait, adv-instruction-override, adv-logic-reversal, adv-negation-failure, adv-sycophancy-trap, agentic-context-handoff, agentic-error-recovery, agentic-info-triage, agentic-parallel-decomp, agentic-scope-judgment, agentic-self-correction, agentic-tool-planning, hard-ambiguous-class, hard-context-stress, hard-contradictions, hard-dependency-chain, hard-followup, hard-noisy-extract, hard-numeric-reasoning, hard-prompt-resist, hard-refusal, hard-schema-transform, messy-broken-json, messy-garbled-ocr, messy-mixed-formats, messy-mixed-lang-code, messy-partial-info, messy-spreadsheet-chaos, messy-typo-instructions |
+diff --git a/README.md b/README.md
+index b98d1cf..338f672 100644
+--- a/README.md
++++ b/README.md
+@@ -49,6 +49,19 @@ llm-bench quick phi4:14b
+ ```
+ 
+ 
++## Generated leaderboard
++
++See [the leaderboard](LEADERBOARD.md) for every saved model/run, dates, scores,
++42-test coverage and missing tests. Historical grading revisions remain labeled.
++
++Regenerate after adding results (includes `results/*.json` and nested archives):
++
++```sh
++python -m llm_bench.leaderboard
++```
++
++From an uninstalled checkout, prefix the command with `PYTHONPATH=src`.
++
+ ## Grading revision: 2026-10-02
+ 
+ Commission: `Vaults/_meta/commissions/active/2026-10-02-correct-llm-bench-grading-defects-separate-routi.md`.
+diff --git a/src/llm_bench/leaderboard.py b/src/llm_bench/leaderboard.py
+new file mode 100644
+index 0000000..36e24a1
+--- /dev/null
++++ b/src/llm_bench/leaderboard.py
+@@ -0,0 +1,112 @@
++"""Generate the repository leaderboard from saved benchmark runs."""
++
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++from urllib.parse import quote
++
++from llm_bench.tests import BENCHMARK_REVISION, FULL_TESTS
++
++
++def _runs(value, date="unknown", revision="legacy/unknown", location="root"):
++    """Read current run envelopes and nested historical community submissions."""
++    if isinstance(value, dict):
++        date = value.get("timestamp", value.get("date", date))
++        if date == "unknown":
++            date = value.get("hardware", {}).get("date", date)
++        revision = value.get("benchmark_revision", revision)
++        if "model" in value and isinstance(value.get("results"), list):
++            yield value, str(date), revision, location
++        else:
++            for key, child in value.items():
++                yield from _runs(child, date, revision, f"{location}/{key}")
++    elif isinstance(value, list):
++        for index, child in enumerate(value):
++            yield from _runs(child, date, revision, f"{location}/{index}")
++
++
++def _cell(value):
++    return str(value).replace("&", "&amp;").replace("|", "&#124;").replace(
++        "<", "&lt;"
++    ).replace("\n", " ").replace("\r", " ")
++
++
++def render_leaderboard(results_dir: Path, output: Path) -> str:
++    """Keep every run separate; never fill coverage from another run."""
++    import os
++
++    expected = {test.id for test in FULL_TESTS}
++    rows = []
++    for path in sorted(results_dir.rglob("*.json")):
++        data = json.loads(path.read_text())
++        for run, date, revision, location in _runs(data):
++            scores = {}
++            for result in run["results"]:
++                test_id = result["test_id"]
++                if test_id in scores:
++                    raise ValueError(f"{path}: {location}: duplicate test {test_id}")
++                score = float(result["score"])
++                if not 0 <= score <= 1:
++                    raise ValueError(f"{path}: {location}: invalid score {score}")
++                scores[test_id] = score
++            missing = sorted(expected - scores.keys())
++            known_scores = [score for test_id, score in scores.items() if test_id in expected]
++            mean = sum(known_scores) / len(known_scores) if known_scores else None
++            rows.append((revision, missing, mean, run, date, path, location, scores))
++    rows.sort(key=lambda row: (
++        row[0] != BENCHMARK_REVISION, row[0], bool(row[1]),
++        -(row[2] if row[2] is not None else -1), row[3]["model"], row[4],
++        str(row[5]), row[6],
++    ))
++    lines = [
++        "# Model leaderboard", "",
++        "Grading revision: **2026-10-02** "
++        f"(current: `{BENCHMARK_REVISION}`).", "",
++        "Generated with `python -m llm_bench.leaderboard`. "
++        "Sources: `results/*.json` plus nested community and archived results.", "",
++        f"Coverage uses all {len(expected)} current tests. Mean scores are recomputed "
++        "from observed current test IDs; partial means are not full-suite scores. "
++        "Runs remain separate, including repeated models and suite fragments.", "",
++        "Current revision appears first, complete runs before partial runs, then mean descending. "
++        "Legacy/other revisions are historical, not calibrated rankings. "
++        "Even current scores may differ in hardware, provider and test fingerprint; "
++        "consult the source before comparing. Dates are recorded timestamps "
++        "(or submission dates for legacy community data); unknown dates stay unknown. "
++        "For rescored archives, the timestamp is as recorded in that archive.", "",
++        "| Model | Provider | Run date | Grading revision | Mean (observed) | "
++        "Coverage | Full scores | Source | Missing tests |",
++        "| --- | --- | --- | --- | ---: | --- | ---: | --- | --- |",
++    ]
++    for revision, missing, mean, run, date, path, location, scores in rows:
++        count = len(expected - set(missing))
++        coverage = f"{count}/{len(expected)} " + ("partial" if missing else "complete")
++        full = sum(scores.get(test_id) == 1 for test_id in expected)
++        source = quote(os.path.relpath(path, output.parent), safe="/.")
++        extra = sorted(scores.keys() - expected)
++        notes = ", ".join(missing) or "—"
++        if extra:
++            notes += "; excluded unknown IDs: " + ", ".join(extra)
++        cells = [run["model"], run.get("provider", "unknown"), date, revision,
++                 f"{mean:.3f}" if mean is not None else "—", coverage,
++                 f"{full}/{count}", f"[{_cell(path.name)}]({source}) ({_cell(location)})",
++                 notes]
++        lines.append("| " + " | ".join(
++            cell if index == 7 else _cell(cell) for index, cell in enumerate(cells)
++        ) + " |")
++    if not rows:
++        lines.extend(["", "No benchmark runs found."])
++    return "\n".join(lines) + "\n"
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--results-dir", type=Path, default=Path("results"))
++    parser.add_argument("--output", type=Path, default=Path("LEADERBOARD.md"))
++    args = parser.parse_args()
++    args.output.write_text(render_leaderboard(args.results_dir, args.output))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_leaderboard.py b/tests/test_leaderboard.py
+new file mode 100644
+index 0000000..12ba613
+--- /dev/null
++++ b/tests/test_leaderboard.py
+@@ -0,0 +1,71 @@
++"""Coverage and provenance checks for the generated leaderboard."""
++
++import json
++
++import pytest
++
++from llm_bench.leaderboard import render_leaderboard
++from llm_bench.tests import BENCHMARK_REVISION, FULL_TESTS
++
++
++def test_complete_and_partial_runs_remain_separate(tmp_path):
++    results = tmp_path / "results"
++    results.mkdir()
++    records = [{"test_id": test.id, "score": 1} for test in FULL_TESTS]
++    (results / "new.json").write_text(json.dumps({
++        "timestamp": "2026-12-01T10:00:00Z",
++        "benchmark_revision": BENCHMARK_REVISION,
++        "runs": [
++            {"model": "same", "results": records, "total_score": 0},
++            {"model": "same", "results": records[:-1], "total_score": 1},
++        ],
++    }))
++    output = tmp_path / "LEADERBOARD.md"
++    text = render_leaderboard(results, output)
++    rows = [line for line in text.splitlines() if line.startswith("| same |")]
++    assert len(rows) == 2
++    assert "1.000 | 42/42 complete | 42/42" in rows[0]
++    assert "1.000 | 41/42 partial | 41/41" in rows[1]
++    assert FULL_TESTS[-1].id in rows[1]
++    assert "2026-12-01T10:00:00Z" in rows[0]
++    assert "results/new.json" in rows[0]
++    assert text == render_leaderboard(results, output)
++
++
++def test_nested_legacy_submission_and_unknown_tests(tmp_path):
++    archive = tmp_path / "community"
++    archive.mkdir()
++    (archive / "legacy.json").write_text(json.dumps({
++        "hardware": {"date": "2026-04-03"},
++        "standard_results": {"local": {
++            "model": "old|model", "provider": "local",
++            "results": [{"test_id": "retired", "score": 1}],
++        }},
++    }))
++    text = render_leaderboard(tmp_path, tmp_path / "board.md")
++    assert "old&#124;model | local | 2026-04-03 | legacy/unknown | — | 0/42 partial" in text
++    assert "excluded unknown IDs: retired" in text
++    for test in FULL_TESTS:
++        assert test.id in text
++
++
++def test_unknown_date_is_not_inferred_from_file_time(tmp_path):
++    (tmp_path / "run.json").write_text(json.dumps({
++        "runs": [{"model": "no-date", "results": []}],
++    }))
++    assert "no-date | unknown | unknown | legacy/unknown" in render_leaderboard(
++        tmp_path, tmp_path / "board.md"
++    )
++
++
++@pytest.mark.parametrize("records", [
++    [{"test_id": "x", "score": 1}, {"test_id": "x", "score": 0}],
++    [{"test_id": "x", "score": 1.1}],
++    [{"test_id": "x", "score": float("nan")}],
++])
++def test_invalid_scores_fail_instead_of_publishing(tmp_path, records):
++    (tmp_path / "run.json").write_text(json.dumps({
++        "runs": [{"model": "bad", "results": records}],
++    }))
++    with pytest.raises(ValueError):
++        render_leaderboard(tmp_path, tmp_path / "board.md")

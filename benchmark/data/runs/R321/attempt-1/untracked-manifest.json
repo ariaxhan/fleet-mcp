@@ -1,0 +1,68 @@
+{
+ "ignored_count": 39,
+ "ignored_policy": "listed by path, not copied",
+ "ignored_untracked_paths": [
+  ".pytest_cache/.gitignore",
+  ".pytest_cache/CACHEDIR.TAG",
+  ".pytest_cache/README.md",
+  ".pytest_cache/v/cache/lastfailed",
+  ".pytest_cache/v/cache/nodeids",
+  "src/llm_bench/__pycache__/__init__.cpython-312.pyc",
+  "src/llm_bench/__pycache__/__init__.cpython-314.pyc",
+  "src/llm_bench/__pycache__/cli.cpython-312.pyc",
+  "src/llm_bench/__pycache__/leaderboard.cpython-312.pyc",
+  "src/llm_bench/__pycache__/leaderboard.cpython-314.pyc",
+  "src/llm_bench/__pycache__/models.cpython-312.pyc",
+  "src/llm_bench/__pycache__/models.cpython-314.pyc",
+  "src/llm_bench/__pycache__/verify.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/__init__.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/authority.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/certainty_report.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/cofragility.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/confound.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/extract.cpython-312.pyc",
+  "src/llm_bench/scoring/__pycache__/support.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/__init__.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/__init__.cpython-314.pyc",
+  "src/llm_bench/tests/__pycache__/adversarial_suite.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/adversarial_suite.cpython-314.pyc",
+  "src/llm_bench/tests/__pycache__/agentic_suite.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/agentic_suite.cpython-314.pyc",
+  "src/llm_bench/tests/__pycache__/hard_suite.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/hard_suite.cpython-314.pyc",
+  "src/llm_bench/tests/__pycache__/messy_suite.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/messy_suite.cpython-314.pyc",
+  "src/llm_bench/tests/__pycache__/suite.cpython-312.pyc",
+  "src/llm_bench/tests/__pycache__/suite.cpython-314.pyc",
+  "tests/__pycache__/__init__.cpython-312.pyc",
+  "tests/__pycache__/test_calibration.cpython-312-pytest-9.2.0.pyc",
+  "tests/__pycache__/test_extract.cpython-312-pytest-9.2.0.pyc",
+  "tests/__pycache__/test_leaderboard.cpython-312-pytest-9.2.0.pyc",
+  "tests/__pycache__/test_providers.cpython-312-pytest-9.2.0.pyc",
+  "tests/__pycache__/test_scoring.cpython-312-pytest-9.2.0.pyc",
+  "tests/__pycache__/test_verify.cpython-312-pytest-9.2.0.pyc"
+ ],
+ "untracked": [
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "LEADERBOARD.md",
+   "sha256": "20f377ba3a5d62bafc252cf94273329734b2dac5c38b79199168767c8a8d6035",
+   "size": 16468
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "src/llm_bench/leaderboard.py",
+   "sha256": "ee57ad233360f70c60046090d42ee0e2463931cdfb3170b4b9b049e169079b7f",
+   "size": 5269
+  },
+  {
+   "copied": true,
+   "kind": "file",
+   "path": "tests/test_leaderboard.py",
+   "sha256": "a6267f6603c552ec95d2589f9d9116084a8d9cdd92425343513bd7cde85cf994",
+   "size": 2658
+  }
+ ]
+}
